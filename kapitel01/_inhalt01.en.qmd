@@ -1,0 +1,96 @@
+```{python}
+from beispielfig import *
+L = 'en'
+```
+
+<!-- TEMPLATE: This chapter only shows the structure. Replace titles, texts and figure with the actual content
+     and keep the German version (_inhalt01.de.qmd) identical slide by slide. Conventions: AGENTS.md. -->
+
+## Learning objectives
+
+::: {.lernziele .zweispaltig}
+In this chapter you will learn:
+
+- [<span class="nr">1.1</span>What it is about](#sec-ueberblick)
+- [<span class="nr">1.2</span>Try it interactively](#sec-interaktiv)
+:::
+
+## 1.1 What it is about {#sec-ueberblick .unterkapitel}
+
+Placeholder: one short line introducing the section
+
+## Example slide with figure {#sec-beispielfolie}
+
+:::: {.columns}
+::: {.column width="45%"}
+- Placeholder for the first point
+- Slides stay **concise**: bullet points, formula, figure
+- Explanations go into **📖 Learn more** (key **I**)
+- Formulas like $y = w x + b$ work directly
+:::
+::: {.column width="55%"}
+::: {.fig-h300}
+```{python}
+#| fig-align: center
+beispiel_kurve(L, figsize=(6.4, 4))
+```
+:::
+:::
+::::
+
+::: {.quelle}
+Schematic example values
+:::
+
+::: {.vertiefung}
+Placeholder for the explanation of this slide. It appears in the “📖 Learn more” side panel on the slides, as running text in the study notes, in the speaker notes in PowerPoint, and it is passed to the AI tutor as context – so it must make sense on its own.
+
+Two or three paragraphs are usually enough: explain vividly, give a practical example and point to sources. Sources go into `literatur.bib` and are cited with `@key`.
+
+**Self-check**
+
+1. Placeholder for a first check question?
+2. Placeholder for a second check question?
+:::
+
+::: {.notes}
+Speaker note (speaker view only, key S).
+:::
+
+## 1.2 Try it interactively {#sec-interaktiv .unterkapitel}
+
+Placeholder: your own widgets register themselves
+
+## Interactive: example widget {#sec-widget}
+
+::: {.nl-aufgabe}
+**Task:** Move the slider, then ask the AI tutor (key **K**) which value you have set.
+:::
+
+::: {.nn-widget data-widget="beispiel" data-start="40"}
+:::
+
+::: {.vertiefung}
+The example widget lives in `beispiel.js` in this chapter folder and is loaded via `widgets.html`. At the end of the file it registers with the shared engine using `(window.NN_WIDGETS = window.NN_WIDGETS || {}).beispiel = …`. The value is kept in a form element and is therefore saved in the learning session; as text in `data-ki-state` the AI tutor can see it as well.
+
+To create a new widget, copy `beispiel.js`, rename it and add it to `widgets.html` before `../kurs.js`.
+:::
+
+## Chapter 1 at a glance
+
+- Placeholder for the key messages of the chapter
+- Every content slide has an explanation under **📖 Learn more**
+- Interactive slides have a **task**
+
+::: {.vertiefung}
+**Self-check** – can you …
+
+1. Placeholder for a summarising check question?
+:::
+
+## References {.quellen .scrollable}
+
+::: {#refs}
+:::
+
+Placeholder: all sources cited with `@key` from `literatur.bib` appear here automatically.

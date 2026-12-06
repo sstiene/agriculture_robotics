@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agrarrobotik · HS Osnabrück</title>
+<meta name="description" content="Agrarrobotik – interaktive Folien und Lernskripte (DE/EN), Prof. Dr. Stefan Stiene, Hochschule Osnabrück. CC BY 4.0.">
+<style>
+  :root {
+    --blau: #00B0F0; --blau-d: #0079A8; --lila: #6A4FC8;
+    --ink: #13202b; --grau: #5b6874; --hell: #f4f8fb; --karte: #ffffff; --rand: #dfe8ef;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.55 "Segoe UI", Arial, "Liberation Sans", sans-serif; color: var(--ink); background: var(--hell); }
+  a { color: var(--blau-d); }
+
+  /* ---------- Kopf ---------- */
+  header { position: relative; overflow: hidden; color: #fff;
+    background: radial-gradient(1200px 500px at 85% -10%, rgba(106,79,200,.85), transparent 60%),
+                linear-gradient(120deg, #062c44 0%, #0a4f73 45%, #0a6f9c 100%); }
+  #netz { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .55; }
+  .kopf { position: relative; max-width: 1180px; margin: 0 auto; padding: 28px 28px 64px; }
+  .leiste { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .logo { background: #fff; border-radius: 10px; padding: 6px 10px; display: inline-flex; }
+  .logo img { height: 34px; display: block; }
+  .sprache { display: inline-flex; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25); border-radius: 20px; padding: 3px; }
+  .sprache button { font: 600 13px "Segoe UI", Arial, sans-serif; color: #fff; background: none; border: 0; border-radius: 16px; padding: 5px 12px; cursor: pointer; }
+  .sprache button[aria-pressed="true"] { background: #fff; color: #0a4f73; }
+  .kicker { margin: 56px 0 10px; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; color: #9fe3ff; font-weight: 700; }
+  h1 { margin: 0; font-size: clamp(34px, 5.4vw, 62px); line-height: 1.08; font-weight: 800; letter-spacing: -.01em; max-width: 14em; }
+  h1 span { background: linear-gradient(90deg, #7fdcff, #c6b6ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .unter { margin: 18px 0 0; font-size: clamp(16px, 1.6vw, 19px); max-width: 44em; color: #d9eef8; }
+  .unter a { color: #fff; text-decoration: underline; text-decoration-color: rgba(255,255,255,.45); text-underline-offset: 3px; }
+  .unter a:hover { text-decoration-color: #fff; }
+  .kachel.prak.fertig::before, .kachel.prak::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 5px; background: linear-gradient(90deg, #1f9d6b, #0a7f8f); }
+  .kachel.prak .nr { background: linear-gradient(135deg, #1f9d6b, #14724c); }
+  .kachel.prak .num { color: #14724c; }
+  .lz { font-size: 14px; color: var(--grau); }
+  .lz ul { margin: 0; padding: 0; list-style: none; }
+  .lz b { display: block; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ink); margin-bottom: 4px; }
+  .lz li { position: relative; padding-left: 18px; margin: 3px 0; }
+  .lz li::before { content: "✓"; position: absolute; left: 0; color: #1f9d6b; font-weight: 700; }
+  .chips span.g { color: #14724c; background: #e7f7ef; }
+  .abschnitt > p.einl { margin: -4px 0 16px; max-width: 52em; color: var(--grau); font-size: 15px; }
+  .tipp .pk { display: inline-block; margin-bottom: 6px; font-size: 12px; font-weight: 700; letter-spacing: .04em; color: #14724c; background: #e7f7ef; border-radius: 9px; padding: 2px 9px; }
+  .fakten { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+  .fakten span { font-size: 14px; background: rgba(255,255,255,.10); border: 1px solid rgba(255,255,255,.22); border-radius: 20px; padding: 6px 14px; backdrop-filter: blur(4px); }
+
+  /* ---------- Kacheln ---------- */
+  main { max-width: 1180px; margin: -34px auto 0; padding: 0 28px 40px; position: relative; }
+  .gitter { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 20px; }
+  .kachel { position: relative; overflow: hidden; background: var(--karte); border: 1px solid var(--rand); border-radius: 16px; padding: 22px 22px 20px;
+    display: flex; flex-direction: column; gap: 12px; min-height: 250px;
+    box-shadow: 0 1px 2px rgba(16,40,60,.05), 0 8px 24px rgba(16,40,60,.06);
+    transition: opacity .45s ease, transform .3s ease, box-shadow .25s ease, border-color .25s ease;
+    opacity: 0; transform: translateY(14px); }
+  .kachel.da { opacity: 1; transform: none; }
+  .kachel.fertig::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 5px; background: linear-gradient(90deg, var(--blau), var(--lila)); }
+  .kachel.fertig:hover { transform: translateY(-4px); border-color: #b5dff2; box-shadow: 0 2px 4px rgba(16,40,60,.06), 0 18px 40px rgba(0,112,160,.16); }
+  .kopfzeile { display: flex; align-items: center; gap: 14px; }
+  .nr { flex: none; width: 54px; height: 54px; border-radius: 14px; display: grid; place-items: center; color: #fff;
+    background: linear-gradient(135deg, var(--blau), var(--lila)); box-shadow: 0 6px 14px rgba(106,79,200,.25); }
+  .nr svg { width: 30px; height: 30px; }
+  .kachel h2 { margin: 0; font-size: 20px; line-height: 1.25; }
+  .kachel .num { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--grau); }
+  .themen { margin: 0; color: var(--grau); font-size: 14.5px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chips span { font-size: 12px; font-weight: 600; color: #3b2a85; background: #f0ecff; border-radius: 12px; padding: 2px 9px; }
+  .chips span.b { color: #035d82; background: #e3f6fd; }
+  .links { margin-top: auto; display: grid; grid-template-columns: auto 1fr; gap: 8px 12px; align-items: center; font-size: 14px; }
+  .links b { color: var(--grau); font-weight: 600; }
+  .links div { display: flex; gap: 6px; flex-wrap: wrap; }
+  .links a { text-decoration: none; font-weight: 600; font-size: 13.5px; border-radius: 9px; padding: 5px 12px; border: 1px solid #bfe5f6; background: #f2fbfe; color: var(--blau-d); transition: background .15s, color .15s; }
+  .links a:hover { background: var(--blau); border-color: var(--blau); color: #fff; }
+  .links a.haupt { background: var(--blau-d); border-color: var(--blau-d); color: #fff; }
+  .links a.haupt:hover { background: var(--lila); border-color: var(--lila); }
+  .weiter { align-self: flex-start; font-size: 13.5px; font-weight: 700; color: #14724c; background: #e7f7ef; border-radius: 9px; padding: 5px 12px; text-decoration: none; }
+  .weiter:hover { background: #1f9d6b; color: #fff; }
+  .sess-laden { margin-top: 18px; font: 600 15px "Segoe UI", Arial, sans-serif; color: #fff; background: #6A4FC8; border: 1px solid rgba(255,255,255,.35); border-radius: 22px; padding: 9px 20px; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.25); }
+  .sess-laden:hover { background: #563BB0; }
+  .links .dl { align-items: center; }
+  .links .dl a { border-color: #d9d0f5; background: #f7f4ff; color: #4b34a8; }
+  .links .dl a:hover { background: var(--lila); border-color: var(--lila); color: #fff; }
+  .links .dl .andere { font-size: 12.5px; color: var(--grau); margin-left: 2px; }
+  .links .dl .andere a { border: 0; background: none; padding: 0; font-size: 12.5px; color: #4b34a8; text-decoration: underline; }
+  .links .dl .andere a:hover { background: none; color: var(--lila); }
+
+  /* Coming soon */
+  .kachel.bald { background: repeating-linear-gradient(135deg, #fbfcfd 0 14px, #f5f8fa 14px 28px); }
+  .kachel.bald .nr { background: linear-gradient(135deg, #b8c6d1, #9fb0bd); box-shadow: none; }
+  .kachel.bald h2 { color: #4a5864; }
+  .kachel.bald .themen { color: #8592a0; }
+  .band { position: absolute; top: 24px; right: -44px; transform: rotate(45deg); width: 180px; text-align: center; padding: 5px 0;
+    font: 800 11px "Segoe UI", Arial, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #fff;
+    background: linear-gradient(90deg, #ff9f43, #ff6b6b); box-shadow: 0 3px 10px rgba(255,107,107,.35); }
+  .kachel.bald .kopfzeile { padding-right: 46px; }
+  .bald-hinweis { margin-top: auto; display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; color: #8a97a4; }
+  .puls { width: 9px; height: 9px; border-radius: 50%; background: #ff8c55; box-shadow: 0 0 0 0 rgba(255,140,85,.6); animation: puls 2s infinite; }
+  @keyframes puls { 70% { box-shadow: 0 0 0 9px rgba(255,140,85,0); } 100% { box-shadow: 0 0 0 0 rgba(255,140,85,0); } }
+
+  /* ---------- Bedienung ---------- */
+  .abschnitt { margin-top: 46px; }
+  .abschnitt > h3 { margin: 0 0 14px; font-size: 22px; }
+  .tipps { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .tipp { background: #fff; border: 1px solid var(--rand); border-radius: 14px; padding: 16px 18px; font-size: 14.5px; color: var(--grau); }
+  .tipp strong { display: block; color: var(--ink); font-size: 15.5px; margin-bottom: 4px; }
+  kbd { display: inline-block; min-width: 1.7em; text-align: center; font: 700 12.5px ui-monospace, Consolas, monospace; color: var(--ink);
+    background: #fff; border: 1px solid #c9d4dc; border-bottom-width: 3px; border-radius: 6px; padding: 1px 6px; margin-right: 2px; }
+
+
+  /* ---------- Mitmachen ---------- */
+  .mitmachen { display: flex; flex-wrap: wrap; gap: 18px 28px; align-items: center; background: linear-gradient(135deg, #fff8f1, #fff); border: 1px solid #f3dcc7; border-radius: 16px; padding: 20px 24px; }
+  .mitmachen > div { flex: 1 1 420px; font-size: 14.5px; color: var(--grau); }
+  .mitmachen h3 { margin: 0 0 6px; font-size: 20px; color: var(--ink); }
+  .mitmachen .knoepfe { flex: 0 0 auto; display: flex; gap: 10px; flex-wrap: wrap; }
+  .mitmachen a.k { text-decoration: none; font-weight: 700; font-size: 14px; border-radius: 10px; padding: 8px 16px; border: 1px solid #f0c9a6; background: #fff; color: #a85a12; }
+  .mitmachen a.k.haupt { background: #E67E22; border-color: #E67E22; color: #fff; }
+  .mitmachen a.k:hover { background: #24292f; border-color: #24292f; color: #fff; }
+
+  footer { border-top: 1px solid var(--rand); background: #fff; }
+  footer .innen { max-width: 1180px; margin: 0 auto; padding: 22px 28px; display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: space-between; font-size: 13.5px; color: var(--grau); }
+
+  @media (prefers-reduced-motion: reduce) { .kachel { transition: none; } .puls { animation: none; } }
+  @media (max-width: 560px) { .kopf { padding: 20px 18px 56px; } main { padding: 0 16px 30px; } .gitter { grid-template-columns: 1fr; } }
+
+/* KI-Tutor-Panel: Kopie der Regeln aus kapitelNN/hsos.scss (dort gepflegt) */
+.vt-x { position: absolute; top: 14px; right: 16px; border: none; background: none; font-size: 22px; cursor: pointer; color: #666; }
+
+.ki-btn { position: fixed; right: 12px; bottom: 46px; z-index: 40; font: bold 14px Arial, sans-serif; color: #fff;
+  background: #6A4FC8; border: none; border-radius: 16px; padding: 6px 14px; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,.2); }
+.ki-btn:hover { background: #563BB0; }
+.ki-panel { position: fixed; top: 0; right: 0; bottom: 0; width: min(46vw, 720px); z-index: 55; background: #fff; display: flex; flex-direction: column;
+  box-shadow: -6px 0 24px rgba(0,0,0,.18); border-left: 6px solid #6A4FC8; padding: 18px 24px 12px; gap: 10px;
+  transform: translateX(105%); transition: transform .3s ease; font: 16px/1.5 Arial, "Liberation Sans", sans-serif; color: #222; }
+.ki-panel.open { transform: none; }
+.ki-panel h3 { margin: 0; font-size: 1.2em; color: #3d2a8a; }
+.ki-ctx { font-size: .85em; color: #555; background: #f4f1fd; border-radius: 6px; padding: 4px 8px; }
+.ki-quick { display: flex; flex-wrap: wrap; gap: 6px; }
+.ki-quick button { font: 13px Arial, sans-serif; border: 1px solid #cfc6f2; background: #faf8ff; border-radius: 14px; padding: 4px 10px; cursor: pointer; }
+.ki-quick button:hover { background: #ece6ff; }
+.ki-log { flex: 1; overflow-y: auto; border-top: 1px solid #eee; padding-top: 8px; }
+.ki-q { background: #eef4ff; border-radius: 10px; padding: 6px 10px; margin: 8px 0 4px 15%; }
+.ki-a { padding: 2px 4px; margin-bottom: 10px; } .ki-a p { margin: 0 0 .6em; } .ki-a pre { background: #1d2330; color: #e6e6e6; padding: 8px; border-radius: 6px; overflow-x: auto; font-size: .85em; }
+.ki-a code { background: #eef2f8; padding: 0 .25em; border-radius: 3px; } .ki-a pre code { background: none; }
+.ki-a b, .ki-q b { font-weight: bold; } .ki-a i { font-style: italic; } .ki-a h4 { margin: .6em 0 .3em; font-size: 1em; }
+.ki-err { background: #fff2f2; border-left: 4px solid #d62728; padding: 6px 10px; font-size: .9em; }
+.ki-info { color: #3d2a8a; font-size: .9em; margin: 6px 0; }
+.ki-form textarea { width: 100%; box-sizing: border-box; font: 15px Arial, sans-serif; border: 1px solid #ccc; border-radius: 8px; padding: 6px 8px; resize: vertical; }
+.ki-row { display: flex; gap: 6px; margin-top: 6px; } .ki-row button { font: 13px Arial, sans-serif; border: 1px solid #ccc; background: #fff; border-radius: 8px; padding: 4px 10px; cursor: pointer; }
+.ki-row .ki-send { background: #6A4FC8; color: #fff; border-color: #6A4FC8; } .ki-row .ki-gear { margin-left: auto; }
+.ki-chat { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; }
+.ki-panel.setting .ki-chat { display: none; }
+.ki-ctx a { color: #3d2a8a; }
+.ki-web { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: .8em; color: #555; border-top: 1px dashed #ddd; padding-top: 6px; }
+.ki-web span { width: 100%; }
+.ki-web button { font: 13px Arial, sans-serif; border: 1px solid #b9c7e6; background: #f3f7ff; border-radius: 8px; padding: 3px 10px; cursor: pointer; }
+.ki-web button:hover { background: #e2ecff; } .ki-web .ki-copy { background: #fff; border-color: #ccc; }
+.ki-set { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; font-size: .85em; padding-right: 6px; }
+.ki-set h4 { margin: 0; color: #3d2a8a; font-size: 1.1em; }
+.ki-set label { display: grid; gap: 2px; font-weight: bold; color: #444; }
+.ki-set input, .ki-set select { width: 100%; box-sizing: border-box; font: 14px monospace; padding: 4px 6px; border: 1px solid #ccc; border-radius: 6px; font-weight: normal; }
+.ki-set select { font-family: Arial, sans-serif; }
+.ki-guide { background: #faf8ff; border: 1px solid #e3dcf7; border-radius: 8px; padding: 6px 12px; line-height: 1.45; }
+.ki-guide p { margin: .4em 0; } .ki-guide ol { list-style: decimal; padding-left: 1.4em; margin: .3em 0; } .ki-guide li { margin: .3em 0; }
+.ki-guide code, .ki-set code { background: #eef2f8; padding: 0 .25em; border-radius: 3px; font-size: .95em; }
+.ki-guide a { color: #3d2a8a; } .ki-guide b { font-weight: bold; } .ki-guide i { font-style: italic; }
+.ki-hint { color: #666; font-size: .92em; }
+.ki-keynote { font-size: .9em; color: #666; margin: 0; }
+.ki-ok { color: #1a7f37; font-weight: bold; }
+.ki-mlist { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.ki-mlist button { font: 12px monospace; border: 1px solid #ccc; background: #fff; border-radius: 6px; padding: 1px 6px; cursor: pointer; }
+.ki-back { align-self: flex-start; font: 13px Arial, sans-serif; border: 1px solid #ccc; background: #fff; border-radius: 8px; padding: 4px 10px; cursor: pointer; }
+.ki-keyrow[hidden] { display: none; }
+.ki-note { font-size: .75em; color: #888; }
+
+.ki-set[hidden] { display: none; }
+.ki-a ul { list-style: disc; padding-left: 1.4em; margin: 0 0 .6em; } .ki-a ol { list-style: decimal; padding-left: 1.6em; margin: 0 0 .6em; }
+.ki-set .ki-row { flex-wrap: wrap; }
+.ki-info b { font-weight: bold; }
+.ki-from { color: #888; }
+.ki-go { display: inline-block; margin: 3px 0; font: 13px Arial, sans-serif; border: 1px solid #6A4FC8; color: #3d2a8a; background: #f3efff; border-radius: 8px; padding: 3px 9px; cursor: pointer; text-align: left; }
+.ki-go:hover { background: #e6ddff; }
+.ki-row .ki-mic.rec { background: #D62728; color: #fff; border-color: #D62728; animation: kipuls 1s infinite; }
+.ki-row .ki-tts.on { background: #ece6ff; border-color: #6A4FC8; }
+@keyframes kipuls { 50% { opacity: .55; } }
+.ki-quick .ki-sess { border-color: #9fd8f2; background: #f2fbfe; }
+</style>
+</head>
+<body>
+<header>
+  <canvas id="netz" aria-hidden="true"></canvas>
+  <div class="kopf">
+    <div class="leiste">
+      <a class="logo" href="https://www.hs-osnabrueck.de" target="_blank" rel="noopener"><img src="kapitel01/bilder/hs-logo.png" alt="Hochschule Osnabrück"></a>
+      <div class="sprache" role="group" aria-label="Sprache / Language">
+        <button type="button" data-l="de" aria-pressed="true">DE</button><button type="button" data-l="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+    <p class="kicker" data-de="Vorlesung · Bachelor" data-en="Lecture · Bachelor">Vorlesung · Bachelor</p>
+    <h1 data-de="<span>Agrarrobotik</span>" data-en="Agricultural <span>Robotics</span>"><span>Agrarrobotik</span></h1>
+    <p class="unter" data-de="Interaktive Folien und Lernskripte zu autonomen Arbeitsmaschinen in Landwirtschaft und Gartenbau – vom Fahren über das Arbeiten bis zur Qualitätskontrolle, mit Praktikum zu ROS 2. <a href='https://sstiene.github.io/'>Prof. Dr. Stefan Stiene</a>, Hochschule Osnabrück."
+       data-en="Interactive slides and study notes on autonomous agricultural machines – from driving to working to quality control, with a hands-on ROS 2 lab course. <a href='https://sstiene.github.io/'>Prof. Dr. Stefan Stiene</a>, Osnabrück University of Applied Sciences.">Interaktive Folien und Lernskripte zu autonomen Arbeitsmaschinen in Landwirtschaft und Gartenbau – vom Fahren über das Arbeiten bis zur Qualitätskontrolle, mit Praktikum zu ROS 2. <a href="https://sstiene.github.io/">Prof. Dr. Stefan Stiene</a>, Hochschule Osnabrück.</p>
+    <div class="fakten">
+      <span data-de="🌐 Deutsch &amp; English" data-en="🌐 German &amp; English">🌐 Deutsch &amp; English</span>
+      <span data-de="🧪 Interaktive Widgets" data-en="🧪 Interactive widgets">🧪 Interaktive Widgets</span>
+      <span data-de="🤖 KI-Tutor auf jeder Folie" data-en="🤖 AI tutor on every slide">🤖 KI-Tutor auf jeder Folie</span>
+      <span data-de="🔓 Offen lizenziert (CC BY 4.0)" data-en="🔓 Openly licensed (CC BY 4.0)">🔓 Offen lizenziert (CC BY 4.0)</span>
+    </div>
+    <button type="button" class="sess-laden" data-de="🤖 KI-Tutor starten" data-en="🤖 Start AI tutor">🤖 KI-Tutor starten</button>
+  </div>
+</header>
+
+<main>
+  <div class="gitter" id="gitter"></div>
+
+  <section class="abschnitt" id="praktikum">
+    <h3 data-de="Praktikum: ROS 2 zum Anfassen" data-en="Lab course: hands-on ROS 2">Praktikum: ROS 2 zum Anfassen</h3>
+    <p class="einl" data-de="Sechs Termine parallel zur Vorlesung: Jeder Termin greift das Thema der Vorlesung derselben Woche auf und führt von der Simulation auf den echten Roboter zwischen den Obstbaumreihen. Arbeitsumgebung und Paketgerüste sind vorbereitet; ein KI-Assistent, der das Praktikum kennt, hilft beim Programmieren und bei Fehlermeldungen." data-en="Six sessions alongside the lecture: each session picks up the topic of the same week’s lecture and leads from simulation to the real robot between the orchard rows. The working environment and package skeletons are prepared; an AI assistant that knows the lab course helps with programming and error messages.">Sechs Termine parallel zur Vorlesung: Jeder Termin greift das Thema der Vorlesung derselben Woche auf und führt von der Simulation auf den echten Roboter zwischen den Obstbaumreihen. Arbeitsumgebung und Paketgerüste sind vorbereitet; ein KI-Assistent, der das Praktikum kennt, hilft beim Programmieren und bei Fehlermeldungen.</p>
+    <div class="gitter" id="prak-gitter"></div>
+  </section>
+
+  <section class="abschnitt">
+    <h3 data-de="So arbeiten Sie mit den Folien" data-en="How to use the slides">So arbeiten Sie mit den Folien</h3>
+    <div class="tipps">
+      <div class="tipp"><strong data-de="Navigieren" data-en="Navigate">Navigieren</strong>
+        <span data-de="<kbd>→</kbd> <kbd>Leertaste</kbd> weiter · <kbd>F</kbd> Vollbild · <kbd>O</kbd> Übersicht · <kbd>M</kbd> Menü"
+              data-en="<kbd>→</kbd> <kbd>Space</kbd> next · <kbd>F</kbd> full screen · <kbd>O</kbd> overview · <kbd>M</kbd> menu"><kbd>→</kbd> <kbd>Leertaste</kbd> weiter · <kbd>F</kbd> Vollbild · <kbd>O</kbd> Übersicht · <kbd>M</kbd> Menü</span></div>
+      <div class="tipp"><strong data-de="📖 Mehr dazu" data-en="📖 More">📖 Mehr dazu</strong>
+        <span data-de="<kbd>I</kbd> öffnet zu jeder Folie einen Erklärtext mit geprüften Quellen zum Weiterlesen."
+              data-en="<kbd>I</kbd> opens an explanation with checked sources for further reading on every slide."><kbd>I</kbd> öffnet zu jeder Folie einen Erklärtext mit geprüften Quellen zum Weiterlesen.</span></div>
+      <div class="tipp"><strong data-de="🤖 KI fragen" data-en="🤖 Ask AI">🤖 KI fragen</strong>
+        <span data-de="<kbd>K</kbd> öffnet einen KI-Tutor, der die aktuelle Folie kennt – mit ChatGPT, Claude, Gemini, GWDG oder lokal. Hier auf der Startseite kennt er alle Kapitel und bringt Sie zur passenden Folie. <a href='https://github.com/sstiene/agriculture_robotics/blob/main/AI-TUTOR.md'>Anleitung</a>"
+              data-en="<kbd>K</kbd> opens an AI tutor that knows the current slide – with ChatGPT, Claude, Gemini, GWDG or locally. Here on the home page it knows all chapters and takes you to the right slide. <a href='https://github.com/sstiene/agriculture_robotics/blob/main/AI-TUTOR.md'>Guide</a>"><kbd>K</kbd> öffnet einen KI-Tutor, der die aktuelle Folie kennt – mit ChatGPT, Claude, Gemini, GWDG oder lokal. Hier auf der Startseite kennt er alle Kapitel und bringt Sie zur passenden Folie. <a href="https://github.com/sstiene/agriculture_robotics/blob/main/AI-TUTOR.md">Anleitung</a></span></div>
+      <div class="tipp"><strong data-de="📄 Lernskript" data-en="📄 Study notes">📄 Lernskript</strong>
+        <span data-de="Alle Folien mit Erklärtexten als eine lange Seite – zum Nachlesen, Durchsuchen (<kbd>Strg</kbd>+<kbd>F</kbd>) und Drucken."
+              data-en="All slides with explanations on one long page – for reading, searching (<kbd>Ctrl</kbd>+<kbd>F</kbd>) and printing.">Alle Folien mit Erklärtexten als eine lange Seite – zum Nachlesen, Durchsuchen (<kbd>Strg</kbd>+<kbd>F</kbd>) und Drucken.</span></div>
+    </div>
+  </section>
+  <section class="abschnitt">
+    <div class="mitmachen">
+      <div>
+        <h3 data-de="✏️ Fehler gefunden? Eine Idee? Machen Sie mit!" data-en="✏️ Found an error? Have an idea? Get involved!">✏️ Fehler gefunden? Eine Idee? Machen Sie mit!</h3>
+        <span data-de="Auf jeder Folie finden Sie unten links den Knopf ✏️ (im Lernskript unten rechts). Kapitel und Folie werden automatisch eingetragen; Ihr Hinweis erscheint als <b>öffentliches Issue</b> im GitHub-Repository der Vorlesung. Dafür brauchen Sie ein kostenloses GitHub-Konto – bitte keine persönlichen Daten eintragen."
+              data-en="Every slide has a ✏️ button at the bottom left (bottom right in the study notes). Chapter and slide are filled in automatically; your feedback appears as a <b>public issue</b> in the course's GitHub repository. You need a free GitHub account – please do not enter personal data.">Auf jeder Folie finden Sie unten links den Knopf ✏️ (im Lernskript unten rechts). Kapitel und Folie werden automatisch eingetragen; Ihr Hinweis erscheint als <b>öffentliches Issue</b> im GitHub-Repository der Vorlesung. Dafür brauchen Sie ein kostenloses GitHub-Konto – bitte keine persönlichen Daten eintragen.</span>
+      </div>
+      <div class="knoepfe">
+        <a class="k haupt" href="https://github.com/sstiene/agriculture_robotics/issues/new/choose" target="_blank" rel="noopener" data-de="✏️ Hinweis geben" data-en="✏️ Give feedback">✏️ Hinweis geben</a>
+        <a class="k" href="https://github.com/sstiene/agriculture_robotics/issues?q=is%3Aissue+label%3Aslide-feedback" target="_blank" rel="noopener" data-de="Gemeldete Hinweise ansehen" data-en="See reported feedback">Gemeldete Hinweise ansehen</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="innen">
+  <span data-de="© 2026 Prof. Dr. Stefan Stiene, Hochschule Osnabrück · Texte und eigene Abbildungen: <a href='https://creativecommons.org/licenses/by/4.0/deed.de'>CC BY 4.0</a> · Ausnahmen (u. a. HS-Logo) siehe <a href='https://github.com/sstiene/agriculture_robotics/blob/main/LICENSE'>LICENSE</a>"
+        data-en="© 2026 Prof. Dr. Stefan Stiene, Osnabrück University of Applied Sciences · Text and own figures: <a href='https://creativecommons.org/licenses/by/4.0/'>CC BY 4.0</a> · Exceptions (incl. university logo) see <a href='https://github.com/sstiene/agriculture_robotics/blob/main/LICENSE'>LICENSE</a>">© 2026 Prof. Dr. Stefan Stiene, Hochschule Osnabrück · Texte und eigene Abbildungen: <a href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a> · Ausnahmen (u. a. HS-Logo) siehe <a href="https://github.com/sstiene/agriculture_robotics/blob/main/LICENSE">LICENSE</a></span>
+  <a href="https://github.com/sstiene/agriculture_robotics" data-de="Quellcode auf GitHub" data-en="Source on GitHub">Quellcode auf GitHub</a>
+</div></footer>
+
+<script src="kurs.js"></script>
+<script>
+/* ---------- Kapitel: zum Freischalten eines Kapitels "fertig: true", "dir" und "chips" setzen ---------- */
+const ICON = {
+  idee:   '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
+  modell: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M10 6.5h4a3 3 0 0 1 3 3V14"/>',
+  daten:  '<ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-6M5 11.5v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-6"/>',
+  cluster:'<circle cx="6" cy="7" r="2"/><circle cx="9.5" cy="10" r="1.6"/><circle cx="5.5" cy="12" r="1.4"/><circle cx="16" cy="15" r="2"/><circle cx="18.5" cy="11.5" r="1.6"/><circle cx="14.5" cy="18.5" r="1.4"/>',
+  ziel:   '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.3"/>',
+  waage:  '<path d="M12 4v16M6 20h12M4 8h16M7 8l-3 6h6zM17 8l-3 6h6z"/>',
+  netz:   '<circle cx="5" cy="7" r="1.8"/><circle cx="5" cy="17" r="1.8"/><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/><circle cx="19" cy="12" r="1.8"/><path d="M6.7 7.5l3.6-2M6.7 7.9l3.6 3.4M6.7 16.1l3.6-3.4M6.7 16.5l3.6 2M13.7 5.8l3.8 5.2M13.8 12h3.4M13.7 18.2l3.8-5.2"/>',
+  cnn:    '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/><rect x="9" y="9" width="6" height="6" fill="currentColor" opacity=".35"/>',
+  seq:    '<rect x="3" y="9" width="4" height="6" rx="1"/><rect x="10" y="9" width="4" height="6" rx="1"/><rect x="17" y="9" width="4" height="6" rx="1"/><path d="M5 9c0-4 7-4 7 0M12 9c0-4 7-4 7 0M5 15c0 4 14 4 14 0"/>',
+  llm:    '<path d="M4 5h16v10H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
+  ops:    '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',
+  schild: '<path d="M12 3l8 3v6c0 5-3.5 8.2-8 9-4.5-.8-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+  welt:   '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/>'
+};
+const KAP = [
+  { nr: 1, icon: 'ziel', de: 'Einführung: Autonom fahren heißt noch nicht autonom arbeiten', en: 'Introduction: Driving Autonomously Is Not Yet Working Autonomously', dir: 'kapitel01', fertig: true,
+    tde: 'Motivation, Systemklassen und Marktüberblick, Autonomiestufen, Aufgabenanalyse „Was macht der Fahrer heute?“ und der Kreislauf Planen – Fahren – Arbeiten – Ergebnis erfassen – Anpassen.',
+    ten: 'Motivation, system classes and market overview, levels of autonomy, task analysis “what does the driver do today?” and the cycle plan – drive – work – assess the result – adapt.',
+    chips: [['2', 'Unterkapitel', 'sections'], ['Widget:', 'Beispiel', 'example']] },
+  { nr: 2, icon: 'modell', de: 'Aufbau autonomer Arbeitsmaschinen', en: 'Design of Autonomous Agricultural Machines', dir: 'kapitel02', fertig: false,
+    tde: 'Fahrwerke und Lenkung, Antrieb und Energie, Rechner und Bussysteme, kleine Roboter oder große Maschine, Schwarm oder Einzelmaschine.',
+    ten: 'Chassis and steering, drive and energy, computers and bus systems, small robots or large machines, swarm or single machine.' },
+  { nr: 3, icon: 'daten', de: 'Sensorik für Umgebung und Prozess', en: 'Sensors for Environment and Process', dir: 'kapitel03', fertig: false,
+    tde: 'GNSS/RTK, IMU und Odometrie, LiDAR, Kamera und Radar, Pflanzen- und Prozesssensoren – und was Staub, Licht und Vegetation mit ihnen machen.',
+    ten: 'GNSS/RTK, IMU and odometry, lidar, camera and radar, plant and process sensors – and what dust, light and vegetation do to them.' },
+  { nr: 4, icon: 'welt', de: 'Lokalisierung und Umgebungswahrnehmung', en: 'Localisation and Environment Perception', dir: 'kapitel04', fertig: false,
+    tde: 'Koppelnavigation, RTK-GNSS, Sensorfusion anschaulich, Punktwolken und Karten, Reihenerkennung unter Baumkronen, Hinderniserkennung.',
+    ten: 'Dead reckoning, RTK GNSS, sensor fusion made tangible, point clouds and maps, row detection under tree canopies, obstacle detection.' },
+  { nr: 5, icon: 'netz', de: 'Navigation und Einsatzplanung', en: 'Navigation and Mission Planning', dir: 'kapitel05', fertig: false,
+    tde: 'Flächenabdeckung und Vorgewende, Reihen folgen, Bahnfolgeregelung (Pure Pursuit), Einsatzplanung mit Befüllen und Laden, Umplanen.',
+    ten: 'Coverage and headlands, row following, path tracking (pure pursuit), mission planning with refilling and charging, replanning.' },
+  { nr: 6, icon: 'ops', de: 'Smart Implements und ISOBUS/TIM', en: 'Smart Implements and ISOBUS/TIM', dir: 'kapitel06', fertig: false,
+    tde: 'ISOBUS-Grundlagen, Tractor Implement Management und Geräte mit eigener Intelligenz: kameragesteuerte Hacke, Spot Spraying, Mulcher mit Lastregelung.',
+    ten: 'ISOBUS basics, tractor implement management and implements with their own intelligence: camera-guided hoe, spot spraying, mulcher with load control.' },
+  { nr: 7, icon: 'cnn', de: 'KI und Bildverarbeitung im Arbeitsprozess', en: 'AI and Computer Vision in the Work Process', dir: 'kapitel07', fertig: false,
+    tde: 'Kultur oder Unkraut, Früchte und Pflanzenzustand erkennen, Daten und Annotation, Echtzeit auf der Maschine, von der Erkennung zur Aktion.',
+    ten: 'Crop or weed, detecting fruit and plant condition, data and annotation, real time on the machine, from detection to action.' },
+  { nr: 8, icon: 'waage', de: 'Qualität erfassen, regeln und optimieren', en: 'Assessing, Controlling and Optimising Work Quality', dir: 'kapitel08', fertig: false,
+    tde: 'Qualität messen (während der Arbeit oder nachträglich, Ground Truth, Kennzahlen), Prozessregelung über Geschwindigkeit, Tiefe und Ausbringmenge, Parameteroptimierung zwischen Qualität, Flächenleistung und Energie.',
+    ten: 'Measuring quality (during work or afterwards, ground truth, metrics), process control via speed, depth and application rate, parameter optimisation between quality, area capacity and energy.' },
+  { nr: 9, icon: 'llm', de: 'Überwachung, Störungen und Leitstand', en: 'Monitoring, Faults and Control Centre', dir: 'kapitel09', fertig: false,
+    tde: 'Verstopfung, Verschleiß und Sensorausfall erkennen, Selbstdiagnose, Eskalationsstufen und die Fernüberwachung mehrerer Maschinen aus dem Leitstand.',
+    ten: 'Detecting blockages, wear and sensor failures, self-diagnosis, escalation levels and remote supervision of several machines from a control centre.' },
+  { nr: 10, icon: 'schild', de: 'Sicherheit und Recht', en: 'Safety and Law', dir: 'kapitel10', fertig: false,
+    tde: 'Personen- und Tiererkennung, Schutzfelder und Not-Aus, ISO 18497 und funktionale Sicherheit, EU-Maschinenverordnung, unbeaufsichtigter Betrieb und Haftung.',
+    ten: 'Detecting people and animals, protective fields and emergency stop, ISO 18497 and functional safety, EU Machinery Regulation, unsupervised operation and liability.' },
+  { nr: 11, icon: 'cluster', de: 'Daten, Dokumentation und Wirtschaftlichkeit', en: 'Data, Documentation and Economics', dir: 'kapitel11', fertig: false,
+    tde: 'Dokumentation und Rückverfolgbarkeit, Farm-Management-Systeme und Datenhoheit, Kosten und Flottengröße, Akzeptanz, Ausblick auf Schwärme und Drohnen.',
+    ten: 'Documentation and traceability, farm management systems and data sovereignty, costs and fleet size, acceptance, outlook on swarms and drones.' },
+];
+
+/* ---------- Praktikum: sechs Termine, synchron zu den Kapiteln. Material verlinken: "anleitung" setzen ---------- */
+const PRAK = [
+  { nr: 1, icon: 'netz', kap: '2', de: 'ROS 2 kennenlernen', en: 'Getting to Know ROS 2',
+    tde: 'Nodes, Topics und Nachrichten verstehen, den Scout in Simulation und Realität steuern und mit einem eigenen Node einen Kreis fahren lassen.',
+    ten: 'Understand nodes, topics and messages, drive the Scout in simulation and reality, and make it drive a circle with your own node.',
+    lde: ['Node, Topic, Publisher und Subscriber erklären und im Graphen zeigen', 'ein laufendes System mit den ros2-Befehlen untersuchen', 'ein Python-Paket mit eigenem Node bauen und starten'],
+    len: ['explain node, topic, publisher and subscriber and show them in the graph', 'inspect a running system with the ros2 commands', 'build and run a Python package with your own node'],
+    chips: [['Simulation', 'Simulation'], ['Feld', 'Field'], ['Python-Node', 'Python node']] },
+  { nr: 2, icon: 'daten', kap: '3', de: 'Sensordaten aufzeichnen', en: 'Recording Sensor Data',
+    tde: 'LiDAR, Kamera, IMU und GNSS in RViz ansehen, eine Fahrt durch die Obstreihe aufzeichnen und das nächste Hindernis melden.',
+    ten: 'View lidar, camera, IMU and GNSS in RViz, record a drive through the orchard row and report the nearest obstacle.',
+    lde: ['Sensornachrichten benennen und in RViz darstellen', 'den TF-Baum lesen und die Einbaulage der Sensoren begründen', 'Fahrten mit rosbag aufzeichnen und abspielen', 'aus LiDAR-Daten das nächste Hindernis bestimmen'],
+    len: ['name sensor message types and display them in RViz', 'read the TF tree and explain why sensor mounting positions matter', 'record and replay drives with rosbag', 'determine the nearest obstacle from lidar data'],
+    chips: [['RViz', 'RViz'], ['Feld', 'Field'], ['rosbag', 'rosbag']] },
+  { nr: 3, icon: 'welt', kap: '4', de: 'Wo bin ich?', en: 'Where Am I?',
+    tde: 'Odometrie, IMU und RTK-GNSS mit robot_localization zusammenführen und messen, wie gut der Scout weiß, wo er ist.',
+    ten: 'Fuse odometry, IMU and RTK GNSS with robot_localization and measure how well the Scout knows where it is.',
+    lde: ['die Drift der Odometrie in Metern angeben', 'den RTK-Status deuten und Ausfälle unter Baumkronen erkennen', 'die Wirkung jedes Sensors im Filter an der Bahn zeigen', 'die Abweichung zur RTK-Position mit Python berechnen'],
+    len: ['state odometry drift in metres', 'interpret the RTK status and detect dropouts under tree canopies', 'show the effect of each sensor in the filter on the trajectory', 'compute the deviation from the RTK position in Python'],
+    chips: [['robot_localization', 'robot_localization'], ['Aufzeichnung', 'Recorded data'], ['Feld', 'Field']] },
+  { nr: 4, icon: 'ziel', kap: '5', de: 'Navigation mit Nav2', en: 'Navigation with Nav2',
+    tde: 'Eine Baumreihe per Wegpunktliste abfahren, im Vorgewende wenden und messen, wie Reglerparameter die Spurtreue verändern.',
+    ten: 'Drive along a tree row from a list of waypoints, turn in the headland and measure how controller parameters change track accuracy.',
+    lde: ['die Bausteine von Nav2 benennen', 'Wegpunkte per Python abfahren lassen', 'die Wirkung von Geschwindigkeit und Vorausschauweite begründen'],
+    len: ['name the building blocks of Nav2', 'send waypoints from Python', 'explain the effect of speed and look-ahead distance'],
+    chips: [['Nav2', 'Nav2'], ['Simulation', 'Simulation'], ['Feld', 'Field']] },
+  { nr: 5, icon: 'cnn', kap: '6–7', de: 'Sehen und handeln', en: 'Seeing and Acting',
+    tde: 'Ein Modell erkennt auf dem Orin Baumstämme; daraus wird ein virtuelles Smart Implement, das eine Spritzdüse schaltet.',
+    ten: 'A model detects tree trunks on the Orin; this becomes a virtual smart implement that switches a spray nozzle.',
+    lde: ['Detektionen eines Erkennungs-Nodes nutzen', 'Verzögerung messen und den nötigen Vorlauf berechnen', 'die Logik von der Erkennung zur Aktion programmieren', 'Fehlerfälle wie Fehlauslösungen benennen'],
+    len: ['use the detections of a detection node', 'measure latency and compute the required lead time', 'program the logic from detection to action', 'name failure cases such as false triggers'],
+    chips: [['KI-Modell', 'AI model'], ['Smart Implement', 'Smart implement'], ['Feld', 'Field']] },
+  { nr: 6, icon: 'waage', kap: '8', de: 'Arbeiten und Qualität messen', en: 'Working and Measuring Quality',
+    tde: 'Navigation und Düse zu einem Arbeitsauftrag verbinden, eine Reihe autonom behandeln und das Ergebnis mit Kennzahlen bewerten.',
+    ten: 'Combine navigation and nozzle into a work task, treat a row autonomously and assess the result with metrics.',
+    lde: ['das Gesamtsystem mit einer Launch-Datei starten', 'Kennzahlen wie Trefferquote und Spurabweichung berechnen', 'ein Ergebnis gegen eine Referenz bewerten und vorstellen'],
+    len: ['start the whole system with a launch file', 'compute metrics such as hit rate and track deviation', 'assess a result against a reference and present it'],
+    chips: [['Integration', 'Integration'], ['Kennzahlen', 'Metrics'], ['Feld', 'Field']] },
+];
+function prakKachel(t) {
+  const en = LANG === 'en', d = document.createElement('article');
+  d.className = 'kachel prak';
+  const svg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICON[t.icon]}</svg>`;
+  let html = `<div class="kopfzeile"><div class="nr">${svg}</div><div><div class="num">${en ? 'Lab session' : 'Praktikum'} ${t.nr} · ${en ? 'chapter' : 'zu Kapitel'} ${t.kap}</div><h2>${en ? t.en : t.de}</h2></div></div>
+    <p class="themen">${en ? t.ten : t.tde}</p>
+    <div class="lz"><b>${en ? 'Learning objectives' : 'Lernziele'}</b><ul>${(en ? t.len : t.lde).map(x => `<li>${x}</li>`).join('')}</ul></div>
+    <div class="chips">${t.chips.map(c => `<span class="g">${en ? c[1] : c[0]}</span>`).join('')}</div>`;
+  html += t.anleitung
+    ? `<div class="links"><b>${en ? 'Guide' : 'Anleitung'}</b><div><a class="haupt" href="${t.anleitung}">▶ ${en ? 'Open' : 'Öffnen'}</a></div></div>`
+    : `<div class="bald-hinweis"><span class="puls"></span>${en ? 'Material in preparation' : 'Material in Vorbereitung'}</div>`;
+  d.innerHTML = html;
+  return d;
+}
+
+let LANG = (navigator.language || 'de').startsWith('de') ? 'de' : 'en';
+try { LANG = localStorage.getItem('uebersichtLang') || LANG; } catch (e) {}
+
+function dl(k, en, klein) {          // Downloads: kapitelNN/downloads/kapitelNN[.en].pdf|pptx
+  const f = `${k.dir}/downloads/kapitel${String(k.nr).padStart(2, '0')}${en ? '.en' : ''}`;
+  const t = en ? ['PDF slides', 'PowerPoint'] : ['PDF-Folien', 'PowerPoint'];
+  if (klein) return `<span class="andere">${en ? 'EN' : 'DE'}: <a href="${f}.pdf" download title="${t[0]}">PDF</a> · <a href="${f}.pptx" download title="${t[1]}">PPTX</a></span>`;
+  return `<a href="${f}.pdf" download title="${t[0]}">⬇ PDF</a><a href="${f}.pptx" download title="${t[1]}">⬇ PPTX</a>`;
+}
+function lernstand(k) {            // gespeicherte Lernsession (nur wenn im Browser-Zwischenspeicher aktiviert)
+  try {
+    const d = JSON.parse(localStorage.getItem('lernsession:' + (window.KURS && window.KURS.speicherPraefix != null ? window.KURS.speicherPraefix : (window.KURS ? window.KURS.id + ':' : '')) + k.dir) || 'null'); if (!d || !d.last) return '';
+    const en = LANG === 'en', nn = String(k.nr).padStart(2, '0');
+    const n = Object.values(d.notes || {}).filter(x => (x.text || '').trim()).length;
+    const url = `${k.dir}/kapitel${nn}${en ? '.en' : ''}.html` + (d.last.id ? '#/' + d.last.id : '');
+    return `<a class="weiter" href="${url}">▶ ${en ? 'Continue at slide' : 'Weiter bei Folie'} ${d.last.idx + 1}` +
+           (n ? ` · ${n} ${en ? 'note(s)' : 'Notiz(en)'}` : '') + '</a>';
+  } catch (e) { return ''; }
+}
+function kachel(k) {
+  const en = LANG === 'en', d = document.createElement('article');
+  d.className = 'kachel ' + (k.fertig ? 'fertig' : 'bald');
+  const nn = String(k.nr).padStart(2, '0');
+  const svg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICON[k.icon]}</svg>`;
+  let html = `<div class="kopfzeile"><div class="nr">${svg}</div><div><div class="num">${en ? 'Chapter' : 'Kapitel'} ${k.nr}</div><h2>${en ? k.en : k.de}</h2></div></div>
+    <p class="themen">${en ? k.ten : k.tde}</p>`;
+  if (k.fertig) {
+    const b = `${k.dir}/kapitel${nn}`, de = b + '.html', enx = b + '.en.html', sde = b + '-skript.html', sen = b + '.en-skript.html';
+    html += `<div class="chips">${(k.chips || []).map((c, i) => `<span class="${i ? '' : 'b'}">${c[0]} ${en ? c[2] : c[1]}</span>`).join('')}<span class="b">DE · EN</span></div>
+      <div class="links">
+        <b>${en ? 'Slides' : 'Folien'}</b><div><a class="haupt" href="${en ? enx : de}">▶ ${en ? 'English' : 'Deutsch'}</a><a href="${en ? de : enx}">${en ? 'Deutsch' : 'English'}</a></div>
+        <b>${en ? 'Study notes' : 'Lernskript'}</b><div><a href="${en ? sen : sde}">${en ? 'English' : 'Deutsch'}</a><a href="${en ? sde : sen}">${en ? 'Deutsch' : 'English'}</a></div>
+        <b>Download</b><div class="dl">${dl(k, en)}${dl(k, !en, true)}</div>
+      </div>`;
+    const ls = lernstand(k);
+    if (ls) html += ls;
+  } else {
+    html += `<div class="band">Coming soon</div><div class="bald-hinweis"><span class="puls"></span>${en ? 'In preparation' : 'In Vorbereitung'}</div>`;
+  }
+  d.innerHTML = html;
+  return d;
+}
+function render() {
+  document.documentElement.lang = LANG;
+  document.querySelectorAll('[data-de]').forEach(e => { e.innerHTML = e.dataset[LANG]; });
+  document.querySelectorAll('.sprache button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === LANG));
+  const g = document.getElementById('gitter'); g.innerHTML = '';
+  const tiles = KAP.map(kachel); tiles.forEach(t => g.append(t));
+  tiles.forEach((t, i) => setTimeout(() => t.classList.add('da'), 60 + i * 55));
+  const pg = document.getElementById('prak-gitter'); pg.innerHTML = '';
+  const pt = PRAK.map(prakKachel); pt.forEach(t => pg.append(t));
+  pt.forEach((t, i) => setTimeout(() => t.classList.add('da'), 60 + (tiles.length + i) * 55));
+}
+document.querySelectorAll('.sprache button').forEach(b => b.onclick = () => { LANG = b.dataset.l; try { localStorage.setItem('uebersichtLang', LANG); } catch (e) {} render(); });
+render();
+
+/* ---------- KI-Tutor (aus widgets.js, Kursmodus): kennt alle Kapitel, springt zu Folien, lädt Lernsessionen ---------- */
+window.KI_KURSMODUS = true;
+window.KI_KURS = KAP.map(k => ({ nr: k.nr, de: k.de, en: k.en, tde: k.tde, ten: k.ten, fertig: !!k.fertig }));
+document.querySelector('.sess-laden').onclick = () => window.KI_TUTOR_OEFFNEN && window.KI_TUTOR_OEFFNEN();
+(function () {      // widgets.js liest die Sprache beim Laden – nach einem Sprachwechsel daher neu laden
+  const s = document.createElement('script'); s.src = 'kapitel01/widgets.js'; document.body.append(s);
+  document.querySelectorAll('.sprache button').forEach(b => b.addEventListener('click', () => setTimeout(() => location.reload(), 50)));
+})();
+
+/* ---------- Hintergrund: langsam treibendes neuronales Netz ---------- */
+(function () {
+  const c = document.getElementById('netz'), x = c.getContext('2d');
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W, H, P = [];
+  function size() {
+    const r = c.getBoundingClientRect(), s = window.devicePixelRatio || 1;
+    W = r.width; H = r.height; c.width = W * s; c.height = H * s; x.setTransform(s, 0, 0, s, 0, 0);
+    const n = Math.round(Math.min(90, W * H / 11000));
+    P = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .25, vy: (Math.random() - .5) * .25, r: 1.2 + Math.random() * 1.8 }));
+  }
+  function frame() {
+    x.clearRect(0, 0, W, H);
+    for (let i = 0; i < P.length; i++) {
+      const a = P[i];
+      if (!still) { a.x += a.vx; a.y += a.vy; if (a.x < 0 || a.x > W) a.vx *= -1; if (a.y < 0 || a.y > H) a.vy *= -1; }
+      for (let j = i + 1; j < P.length; j++) {
+        const b = P[j], d = Math.hypot(a.x - b.x, a.y - b.y);
+        if (d < 130) { x.strokeStyle = `rgba(160,225,255,${(1 - d / 130) * .45})`; x.lineWidth = 1; x.beginPath(); x.moveTo(a.x, a.y); x.lineTo(b.x, b.y); x.stroke(); }
+      }
+      x.fillStyle = 'rgba(210,240,255,.9)'; x.beginPath(); x.arc(a.x, a.y, a.r, 0, 7); x.fill();
+    }
+    if (!still) requestAnimationFrame(frame);
+  }
+  size(); frame(); addEventListener('resize', () => { size(); if (still) frame(); });
+})();
+</script>
+</body>
+</html>

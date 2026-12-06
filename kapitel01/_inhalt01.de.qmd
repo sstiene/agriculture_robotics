@@ -1,0 +1,96 @@
+```{python}
+from beispielfig import *
+L = 'de'
+```
+
+<!-- VORLAGE: Dieses Kapitel zeigt nur den Aufbau. Ersetzen Sie Titel, Texte und Abbildung durch die eigentlichen Inhalte
+     und halten Sie die englische Fassung (_inhalt01.en.qmd) Folie für Folie gleich. Konventionen: AGENTS.md. -->
+
+## Lernziele
+
+::: {.lernziele .zweispaltig}
+In diesem Kapitel lernen Sie:
+
+- [<span class="nr">1.1</span>Worum es geht](#sec-ueberblick)
+- [<span class="nr">1.2</span>Interaktiv ausprobieren](#sec-interaktiv)
+:::
+
+## 1.1 Worum es geht {#sec-ueberblick .unterkapitel}
+
+Platzhalter: eine kurze Zeile, die das Unterkapitel einleitet
+
+## Beispielfolie mit Abbildung {#sec-beispielfolie}
+
+:::: {.columns}
+::: {.column width="45%"}
+- Platzhalter für den ersten Punkt
+- Folien bleiben **knapp**: Stichpunkte, Formel, Abbildung
+- Erklärungen gehören in **📖 Mehr dazu** (Taste **I**)
+- Formeln wie $y = w x + b$ funktionieren direkt
+:::
+::: {.column width="55%"}
+::: {.fig-h300}
+```{python}
+#| fig-align: center
+beispiel_kurve(L, figsize=(6.4, 4))
+```
+:::
+:::
+::::
+
+::: {.quelle}
+Schematische Beispielwerte
+:::
+
+::: {.vertiefung}
+Platzhalter für den Erklärtext zu dieser Folie. Er erscheint auf den Folien im Seitenpanel „📖 Mehr dazu“, im Lernskript als Fließtext, in PowerPoint in den Sprechernotizen und wird dem KI-Tutor als Kontext mitgegeben – er muss deshalb für sich allein verständlich sein.
+
+Zwei bis drei Absätze reichen meist: anschaulich erklären, ein Praxisbeispiel nennen und auf Quellen verweisen. Quellen kommen in `literatur.bib` und werden mit `@key` zitiert.
+
+**Zur Selbstkontrolle**
+
+1. Platzhalter für eine erste Kontrollfrage?
+2. Platzhalter für eine zweite Kontrollfrage?
+:::
+
+::: {.notes}
+Sprechernotiz (nur in der Sprecheransicht, Taste S).
+:::
+
+## 1.2 Interaktiv ausprobieren {#sec-interaktiv .unterkapitel}
+
+Platzhalter: eigene Widgets melden sich selbst an
+
+## Interaktiv: Beispiel-Widget {#sec-widget}
+
+::: {.nl-aufgabe}
+**Aufgabe:** Bewegen Sie den Schieberegler und fragen Sie dann den KI-Tutor (Taste **K**), welchen Wert Sie eingestellt haben.
+:::
+
+::: {.nn-widget data-widget="beispiel" data-start="40"}
+:::
+
+::: {.vertiefung}
+Das Beispiel-Widget steht in `beispiel.js` in diesem Kapitelordner und wird über `widgets.html` geladen. Es meldet sich am Ende der Datei mit `(window.NN_WIDGETS = window.NN_WIDGETS || {}).beispiel = …` beim gemeinsamen Motor an. Der eingestellte Wert steckt in einem Formularelement und wird deshalb in der Lernsession gespeichert; als Text in `data-ki-state` sieht ihn auch der KI-Tutor.
+
+Ein neues Widget entsteht, indem Sie `beispiel.js` kopieren, umbenennen und in `widgets.html` vor `../kurs.js` eintragen.
+:::
+
+## Kapitel 1 auf einen Blick
+
+- Platzhalter für die wichtigsten Aussagen des Kapitels
+- Jede Inhaltsfolie hat einen Erklärtext unter **📖 Mehr dazu**
+- Interaktive Folien haben eine **Aufgabe**
+
+::: {.vertiefung}
+**Zur Selbstkontrolle** – können Sie …
+
+1. Platzhalter für eine zusammenfassende Kontrollfrage?
+:::
+
+## Quellen {.quellen .scrollable}
+
+::: {#refs}
+:::
+
+Platzhalter: Hier erscheinen automatisch alle mit `@key` zitierten Quellen aus `literatur.bib`.
