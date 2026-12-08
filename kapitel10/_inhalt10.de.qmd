@@ -1,0 +1,207 @@
+## Lernziele
+
+<!-- ENTWURF (Stand 06.12.2026): Stichpunkte und geplante Darstellungen. Abbildungen, Erklärtexte (vertiefung) und englische Fassung folgen. -->
+
+::: {.lernziele .zweispaltig}
+In diesem Kapitel lernen Sie:
+
+- [<span class="nr">10.1</span>Gefährdungen](#sec-gefahren)
+- [<span class="nr">10.2</span>Normen](#sec-normen)
+- [<span class="nr">10.3</span>Recht](#sec-recht)
+:::
+
+## 10.1 Gefährdungen {#sec-gefahren .unterkapitel}
+
+Was schiefgehen kann
+
+## Einordnung: Wo stehen wir im Kreislauf?
+
+:::: {.columns}
+::: {.column width="52%"}
+- Schwerpunkt dieses Kapitels: **Alle Phasen (Rahmenbedingungen)**
+- Kreislauf: Planen – Fahren – Arbeiten – Ergebnis erfassen – Anpassen
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Wiederkehrende Kreislaufgrafik aus Kapitel 1; die Phasen dieses Kapitels farbig hervorgehoben, die übrigen grau.
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Dieses Kapitel vertieft den Kreislauf im Bereich Alle Phasen (Rahmenbedingungen).
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## Gefährdungen durch autonome Maschinen
+
+:::: {.columns}
+::: {.column width="52%"}
+- Personen und Tiere im Arbeitsbereich
+- Bewegte Werkzeuge (Mulchwerk, Zapfwelle)
+- Fehlwahrnehmung, Fehlentscheidung
+- Cyberangriffe und Fehlbedienung
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Risikomatrix Schwere × Wahrscheinlichkeit mit eingetragenen Gefährdungen.
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Neben der Fahrt bergen auch die Werkzeuge Gefahren; Fehlwahrnehmung ist eine neue Gefährdungsart.
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## Schutzmaßnahmen
+
+:::: {.columns}
+::: {.column width="52%"}
+- Personen- und Tiererkennung
+- Schutzfelder mit gestaffelten Reaktionen (verlangsamen, halten)
+- Not-Halt am Fahrzeug und per Funk
+- Arbeitsbereich abgrenzen und kennzeichnen
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Draufsicht Maschine mit Warn- und Schutzfeld als Zonen; Person nähert sich, Reaktion je Zone.
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Gestaffelte Schutzfelder und ein zuverlässiger Not-Halt sind der Kern des Sicherheitskonzepts.
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## 10.2 Normen {#sec-normen .unterkapitel}
+
+ISO 18497 und funktionale Sicherheit
+
+## ISO 18497:2024
+
+:::: {.columns}
+::: {.column width="52%"}
+- Teil 1: Gestaltungsgrundsätze und Begriffe
+- Teil 2: Schutzsysteme gegen Hindernisse
+- Teil 3: autonome Betriebszonen
+- Ersetzt die Fassung von 2018
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Drei Kästen für die Teile mit je einem Kernbegriff; Zeitachse 2018 → 2024.
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** ISO 18497 regelt die Sicherheit hochautomatisierter Landmaschinen von den Begriffen bis zum Betriebsbereich.
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## Funktionale Sicherheit
+
+:::: {.columns}
+::: {.column width="52%"}
+- ISO 25119: funktionale Sicherheit von Landmaschinen-Steuerungen
+- Performance Levels und Diagnosedeckung
+- Herausforderung: KI-basierte Wahrnehmung nachweisen
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Schema Sicherheitsfunktion: Sensor → Logik → Aktor mit Diagnose; Fragezeichen beim KI-Baustein.
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Klassische Sicherheitsnachweise stoßen bei lernenden Wahrnehmungssystemen an Grenzen.
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## 10.3 Recht {#sec-recht .unterkapitel}
+
+Was ab 2027 gilt
+
+## EU-Maschinenverordnung 2023/1230
+
+:::: {.columns}
+::: {.column width="52%"}
+- Gilt ab 20. Januar 2027 und ersetzt die Maschinenrichtlinie
+- Erfasst ausdrücklich autonome mobile Maschinen
+- Anforderungen an selbstlernende Sicherheitsfunktionen
+- Cybersicherheit wird Teil der Sicherheitsanforderungen
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Zeitachse Maschinenrichtlinie 2006/42/EG → Verordnung 2023/1230 (20.01.2027); Kästen mit den neuen Themen.
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Die neue Maschinenverordnung bringt verbindliche Anforderungen für autonome Maschinen und KI-basierte Sicherheitsfunktionen.
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## Betrieb, Straße und Haftung
+
+:::: {.columns}
+::: {.column width="52%"}
+- Unbeaufsichtigter Betrieb: wer haftet?
+- Straßenfahrt zwischen Feldern: Straßenverkehrsrecht
+- Aufsichtspflichten des Betreibers
+- Versicherung
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Akteursgrafik Hersteller – Betreiber – Landwirt – Versicherer mit Verantwortungspfeilen.
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Rechtsfragen zu Haftung und Straßenfahrt sind noch nicht vollständig geklärt und bremsen den Einsatz.
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+::: {.notes}
+Vor der Vorlesung aktuellen Stand zu Straßenverkehrsrecht und Haftung recherchieren.
+:::
+
+## Kapitel 10 auf einen Blick
+
+- Werkzeuge und Fehlwahrnehmung sind neue Gefährdungen
+- Gestaffelte Schutzfelder und Not-Halt sind zentral
+- ISO 18497:2024 gliedert sich in drei Teile
+- Ab 20.01.2027 gilt die EU-Maschinenverordnung 2023/1230
+
+::: {.vertiefung}
+**Zur Selbstkontrolle** – können Sie …
+
+1. Welche drei Teile hat ISO 18497:2024?
+2. Was ändert sich durch die Maschinenverordnung für autonome Maschinen?
+3. Warum ist KI-basierte Wahrnehmung schwer sicherheitstechnisch nachzuweisen?
+:::

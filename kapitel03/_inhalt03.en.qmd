@@ -1,0 +1,128 @@
+## Learning objectives
+
+<!-- DRAFT (06 Dec 2026): slide titles only; content follows once the German draft is final. -->
+
+::: {.lernziele .zweispaltig}
+In this chapter you will learn:
+
+- [<span class="nr">3.1</span>Position and motion](#sec-position)
+- [<span class="nr">3.2</span>Environment sensors](#sec-umgebung)
+- [<span class="nr">3.3</span>Plant and process sensors](#sec-pflanze)
+- [<span class="nr">3.4</span>Sensors under field conditions](#sec-stoerung)
+:::
+
+## 3.1 Position and motion {#sec-position .unterkapitel}
+
+
+
+## Where are we in the cycle?
+
+::: {.callout-note appearance="simple" icon=false}
+**Draft** – the English text will be added once the German version of this slide is final.
+:::
+
+::: {.vertiefung}
+*Draft – explanation and further-learning links will follow.*
+:::
+
+## GNSS and RTK
+
+::: {.callout-note appearance="simple" icon=false}
+**Draft** – the English text will be added once the German version of this slide is final.
+:::
+
+::: {.vertiefung}
+*Draft – explanation and further-learning links will follow.*
+:::
+
+## IMU and odometry
+
+::: {.callout-note appearance="simple" icon=false}
+**Draft** – the English text will be added once the German version of this slide is final.
+:::
+
+::: {.vertiefung}
+*Draft – explanation and further-learning links will follow.*
+:::
+
+## 3.2 Environment sensors {#sec-umgebung .unterkapitel}
+
+
+
+## Sensors compared
+
+::: {.callout-note appearance="simple" icon=false}
+**Draft** – the English text will be added once the German version of this slide is final.
+:::
+
+::: {.vertiefung}
+*Draft – explanation and further-learning links will follow.*
+:::
+
+## Measuring principles in brief
+
+::: {.callout-note appearance="simple" icon=false}
+**Draft** – the English text will be added once the German version of this slide is final.
+:::
+
+::: {.vertiefung}
+*Draft – explanation and further-learning links will follow.*
+:::
+
+## 3.3 Plant and process sensors {#sec-pflanze .unterkapitel}
+
+
+
+## Plant sensors
+
+::: {.callout-note appearance="simple" icon=false}
+**Draft** – the English text will be added once the German version of this slide is final.
+:::
+
+::: {.vertiefung}
+*Draft – explanation and further-learning links will follow.*
+:::
+
+## Process sensors
+
+::: {.callout-note appearance="simple" icon=false}
+**Draft** – the English text will be added once the German version of this slide is final.
+:::
+
+::: {.vertiefung}
+*Draft – explanation and further-learning links will follow.*
+:::
+
+## 3.4 Sensors under field conditions {#sec-stoerung .unterkapitel}
+
+
+
+## What goes wrong in the field
+
+::: {.callout-note appearance="simple" icon=false}
+**Draft** – the English text will be added once the German version of this slide is final.
+:::
+
+::: {.vertiefung}
+*Draft – explanation and further-learning links will follow.*
+:::
+
+## Example mulcher: sensor concept
+
+::: {.callout-note appearance="simple" icon=false}
+**Draft** – the English text will be added once the German version of this slide is final.
+:::
+
+::: {.vertiefung}
+*Draft – explanation and further-learning links will follow.*
+:::
+
+## Chapter 3 at a glance
+
+::: {.callout-note appearance="simple" icon=false}
+**Draft** – summary follows.
+:::
+
+::: {.vertiefung}
+*Draft.*
+:::

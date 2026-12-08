@@ -259,7 +259,7 @@
 
 <script src="kurs.js"></script>
 <script>
-/* ---------- Kapitel: zum Freischalten eines Kapitels "fertig: true", "dir" und "chips" setzen ---------- */
+/* ---------- Kapitel: zum Freischalten eines Kapitels "fertig: true", "dir" und "chips" setzen; "entwurf: true" blendet die Downloads aus ---------- */
 const ICON = {
   idee:   '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
   modell: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M10 6.5h4a3 3 0 0 1 3 3V14"/>',
@@ -279,35 +279,35 @@ const KAP = [
   { nr: 1, icon: 'ziel', de: 'Einführung: Autonom fahren heißt noch nicht autonom arbeiten', en: 'Introduction: Driving Autonomously Is Not Yet Working Autonomously', dir: 'kapitel01', fertig: true,
     tde: 'Motivation, Systemklassen und Marktüberblick, Autonomiestufen, Aufgabenanalyse „Was macht der Fahrer heute?“ und der Kreislauf Planen – Fahren – Arbeiten – Ergebnis erfassen – Anpassen.',
     ten: 'Motivation, system classes and market overview, levels of autonomy, task analysis “what does the driver do today?” and the cycle plan – drive – work – assess the result – adapt.',
-    chips: [['2', 'Unterkapitel', 'sections'], ['Widget:', 'Beispiel', 'example']] },
-  { nr: 2, icon: 'modell', de: 'Aufbau autonomer Arbeitsmaschinen', en: 'Design of Autonomous Agricultural Machines', dir: 'kapitel02', fertig: false,
+    chips: [['4', 'Unterkapitel', 'sections'], ['📝', 'Entwurf', 'draft']], entwurf: true },
+  { nr: 2, icon: 'modell', de: 'Aufbau autonomer Arbeitsmaschinen', en: 'Design of Autonomous Agricultural Machines', dir: 'kapitel02', fertig: true, entwurf: true, chips: [['4', 'Unterkapitel', 'sections'], ['📝', 'Entwurf', 'draft']],
     tde: 'Fahrwerke und Lenkung, Antrieb und Energie, Rechner und Bussysteme, kleine Roboter oder große Maschine, Schwarm oder Einzelmaschine.',
     ten: 'Chassis and steering, drive and energy, computers and bus systems, small robots or large machines, swarm or single machine.' },
-  { nr: 3, icon: 'daten', de: 'Sensorik für Umgebung und Prozess', en: 'Sensors for Environment and Process', dir: 'kapitel03', fertig: false,
+  { nr: 3, icon: 'daten', de: 'Sensorik für Umgebung und Prozess', en: 'Sensors for Environment and Process', dir: 'kapitel03', fertig: true, entwurf: true, chips: [['4', 'Unterkapitel', 'sections'], ['📝', 'Entwurf', 'draft']],
     tde: 'GNSS/RTK, IMU und Odometrie, LiDAR, Kamera und Radar, Pflanzen- und Prozesssensoren – und was Staub, Licht und Vegetation mit ihnen machen.',
     ten: 'GNSS/RTK, IMU and odometry, lidar, camera and radar, plant and process sensors – and what dust, light and vegetation do to them.' },
-  { nr: 4, icon: 'welt', de: 'Lokalisierung und Umgebungswahrnehmung', en: 'Localisation and Environment Perception', dir: 'kapitel04', fertig: false,
+  { nr: 4, icon: 'welt', de: 'Lokalisierung und Umgebungswahrnehmung', en: 'Localisation and Environment Perception', dir: 'kapitel04', fertig: true, entwurf: true, chips: [['3', 'Unterkapitel', 'sections'], ['📝', 'Entwurf', 'draft']],
     tde: 'Koppelnavigation, RTK-GNSS, Sensorfusion anschaulich, Punktwolken und Karten, Reihenerkennung unter Baumkronen, Hinderniserkennung.',
     ten: 'Dead reckoning, RTK GNSS, sensor fusion made tangible, point clouds and maps, row detection under tree canopies, obstacle detection.' },
-  { nr: 5, icon: 'netz', de: 'Navigation und Einsatzplanung', en: 'Navigation and Mission Planning', dir: 'kapitel05', fertig: false,
+  { nr: 5, icon: 'netz', de: 'Navigation und Einsatzplanung', en: 'Navigation and Mission Planning', dir: 'kapitel05', fertig: true, entwurf: true, chips: [['3', 'Unterkapitel', 'sections'], ['📝', 'Entwurf', 'draft']],
     tde: 'Flächenabdeckung und Vorgewende, Reihen folgen, Bahnfolgeregelung (Pure Pursuit), Einsatzplanung mit Befüllen und Laden, Umplanen.',
     ten: 'Coverage and headlands, row following, path tracking (pure pursuit), mission planning with refilling and charging, replanning.' },
-  { nr: 6, icon: 'ops', de: 'Smart Implements und ISOBUS/TIM', en: 'Smart Implements and ISOBUS/TIM', dir: 'kapitel06', fertig: false,
+  { nr: 6, icon: 'ops', de: 'Smart Implements und ISOBUS/TIM', en: 'Smart Implements and ISOBUS/TIM', dir: 'kapitel06', fertig: true, entwurf: true, chips: [['3', 'Unterkapitel', 'sections'], ['📝', 'Entwurf', 'draft']],
     tde: 'ISOBUS-Grundlagen, Tractor Implement Management und Geräte mit eigener Intelligenz: kameragesteuerte Hacke, Spot Spraying, Mulcher mit Lastregelung.',
     ten: 'ISOBUS basics, tractor implement management and implements with their own intelligence: camera-guided hoe, spot spraying, mulcher with load control.' },
-  { nr: 7, icon: 'cnn', de: 'KI und Bildverarbeitung im Arbeitsprozess', en: 'AI and Computer Vision in the Work Process', dir: 'kapitel07', fertig: false,
+  { nr: 7, icon: 'cnn', de: 'KI und Bildverarbeitung im Arbeitsprozess', en: 'AI and Computer Vision in the Work Process', dir: 'kapitel07', fertig: true, entwurf: true, chips: [['4', 'Unterkapitel', 'sections'], ['📝', 'Entwurf', 'draft']],
     tde: 'Kultur oder Unkraut, Früchte und Pflanzenzustand erkennen, Daten und Annotation, Echtzeit auf der Maschine, von der Erkennung zur Aktion.',
     ten: 'Crop or weed, detecting fruit and plant condition, data and annotation, real time on the machine, from detection to action.' },
-  { nr: 8, icon: 'waage', de: 'Qualität erfassen, regeln und optimieren', en: 'Assessing, Controlling and Optimising Work Quality', dir: 'kapitel08', fertig: false,
+  { nr: 8, icon: 'waage', de: 'Qualität erfassen, regeln und optimieren', en: 'Assessing, Controlling and Optimising Work Quality', dir: 'kapitel08', fertig: true, entwurf: true, chips: [['3', 'Unterkapitel', 'sections'], ['📝', 'Entwurf', 'draft']],
     tde: 'Qualität messen (während der Arbeit oder nachträglich, Ground Truth, Kennzahlen), Prozessregelung über Geschwindigkeit, Tiefe und Ausbringmenge, Parameteroptimierung zwischen Qualität, Flächenleistung und Energie.',
     ten: 'Measuring quality (during work or afterwards, ground truth, metrics), process control via speed, depth and application rate, parameter optimisation between quality, area capacity and energy.' },
-  { nr: 9, icon: 'llm', de: 'Überwachung, Störungen und Leitstand', en: 'Monitoring, Faults and Control Centre', dir: 'kapitel09', fertig: false,
+  { nr: 9, icon: 'llm', de: 'Überwachung, Störungen und Leitstand', en: 'Monitoring, Faults and Control Centre', dir: 'kapitel09', fertig: true, entwurf: true, chips: [['3', 'Unterkapitel', 'sections'], ['📝', 'Entwurf', 'draft']],
     tde: 'Verstopfung, Verschleiß und Sensorausfall erkennen, Selbstdiagnose, Eskalationsstufen und die Fernüberwachung mehrerer Maschinen aus dem Leitstand.',
     ten: 'Detecting blockages, wear and sensor failures, self-diagnosis, escalation levels and remote supervision of several machines from a control centre.' },
-  { nr: 10, icon: 'schild', de: 'Sicherheit und Recht', en: 'Safety and Law', dir: 'kapitel10', fertig: false,
+  { nr: 10, icon: 'schild', de: 'Sicherheit und Recht', en: 'Safety and Law', dir: 'kapitel10', fertig: true, entwurf: true, chips: [['3', 'Unterkapitel', 'sections'], ['📝', 'Entwurf', 'draft']],
     tde: 'Personen- und Tiererkennung, Schutzfelder und Not-Aus, ISO 18497 und funktionale Sicherheit, EU-Maschinenverordnung, unbeaufsichtigter Betrieb und Haftung.',
     ten: 'Detecting people and animals, protective fields and emergency stop, ISO 18497 and functional safety, EU Machinery Regulation, unsupervised operation and liability.' },
-  { nr: 11, icon: 'cluster', de: 'Daten, Dokumentation und Wirtschaftlichkeit', en: 'Data, Documentation and Economics', dir: 'kapitel11', fertig: false,
+  { nr: 11, icon: 'cluster', de: 'Daten, Dokumentation und Wirtschaftlichkeit', en: 'Data, Documentation and Economics', dir: 'kapitel11', fertig: true, entwurf: true, chips: [['3', 'Unterkapitel', 'sections'], ['📝', 'Entwurf', 'draft']],
     tde: 'Dokumentation und Rückverfolgbarkeit, Farm-Management-Systeme und Datenhoheit, Kosten und Flottengröße, Akzeptanz, Ausblick auf Schwärme und Drohnen.',
     ten: 'Documentation and traceability, farm management systems and data sovereignty, costs and fleet size, acceptance, outlook on swarms and drones.' },
 ];
@@ -398,7 +398,7 @@ function kachel(k) {
       <div class="links">
         <b>${en ? 'Slides' : 'Folien'}</b><div><a class="haupt" href="${en ? enx : de}">▶ ${en ? 'English' : 'Deutsch'}</a><a href="${en ? de : enx}">${en ? 'Deutsch' : 'English'}</a></div>
         <b>${en ? 'Study notes' : 'Lernskript'}</b><div><a href="${en ? sen : sde}">${en ? 'English' : 'Deutsch'}</a><a href="${en ? sde : sen}">${en ? 'Deutsch' : 'English'}</a></div>
-        <b>Download</b><div class="dl">${dl(k, en)}${dl(k, !en, true)}</div>
+        ${k.entwurf ? '' : `<b>Download</b><div class="dl">${dl(k, en)}${dl(k, !en, true)}</div>`}
       </div>`;
     const ls = lernstand(k);
     if (ls) html += ls;

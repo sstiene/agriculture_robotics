@@ -1,0 +1,113 @@
+## Learning objectives
+
+<!-- DRAFT (06 Dec 2026): slide titles only; content follows once the German draft is final. -->
+
+::: {.lernziele .zweispaltig}
+In this chapter you will learn:
+
+- [<span class="nr">5.1</span>Covering fields](#sec-abdeckung)
+- [<span class="nr">5.2</span>Path following](#sec-bahn)
+- [<span class="nr">5.3</span>Mission planning](#sec-mission)
+:::
+
+## 5.1 Covering fields {#sec-abdeckung .unterkapitel}
+
+
+
+## Where are we in the cycle?
+
+::: {.callout-note appearance="simple" icon=false}
+**Draft** – the English text will be added once the German version of this slide is final.
+:::
+
+::: {.vertiefung}
+*Draft – explanation and further-learning links will follow.*
+:::
+
+## Coverage planning
+
+::: {.callout-note appearance="simple" icon=false}
+**Draft** – the English text will be added once the German version of this slide is final.
+:::
+
+::: {.vertiefung}
+*Draft – explanation and further-learning links will follow.*
+:::
+
+## Headlands
+
+::: {.callout-note appearance="simple" icon=false}
+**Draft** – the English text will be added once the German version of this slide is final.
+:::
+
+::: {.vertiefung}
+*Draft – explanation and further-learning links will follow.*
+:::
+
+## 5.2 Path following {#sec-bahn .unterkapitel}
+
+
+
+## Following the row
+
+::: {.callout-note appearance="simple" icon=false}
+**Draft** – the English text will be added once the German version of this slide is final.
+:::
+
+::: {.vertiefung}
+*Draft – explanation and further-learning links will follow.*
+:::
+
+## Pure pursuit
+
+::: {.callout-note appearance="simple" icon=false}
+**Draft** – the English text will be added once the German version of this slide is final.
+:::
+
+::: {.vertiefung}
+*Draft – explanation and further-learning links will follow.*
+:::
+
+## Nav2 in the lab course
+
+::: {.callout-note appearance="simple" icon=false}
+**Draft** – the English text will be added once the German version of this slide is final.
+:::
+
+::: {.vertiefung}
+*Draft – explanation and further-learning links will follow.*
+:::
+
+## 5.3 Mission planning {#sec-mission .unterkapitel}
+
+
+
+## What a mission includes
+
+::: {.callout-note appearance="simple" icon=false}
+**Draft** – the English text will be added once the German version of this slide is final.
+:::
+
+::: {.vertiefung}
+*Draft – explanation and further-learning links will follow.*
+:::
+
+## Replanning
+
+::: {.callout-note appearance="simple" icon=false}
+**Draft** – the English text will be added once the German version of this slide is final.
+:::
+
+::: {.vertiefung}
+*Draft – explanation and further-learning links will follow.*
+:::
+
+## Chapter 5 at a glance
+
+::: {.callout-note appearance="simple" icon=false}
+**Draft** – summary follows.
+:::
+
+::: {.vertiefung}
+*Draft.*
+:::

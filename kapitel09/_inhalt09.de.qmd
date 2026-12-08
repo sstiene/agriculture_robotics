@@ -1,0 +1,203 @@
+## Lernziele
+
+<!-- ENTWURF (Stand 06.12.2026): Stichpunkte und geplante Darstellungen. Abbildungen, Erklärtexte (vertiefung) und englische Fassung folgen. -->
+
+::: {.lernziele .zweispaltig}
+In diesem Kapitel lernen Sie:
+
+- [<span class="nr">9.1</span>Störungen erkennen](#sec-stoerungen)
+- [<span class="nr">9.2</span>Reagieren und eskalieren](#sec-reaktion)
+- [<span class="nr">9.3</span>Leitstand und Fernüberwachung](#sec-leitstand)
+:::
+
+## 9.1 Störungen erkennen {#sec-stoerungen .unterkapitel}
+
+Was im Einsatz passiert
+
+## Einordnung: Wo stehen wir im Kreislauf?
+
+:::: {.columns}
+::: {.column width="52%"}
+- Schwerpunkt dieses Kapitels: **Überwachen und Anpassen (Betrieb)**
+- Kreislauf: Planen – Fahren – Arbeiten – Ergebnis erfassen – Anpassen
+- Laufendes Beispiel: der Mulcher
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Wiederkehrende Kreislaufgrafik aus Kapitel 1; die Phasen dieses Kapitels farbig hervorgehoben, die übrigen grau.
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Dieses Kapitel vertieft den Kreislauf im Bereich Überwachen und Anpassen (Betrieb).
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## Typische Störungen
+
+:::: {.columns}
+::: {.column width="52%"}
+- Verstopfung, Wickeln, Fremdkörper
+- Verschleiß an Werkzeugen
+- Sensorausfall oder Verschmutzung
+- Festfahren, Rutschen, Kippgefahr
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Fehlerbaum oder Übersicht mit Icons; je Störung ein typisches Signal (z. B. Stromspitze, Drehzahlabfall).
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Autonome Maschinen müssen Störungen selbst erkennen, weil kein Fahrer sie hört, sieht oder fühlt.
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## Erkennung aus Signalen
+
+:::: {.columns}
+::: {.column width="52%"}
+- Schwellwerte und Plausibilitätsprüfungen
+- Abweichung vom erwarteten Verhalten (Modell)
+- Anomalieerkennung mit Daten
+- Beispiel Mulcher: Strom steigt, Drehzahl fällt → Verstopfung
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Zeitreihe Strom und Drehzahl mit markiertem Verstopfungsereignis; Schwellwertlinie.
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Störungen zeigen sich in Prozesssignalen; Schwellen, Modelle und Anomalieerkennung machen sie erkennbar.
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## 9.2 Reagieren und eskalieren {#sec-reaktion .unterkapitel}
+
+Selbst lösen oder Hilfe holen
+
+## Eskalationsstufen
+
+:::: {.columns}
+::: {.column width="52%"}
+- Stufe 1: selbst beheben (z. B. Mulcher reversieren)
+- Stufe 2: sicher anhalten und warten
+- Stufe 3: Mensch benachrichtigen
+- Stufe 4: Not-Halt
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Treppengrafik der Eskalation mit Beispielen je Stufe.
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Ein abgestuftes Eskalationskonzept vermeidet unnötige Stillstände und unsichere Zustände.
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## Selbstdiagnose
+
+:::: {.columns}
+::: {.column width="52%"}
+- Überwachung der eigenen Sensoren und Rechner
+- Heartbeats, Watchdogs
+- Degradierter Betrieb: langsamer, eingeschränkt
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Zustandsautomat: Normal → Degradiert → Sicherer Halt → Fehler.
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Eine Maschine muss erkennen, wann ihre eigene Wahrnehmung nicht mehr verlässlich ist.
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## 9.3 Leitstand und Fernüberwachung {#sec-leitstand .unterkapitel}
+
+Der Mensch bleibt im System
+
+## Fernüberwachung
+
+:::: {.columns}
+::: {.column width="52%"}
+- Status, Position, Kamerabilder aus der Ferne
+- Eine Person überwacht mehrere Maschinen
+- Kommunikation: Mobilfunk, Funkabdeckung im Feld
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Leitstand-Mockup: Karte mit Maschinen, Statusampeln, Meldungsliste.
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Der Leitstand verschiebt die Aufsicht vom Fahrersitz an einen Bildschirm, oft für mehrere Maschinen gleichzeitig.
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## Mensch-Maschine-Schnittstelle
+
+:::: {.columns}
+::: {.column width="52%"}
+- Wichtige Meldungen von unwichtigen trennen
+- Situationsbewusstsein trotz Distanz
+- Fernsteuerung im Notfall
+- KI-Agenten zur Unterstützung der Disposition (Ausblick)
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Gegenüberstellung schlechte vs. gute Meldungsdarstellung (Flut vs. priorisiert).
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Eine gute Schnittstelle hilft dem Menschen, im richtigen Moment richtig zu entscheiden.
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## Kapitel 9 auf einen Blick
+
+- Störungen werden aus Prozesssignalen erkannt
+- Eskalationsstufen reichen von Selbsthilfe bis Not-Halt
+- Selbstdiagnose erkennt unzuverlässige Wahrnehmung
+- Der Leitstand ersetzt die Aufsicht vom Fahrersitz
+
+::: {.vertiefung}
+**Zur Selbstkontrolle** – können Sie …
+
+1. Woran erkennt man eine Verstopfung beim Mulcher?
+2. Welche Eskalationsstufen gibt es?
+3. Was macht eine gute Leitstand-Oberfläche aus?
+:::

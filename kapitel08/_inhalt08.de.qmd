@@ -1,0 +1,249 @@
+## Lernziele
+
+<!-- ENTWURF (Stand 06.12.2026): Stichpunkte und geplante Darstellungen. Abbildungen, Erklärtexte (vertiefung) und englische Fassung folgen. -->
+
+::: {.lernziele .zweispaltig}
+In diesem Kapitel lernen Sie:
+
+- [<span class="nr">8.1</span>Qualität erfassen](#sec-qualitaet)
+- [<span class="nr">8.2</span>Prozess regeln](#sec-regelung)
+- [<span class="nr">8.3</span>Parameter optimieren](#sec-optimierung)
+:::
+
+## 8.1 Qualität erfassen {#sec-qualitaet .unterkapitel}
+
+Was ist gute Arbeit?
+
+## Einordnung: Wo stehen wir im Kreislauf?
+
+:::: {.columns}
+::: {.column width="52%"}
+- Schwerpunkt dieses Kapitels: **Ergebnis erfassen und Anpassen**
+- Kreislauf: Planen – Fahren – Arbeiten – Ergebnis erfassen – Anpassen
+- Laufendes Beispiel: der Mulcher
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Wiederkehrende Kreislaufgrafik aus Kapitel 1; die Phasen dieses Kapitels farbig hervorgehoben, die übrigen grau.
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Dieses Kapitel vertieft den Kreislauf im Bereich Ergebnis erfassen und Anpassen.
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## Arbeitsqualität definieren
+
+:::: {.columns}
+::: {.column width="52%"}
+- Hacken: Unkraut entfernt, Kultur unbeschädigt
+- Mulchen: Schnitthöhe, Häckselgrad, keine Lücken
+- Säen: Ablage und Tiefe
+- Spritzen: Abdeckung, Abdrift
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Tabelle Verfahren | Qualitätsmerkmal | Messgröße | Sensor.
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Arbeitsqualität muss für jedes Verfahren in messbare Größen übersetzt werden.
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## Online oder nachträglich messen?
+
+:::: {.columns}
+::: {.column width="52%"}
+- Online: Sensor am Gerät, sofort reagieren
+- Nachträglich: Drohne, Begehung, Stichproben
+- Ground Truth ist oft aufwendig
+- Kennzahlen und Toleranzen festlegen
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Zeitachse Arbeitsgang mit Messpunkten „während“ und „danach“; Beispiel Drohnenbild des Mulchbilds.
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Online-Messung erlaubt Regelung, nachträgliche Messung liefert die Referenz zur Bewertung.
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## Beispiel Mulcher: Mulchbild
+
+:::: {.columns}
+::: {.column width="52%"}
+- Schnitthöhe per Kamera oder LiDAR hinter dem Gerät
+- Lücken im Mulchbild erkennen
+- Vergleich mit Sollhöhe
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Kamerabild/Punktwolke hinter dem Mulcher mit eingezeichneter Ist- und Sollhöhe.
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Ein Sensor hinter dem Gerät macht die Arbeitsqualität direkt sichtbar.
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## 8.2 Prozess regeln {#sec-regelung .unterkapitel}
+
+Vom Messwert zur Einstellung
+
+## Regelkreise im Arbeitsprozess
+
+:::: {.columns}
+::: {.column width="52%"}
+- Stellgrößen: Geschwindigkeit, Arbeitstiefe, Drehzahl, Ausbringmenge
+- Regelgröße: Qualitätsmerkmal oder Last
+- Störgrößen: Boden, Bewuchs, Hangneigung
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Klassischer Regelkreis mit agrarischen Beschriftungen.
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Arbeitsprozesse lassen sich als Regelkreise beschreiben, deren Störgrößen aus dem Feld kommen.
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## Grenzlastregelung
+
+:::: {.columns}
+::: {.column width="52%"}
+- Antrieb nahe der Leistungsgrenze betreiben
+- Geschwindigkeit an Last anpassen
+- Bekannt von Mähdreschern und Häckslern
+- Beim Mulcher: Strom als Lastsignal
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Zeitreihe: Last schwankt, Geschwindigkeit wird nachgeführt; Vergleich mit konstanter Geschwindigkeit.
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Grenzlastregelung nutzt die Maschine maximal aus, ohne sie zu überlasten.
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## Teilflächenspezifisch arbeiten
+
+:::: {.columns}
+::: {.column width="52%"}
+- Karte oder Online-Sensor bestimmt Sollwert
+- Applikationskarten über TC-GEO
+- Kombination: Karte als Vorgabe, Sensor korrigiert
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Feldkarte mit Zonen unterschiedlicher Sollwerte, darüber gefahrene Spur mit Ist-Werten.
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Teilflächenspezifisches Arbeiten kombiniert Planung (Karte) und Regelung (Sensor).
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## 8.3 Parameter optimieren {#sec-optimierung .unterkapitel}
+
+Zielkonflikte auflösen
+
+## Zielkonflikte
+
+:::: {.columns}
+::: {.column width="52%"}
+- Qualität vs. Flächenleistung vs. Energie vs. Verschleiß
+- Schneller fahren: mehr Fläche, schlechtere Qualität
+- Pareto-Front statt einer optimalen Lösung
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Pareto-Diagramm Flächenleistung vs. Qualität mit Punkten für Parameterkombinationen (Python-Grafik, simulierte Daten).
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Optimierung bedeutet, einen sinnvollen Kompromiss zwischen widersprüchlichen Zielen zu wählen.
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## Modellbasiert oder datengetrieben
+
+:::: {.columns}
+::: {.column width="52%"}
+- Modellbasiert: physikalisches Prozessmodell
+- Datengetrieben: aus Versuchen und Betriebsdaten lernen
+- Digitaler Zwilling als Simulationsumgebung
+- Online-Anpassung vs. Offline-Optimierung
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Zwei Wege nebeneinander: Modell → Optimierer → Parameter; Daten → ML-Modell → Parameter; Mitte: digitaler Zwilling.
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Physikalisches Wissen und Daten ergänzen sich bei der Optimierung.
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## Kapitel 8 auf einen Blick
+
+- Qualität muss in Messgrößen übersetzt werden
+- Arbeitsprozesse werden als Regelkreise geführt
+- Grenzlastregelung und teilflächenspezifisches Arbeiten sind etablierte Beispiele
+- Optimierung heißt Zielkonflikte abwägen
+
+::: {.vertiefung}
+**Zur Selbstkontrolle** – können Sie …
+
+1. Welche Qualitätsmerkmale hat das Mulchen?
+2. Was ist Grenzlastregelung?
+3. Was zeigt eine Pareto-Front?
+:::

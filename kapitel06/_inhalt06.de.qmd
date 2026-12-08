@@ -1,0 +1,250 @@
+## Lernziele
+
+<!-- ENTWURF (Stand 06.12.2026): Stichpunkte und geplante Darstellungen. Abbildungen, Erklärtexte (vertiefung) und englische Fassung folgen. -->
+
+::: {.lernziele .zweispaltig}
+In diesem Kapitel lernen Sie:
+
+- [<span class="nr">6.1</span>ISOBUS-Grundlagen](#sec-isobus)
+- [<span class="nr">6.2</span>TIM: Das Gerät steuert den Traktor](#sec-tim)
+- [<span class="nr">6.3</span>Smart Implements](#sec-smart)
+:::
+
+## 6.1 ISOBUS-Grundlagen {#sec-isobus .unterkapitel}
+
+Die gemeinsame Sprache von Traktor und Gerät
+
+## Einordnung: Wo stehen wir im Kreislauf?
+
+:::: {.columns}
+::: {.column width="52%"}
+- Schwerpunkt dieses Kapitels: **Arbeiten (Gerät)**
+- Kreislauf: Planen – Fahren – Arbeiten – Ergebnis erfassen – Anpassen
+- Laufendes Beispiel: der Mulcher
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Wiederkehrende Kreislaufgrafik aus Kapitel 1; die Phasen dieses Kapitels farbig hervorgehoben, die übrigen grau.
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Dieses Kapitel vertieft den Kreislauf im Bereich Arbeiten (Gerät).
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## Warum ISOBUS?
+
+:::: {.columns}
+::: {.column width="52%"}
+- Früher: ein Terminal pro Gerät und Hersteller
+- ISO 11783: Standard für Kommunikation Traktor ↔ Gerät
+- AEF prüft und zertifiziert Funktionalitäten
+- Plug-and-play über Herstellergrenzen
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Vorher/Nachher-Skizze: Kabine mit vielen Terminals vs. ein Terminal; Stecker am Heck.
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** ISOBUS macht Geräte verschiedener Hersteller an einem Traktor bedienbar und ist Grundlage für automatisierte Geräteführung.
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## ISOBUS-Funktionalitäten
+
+:::: {.columns}
+::: {.column width="52%"}
+- UT: Universal Terminal (Bedienoberfläche des Geräts)
+- TC-BAS: Gesamtsummen dokumentieren
+- TC-SC: Teilbreitenschaltung (Section Control)
+- TC-GEO: positionsbezogene Steuerung (Applikationskarten)
+- TECU: Traktordaten fürs Gerät
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Tabelle Funktionalität | Abkürzung | Was sie leistet | Beispiel; Icons wie im AEF-Funktionalitätsschema (eigene Zeichnung).
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** ISOBUS ist modular aufgebaut; die einzelnen Funktionalitäten bauen von Bedienung über Dokumentation bis zur Steuerung aufeinander auf.
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## Section Control
+
+:::: {.columns}
+::: {.column width="52%"}
+- Teilbreiten schalten an bereits bearbeiteten Flächen ab
+- Weniger Überlappung, weniger Mittel
+- Benötigt Position, Gerätegeometrie, Bearbeitungskarte
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Draufsicht Feldspritze im Keil am Feldrand, Teilbreiten an/aus farbig.
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Section Control ist ein frühes, sehr erfolgreiches Beispiel für Automatisierung der Arbeit statt der Fahrt.
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## 6.2 TIM: Das Gerät steuert den Traktor {#sec-tim .unterkapitel}
+
+Umkehr der Rollen
+
+## Tractor Implement Management
+
+:::: {.columns}
+::: {.column width="52%"}
+- Gerät darf Traktorfunktionen anfordern: Geschwindigkeit, Lenkung, Zapfwelle, Hubwerk, Ventile
+- Seit 2019 in Serie, z. B. Ladewagen und Ballenpressen
+- Beispiel: Presse hält an, wenn der Ballen fertig ist
+- Sicherheits- und Freigabekonzept nötig
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Pfeildiagramm Gerät → Traktor mit Anforderungen; Ablauf Ballenpresse als Sequenz (Ballen voll → Stopp → Binden → Auswerfen → weiter).
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Mit TIM wird das Gerät zum Regler der Maschine – ein Schritt Richtung autonomes Arbeiten.
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## Wo sitzt die Intelligenz?
+
+:::: {.columns}
+::: {.column width="52%"}
+- Im Traktor/Roboter: Navigation, Sicherheit
+- Im Gerät: Prozesswissen, Sensorik, Aktorik
+- Über ISOBUS/TIM: Abstimmung beider
+- Herausforderung: Verantwortung und Haftung bei Fehlern
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Zwei Kästen Traktor | Gerät mit zugeordneten Fähigkeiten; Schnittstelle in der Mitte hervorgehoben.
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Die Intelligenz verteilt sich zwischen Fahrzeug und Gerät; die Schnittstelle entscheidet, wie gut beide zusammenarbeiten.
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## 6.3 Smart Implements {#sec-smart .unterkapitel}
+
+Geräte, die wahrnehmen und reagieren
+
+## Kameragesteuerte Hacke
+
+:::: {.columns}
+::: {.column width="52%"}
+- Kamera erkennt Kulturreihe oder Einzelpflanze
+- Verschieberahmen hält Spur, Messer schwenken um Pflanzen
+- Arbeitsgeschwindigkeit begrenzt durch Bildverarbeitung
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Skizze Hacke von hinten mit Kamera, Verschieberahmen, Messern; Regelkreis Kamera → Seitenverschiebung.
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Die kameragesteuerte Hacke zeigt, wie Wahrnehmung und Aktorik im Gerät einen eigenen Regelkreis bilden.
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## Spot-Spraying und Sensordüngung
+
+:::: {.columns}
+::: {.column width="52%"}
+- Spot-Spraying: nur Unkräuter treffen, starke Mitteleinsparung möglich
+- Sensordüngung: Ausbringmenge nach Pflanzenzustand
+- Online-Sensor vs. Applikationskarte (TC-GEO)
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Zwei Bilder nebeneinander: Flächenspritzung vs. Spot-Spraying (Punkte auf Unkräutern), Kennzahl Einsparung mit Quelle (vor Vorlesung belegen).
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Smart Implements entscheiden je Pflanze oder Teilfläche und sparen so Betriebsmittel.
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## Beispiel Mulcher: Lastregelung
+
+:::: {.columns}
+::: {.column width="52%"}
+- Motorstrom zeigt Last am Mulchwerk
+- Bei hoher Last langsamer fahren
+- Gerät fordert Geschwindigkeit an (TIM-Prinzip)
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Regelkreisdiagramm Last → Regler → Fahrgeschwindigkeit; Zeitreihe Strom und Geschwindigkeit.
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Der Mulcher wird zum Smart Implement, wenn er seine Last misst und die Fahrgeschwindigkeit danach anpasst.
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## Kapitel 6 auf einen Blick
+
+- ISOBUS standardisiert die Kommunikation zwischen Traktor und Gerät
+- Section Control und TC-GEO automatisieren das Arbeiten
+- Mit TIM steuert das Gerät Funktionen des Traktors
+- Smart Implements nehmen selbst wahr und regeln ihren Prozess
+
+::: {.vertiefung}
+**Zur Selbstkontrolle** – können Sie …
+
+1. Was unterscheidet TC-SC von TC-GEO?
+2. Welche Traktorfunktionen kann ein Gerät über TIM anfordern?
+3. Wie würde eine Lastregelung beim Mulcher funktionieren?
+:::

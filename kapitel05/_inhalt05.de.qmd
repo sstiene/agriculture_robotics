@@ -1,0 +1,225 @@
+## Lernziele
+
+<!-- ENTWURF (Stand 06.12.2026): Stichpunkte und geplante Darstellungen. Abbildungen, Erklärtexte (vertiefung) und englische Fassung folgen. -->
+
+::: {.lernziele .zweispaltig}
+In diesem Kapitel lernen Sie:
+
+- [<span class="nr">5.1</span>Flächen abdecken](#sec-abdeckung)
+- [<span class="nr">5.2</span>Bahnfolge](#sec-bahn)
+- [<span class="nr">5.3</span>Einsatzplanung](#sec-mission)
+:::
+
+## 5.1 Flächen abdecken {#sec-abdeckung .unterkapitel}
+
+Coverage Path Planning
+
+## Einordnung: Wo stehen wir im Kreislauf?
+
+:::: {.columns}
+::: {.column width="52%"}
+- Schwerpunkt dieses Kapitels: **Planen und Fahren**
+- Kreislauf: Planen – Fahren – Arbeiten – Ergebnis erfassen – Anpassen
+- Laufendes Beispiel: der Mulcher
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Wiederkehrende Kreislaufgrafik aus Kapitel 1; die Phasen dieses Kapitels farbig hervorgehoben, die übrigen grau.
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Dieses Kapitel vertieft den Kreislauf im Bereich Planen und Fahren.
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## Coverage-Planung
+
+:::: {.columns}
+::: {.column width="52%"}
+- Ziel: Fläche vollständig und überlappungsarm bearbeiten
+- Bahnen parallel zur längsten Kante oder zu Reihen
+- Arbeitsbreite bestimmt Bahnabstand
+- Hindernisse und unregelmäßige Ränder
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Feldpolygon mit eingezeichneten Bahnen in zwei Richtungen; Vergleich der Anzahl Wendungen (Python-Grafik).
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Die Bahnrichtung bestimmt Anzahl der Wendungen und damit Zeit, Energie und Bodenbelastung.
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## Vorgewende
+
+:::: {.columns}
+::: {.column width="52%"}
+- Vorgewende für das Wenden reservieren
+- Breite hängt von Wenderadius und Gerät ab
+- Vorgewende wird am Ende extra bearbeitet
+- Fahrmuster: Beet, Schleife, Bahnüberspringen
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Draufsicht Feld mit Vorgewende und drei Wendemustern; Kennzahl „Anteil Vorgewende an Gesamtfläche“.
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Das Vorgewende ist ein Kompromiss zwischen Wendefläche und Bearbeitung – bei kleinen Feldern wird es teuer.
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## 5.2 Bahnfolge {#sec-bahn .unterkapitel}
+
+Vom Plan zur Lenkbewegung
+
+## Der Reihe folgen
+
+:::: {.columns}
+::: {.column width="52%"}
+- Sollbahn aus Karte oder aus Reihenerkennung
+- Querabweichung und Winkelfehler als Regelgrößen
+- Beispiel Mulcher: Mitte der Fahrgasse halten
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Skizze Fahrgasse mit Sollbahn, Querabweichung $e$ und Winkelfehler $\psi$.
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Bahnfolge regelt Querabweichung und Kurswinkel – egal ob die Sollbahn aus GNSS-Karte oder Reihenerkennung stammt.
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## Pure Pursuit
+
+:::: {.columns}
+::: {.column width="52%"}
+- Zielpunkt in Vorausschaudistanz $L_d$ auf der Bahn
+- Krümmung $\kappa = \frac{2 \sin\alpha}{L_d}$
+- Kleines $L_d$: genau, aber unruhig; großes $L_d$: ruhig, schneidet Kurven
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Interaktives Widget: Bahn, Fahrzeug, Schieberegler für $L_d$, gefahrene Bahn wird gezeichnet.
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Pure Pursuit ist einfach und robust; die Vorausschaudistanz ist der wichtigste Einstellparameter.
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## Nav2 im Praktikum
+
+:::: {.columns}
+::: {.column width="52%"}
+- Globaler Planer, lokaler Regler, Kostenkarten
+- Behavior Trees steuern den Ablauf
+- Praktikumstermin: Wegpunkte mit Nav2 auf dem Scout Mini
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Architekturbild Nav2 (eigene vereinfachte Zeichnung): BT Navigator, Planner, Controller, Costmaps.
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Nav2 setzt die Konzepte dieses Kapitels als ROS-2-Framework um.
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## 5.3 Einsatzplanung {#sec-mission .unterkapitel}
+
+Mehr als eine Route
+
+## Was zur Mission gehört
+
+:::: {.columns}
+::: {.column width="52%"}
+- Reihenfolge der Flächen und Feldzufahrten
+- Nachfüllen, Laden, Entleeren
+- Arbeitsfenster: Wetter, Bodenzustand, Wachstumsstadium
+- Straßenfahrt zwischen Feldern (rechtlich, Kapitel 10)
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Hofkarte mit mehreren Schlägen, Ladestation und Route; Zeitleiste mit Arbeit, Fahrt, Laden.
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Einsatzplanung umfasst Logistik und Zeitfenster – nicht nur die Bahn auf dem Feld.
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## Neu planen
+
+:::: {.columns}
+::: {.column width="52%"}
+- Hindernis, gesperrte Bahn, Akku schneller leer
+- Auftrag geändert, Wetter umgeschlagen
+- Lokal ausweichen vs. Mission neu planen
+- Wer entscheidet: Maschine oder Mensch?
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Entscheidungsbaum: Ereignis → lokale Reaktion / Neuplanung / Mensch fragen.
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Gute Systeme unterscheiden, was sie selbst lösen und wann sie den Menschen einbeziehen.
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## Kapitel 5 auf einen Blick
+
+- Coverage-Planung optimiert Bahnen, Wendungen und Vorgewende
+- Bahnfolge regelt Querabweichung und Kurswinkel; Pure Pursuit ist ein einfacher Regler
+- Einsatzplanung umfasst Logistik, Energie und Zeitfenster
+
+::: {.vertiefung}
+**Zur Selbstkontrolle** – können Sie …
+
+1. Wie beeinflusst die Bahnrichtung die Effizienz?
+2. Was bewirkt eine größere Vorausschaudistanz bei Pure Pursuit?
+3. Welche Ereignisse erfordern eine Neuplanung der Mission?
+:::

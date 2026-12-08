@@ -1,96 +1,351 @@
-```{python}
-from beispielfig import *
-L = 'de'
-```
-
-<!-- VORLAGE: Dieses Kapitel zeigt nur den Aufbau. Ersetzen Sie Titel, Texte und Abbildung durch die eigentlichen Inhalte
-     und halten Sie die englische Fassung (_inhalt01.en.qmd) Folie für Folie gleich. Konventionen: AGENTS.md. -->
-
 ## Lernziele
+
+<!-- ENTWURF (Stand 06.12.2026): Stichpunkte und geplante Darstellungen. Abbildungen, Erklärtexte (vertiefung) und englische Fassung folgen. -->
 
 ::: {.lernziele .zweispaltig}
 In diesem Kapitel lernen Sie:
 
-- [<span class="nr">1.1</span>Worum es geht](#sec-ueberblick)
-- [<span class="nr">1.2</span>Interaktiv ausprobieren](#sec-interaktiv)
+- [<span class="nr">1.1</span>Warum Agrarrobotik?](#sec-motivation)
+- [<span class="nr">1.2</span>Systemklassen und Markt](#sec-systeme)
+- [<span class="nr">1.3</span>Autonomiestufen](#sec-autonomie)
+- [<span class="nr">1.4</span>Der Kreislauf als roter Faden](#sec-kreislauf)
 :::
 
-## 1.1 Worum es geht {#sec-ueberblick .unterkapitel}
+## 1.1 Warum Agrarrobotik? {#sec-motivation .unterkapitel}
 
-Platzhalter: eine kurze Zeile, die das Unterkapitel einleitet
+Treiber, Chancen und Grenzen
 
-## Beispielfolie mit Abbildung {#sec-beispielfolie}
+## Treiber der Automatisierung
 
 :::: {.columns}
-::: {.column width="45%"}
-- Platzhalter für den ersten Punkt
-- Folien bleiben **knapp**: Stichpunkte, Formel, Abbildung
-- Erklärungen gehören in **📖 Mehr dazu** (Taste **I**)
-- Formeln wie $y = w x + b$ funktionieren direkt
+::: {.column width="52%"}
+- Fachkräftemangel und Saisonarbeit: Arbeitskraft wird knapp und teuer
+- Präzision: Einzelpflanze statt Teilfläche statt Schlag
+- Weniger Pflanzenschutzmittel und Dünger, mehr mechanische Verfahren
+- Bodenschutz: leichtere Maschinen, weniger Verdichtung
+- Dokumentationspflichten und Nachweise wachsen
 :::
-::: {.column width="55%"}
-::: {.fig-h300}
-```{python}
-#| fig-align: center
-beispiel_kurve(L, figsize=(6.4, 4))
-```
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Fünf Icons im Kreis um eine Feld-Silhouette; je Icon ein Schlagwort. Optional eine Kennzahl je Treiber (aktuelle Zahl zu Saisonarbeitskräften bzw. Pflanzenschutz-Reduktionszielen vor der Vorlesung recherchieren).
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Agrarrobotik wird nicht aus Technikbegeisterung getrieben, sondern von Arbeitskräftemangel, Umweltauflagen und dem Wunsch nach Präzision.
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+::: {.notes}
+Einstieg mit Frage ans Publikum: Wer kommt vom Hof? Welche Arbeiten sind dort am mühsamsten?
+:::
+
+## Was ist ein Agrarroboter?
+
+:::: {.columns}
+::: {.column width="52%"}
+- Mobile Maschine, die **wahrnimmt**, **entscheidet** und **handelt**
+- Im Feld: wechselnde Umgebung, Witterung, lebende Objekte
+- Nicht nur Fahrzeug: Werkzeug und Prozess gehören dazu
+- Vom Assistenzsystem bis zur unbeaufsichtigten Maschine
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Sense-Plan-Act-Schema als drei Blöcke, darunter Beispiel „Hackroboter“: Kamera → Unkraut erkannt → Hackmesser schwenkt aus.
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Ein Agrarroboter verbindet Wahrnehmung, Entscheidung und Handlung – und das Handeln umfasst neben dem Fahren vor allem das Arbeiten.
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## Chancen und Grenzen
+
+:::: {.columns}
+::: {.column width="52%"}
+- Chancen: 24/7-Einsatz, kleine leichte Einheiten, neue Verfahren (z. B. Laser-, Spot-Behandlung)
+- Grenzen: Kosten, Robustheit, Service im Feld, Flächenleistung
+- Rechtsrahmen und Haftung noch im Wandel
+- Akzeptanz bei Landwirten und Öffentlichkeit
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Zweispaltige Gegenüberstellung Chancen | Grenzen mit Ampelfarben; unten Pfeil „Thema der Kapitel 10 und 11“.
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Die Technik ist da, aber Wirtschaftlichkeit, Robustheit und Recht entscheiden über den Einsatz in der Praxis.
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## 1.2 Systemklassen und Markt {#sec-systeme .unterkapitel}
+
+Was heute auf Feldern, in Ställen und Gewächshäusern fährt
+
+## Systemklassen im Überblick
+
+:::: {.columns}
+::: {.column width="52%"}
+- Feldroboter (Hacken, Säen, Spot-Spraying)
+- Autonome Traktoren und Nachrüstlösungen (Retrofit)
+- Ernteroboter für Obst und Gemüse, Gewächshausroboter
+- Stallroboter: Melken, Füttern, Entmisten
+- Drohnen für Monitoring und Ausbringung
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Matrix: Zeilen = Systemklassen, Spalten = Einsatzort (Feld, Sonderkultur, Gewächshaus, Stall, Luft); Kreuze in den Zellen. Eigene schematische Piktogramme statt Herstellerfotos.
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Agrarroboter sind keine einheitliche Gerätegruppe – Einsatzort und Aufgabe bestimmen Bauform und Technik.
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## Marktbeispiele
+
+:::: {.columns}
+::: {.column width="52%"}
+- Feld: FarmDroid FD20 (solar, Säen und Hacken), Naïo, Agrointelli Robotti, AgXeed
+- Präzisionsbehandlung: Ecorobotix (Spot-Spraying), Carbon Robotics (LaserWeeder)
+- Große Hersteller: autonome Traktoren und Kits (z. B. John Deere, Fendt, CNH)
+- Stall: Melkroboter sind seit Jahren Stand der Technik
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Tabelle Hersteller | Systemklasse | Aufgabe | Antrieb; nur Text, keine Fremdbilder. Hinweis „Stand: Vorlesungsjahr – vor jeder Vorlesung aktualisieren“.
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Der Markt ist in Bewegung: Spezialisierte Start-ups und etablierte Landtechnikhersteller verfolgen unterschiedliche Wege.
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+::: {.notes}
+Aktualität vor der Vorlesung prüfen – Firmen, Produktnamen und Übernahmen ändern sich schnell.
+:::
+
+## Kleiner Roboter oder große Maschine?
+
+:::: {.columns}
+::: {.column width="52%"}
+- Klein: leicht, bodenschonend, Schwarm möglich, aber geringe Flächenleistung
+- Groß: hohe Leistung, vorhandene Geräte nutzbar, aber schwer und teuer
+- Retrofit: bestehender Traktor wird autonom
+- Diskussion: Was passt zu welchem Betrieb?
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Skala von „Kleinroboter“ bis „autonomer Großtraktor“ mit Achsen Gewicht, Flächenleistung, Investition; Beispiele als Punkte darauf.
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Es gibt nicht die eine richtige Größe – die Wahl hängt von Kultur, Fläche, Arbeitsfenster und Betriebsstruktur ab.
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## 1.3 Autonomiestufen {#sec-autonomie .unterkapitel}
+
+Was heißt eigentlich „autonom“?
+
+## Stufenmodelle
+
+:::: {.columns}
+::: {.column width="52%"}
+- SAE J3016 (Straßenverkehr): Stufen 0–5
+- Übertragung auf Landtechnik, z. B. von Herstellern auf Traktoren angewandt
+- AEM-Stufenmodell für Non-Road-Maschinen (2025)
+- Kernfrage je Stufe: Wer überwacht, wer greift ein?
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Treppengrafik mit 6 Stufen; je Stufe „Mensch macht“ / „Maschine macht“ als zwei Balken. Beispiele aus der Landtechnik zuordnen (Lenksystem, Vorgewendeautomatik, Leader-Follower, fahrerlos).
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Autonomiestufen beschreiben, wie viel Überwachung und Eingriff noch beim Menschen liegt.
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## Fahren UND Arbeiten
+
+:::: {.columns}
+::: {.column width="52%"}
+- Straßenfahrzeuge: Autonomie = Fahraufgabe
+- Landmaschinen: Fahren und Arbeitsprozess sind gekoppelt
+- Ag-ODD: Einsatzbereich beschreibt auch den Prozess, nicht nur die Umgebung
+- Kernthese der Vorlesung: Autonom fahren heißt noch nicht autonom arbeiten
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Zwei Zahnräder „Fahren“ und „Arbeiten“, die ineinandergreifen; daneben Zitatbox mit der Kernthese.
 :::
 :::
 ::::
 
 ::: {.quelle}
-Schematische Beispielwerte
+Felske et al. (2025), Ag-ODD, arXiv:2511.02937
 :::
 
 ::: {.vertiefung}
-Platzhalter für den Erklärtext zu dieser Folie. Er erscheint auf den Folien im Seitenpanel „📖 Mehr dazu“, im Lernskript als Fließtext, in PowerPoint in den Sprechernotizen und wird dem KI-Tutor als Kontext mitgegeben – er muss deshalb für sich allein verständlich sein.
+**Kernaussage:** Eine autonome Landmaschine muss neben der Fahrt den Arbeitsprozess selbst überwachen und anpassen – das unterscheidet sie vom Robotaxi.
 
-Zwei bis drei Absätze reichen meist: anschaulich erklären, ein Praxisbeispiel nennen und auf Quellen verweisen. Quellen kommen in `literatur.bib` und werden mit `@key` zitiert.
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
 
-**Zur Selbstkontrolle**
+## Aufgabenanalyse: Was macht der Fahrer heute?
 
-1. Platzhalter für eine erste Kontrollfrage?
-2. Platzhalter für eine zweite Kontrollfrage?
+:::: {.columns}
+::: {.column width="52%"}
+- Fahren: lenken, Geschwindigkeit, Vorgewende, Hindernisse
+- Arbeiten: Gerät einstellen, Arbeitstiefe, Drehzahl, Ausbringmenge
+- Beobachten: Arbeitsqualität, Verstopfungen, Verschleiß
+- Organisieren: nachfüllen, tanken/laden, Reihenfolge der Flächen
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Fahrerkabine schematisch mit Sprechblasen, was der Fahrer gerade tut; die Aufgaben farbig nach Fahren/Arbeiten/Beobachten/Organisieren.
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Der Fahrer ist Sensor, Regler und Disponent zugleich; jede dieser Rollen muss ein autonomes System ersetzen.
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
 :::
 
 ::: {.notes}
-Sprechernotiz (nur in der Sprecheransicht, Taste S).
+Interaktiv: Studierende sammeln in 2 Minuten Fahreraufgaben (Zuruf oder Umfrage) – danach mit der Folie vergleichen.
 :::
 
-## 1.2 Interaktiv ausprobieren {#sec-interaktiv .unterkapitel}
+## 1.4 Der Kreislauf als roter Faden {#sec-kreislauf .unterkapitel}
 
-Platzhalter: eigene Widgets melden sich selbst an
+Planen – Fahren – Arbeiten – Ergebnis erfassen – Anpassen
 
-## Interaktiv: Beispiel-Widget {#sec-widget}
+## Der Kreislauf autonomer Arbeit
 
-::: {.nl-aufgabe}
-**Aufgabe:** Bewegen Sie den Schieberegler und fragen Sie dann den KI-Tutor (Taste **K**), welchen Wert Sie eingestellt haben.
+:::: {.columns}
+::: {.column width="52%"}
+- **Planen:** Auftrag, Route, Parameter
+- **Fahren:** lokalisieren, navigieren, ausweichen
+- **Arbeiten:** Gerät steuern, Prozess ausführen
+- **Ergebnis erfassen:** Qualität messen
+- **Anpassen:** Parameter und Plan nachführen
 :::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
 
-::: {.nn-widget data-widget="beispiel" data-start="40"}
+Große Kreislaufgrafik mit fünf Segmenten (wird in jedem Kapitel wiederverwendet, aktuelles Segment hervorgehoben). Später als Python-Grafik in einer gemeinsamen fig.py.
 :::
+:::
+::::
 
 ::: {.vertiefung}
-Das Beispiel-Widget steht in `beispiel.js` in diesem Kapitelordner und wird über `widgets.html` geladen. Es meldet sich am Ende der Datei mit `(window.NN_WIDGETS = window.NN_WIDGETS || {}).beispiel = …` beim gemeinsamen Motor an. Der eingestellte Wert steckt in einem Formularelement und wird deshalb in der Lernsession gespeichert; als Text in `data-ki-state` sieht ihn auch der KI-Tutor.
+**Kernaussage:** Der Kreislauf verbindet alle Kapitel: Jedes Kapitel vertieft ein Segment.
 
-Ein neues Widget entsteht, indem Sie `beispiel.js` kopieren, umbenennen und in `widgets.html` vor `../kurs.js` eintragen.
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## Laufendes Beispiel: der Mulcher
+
+:::: {.columns}
+::: {.column width="52%"}
+- Elektrischer Mulcher in Obstanlagen und Weihnachtsbaumkulturen
+- Fahren: zwischen Baumreihen, unter Kronen
+- Arbeiten: Schnitthöhe, Drehzahl, Last
+- Ergebnis: Mulchbild, ausgelassene Stellen
+- Taucht in den Kapiteln 2, 3, 5, 6, 8 und 9 wieder auf
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Eigenes Foto des Mulchers aus der AG (falls vorhanden) mit eingezeichneten Kreislauf-Phasen; sonst Skizze Draufsicht Baumreihe mit Mulcher.
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Am Mulcher lässt sich jede Phase des Kreislaufs an einem greifbaren Beispiel zeigen.
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## Aufbau der Vorlesung und des Praktikums
+
+:::: {.columns}
+::: {.column width="52%"}
+- 11 Kapitel entlang des Kreislaufs
+- Praktikum: 6 Termine mit ROS 2 auf Scout-Mini-Robotern, synchron zur Vorlesung
+- Danach: Hausarbeit
+- Lernskript, Mehr-dazu-Texte und KI-Tutor zum Nacharbeiten
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Zeitstrahl über das Semester: Vorlesungskapitel oben, Praktikumstermine unten, Pfeile für die Synchronisation; Hausarbeit als Block am Ende.
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Vorlesung liefert die Konzepte, das Praktikum die praktische Umsetzung mit ROS 2.
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
 :::
 
 ## Kapitel 1 auf einen Blick
 
-- Platzhalter für die wichtigsten Aussagen des Kapitels
-- Jede Inhaltsfolie hat einen Erklärtext unter **📖 Mehr dazu**
-- Interaktive Folien haben eine **Aufgabe**
+- Agrarrobotik wird von Arbeitskräftemangel, Präzision und Umweltzielen getrieben
+- Systemklassen reichen vom Kleinroboter bis zum autonomen Traktor
+- Autonomie heißt in der Landwirtschaft Fahren **und** Arbeiten
+- Der Kreislauf Planen – Fahren – Arbeiten – Ergebnis erfassen – Anpassen ist der rote Faden
 
 ::: {.vertiefung}
 **Zur Selbstkontrolle** – können Sie …
 
-1. Platzhalter für eine zusammenfassende Kontrollfrage?
+1. Nennen Sie drei Treiber der Agrarrobotik.
+2. Warum reicht ein Stufenmodell aus dem Straßenverkehr für Landmaschinen nicht aus?
+3. Welche Aufgaben des Fahrers muss ein autonomes System übernehmen?
 :::
-
-## Quellen {.quellen .scrollable}
-
-::: {#refs}
-:::
-
-Platzhalter: Hier erscheinen automatisch alle mit `@key` zitierten Quellen aus `literatur.bib`.

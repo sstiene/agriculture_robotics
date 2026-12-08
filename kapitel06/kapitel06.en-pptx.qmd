@@ -1,0 +1,21 @@
+---
+title: "Chapter 6 · Smart Implements and ISOBUS/TIM"
+subtitle: "Agricultural Robotics"
+author: "Prof. Dr. Stefan Stiene · Osnabrück University of Applied Sciences"
+lang: en
+bibliography: literatur.bib
+online-url: "https://sstiene.github.io/agriculture_robotics/kapitel06/kapitel06.en.html"
+format:
+  pptx:
+    reference-doc: ../tools/hsos-vorlage.pptx
+    fig-format: png
+    fig-dpi: 200
+    output-file: kapitel06.en.pptx
+    filters: [../tools/pptx.lua]
+execute:
+  echo: false
+---
+
+<!-- PowerPoint-Export, wird von tools/downloads.py gebaut (nicht Teil von „quarto render“) -->
+
+{{< include _inhalt06.en.qmd >}}

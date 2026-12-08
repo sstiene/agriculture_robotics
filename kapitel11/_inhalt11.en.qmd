@@ -1,0 +1,113 @@
+## Learning objectives
+
+<!-- DRAFT (06 Dec 2026): slide titles only; content follows once the German draft is final. -->
+
+::: {.lernziele .zweispaltig}
+In this chapter you will learn:
+
+- [<span class="nr">11.1</span>Documentation](#sec-doku)
+- [<span class="nr">11.2</span>Economics](#sec-wirtschaft)
+- [<span class="nr">11.3</span>Acceptance and outlook](#sec-ausblick)
+:::
+
+## 11.1 Documentation {#sec-doku .unterkapitel}
+
+
+
+## Where are we in the cycle?
+
+::: {.callout-note appearance="simple" icon=false}
+**Draft** – the English text will be added once the German version of this slide is final.
+:::
+
+::: {.vertiefung}
+*Draft – explanation and further-learning links will follow.*
+:::
+
+## Documentation and traceability
+
+::: {.callout-note appearance="simple" icon=false}
+**Draft** – the English text will be added once the German version of this slide is final.
+:::
+
+::: {.vertiefung}
+*Draft – explanation and further-learning links will follow.*
+:::
+
+## Data formats and FMIS
+
+::: {.callout-note appearance="simple" icon=false}
+**Draft** – the English text will be added once the German version of this slide is final.
+:::
+
+::: {.vertiefung}
+*Draft – explanation and further-learning links will follow.*
+:::
+
+## Data sovereignty
+
+::: {.callout-note appearance="simple" icon=false}
+**Draft** – the English text will be added once the German version of this slide is final.
+:::
+
+::: {.vertiefung}
+*Draft – explanation and further-learning links will follow.*
+:::
+
+## 11.2 Economics {#sec-wirtschaft .unterkapitel}
+
+
+
+## Cost comparison
+
+::: {.callout-note appearance="simple" icon=false}
+**Draft** – the English text will be added once the German version of this slide is final.
+:::
+
+::: {.vertiefung}
+*Draft – explanation and further-learning links will follow.*
+:::
+
+## Fleet size
+
+::: {.callout-note appearance="simple" icon=false}
+**Draft** – the English text will be added once the German version of this slide is final.
+:::
+
+::: {.vertiefung}
+*Draft – explanation and further-learning links will follow.*
+:::
+
+## 11.3 Acceptance and outlook {#sec-ausblick .unterkapitel}
+
+
+
+## Acceptance and work organisation
+
+::: {.callout-note appearance="simple" icon=false}
+**Draft** – the English text will be added once the German version of this slide is final.
+:::
+
+::: {.vertiefung}
+*Draft – explanation and further-learning links will follow.*
+:::
+
+## Outlook
+
+::: {.callout-note appearance="simple" icon=false}
+**Draft** – the English text will be added once the German version of this slide is final.
+:::
+
+::: {.vertiefung}
+*Draft – explanation and further-learning links will follow.*
+:::
+
+## Chapter 11 at a glance
+
+::: {.callout-note appearance="simple" icon=false}
+**Draft** – summary follows.
+:::
+
+::: {.vertiefung}
+*Draft.*
+:::

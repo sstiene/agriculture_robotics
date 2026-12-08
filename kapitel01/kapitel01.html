@@ -10,7 +10,7 @@
   <meta name="generator" content="quarto-1.11.9">
 
   <meta name="author" content="Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Hochschule Osnabrück">
-  <title>Kapitel 1 · Einführung</title>
+  <title>Kapitel 1 · Einführung: Autonom fahren heißt noch nicht autonom arbeiten</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -34,26 +34,7 @@
       margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
       vertical-align: middle;
     }
-    /* CSS for citations */
-    div.csl-bib-body { }
-    div.csl-entry {
-      clear: both;
-    }
-    .hanging-indent div.csl-entry {
-      margin-left:2em;
-      text-indent:-2em;
-    }
-    div.csl-left-margin {
-      min-width:2em;
-      float:left;
-    }
-    div.csl-right-inline {
-      margin-left:2em;
-      padding-left:1em;
-    }
-    div.csl-indent {
-      margin-left: 2em;
-    }  </style>
+  </style>
   <link rel="stylesheet" href="kapitel01_files/libs/revealjs/dist/theme/quarto-6cea7cacd6d1f5f3b36ead3e09593da4.css">
   <link href="kapitel01_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="kapitel01_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
@@ -154,7 +135,7 @@
     <div class="slides">
 
 <section id="title-slide" class="quarto-title-block center">
-  <h1 class="title">Kapitel 1 · Einführung</h1>
+  <h1 class="title">Kapitel 1 · Einführung: Autonom fahren heißt noch nicht autonom arbeiten</h1>
   <p class="subtitle">Agrarrobotik</p>
 
 <div class="quarto-title-authors">
@@ -166,62 +147,50 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Hochschule Osnabrück
 </div>
 
 </section>
-<section class="slide level2">
-
-<!-- VORLAGE: Dieses Kapitel zeigt nur den Aufbau. Ersetzen Sie Titel, Texte und Abbildung durch die eigentlichen Inhalte
-     und halten Sie die englische Fassung (_inhalt01.en.qmd) Folie für Folie gleich. Konventionen: AGENTS.md. -->
-</section>
 <section id="lernziele" class="slide level2">
 <h2>Lernziele</h2>
+<!-- ENTWURF (Stand 06.12.2026): Stichpunkte und geplante Darstellungen. Abbildungen, Erklärtexte (vertiefung) und englische Fassung folgen. -->
 <div class="lernziele zweispaltig">
 <p>In diesem Kapitel lernen Sie:</p>
 <ul>
-<li><a href="#/sec-ueberblick"><span class="nr">1.1</span>Worum es geht</a></li>
-<li><a href="#/sec-interaktiv"><span class="nr">1.2</span>Interaktiv ausprobieren</a></li>
+<li><a href="#/sec-motivation"><span class="nr">1.1</span>Warum Agrarrobotik?</a></li>
+<li><a href="#/sec-systeme"><span class="nr">1.2</span>Systemklassen und Markt</a></li>
+<li><a href="#/sec-autonomie"><span class="nr">1.3</span>Autonomiestufen</a></li>
+<li><a href="#/sec-kreislauf"><span class="nr">1.4</span>Der Kreislauf als roter Faden</a></li>
 </ul>
 </div>
 </section>
-<section id="sec-ueberblick" class="slide level2 unterkapitel">
-<h2>1.1 Worum es geht</h2>
-<p>Platzhalter: eine kurze Zeile, die das Unterkapitel einleitet</p>
+<section id="sec-motivation" class="slide level2 unterkapitel">
+<h2>1.1 Warum Agrarrobotik?</h2>
+<p>Treiber, Chancen und Grenzen</p>
 </section>
-<section id="sec-beispielfolie" class="slide level2">
-<h2>Beispielfolie mit Abbildung</h2>
+<section id="treiber-der-automatisierung" class="slide level2">
+<h2>Treiber der Automatisierung</h2>
 <div class="columns">
-<div class="column" style="width:45%;">
+<div class="column" style="width:52%;">
 <ul>
-<li>Platzhalter für den ersten Punkt</li>
-<li>Folien bleiben <strong>knapp</strong>: Stichpunkte, Formel, Abbildung</li>
-<li>Erklärungen gehören in <strong>📖 Mehr dazu</strong> (Taste <strong>I</strong>)</li>
-<li>Formeln wie <span class="math inline">\(y = w x + b\)</span> funktionieren direkt</li>
+<li>Fachkräftemangel und Saisonarbeit: Arbeitskraft wird knapp und teuer</li>
+<li>Präzision: Einzelpflanze statt Teilfläche statt Schlag</li>
+<li>Weniger Pflanzenschutzmittel und Dünger, mehr mechanische Verfahren</li>
+<li>Bodenschutz: leichtere Maschinen, weniger Verdichtung</li>
+<li>Dokumentationspflichten und Nachweise wachsen</li>
 </ul>
-</div><div class="column" style="width:55%;">
-<div class="fig-h300">
-<div id="dddd8ed5" class="cell" data-execution_count="2">
-<div class="cell-output cell-output-display">
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img data-src="kapitel01_files/figure-revealjs/cell-3-output-1.svg" class="quarto-figure quarto-figure-center"></p>
-</figure>
-</div>
+</div><div class="column" style="width:48%;">
+<div class="callout callout-note no-icon callout-style-simple">
+<div class="callout-body">
+<div class="callout-content">
+<p><strong>🖼 Geplante Darstellung</strong></p>
+<p>Fünf Icons im Kreis um eine Feld-Silhouette; je Icon ein Schlagwort. Optional eine Kennzahl je Treiber (aktuelle Zahl zu Saisonarbeitskräften bzw. Pflanzenschutz-Reduktionszielen vor der Vorlesung recherchieren).</p>
 </div>
 </div>
 </div>
 </div></div>
-<div class="quelle">
-<p>Schematische Beispielwerte</p>
-</div>
 <div class="vertiefung">
-<p>Platzhalter für den Erklärtext zu dieser Folie. Er erscheint auf den Folien im Seitenpanel „📖 Mehr dazu“, im Lernskript als Fließtext, in PowerPoint in den Sprechernotizen und wird dem KI-Tutor als Kontext mitgegeben – er muss deshalb für sich allein verständlich sein.</p>
-<p>Zwei bis drei Absätze reichen meist: anschaulich erklären, ein Praxisbeispiel nennen und auf Quellen verweisen. Quellen kommen in <code>literatur.bib</code> und werden mit <code>@key</code> zitiert.</p>
-<p><strong>Zur Selbstkontrolle</strong></p>
-<ol type="1">
-<li>Platzhalter für eine erste Kontrollfrage?</li>
-<li>Platzhalter für eine zweite Kontrollfrage?</li>
-</ol>
+<p><strong>Kernaussage:</strong> Agrarrobotik wird nicht aus Technikbegeisterung getrieben, sondern von Arbeitskräftemangel, Umweltauflagen und dem Wunsch nach Präzision.</p>
+<p><em>Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.</em></p>
 </div>
 <aside class="notes">
-<p>Sprechernotiz (nur in der Sprecheransicht, Taste S).</p>
+<p>Einstieg mit Frage ans Publikum: Wer kommt vom Hof? Welche Arbeiten sind dort am mühsamsten?</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -234,43 +203,341 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Hochschule Osnabrück
           display:block!important;
       }</style></aside>
 </section>
-<section id="sec-interaktiv" class="slide level2 unterkapitel">
-<h2>1.2 Interaktiv ausprobieren</h2>
-<p>Platzhalter: eigene Widgets melden sich selbst an</p>
-</section>
-<section id="sec-widget" class="slide level2">
-<h2>Interaktiv: Beispiel-Widget</h2>
-<div class="nl-aufgabe">
-<p><strong>Aufgabe:</strong> Bewegen Sie den Schieberegler und fragen Sie dann den KI-Tutor (Taste <strong>K</strong>), welchen Wert Sie eingestellt haben.</p>
+<section id="was-ist-ein-agrarroboter" class="slide level2">
+<h2>Was ist ein Agrarroboter?</h2>
+<div class="columns">
+<div class="column" style="width:52%;">
+<ul>
+<li>Mobile Maschine, die <strong>wahrnimmt</strong>, <strong>entscheidet</strong> und <strong>handelt</strong></li>
+<li>Im Feld: wechselnde Umgebung, Witterung, lebende Objekte</li>
+<li>Nicht nur Fahrzeug: Werkzeug und Prozess gehören dazu</li>
+<li>Vom Assistenzsystem bis zur unbeaufsichtigten Maschine</li>
+</ul>
+</div><div class="column" style="width:48%;">
+<div class="callout callout-note no-icon callout-style-simple">
+<div class="callout-body">
+<div class="callout-content">
+<p><strong>🖼 Geplante Darstellung</strong></p>
+<p>Sense-Plan-Act-Schema als drei Blöcke, darunter Beispiel „Hackroboter“: Kamera → Unkraut erkannt → Hackmesser schwenkt aus.</p>
 </div>
-<div class="nn-widget" data-widget="beispiel" data-start="40">
-
+</div>
+</div>
+</div></div>
+<div class="vertiefung">
+<p><strong>Kernaussage:</strong> Ein Agrarroboter verbindet Wahrnehmung, Entscheidung und Handlung – und das Handeln umfasst neben dem Fahren vor allem das Arbeiten.</p>
+<p><em>Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.</em></p>
+</div>
+</section>
+<section id="chancen-und-grenzen" class="slide level2">
+<h2>Chancen und Grenzen</h2>
+<div class="columns">
+<div class="column" style="width:52%;">
+<ul>
+<li>Chancen: 24/7-Einsatz, kleine leichte Einheiten, neue Verfahren (z. B. Laser-, Spot-Behandlung)</li>
+<li>Grenzen: Kosten, Robustheit, Service im Feld, Flächenleistung</li>
+<li>Rechtsrahmen und Haftung noch im Wandel</li>
+<li>Akzeptanz bei Landwirten und Öffentlichkeit</li>
+</ul>
+</div><div class="column" style="width:48%;">
+<div class="callout callout-note no-icon callout-style-simple">
+<div class="callout-body">
+<div class="callout-content">
+<p><strong>🖼 Geplante Darstellung</strong></p>
+<p>Zweispaltige Gegenüberstellung Chancen | Grenzen mit Ampelfarben; unten Pfeil „Thema der Kapitel 10 und 11“.</p>
+</div>
+</div>
+</div>
+</div></div>
+<div class="vertiefung">
+<p><strong>Kernaussage:</strong> Die Technik ist da, aber Wirtschaftlichkeit, Robustheit und Recht entscheiden über den Einsatz in der Praxis.</p>
+<p><em>Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.</em></p>
+</div>
+</section>
+<section id="sec-systeme" class="slide level2 unterkapitel">
+<h2>1.2 Systemklassen und Markt</h2>
+<p>Was heute auf Feldern, in Ställen und Gewächshäusern fährt</p>
+</section>
+<section id="systemklassen-im-überblick" class="slide level2">
+<h2>Systemklassen im Überblick</h2>
+<div class="columns">
+<div class="column" style="width:52%;">
+<ul>
+<li>Feldroboter (Hacken, Säen, Spot-Spraying)</li>
+<li>Autonome Traktoren und Nachrüstlösungen (Retrofit)</li>
+<li>Ernteroboter für Obst und Gemüse, Gewächshausroboter</li>
+<li>Stallroboter: Melken, Füttern, Entmisten</li>
+<li>Drohnen für Monitoring und Ausbringung</li>
+</ul>
+</div><div class="column" style="width:48%;">
+<div class="callout callout-note no-icon callout-style-simple">
+<div class="callout-body">
+<div class="callout-content">
+<p><strong>🖼 Geplante Darstellung</strong></p>
+<p>Matrix: Zeilen = Systemklassen, Spalten = Einsatzort (Feld, Sonderkultur, Gewächshaus, Stall, Luft); Kreuze in den Zellen. Eigene schematische Piktogramme statt Herstellerfotos.</p>
+</div>
+</div>
+</div>
+</div></div>
+<div class="vertiefung">
+<p><strong>Kernaussage:</strong> Agrarroboter sind keine einheitliche Gerätegruppe – Einsatzort und Aufgabe bestimmen Bauform und Technik.</p>
+<p><em>Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.</em></p>
+</div>
+</section>
+<section id="marktbeispiele" class="slide level2">
+<h2>Marktbeispiele</h2>
+<div class="columns">
+<div class="column" style="width:52%;">
+<ul>
+<li>Feld: FarmDroid FD20 (solar, Säen und Hacken), Naïo, Agrointelli Robotti, AgXeed</li>
+<li>Präzisionsbehandlung: Ecorobotix (Spot-Spraying), Carbon Robotics (LaserWeeder)</li>
+<li>Große Hersteller: autonome Traktoren und Kits (z. B. John Deere, Fendt, CNH)</li>
+<li>Stall: Melkroboter sind seit Jahren Stand der Technik</li>
+</ul>
+</div><div class="column" style="width:48%;">
+<div class="callout callout-note no-icon callout-style-simple">
+<div class="callout-body">
+<div class="callout-content">
+<p><strong>🖼 Geplante Darstellung</strong></p>
+<p>Tabelle Hersteller | Systemklasse | Aufgabe | Antrieb; nur Text, keine Fremdbilder. Hinweis „Stand: Vorlesungsjahr – vor jeder Vorlesung aktualisieren“.</p>
+</div>
+</div>
+</div>
+</div></div>
+<div class="vertiefung">
+<p><strong>Kernaussage:</strong> Der Markt ist in Bewegung: Spezialisierte Start-ups und etablierte Landtechnikhersteller verfolgen unterschiedliche Wege.</p>
+<p><em>Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.</em></p>
+</div>
+<aside class="notes">
+<p>Aktualität vor der Vorlesung prüfen – Firmen, Produktnamen und Übernahmen ändern sich schnell.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="kleiner-roboter-oder-große-maschine" class="slide level2">
+<h2>Kleiner Roboter oder große Maschine?</h2>
+<div class="columns">
+<div class="column" style="width:52%;">
+<ul>
+<li>Klein: leicht, bodenschonend, Schwarm möglich, aber geringe Flächenleistung</li>
+<li>Groß: hohe Leistung, vorhandene Geräte nutzbar, aber schwer und teuer</li>
+<li>Retrofit: bestehender Traktor wird autonom</li>
+<li>Diskussion: Was passt zu welchem Betrieb?</li>
+</ul>
+</div><div class="column" style="width:48%;">
+<div class="callout callout-note no-icon callout-style-simple">
+<div class="callout-body">
+<div class="callout-content">
+<p><strong>🖼 Geplante Darstellung</strong></p>
+<p>Skala von „Kleinroboter“ bis „autonomer Großtraktor“ mit Achsen Gewicht, Flächenleistung, Investition; Beispiele als Punkte darauf.</p>
+</div>
+</div>
+</div>
+</div></div>
+<div class="vertiefung">
+<p><strong>Kernaussage:</strong> Es gibt nicht die eine richtige Größe – die Wahl hängt von Kultur, Fläche, Arbeitsfenster und Betriebsstruktur ab.</p>
+<p><em>Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.</em></p>
+</div>
+</section>
+<section id="sec-autonomie" class="slide level2 unterkapitel">
+<h2>1.3 Autonomiestufen</h2>
+<p>Was heißt eigentlich „autonom“?</p>
+</section>
+<section id="stufenmodelle" class="slide level2">
+<h2>Stufenmodelle</h2>
+<div class="columns">
+<div class="column" style="width:52%;">
+<ul>
+<li>SAE J3016 (Straßenverkehr): Stufen 0–5</li>
+<li>Übertragung auf Landtechnik, z. B. von Herstellern auf Traktoren angewandt</li>
+<li>AEM-Stufenmodell für Non-Road-Maschinen (2025)</li>
+<li>Kernfrage je Stufe: Wer überwacht, wer greift ein?</li>
+</ul>
+</div><div class="column" style="width:48%;">
+<div class="callout callout-note no-icon callout-style-simple">
+<div class="callout-body">
+<div class="callout-content">
+<p><strong>🖼 Geplante Darstellung</strong></p>
+<p>Treppengrafik mit 6 Stufen; je Stufe „Mensch macht“ / „Maschine macht“ als zwei Balken. Beispiele aus der Landtechnik zuordnen (Lenksystem, Vorgewendeautomatik, Leader-Follower, fahrerlos).</p>
+</div>
+</div>
+</div>
+</div></div>
+<div class="vertiefung">
+<p><strong>Kernaussage:</strong> Autonomiestufen beschreiben, wie viel Überwachung und Eingriff noch beim Menschen liegt.</p>
+<p><em>Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.</em></p>
+</div>
+</section>
+<section id="fahren-und-arbeiten" class="slide level2">
+<h2>Fahren UND Arbeiten</h2>
+<div class="columns">
+<div class="column" style="width:52%;">
+<ul>
+<li>Straßenfahrzeuge: Autonomie = Fahraufgabe</li>
+<li>Landmaschinen: Fahren und Arbeitsprozess sind gekoppelt</li>
+<li>Ag-ODD: Einsatzbereich beschreibt auch den Prozess, nicht nur die Umgebung</li>
+<li>Kernthese der Vorlesung: Autonom fahren heißt noch nicht autonom arbeiten</li>
+</ul>
+</div><div class="column" style="width:48%;">
+<div class="callout callout-note no-icon callout-style-simple">
+<div class="callout-body">
+<div class="callout-content">
+<p><strong>🖼 Geplante Darstellung</strong></p>
+<p>Zwei Zahnräder „Fahren“ und „Arbeiten“, die ineinandergreifen; daneben Zitatbox mit der Kernthese.</p>
+</div>
+</div>
+</div>
+</div></div>
+<div class="quelle">
+<p>Felske et al.&nbsp;(2025), Ag-ODD, arXiv:2511.02937</p>
 </div>
 <div class="vertiefung">
-<p>Das Beispiel-Widget steht in <code>beispiel.js</code> in diesem Kapitelordner und wird über <code>widgets.html</code> geladen. Es meldet sich am Ende der Datei mit <code>(window.NN_WIDGETS = window.NN_WIDGETS || {}).beispiel = …</code> beim gemeinsamen Motor an. Der eingestellte Wert steckt in einem Formularelement und wird deshalb in der Lernsession gespeichert; als Text in <code>data-ki-state</code> sieht ihn auch der KI-Tutor.</p>
-<p>Ein neues Widget entsteht, indem Sie <code>beispiel.js</code> kopieren, umbenennen und in <code>widgets.html</code> vor <code>../kurs.js</code> eintragen.</p>
+<p><strong>Kernaussage:</strong> Eine autonome Landmaschine muss neben der Fahrt den Arbeitsprozess selbst überwachen und anpassen – das unterscheidet sie vom Robotaxi.</p>
+<p><em>Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.</em></p>
+</div>
+</section>
+<section id="aufgabenanalyse-was-macht-der-fahrer-heute" class="slide level2">
+<h2>Aufgabenanalyse: Was macht der Fahrer heute?</h2>
+<div class="columns">
+<div class="column" style="width:52%;">
+<ul>
+<li>Fahren: lenken, Geschwindigkeit, Vorgewende, Hindernisse</li>
+<li>Arbeiten: Gerät einstellen, Arbeitstiefe, Drehzahl, Ausbringmenge</li>
+<li>Beobachten: Arbeitsqualität, Verstopfungen, Verschleiß</li>
+<li>Organisieren: nachfüllen, tanken/laden, Reihenfolge der Flächen</li>
+</ul>
+</div><div class="column" style="width:48%;">
+<div class="callout callout-note no-icon callout-style-simple">
+<div class="callout-body">
+<div class="callout-content">
+<p><strong>🖼 Geplante Darstellung</strong></p>
+<p>Fahrerkabine schematisch mit Sprechblasen, was der Fahrer gerade tut; die Aufgaben farbig nach Fahren/Arbeiten/Beobachten/Organisieren.</p>
+</div>
+</div>
+</div>
+</div></div>
+<div class="vertiefung">
+<p><strong>Kernaussage:</strong> Der Fahrer ist Sensor, Regler und Disponent zugleich; jede dieser Rollen muss ein autonomes System ersetzen.</p>
+<p><em>Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.</em></p>
+</div>
+<aside class="notes">
+<p>Interaktiv: Studierende sammeln in 2 Minuten Fahreraufgaben (Zuruf oder Umfrage) – danach mit der Folie vergleichen.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="sec-kreislauf" class="slide level2 unterkapitel">
+<h2>1.4 Der Kreislauf als roter Faden</h2>
+<p>Planen – Fahren – Arbeiten – Ergebnis erfassen – Anpassen</p>
+</section>
+<section id="der-kreislauf-autonomer-arbeit" class="slide level2">
+<h2>Der Kreislauf autonomer Arbeit</h2>
+<div class="columns">
+<div class="column" style="width:52%;">
+<ul>
+<li><strong>Planen:</strong> Auftrag, Route, Parameter</li>
+<li><strong>Fahren:</strong> lokalisieren, navigieren, ausweichen</li>
+<li><strong>Arbeiten:</strong> Gerät steuern, Prozess ausführen</li>
+<li><strong>Ergebnis erfassen:</strong> Qualität messen</li>
+<li><strong>Anpassen:</strong> Parameter und Plan nachführen</li>
+</ul>
+</div><div class="column" style="width:48%;">
+<div class="callout callout-note no-icon callout-style-simple">
+<div class="callout-body">
+<div class="callout-content">
+<p><strong>🖼 Geplante Darstellung</strong></p>
+<p>Große Kreislaufgrafik mit fünf Segmenten (wird in jedem Kapitel wiederverwendet, aktuelles Segment hervorgehoben). Später als Python-Grafik in einer gemeinsamen fig.py.</p>
+</div>
+</div>
+</div>
+</div></div>
+<div class="vertiefung">
+<p><strong>Kernaussage:</strong> Der Kreislauf verbindet alle Kapitel: Jedes Kapitel vertieft ein Segment.</p>
+<p><em>Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.</em></p>
+</div>
+</section>
+<section id="laufendes-beispiel-der-mulcher" class="slide level2">
+<h2>Laufendes Beispiel: der Mulcher</h2>
+<div class="columns">
+<div class="column" style="width:52%;">
+<ul>
+<li>Elektrischer Mulcher in Obstanlagen und Weihnachtsbaumkulturen</li>
+<li>Fahren: zwischen Baumreihen, unter Kronen</li>
+<li>Arbeiten: Schnitthöhe, Drehzahl, Last</li>
+<li>Ergebnis: Mulchbild, ausgelassene Stellen</li>
+<li>Taucht in den Kapiteln 2, 3, 5, 6, 8 und 9 wieder auf</li>
+</ul>
+</div><div class="column" style="width:48%;">
+<div class="callout callout-note no-icon callout-style-simple">
+<div class="callout-body">
+<div class="callout-content">
+<p><strong>🖼 Geplante Darstellung</strong></p>
+<p>Eigenes Foto des Mulchers aus der AG (falls vorhanden) mit eingezeichneten Kreislauf-Phasen; sonst Skizze Draufsicht Baumreihe mit Mulcher.</p>
+</div>
+</div>
+</div>
+</div></div>
+<div class="vertiefung">
+<p><strong>Kernaussage:</strong> Am Mulcher lässt sich jede Phase des Kreislaufs an einem greifbaren Beispiel zeigen.</p>
+<p><em>Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.</em></p>
+</div>
+</section>
+<section id="aufbau-der-vorlesung-und-des-praktikums" class="slide level2">
+<h2>Aufbau der Vorlesung und des Praktikums</h2>
+<div class="columns">
+<div class="column" style="width:52%;">
+<ul>
+<li>11 Kapitel entlang des Kreislaufs</li>
+<li>Praktikum: 6 Termine mit ROS 2 auf Scout-Mini-Robotern, synchron zur Vorlesung</li>
+<li>Danach: Hausarbeit</li>
+<li>Lernskript, Mehr-dazu-Texte und KI-Tutor zum Nacharbeiten</li>
+</ul>
+</div><div class="column" style="width:48%;">
+<div class="callout callout-note no-icon callout-style-simple">
+<div class="callout-body">
+<div class="callout-content">
+<p><strong>🖼 Geplante Darstellung</strong></p>
+<p>Zeitstrahl über das Semester: Vorlesungskapitel oben, Praktikumstermine unten, Pfeile für die Synchronisation; Hausarbeit als Block am Ende.</p>
+</div>
+</div>
+</div>
+</div></div>
+<div class="vertiefung">
+<p><strong>Kernaussage:</strong> Vorlesung liefert die Konzepte, das Praktikum die praktische Umsetzung mit ROS 2.</p>
+<p><em>Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.</em></p>
 </div>
 </section>
 <section id="kapitel-1-auf-einen-blick" class="slide level2">
 <h2>Kapitel 1 auf einen Blick</h2>
 <ul>
-<li>Platzhalter für die wichtigsten Aussagen des Kapitels</li>
-<li>Jede Inhaltsfolie hat einen Erklärtext unter <strong>📖 Mehr dazu</strong></li>
-<li>Interaktive Folien haben eine <strong>Aufgabe</strong></li>
+<li>Agrarrobotik wird von Arbeitskräftemangel, Präzision und Umweltzielen getrieben</li>
+<li>Systemklassen reichen vom Kleinroboter bis zum autonomen Traktor</li>
+<li>Autonomie heißt in der Landwirtschaft Fahren <strong>und</strong> Arbeiten</li>
+<li>Der Kreislauf Planen – Fahren – Arbeiten – Ergebnis erfassen – Anpassen ist der rote Faden</li>
 </ul>
 <div class="vertiefung">
 <p><strong>Zur Selbstkontrolle</strong> – können Sie …</p>
 <ol type="1">
-<li>Platzhalter für eine zusammenfassende Kontrollfrage?</li>
+<li>Nennen Sie drei Treiber der Agrarrobotik.</li>
+<li>Warum reicht ein Stufenmodell aus dem Straßenverkehr für Landmaschinen nicht aus?</li>
+<li>Welche Aufgaben des Fahrers muss ein autonomes System übernehmen?</li>
 </ol>
 </div>
-</section>
-<section id="quellen" class="slide level2 quellen scrollable smaller">
-<h2>Quellen</h2>
-<div id="refs" role="list">
-
-</div>
-<p>Platzhalter: Hier erscheinen automatisch alle mit <code>@key</code> zitierten Quellen aus <code>literatur.bib</code>.</p>
 
 </section>
     </div>

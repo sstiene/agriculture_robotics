@@ -1,0 +1,227 @@
+## Lernziele
+
+<!-- ENTWURF (Stand 06.12.2026): Stichpunkte und geplante Darstellungen. Abbildungen, Erklärtexte (vertiefung) und englische Fassung folgen. -->
+
+::: {.lernziele .zweispaltig}
+In diesem Kapitel lernen Sie:
+
+- [<span class="nr">11.1</span>Dokumentation](#sec-doku)
+- [<span class="nr">11.2</span>Wirtschaftlichkeit](#sec-wirtschaft)
+- [<span class="nr">11.3</span>Akzeptanz und Ausblick](#sec-ausblick)
+:::
+
+## 11.1 Dokumentation {#sec-doku .unterkapitel}
+
+Nachweisen, was getan wurde
+
+## Einordnung: Wo stehen wir im Kreislauf?
+
+:::: {.columns}
+::: {.column width="52%"}
+- Schwerpunkt dieses Kapitels: **Ergebnis erfassen und Planen (Betrieb)**
+- Kreislauf: Planen – Fahren – Arbeiten – Ergebnis erfassen – Anpassen
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Wiederkehrende Kreislaufgrafik aus Kapitel 1; die Phasen dieses Kapitels farbig hervorgehoben, die übrigen grau.
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Dieses Kapitel vertieft den Kreislauf im Bereich Ergebnis erfassen und Planen (Betrieb).
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## Dokumentation und Rückverfolgbarkeit
+
+:::: {.columns}
+::: {.column width="52%"}
+- Pflichten: Pflanzenschutz, Düngung
+- Automatisch: wer, wann, wo, was, wie viel
+- ISOBUS TC-BAS/TC-GEO als Datenquelle
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Datensatz eines Arbeitsgangs als Karte und Tabelle.
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Autonome Maschinen dokumentieren ihre Arbeit automatisch und lückenlos.
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## Datenformate und FMIS
+
+:::: {.columns}
+::: {.column width="52%"}
+- Farm-Management-Informationssysteme
+- ISO-XML, Herstellerformate, Schnittstellen
+- Daten aus dem Feld zurück in die Planung
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Datenfluss: Maschine → Terminal → Cloud/FMIS → Planung → Applikationskarte → Maschine.
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Daten schließen den Kreislauf: Ergebnisse der Arbeit fließen in die nächste Planung.
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## Datensouveränität
+
+:::: {.columns}
+::: {.column width="52%"}
+- Wem gehören Maschinendaten?
+- Datenzugang nach EU Data Act
+- Vertrauen als Voraussetzung für Akzeptanz
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Akteure Landwirt – Hersteller – Dienstleister mit Datenflüssen und Fragezeichen.
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Wer die Daten kontrolliert, ist eine Kernfrage für die Akzeptanz digitaler und autonomer Landtechnik.
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+::: {.notes}
+Aktuellen Stand des EU Data Act für Agrardaten vor der Vorlesung prüfen.
+:::
+
+## 11.2 Wirtschaftlichkeit {#sec-wirtschaft .unterkapitel}
+
+Rechnet sich das?
+
+## Kostenvergleich
+
+:::: {.columns}
+::: {.column width="52%"}
+- Investition, Abschreibung, Wartung, Energie
+- Eingesparte Arbeitszeit und Betriebsmittel
+- Auslastung über die Saison
+- Dienstleister und Lohnunternehmer als Modell
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Balkendiagramm Kosten je ha: konventionell vs. Roboter (Beispielrechnung, Annahmen offenlegen); Interaktiv: Auslastung per Schieberegler.
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Ob sich ein Roboter rechnet, hängt vor allem an seiner Auslastung.
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## Flottengröße
+
+:::: {.columns}
+::: {.column width="52%"}
+- Wie viele Roboter für die Arbeit im Arbeitsfenster?
+- Flächenleistung × Einsatzstunden × Tage
+- Aufsichtsaufwand pro Roboter
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Rechenbeispiel als Formel und kleines Widget.
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Die Flottengröße folgt aus Arbeitsfenster und Flächenleistung – und begrenzt wird sie durch die Aufsicht.
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## 11.3 Akzeptanz und Ausblick {#sec-ausblick .unterkapitel}
+
+Wie geht es weiter?
+
+## Akzeptanz und Arbeitsorganisation
+
+:::: {.columns}
+::: {.column width="52%"}
+- Neue Rollen: vom Fahrer zum Flottenmanager
+- Qualifikation und Vertrauen
+- Gesellschaftliche Wahrnehmung
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Vorher/Nachher Arbeitstag eines Landwirts als zwei Zeitleisten.
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Autonome Landtechnik verändert Arbeit eher, als dass sie sie abschafft.
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## Ausblick
+
+:::: {.columns}
+::: {.column width="52%"}
+- Schwärme und heterogene Flotten
+- Drohnen und Bodenroboter im Verbund
+- KI-Agenten für Planung und Leitstand
+- Forschung an der Hochschule: Testfeld für autonome Landmaschinen
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Collage aus Schlagworten; eigenes Foto vom Testfeld.
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Die Entwicklung geht von einzelnen Maschinen zu vernetzten Systemen, in denen Planung, Arbeit und Auswertung zusammenwachsen.
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## Kapitel 11 auf einen Blick
+
+- Autonome Maschinen dokumentieren automatisch
+- Daten schließen den Kreislauf zur Planung
+- Wirtschaftlichkeit hängt an Auslastung und Aufsicht
+- Autonomie verändert Rollen und Arbeitsorganisation
+
+::: {.vertiefung}
+**Zur Selbstkontrolle** – können Sie …
+
+1. Welche Daten dokumentiert ein Arbeitsgang?
+2. Wovon hängt die Wirtschaftlichkeit eines Feldroboters vor allem ab?
+3. Wie verändert sich die Rolle des Landwirts?
+:::

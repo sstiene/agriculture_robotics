@@ -1,0 +1,285 @@
+## Lernziele
+
+<!-- ENTWURF (Stand 06.12.2026): Stichpunkte und geplante Darstellungen. Abbildungen, Erklärtexte (vertiefung) und englische Fassung folgen. -->
+
+::: {.lernziele .zweispaltig}
+In diesem Kapitel lernen Sie:
+
+- [<span class="nr">2.1</span>Fahrwerk und Lenkung](#sec-fahrwerk)
+- [<span class="nr">2.2</span>Antrieb und Energie](#sec-energie)
+- [<span class="nr">2.3</span>Rechner und Bussysteme](#sec-rechner)
+- [<span class="nr">2.4</span>Einzelmaschine oder Schwarm](#sec-konzepte)
+:::
+
+## 2.1 Fahrwerk und Lenkung {#sec-fahrwerk .unterkapitel}
+
+Wie sich die Maschine bewegt
+
+## Einordnung: Wo stehen wir im Kreislauf?
+
+:::: {.columns}
+::: {.column width="52%"}
+- Schwerpunkt dieses Kapitels: **Fahren und Arbeiten (Maschine)**
+- Kreislauf: Planen – Fahren – Arbeiten – Ergebnis erfassen – Anpassen
+- Laufendes Beispiel: der Mulcher
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Wiederkehrende Kreislaufgrafik aus Kapitel 1; die Phasen dieses Kapitels farbig hervorgehoben, die übrigen grau.
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Dieses Kapitel vertieft den Kreislauf im Bereich Fahren und Arbeiten (Maschine).
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## Fahrwerkskonzepte
+
+:::: {.columns}
+::: {.column width="52%"}
+- Differentialantrieb (Skid-Steer), z. B. Scout Mini im Praktikum
+- Ackermann-Lenkung wie beim Traktor
+- Allradlenkung, Knicklenkung
+- Raupenfahrwerk für geringe Bodenpressung
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Vier Draufsicht-Skizzen nebeneinander mit eingezeichnetem Momentanpol und Wenderadius.
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Das Fahrwerk bestimmt Wendigkeit, Bodenschonung und wie schwer die Bewegung zu modellieren ist.
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## Kinematik in einer Formel
+
+:::: {.columns}
+::: {.column width="52%"}
+- Differentialantrieb: $v = \frac{v_r + v_l}{2}$, $\omega = \frac{v_r - v_l}{b}$
+- Ackermann: Kurvenradius $R = \frac{L}{\tan \delta}$
+- Schlupf auf weichem Boden verfälscht beides
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Skizze Differentialantrieb mit Radgeschwindigkeiten und Spurbreite $b$; daneben Ackermann mit Radstand $L$ und Lenkwinkel $\delta$. Kleines Widget denkbar: Radgeschwindigkeiten per Schieberegler, Bahn wird gezeichnet.
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Einfache kinematische Modelle reichen für die Bahnplanung, solange Schlupf berücksichtigt wird.
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## Wenden am Vorgewende
+
+:::: {.columns}
+::: {.column width="52%"}
+- Wenderadius bestimmt Breite des Vorgewendes
+- Skid-Steer: Wenden auf der Stelle, aber Bodenschäden
+- Ackermann: Schleifen- oder Kehrwende
+- Anbaugerät verlängert die Maschine
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Drei Wendemuster in Draufsicht (Schleife, Kehrwende, Wenden auf der Stelle), Flächenbedarf farbig.
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Fahrwerk und Gerät legen fest, wie viel Fläche für das Wenden verloren geht – ein Thema für Kapitel 5.
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## 2.2 Antrieb und Energie {#sec-energie .unterkapitel}
+
+Diesel, Batterie, Sonne
+
+## Antriebskonzepte
+
+:::: {.columns}
+::: {.column width="52%"}
+- Diesel-mechanisch, diesel-elektrisch, batterieelektrisch
+- Solarunterstützung bei langsamen Kleinrobotern (z. B. FarmDroid)
+- Elektrische Antriebe: gut regelbar, Drehmoment messbar
+- Zapfwelle vs. elektrisch angetriebenes Gerät
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Energiefluss-Diagramm (Sankey-artig) von Energiequelle über Fahrantrieb und Arbeitsantrieb bis zu Verlusten.
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Elektrische Antriebe erleichtern die Automatisierung, weil Drehzahl und Last direkt messbar und regelbar sind.
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## Energiebedarf und Laden
+
+:::: {.columns}
+::: {.column width="52%"}
+- Arbeitsantrieb oft größer als Fahrantrieb (Mulchen, Bodenbearbeitung)
+- Akkukapazität begrenzt die Einsatzdauer
+- Laden: Hofstelle, mobiler Speicher, Akkutausch
+- Missionsplanung muss Ladezyklen einplanen
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Beispielrechnung Mulcher: Leistung Arbeitsantrieb + Fahrantrieb × Zeit = Energie; Vergleich mit Akkukapazität (eigene Messwerte aus dem Mulcherprojekt einsetzen).
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Energie ist bei elektrischen Arbeitsmaschinen eine harte Grenze, die bis in die Einsatzplanung wirkt.
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+::: {.notes}
+Eigene Messwerte des Mulchers verwenden, wenn vorhanden.
+:::
+
+## 2.3 Rechner und Bussysteme {#sec-rechner .unterkapitel}
+
+Das Nervensystem der Maschine
+
+## Rechnerarchitektur
+
+:::: {.columns}
+::: {.column width="52%"}
+- Steuergeräte (ECUs) für Antrieb und Gerät
+- Leistungsrechner für Wahrnehmung (z. B. NVIDIA Jetson Orin)
+- Sicherheitssteuerung getrennt von Navigation
+- Echtzeit vs. „best effort“
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Blockschaltbild: Sensoren → Perception-Rechner → Navigation → Fahrzeug-ECU → Aktoren; daneben Safety-Controller mit eigenem Pfad zum Not-Halt.
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Autonome Maschinen trennen rechenintensive Wahrnehmung von sicherheitskritischer Steuerung.
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## Bussysteme
+
+:::: {.columns}
+::: {.column width="52%"}
+- CAN-Bus als Basis
+- ISOBUS (ISO 11783) zwischen Traktor und Gerät
+- Ethernet für Kameras und LiDAR
+- ROS 2 als Middleware auf dem Rechner (→ Praktikum)
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Schichtenbild: physischer Bus (CAN, Ethernet) – Protokoll (ISOBUS, DDS) – Anwendung (ROS-2-Nodes); Pfeil zu Kapitel 6.
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Verschiedene Bussysteme verbinden Steuergeräte, Sensoren und Rechner; ISOBUS ist die gemeinsame Sprache von Traktor und Gerät.
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## 2.4 Einzelmaschine oder Schwarm {#sec-konzepte .unterkapitel}
+
+Konzepte im Vergleich
+
+## Schwarm vs. Einzelmaschine
+
+:::: {.columns}
+::: {.column width="52%"}
+- Schwarm: Redundanz, Skalierung, Bodenschonung
+- Aber: Koordination, Logistik, Aufsicht mehrerer Einheiten
+- Einzelmaschine: einfache Organisation, hohe Schlagkraft
+- Mischformen: Leader-Follower, Flotte mit Leitstand
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Gegenüberstellung: ein großer Traktor vs. acht kleine Roboter auf dem gleichen Feld; Tabelle mit Kriterien Flächenleistung, Ausfallsicherheit, Aufsichtsaufwand.
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Ob Schwarm oder Einzelmaschine – die Entscheidung hängt an Logistik und Aufsicht, nicht nur an der Technik.
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## Beispiel Mulcher: Aufbau
+
+:::: {.columns}
+::: {.column width="52%"}
+- Elektrisches Fahrgestell + elektrischer Mulchantrieb
+- Sensorik: GNSS, LiDAR, Kamera, Drehzahl/Strom
+- Rechner mit ROS 2
+- Not-Halt und Sicherheitskette
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Explosionsskizze des Mulchers mit beschrifteten Komponenten (eigene Zeichnung oder eigenes Foto mit Beschriftung).
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Am Mulcher sieht man alle Bausteine dieses Kapitels in einer realen Maschine.
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## Kapitel 2 auf einen Blick
+
+- Fahrwerk und Lenkung bestimmen Wendigkeit, Bodendruck und Modell
+- Elektrische Antriebe sind gut regelbar, aber Energie begrenzt den Einsatz
+- Wahrnehmung, Navigation und Sicherheit laufen auf getrennten Rechnern
+- Schwarm und Einzelmaschine haben je eigene Vor- und Nachteile
+
+::: {.vertiefung}
+**Zur Selbstkontrolle** – können Sie …
+
+1. Wie berechnet man Bahngeschwindigkeit und Drehrate eines Differentialantriebs?
+2. Warum wird die Sicherheitssteuerung vom Navigationsrechner getrennt?
+3. Nennen Sie je zwei Vor- und Nachteile eines Roboterschwarms.
+:::

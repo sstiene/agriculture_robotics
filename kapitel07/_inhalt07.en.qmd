@@ -1,0 +1,138 @@
+## Learning objectives
+
+<!-- DRAFT (06 Dec 2026): slide titles only; content follows once the German draft is final. -->
+
+::: {.lernziele .zweispaltig}
+In this chapter you will learn:
+
+- [<span class="nr">7.1</span>Semantics instead of geometry](#sec-einordnung)
+- [<span class="nr">7.2</span>Methods](#sec-methoden)
+- [<span class="nr">7.3</span>Data](#sec-daten)
+- [<span class="nr">7.4</span>From detection to action](#sec-echtzeit)
+:::
+
+## 7.1 Semantics instead of geometry {#sec-einordnung .unterkapitel}
+
+
+
+## Where are we in the cycle?
+
+::: {.callout-note appearance="simple" icon=false}
+**Draft** – the English text will be added once the German version of this slide is final.
+:::
+
+::: {.vertiefung}
+*Draft – explanation and further-learning links will follow.*
+:::
+
+## What is it?
+
+::: {.callout-note appearance="simple" icon=false}
+**Draft** – the English text will be added once the German version of this slide is final.
+:::
+
+::: {.vertiefung}
+*Draft – explanation and further-learning links will follow.*
+:::
+
+## Tasks in the field
+
+::: {.callout-note appearance="simple" icon=false}
+**Draft** – the English text will be added once the German version of this slide is final.
+:::
+
+::: {.vertiefung}
+*Draft – explanation and further-learning links will follow.*
+:::
+
+## 7.2 Methods {#sec-methoden .unterkapitel}
+
+
+
+## Classification, detection, segmentation
+
+::: {.callout-note appearance="simple" icon=false}
+**Draft** – the English text will be added once the German version of this slide is final.
+:::
+
+::: {.vertiefung}
+*Draft – explanation and further-learning links will follow.*
+:::
+
+## Models in practice
+
+::: {.callout-note appearance="simple" icon=false}
+**Draft** – the English text will be added once the German version of this slide is final.
+:::
+
+::: {.vertiefung}
+*Draft – explanation and further-learning links will follow.*
+:::
+
+## 7.3 Data {#sec-daten .unterkapitel}
+
+
+
+## Data collection and annotation
+
+::: {.callout-note appearance="simple" icon=false}
+**Draft** – the English text will be added once the German version of this slide is final.
+:::
+
+::: {.vertiefung}
+*Draft – explanation and further-learning links will follow.*
+:::
+
+## Bias and generalisation
+
+::: {.callout-note appearance="simple" icon=false}
+**Draft** – the English text will be added once the German version of this slide is final.
+:::
+
+::: {.vertiefung}
+*Draft – explanation and further-learning links will follow.*
+:::
+
+## 7.4 From detection to action {#sec-echtzeit .unterkapitel}
+
+
+
+## Latency and speed
+
+::: {.callout-note appearance="simple" icon=false}
+**Draft** – the English text will be added once the German version of this slide is final.
+:::
+
+::: {.vertiefung}
+*Draft – explanation and further-learning links will follow.*
+:::
+
+## Computing in the field
+
+::: {.callout-note appearance="simple" icon=false}
+**Draft** – the English text will be added once the German version of this slide is final.
+:::
+
+::: {.vertiefung}
+*Draft – explanation and further-learning links will follow.*
+:::
+
+## Lab course: computer vision
+
+::: {.callout-note appearance="simple" icon=false}
+**Draft** – the English text will be added once the German version of this slide is final.
+:::
+
+::: {.vertiefung}
+*Draft – explanation and further-learning links will follow.*
+:::
+
+## Chapter 7 at a glance
+
+::: {.callout-note appearance="simple" icon=false}
+**Draft** – summary follows.
+:::
+
+::: {.vertiefung}
+*Draft.*
+:::

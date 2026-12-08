@@ -1,0 +1,248 @@
+## Lernziele
+
+<!-- ENTWURF (Stand 06.12.2026): Stichpunkte und geplante Darstellungen. Abbildungen, Erklärtexte (vertiefung) und englische Fassung folgen. -->
+
+::: {.lernziele .zweispaltig}
+In diesem Kapitel lernen Sie:
+
+- [<span class="nr">4.1</span>Wo bin ich?](#sec-koppel)
+- [<span class="nr">4.2</span>Umgebung erfassen](#sec-umwelt)
+- [<span class="nr">4.3</span>Reihen und Hindernisse](#sec-reihen)
+:::
+
+## 4.1 Wo bin ich? {#sec-koppel .unterkapitel}
+
+Koppelnavigation und GNSS
+
+## Einordnung: Wo stehen wir im Kreislauf?
+
+:::: {.columns}
+::: {.column width="52%"}
+- Schwerpunkt dieses Kapitels: **Fahren (Lokalisierung und Wahrnehmung)**
+- Kreislauf: Planen – Fahren – Arbeiten – Ergebnis erfassen – Anpassen
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Wiederkehrende Kreislaufgrafik aus Kapitel 1; die Phasen dieses Kapitels farbig hervorgehoben, die übrigen grau.
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Dieses Kapitel vertieft den Kreislauf im Bereich Fahren (Lokalisierung und Wahrnehmung).
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## Koppelnavigation
+
+:::: {.columns}
+::: {.column width="52%"}
+- Position aus Geschwindigkeit und Richtung fortschreiben
+- $x_{k+1} = x_k + v \Delta t \cos\theta$, $y_{k+1} = y_k + v \Delta t \sin\theta$
+- Fehler summieren sich auf
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Animation/Widget: Roboter fährt Rechteck, mit Rauschen auf $v$ und $\theta$; Endpunkt weicht ab. Mehrere Durchläufe als Streuung.
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Koppelnavigation ist kurzfristig gut, ihre Fehler wachsen aber ohne Korrektur unbegrenzt.
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## Fusion mit GNSS
+
+:::: {.columns}
+::: {.column width="52%"}
+- GNSS: absolut, aber verrauscht und manchmal weg
+- Odometrie/IMU: glatt, aber driftend
+- Idee: beide gewichten nach ihrer Unsicherheit
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Zwei Gaußkurven (Vorhersage, Messung) und ihr Produkt als schmalere Kurve; Schieberegler für die beiden Varianzen (Widget-Idee).
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Sensorfusion kombiniert Quellen nach ihrer Unsicherheit und ist dadurch besser als jede einzelne.
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## Kalman-Filter intuitiv
+
+:::: {.columns}
+::: {.column width="52%"}
+- Vorhersage mit Bewegungsmodell → Unsicherheit wächst
+- Korrektur mit Messung → Unsicherheit schrumpft
+- Kalman-Gain: Wie sehr vertraue ich der Messung?
+- In ROS 2: robot_localization (→ Praktikum)
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Zyklusgrafik Vorhersage ↔ Korrektur; darunter 1D-Beispiel als Zeitreihe mit Unsicherheitsband, das bei GNSS-Ausfall unter Bäumen breiter wird.
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Der Kalman-Filter wechselt zwischen Vorhersage und Korrektur; ohne Messung wächst die Unsicherheit.
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## 4.2 Umgebung erfassen {#sec-umwelt .unterkapitel}
+
+Punktwolken und Karten
+
+## Punktwolken
+
+:::: {.columns}
+::: {.column width="52%"}
+- LiDAR liefert Punkte in 3D
+- Bodenfilter: Boden vs. Objekte trennen
+- Clustern: Stämme, Pfähle, Hindernisse
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Eigene Punktwolke einer Baumreihe vom Testfeld, Boden grau, Stämme farbig geclustert.
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Aus rohen Punktwolken entstehen durch Filtern und Clustern Objekte, mit denen die Navigation arbeiten kann.
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## Karten
+
+:::: {.columns}
+::: {.column width="52%"}
+- Belegungsgitter (Occupancy Grid)
+- Merkmalskarten: Baumstämme als Landmarken
+- SLAM: Karte bauen und gleichzeitig lokalisieren
+- Karten altern: Vegetation wächst
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Nebeneinander: Belegungsgitter und Landmarkenkarte derselben Obstanlage.
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Karten machen Lokalisierung ohne GNSS möglich, müssen aber im Feld mit der Vegetation mitwachsen.
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## 4.3 Reihen und Hindernisse {#sec-reihen .unterkapitel}
+
+Geometrische Wahrnehmung für die Fahrt
+
+## Reihenerkennung
+
+:::: {.columns}
+::: {.column width="52%"}
+- Unter Baumkronen: Stämme mit LiDAR als Linie schätzen
+- Im Ackerbau: Pflanzenreihen im Kamerabild
+- Linienschätzung, z. B. RANSAC oder Hough
+- Ergebnis: Abstand und Winkel zur Reihe
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Draufsicht Punktwolke mit erkannten Stammpunkten und angepasster Geraden; Ausreißer markiert.
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Reihenerkennung liefert eine relative Lage zur Kultur und ersetzt dort GNSS, wo es versagt.
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## Hinderniserkennung
+
+:::: {.columns}
+::: {.column width="52%"}
+- Was ist Hindernis, was ist überfahrbar?
+- Hohes Gras vs. Stein vs. Mensch
+- Geometrisch (Höhe, Größe) – reicht nicht immer
+- Ausblick: Semantik per KI in Kapitel 7
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Drei Szenen nebeneinander (Gras, Stein, Person) mit Punktwolke; Frage „Halt oder weiterfahren?“ unter jeder Szene.
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Geometrie allein unterscheidet nicht zuverlässig zwischen Gras und Hindernis – dafür braucht es semantische Wahrnehmung.
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## Brücke zu Kapitel 7
+
+:::: {.columns}
+::: {.column width="52%"}
+- Geometrisch: Wo ist etwas?
+- Semantisch: Was ist es?
+- Fahren braucht beides, Arbeiten vor allem Semantik
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Zweispaltige Gegenüberstellung „geometrische Wahrnehmung (hier)“ vs. „semantische Wahrnehmung (Kapitel 7)“ mit Beispielen.
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Dieses Kapitel klärt die Geometrie; welche Objekte es sind, beantwortet die Bildverarbeitung in Kapitel 7.
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## Kapitel 4 auf einen Blick
+
+- Koppelnavigation driftet, GNSS ist verrauscht – Fusion verbindet beides
+- Der Kalman-Filter gewichtet Vorhersage und Messung nach Unsicherheit
+- Punktwolken werden gefiltert, geclustert und zu Karten
+- Reihenerkennung ersetzt GNSS unter Kronen
+
+::: {.vertiefung}
+**Zur Selbstkontrolle** – können Sie …
+
+1. Was passiert mit der Unsicherheit eines Kalman-Filters bei GNSS-Ausfall?
+2. Wie kann man eine Baumreihe in einer Punktwolke finden?
+3. Warum reicht geometrische Hinderniserkennung im Feld nicht aus?
+:::

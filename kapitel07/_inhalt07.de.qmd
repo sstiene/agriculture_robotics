@@ -1,0 +1,276 @@
+## Lernziele
+
+<!-- ENTWURF (Stand 06.12.2026): Stichpunkte und geplante Darstellungen. Abbildungen, Erklärtexte (vertiefung) und englische Fassung folgen. -->
+
+::: {.lernziele .zweispaltig}
+In diesem Kapitel lernen Sie:
+
+- [<span class="nr">7.1</span>Semantik statt Geometrie](#sec-einordnung)
+- [<span class="nr">7.2</span>Methoden](#sec-methoden)
+- [<span class="nr">7.3</span>Daten](#sec-daten)
+- [<span class="nr">7.4</span>Von der Erkennung zur Aktion](#sec-echtzeit)
+:::
+
+## 7.1 Semantik statt Geometrie {#sec-einordnung .unterkapitel}
+
+Rückblick auf Kapitel 4
+
+## Einordnung: Wo stehen wir im Kreislauf?
+
+:::: {.columns}
+::: {.column width="52%"}
+- Schwerpunkt dieses Kapitels: **Arbeiten und Ergebnis erfassen (Wahrnehmung)**
+- Kreislauf: Planen – Fahren – Arbeiten – Ergebnis erfassen – Anpassen
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Wiederkehrende Kreislaufgrafik aus Kapitel 1; die Phasen dieses Kapitels farbig hervorgehoben, die übrigen grau.
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Dieses Kapitel vertieft den Kreislauf im Bereich Arbeiten und Ergebnis erfassen (Wahrnehmung).
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## Was ist es?
+
+:::: {.columns}
+::: {.column width="52%"}
+- Kapitel 4: Wo ist etwas? Reihen, Stämme, Hindernisse
+- Jetzt: Kultur oder Unkraut? Reif oder unreif? Gesund oder krank?
+- Grundlage für Entscheidungen beim Arbeiten
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Dasselbe Feldbild zweimal: links mit Geometrie-Boxen, rechts mit semantischen Klassen eingefärbt.
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Semantische Wahrnehmung beantwortet, was ein Objekt ist – das ist die Grundlage für selektives Arbeiten.
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## Aufgaben im Feld
+
+:::: {.columns}
+::: {.column width="52%"}
+- Kultur-Unkraut-Unterscheidung
+- Früchte erkennen und Reife bestimmen
+- Pflanzenzustand, Krankheiten, Schädlinge
+- Personen und Tiere (Sicherheit, Kapitel 10)
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Vier Kacheln mit eigenen Beispielbildern aus Projekten der AG; je Kachel eine Aufgabe.
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Die gleichen Methoden lösen sehr unterschiedliche Aufgaben – vom Unkraut bis zum Menschen vor der Maschine.
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## 7.2 Methoden {#sec-methoden .unterkapitel}
+
+Erkennen, segmentieren, verfolgen
+
+## Klassifikation, Detektion, Segmentierung
+
+:::: {.columns}
+::: {.column width="52%"}
+- Klassifikation: Was ist im Bild?
+- Detektion: Wo ist es? (Bounding Box)
+- Segmentierung: Welche Pixel gehören dazu?
+- Verweis: Grundlagen der KI (CNNs)
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Dasselbe Bild dreimal: Label, Boxen, Masken.
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Welche Methode passt, hängt davon ab, was das Gerät für seine Aktion wissen muss.
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## Modelle in der Praxis
+
+:::: {.columns}
+::: {.column width="52%"}
+- Vortrainierte Netze, z. B. YOLO-Familie
+- Feinjustierung auf eigene Daten
+- Kleine Modelle für Embedded-Rechner
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Pipeline-Skizze: vortrainiertes Modell → eigene Bilder → Feinjustierung → Export auf Jetson.
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** In der Praxis wird selten von null trainiert; vortrainierte Modelle werden mit eigenen Daten angepasst.
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## 7.3 Daten {#sec-daten .unterkapitel}
+
+Ohne gute Daten keine gute KI
+
+## Datenerhebung und Annotation
+
+:::: {.columns}
+::: {.column width="52%"}
+- Bilder über Saison, Tageszeit, Wetter, Standorte
+- Annotation ist teuer und fehleranfällig
+- Klassendefinitionen festlegen
+- Werkzeuge: z. B. CVAT, Label Studio
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Zeitachse über die Saison mit Pflanzenbildern in verschiedenen Stadien; Annotationsbeispiel mit Masken.
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Die Datenbasis entscheidet über die Qualität – sie muss die Vielfalt der Feldbedingungen abdecken.
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## Verzerrung und Generalisierung
+
+:::: {.columns}
+::: {.column width="52%"}
+- Training nur auf einem Feld → versagt auf dem nächsten
+- Unausgewogene Klassen
+- Validierung auf neuen Standorten und Jahren
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Balkendiagramm Genauigkeit: Trainingsfeld vs. neues Feld vs. neues Jahr (beispielhafte Werte, als solche kennzeichnen).
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Modelle müssen auf unbekannten Feldern getestet werden; sonst überschätzt man ihre Leistung.
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## 7.4 Von der Erkennung zur Aktion {#sec-echtzeit .unterkapitel}
+
+Echtzeit und Aktorik
+
+## Latenz und Geschwindigkeit
+
+:::: {.columns}
+::: {.column width="52%"}
+- Bild → Inferenz → Entscheidung → Aktor
+- Bei 5 km/h fährt die Maschine ≈ 1,4 m pro Sekunde
+- 100 ms Latenz ≈ 14 cm Versatz
+- Abstand Kamera–Werkzeug muss passen
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Seitenansicht Gerät mit Kamera vorne, Werkzeug hinten; Zeitachse mit Latenzanteilen; kleines Rechenwidget Geschwindigkeit × Latenz.
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Latenz und Fahrgeschwindigkeit bestimmen, ob das Werkzeug die erkannte Pflanze noch trifft.
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## Rechenleistung im Feld
+
+:::: {.columns}
+::: {.column width="52%"}
+- Embedded-GPUs wie Jetson Orin
+- Modellgröße vs. Bildrate vs. Genauigkeit
+- Mehrere Kameras über die Arbeitsbreite
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Dreieck Genauigkeit – Geschwindigkeit – Energie; Beispielmodelle darauf eingeordnet.
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Im Feld muss die KI mit begrenzter Rechenleistung und Energie auskommen.
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## Praktikum: Bildverarbeitung
+
+:::: {.columns}
+::: {.column width="52%"}
+- Kamera-Node in ROS 2
+- Detektion mit vortrainiertem Modell
+- Ergebnis als Topic für die Steuerung
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+ROS-2-Graph: camera → detector → action node.
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Im Praktikum wird die Kette Kamera – Erkennung – Aktion als ROS-2-Graph aufgebaut.
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## Kapitel 7 auf einen Blick
+
+- Semantische Wahrnehmung ergänzt die geometrische
+- Detektion und Segmentierung sind die wichtigsten Methoden
+- Daten und Annotation bestimmen die Qualität
+- Latenz und Geschwindigkeit müssen zur Werkzeuggeometrie passen
+
+::: {.vertiefung}
+**Zur Selbstkontrolle** – können Sie …
+
+1. Wann braucht man Segmentierung statt Detektion?
+2. Wie viel Versatz entsteht bei 8 km/h und 150 ms Latenz?
+3. Warum sollte man ein Modell auf einem anderen Feld testen?
+:::

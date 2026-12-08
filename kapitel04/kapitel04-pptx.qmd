@@ -1,0 +1,21 @@
+---
+title: "Kapitel 4 · Lokalisierung und Umgebungswahrnehmung"
+subtitle: "Agrarrobotik"
+author: "Prof. Dr. Stefan Stiene · Hochschule Osnabrück"
+lang: de
+bibliography: literatur.bib
+online-url: "https://sstiene.github.io/agriculture_robotics/kapitel04/kapitel04.html"
+format:
+  pptx:
+    reference-doc: ../tools/hsos-vorlage.pptx
+    fig-format: png
+    fig-dpi: 200
+    output-file: kapitel04.pptx
+    filters: [../tools/pptx.lua]
+execute:
+  echo: false
+---
+
+<!-- PowerPoint-Export, wird von tools/downloads.py gebaut (nicht Teil von „quarto render“) -->
+
+{{< include _inhalt04.de.qmd >}}

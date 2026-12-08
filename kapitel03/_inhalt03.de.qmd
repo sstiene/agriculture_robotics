@@ -1,0 +1,259 @@
+## Lernziele
+
+<!-- ENTWURF (Stand 06.12.2026): Stichpunkte und geplante Darstellungen. Abbildungen, Erklärtexte (vertiefung) und englische Fassung folgen. -->
+
+::: {.lernziele .zweispaltig}
+In diesem Kapitel lernen Sie:
+
+- [<span class="nr">3.1</span>Position und Bewegung](#sec-position)
+- [<span class="nr">3.2</span>Umgebungssensoren](#sec-umgebung)
+- [<span class="nr">3.3</span>Pflanzen- und Prozesssensoren](#sec-pflanze)
+- [<span class="nr">3.4</span>Sensorik unter Feldbedingungen](#sec-stoerung)
+:::
+
+## 3.1 Position und Bewegung {#sec-position .unterkapitel}
+
+GNSS, IMU und Odometrie
+
+## Einordnung: Wo stehen wir im Kreislauf?
+
+:::: {.columns}
+::: {.column width="52%"}
+- Schwerpunkt dieses Kapitels: **Fahren und Ergebnis erfassen (Sensorik)**
+- Kreislauf: Planen – Fahren – Arbeiten – Ergebnis erfassen – Anpassen
+- Laufendes Beispiel: der Mulcher
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Wiederkehrende Kreislaufgrafik aus Kapitel 1; die Phasen dieses Kapitels farbig hervorgehoben, die übrigen grau.
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Dieses Kapitel vertieft den Kreislauf im Bereich Fahren und Ergebnis erfassen (Sensorik).
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## GNSS und RTK
+
+:::: {.columns}
+::: {.column width="52%"}
+- GNSS allein: Meterbereich
+- RTK mit Korrekturdaten: wenige Zentimeter
+- Korrekturdaten über eigene Basisstation oder Dienst (z. B. SAPOS)
+- Probleme: Abschattung durch Bäume, Gebäude, Mehrwege
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Skizze Satelliten – Basisstation – Rover mit Korrekturdatenpfeil; daneben Streuwolke GNSS vs. RTK (simulierte Punkte, eigene Python-Grafik).
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** RTK-GNSS liefert Zentimetergenauigkeit, ist aber unter Baumkronen und an Gebäuden unzuverlässig.
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## IMU und Odometrie
+
+:::: {.columns}
+::: {.column width="52%"}
+- IMU: Beschleunigung und Drehrate, hohe Rate
+- Odometrie: Radumdrehungen → zurückgelegter Weg
+- Beide driften über die Zeit
+- Ergänzen GNSS, wo es ausfällt
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Plot: wahre Bahn vs. Odometrie-Bahn mit wachsender Abweichung (Python-Grafik, simulierter Schlupf).
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** IMU und Odometrie sind kurzfristig genau, langfristig driftend – deshalb werden sie mit GNSS fusioniert (Kapitel 4).
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## 3.2 Umgebungssensoren {#sec-umgebung .unterkapitel}
+
+LiDAR, Kamera, Radar, Ultraschall
+
+## Sensoren im Vergleich
+
+:::: {.columns}
+::: {.column width="52%"}
+- LiDAR: 3D-Geometrie, unabhängig vom Licht
+- Kamera (RGB, Stereo): Farbe und Semantik, lichtabhängig
+- Radar: robust gegen Staub und Nebel, geringe Auflösung
+- Ultraschall: günstig, kurze Reichweite
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Tabelle Sensor × Kriterium (Reichweite, Auflösung, Licht, Staub, Preis) mit Ampelfarben; daneben Beispieldaten: Punktwolke einer Baumreihe und Kamerabild (eigene Aufnahmen vom Testfeld).
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Kein Sensor kann alles; die Kombination macht die Wahrnehmung robust.
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## Messprinzipien kurz erklärt
+
+:::: {.columns}
+::: {.column width="52%"}
+- LiDAR: Laufzeit eines Laserpulses
+- Stereo: Disparität zwischen zwei Bildern
+- Radar: Laufzeit und Dopplerverschiebung
+- ToF-Kamera: Laufzeit pro Pixel
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Vier Mini-Skizzen der Messprinzipien; Formel $d = \frac{c \cdot t}{2}$ für Laufzeitmessung.
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Fast alle Abstandssensoren messen eine Laufzeit oder einen Bildversatz.
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## 3.3 Pflanzen- und Prozesssensoren {#sec-pflanze .unterkapitel}
+
+Was die Maschine über ihre Arbeit weiß
+
+## Pflanzensensoren
+
+:::: {.columns}
+::: {.column width="52%"}
+- Multispektral: Vitalität, Indizes wie NDVI
+- Thermal: Wasserstress
+- Hyperspektral: Forschung, Krankheiten
+- Einsatz am Fahrzeug, an Drohne oder Satellit
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Spektralkurve gesunder vs. gestresster Pflanze mit markierten Bändern Rot und NIR; Formel $NDVI = \frac{NIR - Rot}{NIR + Rot}$.
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Pflanzensensoren messen den Zustand der Kultur und liefern damit Grundlagen für teilflächenspezifisches Arbeiten.
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## Prozesssensoren
+
+:::: {.columns}
+::: {.column width="52%"}
+- Kraft und Zugkraft, Drehmoment und Drehzahl
+- Durchfluss, Füllstand, Druck
+- Motorstrom bei elektrischen Antrieben
+- Beispiel Mulcher: Strom und Drehzahl zeigen Last und Verstopfung
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Zeitreihe Mulcher-Motorstrom beim Durchfahren von dichtem Gras (eigene Messdaten oder simuliert), markierte Lastspitzen.
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Prozesssensoren sind die Augen für das Arbeiten – ohne sie kann die Maschine Qualität und Störungen nicht erkennen.
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## 3.4 Sensorik unter Feldbedingungen {#sec-stoerung .unterkapitel}
+
+Staub, Licht und Vegetation
+
+## Was im Feld schiefgeht
+
+:::: {.columns}
+::: {.column width="52%"}
+- Staub und Nebel: LiDAR- und Kamerarauschen
+- Gegenlicht, Schatten, wechselnde Beleuchtung
+- Nässe und Verschmutzung der Optik
+- Vegetation: Gras ist kein Hindernis, ein Stein schon
+- Baumkronen: GNSS-Abschattung
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Bildergalerie (eigene Aufnahmen): Kamerabild bei Gegenlicht, staubige Punktwolke, verschmutzte Linse; je eine Zeile Problem → Gegenmaßnahme.
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Feldbedingungen machen Sensordaten unsicher; Robustheit entsteht durch Redundanz, Reinigung und geeignete Algorithmen.
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## Beispiel Mulcher: Sensorkonzept
+
+:::: {.columns}
+::: {.column width="52%"}
+- RTK-GNSS im freien Bereich, LiDAR unter Kronen
+- Kamera für Hindernisse und Mulchbild
+- Strom und Drehzahl für den Prozess
+- Welche Sensoren sind redundant?
+:::
+::: {.column width="48%"}
+::: {.callout-note appearance="simple" icon=false}
+**🖼 Geplante Darstellung**
+
+Draufsicht Mulcher mit Sichtbereichen der Sensoren als farbige Kegel.
+:::
+:::
+::::
+
+::: {.vertiefung}
+**Kernaussage:** Das Sensorkonzept folgt aus den Aufgaben: Lokalisieren, Hindernisse erkennen und die Arbeit überwachen.
+
+*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+:::
+
+## Kapitel 3 auf einen Blick
+
+- RTK-GNSS ist genau, aber anfällig für Abschattung
+- LiDAR, Kamera und Radar ergänzen sich
+- Prozesssensoren machen die Arbeit messbar
+- Feldbedingungen erfordern robuste und redundante Sensorik
+
+::: {.vertiefung}
+**Zur Selbstkontrolle** – können Sie …
+
+1. Warum ist RTK unter Obstbäumen problematisch?
+2. Welcher Sensor eignet sich bei Staub am besten und warum?
+3. Welche Prozessgrößen würden Sie beim Mulcher messen?
+:::

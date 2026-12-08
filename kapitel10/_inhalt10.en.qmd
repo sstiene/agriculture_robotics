@@ -1,0 +1,103 @@
+## Learning objectives
+
+<!-- DRAFT (06 Dec 2026): slide titles only; content follows once the German draft is final. -->
+
+::: {.lernziele .zweispaltig}
+In this chapter you will learn:
+
+- [<span class="nr">10.1</span>Hazards](#sec-gefahren)
+- [<span class="nr">10.2</span>Standards](#sec-normen)
+- [<span class="nr">10.3</span>Law](#sec-recht)
+:::
+
+## 10.1 Hazards {#sec-gefahren .unterkapitel}
+
+
+
+## Where are we in the cycle?
+
+::: {.callout-note appearance="simple" icon=false}
+**Draft** – the English text will be added once the German version of this slide is final.
+:::
+
+::: {.vertiefung}
+*Draft – explanation and further-learning links will follow.*
+:::
+
+## Hazards of autonomous machines
+
+::: {.callout-note appearance="simple" icon=false}
+**Draft** – the English text will be added once the German version of this slide is final.
+:::
+
+::: {.vertiefung}
+*Draft – explanation and further-learning links will follow.*
+:::
+
+## Protective measures
+
+::: {.callout-note appearance="simple" icon=false}
+**Draft** – the English text will be added once the German version of this slide is final.
+:::
+
+::: {.vertiefung}
+*Draft – explanation and further-learning links will follow.*
+:::
+
+## 10.2 Standards {#sec-normen .unterkapitel}
+
+
+
+## ISO 18497:2024
+
+::: {.callout-note appearance="simple" icon=false}
+**Draft** – the English text will be added once the German version of this slide is final.
+:::
+
+::: {.vertiefung}
+*Draft – explanation and further-learning links will follow.*
+:::
+
+## Functional safety
+
+::: {.callout-note appearance="simple" icon=false}
+**Draft** – the English text will be added once the German version of this slide is final.
+:::
+
+::: {.vertiefung}
+*Draft – explanation and further-learning links will follow.*
+:::
+
+## 10.3 Law {#sec-recht .unterkapitel}
+
+
+
+## EU Machinery Regulation 2023/1230
+
+::: {.callout-note appearance="simple" icon=false}
+**Draft** – the English text will be added once the German version of this slide is final.
+:::
+
+::: {.vertiefung}
+*Draft – explanation and further-learning links will follow.*
+:::
+
+## Operation, road and liability
+
+::: {.callout-note appearance="simple" icon=false}
+**Draft** – the English text will be added once the German version of this slide is final.
+:::
+
+::: {.vertiefung}
+*Draft – explanation and further-learning links will follow.*
+:::
+
+## Chapter 10 at a glance
+
+::: {.callout-note appearance="simple" icon=false}
+**Draft** – summary follows.
+:::
+
+::: {.vertiefung}
+*Draft.*
+:::
