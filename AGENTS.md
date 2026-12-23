@@ -245,8 +245,18 @@ Check before handing over:
 
 ## 9. Working with the author
 
-- Stefan commits and pushes himself (GitHub Desktop). Agents change files in the working copy and briefly explain what
-  changed and what he needs to commit – do not push yourself unless he explicitly asks for it.
+- **Agents commit locally, Stefan pushes** (GitHub Desktop). After every finished and checked change, create one local commit in his
+  working copy on `main` and tell him briefly what is in it. Never push, amend, rebase, reset or force anything unless he explicitly asks:
+  every push goes live on the public course page.
+- Several chats work in this folder in parallel. Re-read the files before editing. Commit only the files you changed yourself, named
+  explicitly (`git commit -m "…" -- kapitel02 folienindex.js`, never `git add -A` or `git commit -a`), and check `git status` first:
+  leave changes you do not recognise alone and mention them. New files need `git add <path>` first.
+- From a cloud chat, `git status` and `git commit` read the whole folder and can take minutes; a call that times out leaves a lock behind. Faster:
+  `git diff --cached --name-only` (must be empty), `git add <your paths>`, check the list again, then
+  `old=$(git rev-parse HEAD); new=$(git commit-tree $(git write-tree) -p $old -m "…") && git update-ref refs/heads/main $new $old`.
+- If `.git/index.lock` exists, another chat is probably committing: wait and retry. Do not delete a lock you did not create; ask if it stays.
+- Git has to delete its own lock files. If the environment forbids deleting, ask Stefan for permission for this folder (once per chat);
+  without it do not commit, but list the files for him. Use the identity of the last commit (`git log -1 --format='%an <%ae>'`) if none is set.
 - Keep questions short; content decisions (removing slides, exercises, focus) are made by the author.
 - Commit messages in English, short and descriptive (“Chapter 6: add ROC slide”).
 
