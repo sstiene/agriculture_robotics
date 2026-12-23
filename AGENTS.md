@@ -108,7 +108,7 @@ in the speaker notes in PowerPoint, and is passed to the AI tutor as context –
 **Further building blocks**
 | Element | Syntax | Purpose |
 |---|---|---|
-| Speaker note | `::: {.notes}` | speaker view only (key S), hidden in the study notes |
+| Speaker note | `::: {.notes}` | speaker view only (key S), hidden in the study notes; last block of the slide, 2–5 bullets with bold labels (opening, procedure, question, solution, transition). Ch. 3 has one on every slide, the title slide via `title-slide-attributes: data-notes` |
 | Task | `::: {.nl-aufgabe}` with `**Aufgabe:** …` / `**Task:** …` | instructions on interactive slides |
 | Source line | `::: {.quelle}` | small line at the bottom left, e.g. “nach @amini2024” |
 | Figure height limit | `::: {.fig-h200}` … `fig-h300` | prevents overflow |

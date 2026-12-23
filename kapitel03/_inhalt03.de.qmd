@@ -19,9 +19,20 @@ In diesem Kapitel lernen Sie:
 - [<span class="nr">3.8</span>Sensorkonzept für den Mulcher](#sec-konzept)
 :::
 
+::: {.notes}
+- **Einstieg:** In Kapitel 2 haben wir entschieden, wo die Sensoren sitzen. Heute geht es darum, wie sie messen und wann man ihnen glauben darf.
+- **Aufbau:** 3.2 bis 3.7 beantworten je eine Frage des Mulchers, 3.8 setzt alles zu einem Konzept zusammen.
+- Die Nummern sind anklickbar, falls ein Abschnitt übersprungen wird.
+:::
+
 ## 3.1 Was Sensoren leisten {#sec-grundlagen .unterkapitel}
 
 Sechs Fragen, die unser Mulcher beantworten muss
+
+::: {.notes}
+- **Ziel des Abschnitts:** gemeinsame Sprache für den Rest des Kapitels, also Sensorarten, Kenngrößen und zwei Fehlerarten.
+- **Einstiegsfrage:** Wer hat heute schon einen Sensor benutzt? (Smartphone, Auto, Melkstand, Waage)
+:::
 
 ## Einordnung: Wo stehen wir im Kreislauf?
 
@@ -38,6 +49,12 @@ Sensoren helfen beim Fahren und zeigen, wie gut gearbeitet wurde.
 Sensoren tauchen an zwei Stellen des Kreislaufs auf. Beim **Fahren** beantworten sie die Fragen „Wo bin ich?“ und „Was ist um mich herum?“. Beim **Erfassen des Ergebnisses** zeigen sie, ob die Arbeit gelungen ist. Viele Projekte statten nur die erste Hälfte aus und wundern sich später über Mulcher B aus [Kapitel 1](../kapitel01/kapitel01.html){target="_blank"}.
 
 In [Kapitel 2](../kapitel02/kapitel02.html){target="_blank"} haben wir festgelegt, **wo** die Sensoren am Mulcher sitzen und wohin sie schauen. Hier geht es darum, **welche** Sensoren es sind, wie sie messen und wann man ihnen glauben darf. Die Reihenfolge führt von innen nach außen: Zuerst misst der Mulcher sich selbst, dann seinen Ort, dann die Umgebung und zuletzt seine Arbeit.
+:::
+
+::: {.notes}
+- Zwei Phasen sind farbig: Fahren und Ergebnis erfassen.
+- **Erinnern an Mulcher B aus Kapitel 1:** Er fährt perfekt, merkt aber nicht, dass er schlecht mulcht.
+- **Frage:** An welche der beiden Phasen denkt man beim Wort „Sensor“ zuerst? Meist ans Fahren.
 :::
 
 ## Welche Sinne ersetzen wir?
@@ -83,6 +100,13 @@ Die sechste Frage wird gern vergessen. Ein Fahrer merkt, wenn die Scheibe versch
 - 📖 [Sensors for Mobile Robots](https://arxiv.org/abs/2206.03223) – Überblick über alle Sensoren dieses Kapitels, frei zugänglich, Englisch
 :::
 
+::: {.notes}
+- **Vorgehen:** erst nur die linke Spalte besprechen und raten lassen, welcher Sensor sie ersetzt.
+- **Frage:** Was merkt ein Fahrer noch, das hier fehlt? (Geruch von heißem Riemen, Vibration, Bauchgefühl)
+- **Betonen:** Die letzte Zeile wird gern vergessen. Ein Roboter fährt mit verschmutzter Kamera einfach weiter.
+- Die Nummern rechts sind die Landkarte für das Kapitel.
+:::
+
 ## Innen oder außen, aktiv oder passiv?
 
 ::: {.nl-aufgabe}
@@ -109,7 +133,10 @@ Zwei Fragen genügen, um jeden Sensor grob einzuordnen.
 :::
 
 ::: {.notes}
-Nachts brauchbar: alle außer der Kamera. Häufigster Irrtum ist GNSS als aktiver Sensor.
+- **Vorgehen:** Hand heben lassen, dann gemeinsam auflösen.
+- **Lösung:** innen: Drehgeber, Motorstrom, IMU. Außen passiv: Kamera, GNSS. Außen aktiv: LiDAR, Ultraschall.
+- **Nachts brauchbar:** alle außer der Kamera.
+- **Häufigster Irrtum:** GNSS als aktiver Sensor. Der Empfänger hört nur zu.
 :::
 
 ## Was steht im Datenblatt?
@@ -152,7 +179,10 @@ Ein einzelner Treffer reicht nicht, um einen Stamm zu erkennen: Er könnte auch 
 :::
 
 ::: {.notes}
-Lösung: 0,2° ergeben drei Treffer bei 10 m. Danach Abstand auf 20 m stellen: Es braucht 0,1°.
+- **Zuerst raten lassen,** dann die Winkelauflösung verstellen.
+- **Lösung:** 0,2° ergeben drei Treffer bei 10 m. Danach Abstand auf 20 m stellen: Es braucht 0,1°.
+- **Betonen:** Die Reichweite im Prospekt hilft nicht, wenn der Stamm zwischen zwei Strahlen verschwindet.
+- **Zusatz:** Tempo auf 10 km/h stellen und auf den Weg zwischen zwei Umläufen hinweisen.
 :::
 
 ## Genau oder nur zuverlässig falsch?
@@ -183,6 +213,13 @@ Der Unterschied ist praktisch wichtig, denn die Gegenmittel sind verschieden:
 - **Richtig, aber unpräzise:** Die Werte streuen. Man misst mehrmals und bildet den **Mittelwert**.
 
 Der zweite Fall ist der angenehmere, denn die Streuung sieht man sofort. Einen festen Versatz erkennt der Sensor selbst nie. Man braucht einen Vergleich von außen, etwa ein Maßband oder einen bekannten Punkt.
+:::
+
+::: {.notes}
+- **Frage vor der Erklärung:** Welche der beiden mittleren Scheiben ist Ihnen lieber? Die dritte, denn Streuung sieht man, einen Versatz nicht.
+- **Beispiel:** zehnmal dieselbe Spur, aber immer 20 cm zu weit links.
+- **Begriffe an die Tafel:** Präzision, Richtigkeit, Genauigkeit.
+- **Überleitung:** Welche Fehler bekommt man weg, und wie?
 :::
 
 ## Welchen Fehler wird man los?
@@ -219,7 +256,10 @@ Diese Unterscheidung kommt gleich bei der Odometrie wieder: Ein falscher Radumfa
 :::
 
 ::: {.notes}
-Erst nur mitteln lassen und fragen, ob das Ergebnis jetzt gut ist. Dann das Häkchen setzen.
+- **Vorgehen:** Messungen langsam von 1 auf 100 ziehen. Dann fragen: Ist das Ergebnis jetzt gut?
+- **Lösung:** Die Streuung sinkt auf 0,5 cm, der Versatz von 6 cm bleibt. Erst jetzt das Häkchen bei „kalibriert“ setzen.
+- **Merksatz:** Zufällige Fehler mitteln, systematische kalibrieren.
+- **Vorausblick:** Beides kommt bei der Odometrie wieder.
 :::
 
 ## Zwischenstand: Sechs offene Fragen
@@ -245,9 +285,20 @@ Das Bild zeigt unseren Mulcher aus [Kapitel 2](../kapitel02/kapitel02.html){targ
 Wir beginnen mit dem einfachsten Sinn: Er steckt schon in den Radmotoren und kostet fast nichts.
 :::
 
+::: {.notes}
+- Das Bild erklären, es kehrt nach jedem Abschnitt wieder: links der Mulcher, rechts die Fragen, unten, was er schon weiß.
+- **Überleitung:** Wir beginnen mit dem Sinn, der schon in den Radmotoren steckt.
+:::
+
 ## 3.2 Räder zählen: Odometrie {#sec-odometrie .unterkapitel}
 
 Frage 1: Wie weit bin ich gefahren?
+
+::: {.notes}
+- **Wichtigster Abschnitt für das Praktikum.** Die Studierenden kennen Odometrie noch nicht, deshalb Zeit lassen.
+- **Alltagsfrage:** Woher weiß ein Fahrradcomputer, wie weit Sie gefahren sind?
+- **Roter Faden:** Impulse, Weg, zwei Räder, Position, Fehler.
+:::
 
 ## Wie zählt man Radumdrehungen?
 
@@ -283,7 +334,10 @@ Echte Geber haben Hunderte bis Tausende Impulse je Umdrehung. Oft tasten sie Mag
 :::
 
 ::: {.notes}
-Vorgehen: Zähler auf 0, zweimal vorwärts, zweimal rückwärts. Rot zeigt weiter Impulse, grün steht auf 0. Kleiner Drehgeber zum Herumgeben hilft.
+- **Vorgehen:** Zähler auf 0, dreimal vorwärts, dreimal rückwärts.
+- **Lösung:** Rot zeigt 6 Impulse, Grün steht auf 0. Ein einzelner Lichtsensor kennt die Richtung nicht.
+- **Zeigen:** im Signalbild, welche Spur zuerst umschaltet.
+- Ein echter Drehgeber zum Herumgeben hilft sehr.
 :::
 
 ## Vom Impuls zum Weg
@@ -315,6 +369,12 @@ Ein einzelner Impuls entspricht hier 1,3 mm. Das ist viel feiner, als wir es bra
 **Woran es wirklich hängt,** ist der Durchmesser. Ein Luftreifen ist kein starrer Kreis. Ist er etwas platter als gedacht, wird jede Umdrehung kürzer. Schon 2 % Unterschied, also 8 mm im Durchmesser, ergeben auf 50 m Gasse einen ganzen Meter. Sie kennen das vom Fahrradcomputer: Er zeigt nur dann richtig an, wenn man den Radumfang richtig eingestellt hat.
 
 **Teilt man den Weg durch die Zeit,** bekommt man die Geschwindigkeit. Der Drehgeber ist also gleichzeitig der Tacho.
+:::
+
+::: {.notes}
+- **An der Tafel mitrechnen:** 2.500 / 1.000 = 2,5 Umdrehungen, mal 1,26 m = 3,14 m.
+- **Frage:** Was passiert, wenn der Reifen Luft verliert? Jede Umdrehung wird kürzer, der Mulcher glaubt, weiter gefahren zu sein.
+- **Zahl zum Merken:** 2 % Fehler im Umfang sind auf 50 m Gasse ein ganzer Meter.
 :::
 
 ## Was verraten zwei Räder?
@@ -354,6 +414,13 @@ Bei gelenkten Rädern (Ackermann) nimmt man statt des Unterschieds den Lenkwinke
 **Im Detail:**
 
 - [Kapitel 2.4](../kapitel02/kapitel02.html#/sec-fahrwerk){target="_blank"}: dieselben Formeln für Geschwindigkeiten statt Wege
+:::
+
+::: {.notes}
+- **Vorführen:** Zwei Studierende tragen eine Stange. Einer geht schneller, die Stange dreht sich.
+- **Reihenfolge:** erst die drei Bilder, dann die beiden Formeln.
+- **Frage:** Was ändert sich bei halber Spurbreite? Die Drehung verdoppelt sich.
+- **Hinweis:** Bogenmaß kurz wiederholen, 1 entspricht rund 57°.
 :::
 
 ## Das ist Odometrie: Schritt für Schritt
@@ -397,7 +464,11 @@ Im Praktikum heißt das Ergebnis `odom` und kommt fertig aus dem Roboter. Jetzt 
 :::
 
 ::: {.notes}
-Eine Lösung: einmal links −0,2 und rechts +0,2, dann dreimal 1,5 und 1,5 (x = 4,14, y = 1,75). Einen Schritt an der Tafel rechnen. Zeit lassen, das ist die Kernfolie.
+- **Kernfolie des Kapitels, Zeit lassen.**
+- **Einstieg:** mit geschlossenen Augen durch die Wohnung gehen und Schritte zählen.
+- **Einen Schritt an der Tafel rechnen,** mit den Startwerten 1,0 und 1,4 m: Strecke 1,2 m, Drehung 23°, neu bei x = 1,18 m und y = 0,24 m.
+- **Eine Lösung zum Baum:** einmal links −0,2 und rechts +0,2, dann dreimal 1,5 und 1,5. Ergebnis x = 4,14 m, y = 1,75 m.
+- **Betonen:** Jeder Schritt baut auf dem vorigen auf. Niemand prüft nach.
 :::
 
 ## Woher kommen die Fehler?
@@ -436,6 +507,13 @@ Die Rechnung selbst ist exakt. Falsch sind ihre **Annahmen**: dass man die Räde
 - 📖 [Measurement and Correction of Systematic Odometry Errors](https://cs.au.dk/~ocaprani/legolab/DigitalControl.dir/NXT/Lesson10.dir/paper58.pdf) – Borenstein und Feng, der Klassiker zum Kalibrieren, Englisch
 :::
 
+::: {.notes}
+- **Zuerst fragen:** Welche Annahmen stecken in unserer Rechnung? (Radumfang bekannt, Spurbreite bekannt, kein Rutschen)
+- **Betonen:** Links ungleich rechts ist der tückischste Fehler. 0,1 % ergeben nach 50 m fast 3°.
+- **Blau und Rot** auf die zwei Fehlerarten aus 3.1 zurückführen.
+- **Kalibrieren:** Quadrat in beide Richtungen fahren und den Abstand zum Start messen.
+:::
+
 ## Warum verfährt sich die Odometrie?
 
 ```{python}
@@ -469,6 +547,13 @@ GNSS verhält sich genau umgekehrt: Einzelne Messungen streuen oder fallen aus, 
 - [Kapitel 4.2](../kapitel04/kapitel04.html#/sec-filter){target="_blank"}: wie man Odometrie und GNSS verbindet
 :::
 
+::: {.notes}
+- **Links lesen:** Wo ist der Mulcher wirklich, wo glaubt er zu sein?
+- **Frage zum rechten Bild:** Warum sinkt der Fehler zwischendurch? Hin- und Rückweg gleichen sich teilweise aus.
+- **Betonen:** Trotzdem wächst er ohne Grenze.
+- **Fazit:** über wenige Meter sehr gut, über lange Strecken braucht sie Hilfe.
+:::
+
 ## Welcher Fehler schadet am meisten?
 
 ::: {.nl-aufgabe}
@@ -500,7 +585,10 @@ Stellen Sie immer nur einen Regler ein und die anderen auf null. Dann sieht jede
 :::
 
 ::: {.notes}
-Schon in der ersten Reihe gefährlich: rechts zu links. Erst nach dem Wenden: Spurbreite und Schlupf. Frage zum Schluss: Welchen dieser Fehler findet man mit einem Quadrat auf dem Hof?
+- **Vorgehen:** immer nur einen Regler verstellen, die anderen auf 0. „Rechts zu links“ steht am Anfang auf 0,1 %.
+- **Lösung:** Schon in der ersten Reihe gefährlich ist „rechts zu links“, nämlich 1,3 m fast nur quer. Spurbreite und Schlupf schaden erst nach dem Wenden.
+- **Betonen:** Quer zählt, längs kaum. Bis zum Stamm sind es nur rund 50 cm.
+- **Zusatzfrage:** Welche Fehler findet man mit einem Quadrat auf dem Hof? Die drei systematischen.
 :::
 
 ## Zwischenstand: Drehgeber
@@ -526,9 +614,20 @@ Eigene Darstellung
 **Noch offen:** Die Strecke stimmt recht gut, die Drehung nicht. Beim Wenden auf Gras rutschen die Räder, und schon wenige Grad Fehler führen in der nächsten Gasse an den Stamm. Der Mulcher braucht ein Gefühl für Drehung, das nicht am Boden hängt.
 :::
 
+::: {.notes}
+- **Kurz zusammenfassen lassen:** Was ist Odometrie in einem Satz?
+- **Stand:** Strecke gut, Drehung schlecht.
+- **Überleitung:** Wir brauchen ein Gefühl für Drehung, das nicht am Boden hängt.
+:::
+
 ## 3.3 Drehung spüren: IMU {#sec-imu .unterkapitel}
 
 Frage 2: Wohin drehe ich mich?
+
+::: {.notes}
+- **Einstiegsfrage:** Woran merken Sie im Bus mit geschlossenen Augen, dass er abbiegt?
+- **Ziel des Abschnitts:** wissen, was eine IMU gut kann (Drehung, kurz) und was nicht (Ort).
+:::
 
 ## Was spürt eine IMU?
 
@@ -562,6 +661,13 @@ Manche haben zusätzlich ein **Magnetometer**, also einen Kompass. Neben Elektro
 **Der Einbau zählt:** fest am Rahmen, weit weg vom Mulchwerk. Vibrationen sind für die IMU echte Bewegungen und stecken danach in jedem Messwert.
 :::
 
+::: {.notes}
+- **Mit der Hand oder einem Buch vormachen:** Nicken, Wanken, Gieren. Die Studierenden machen mit.
+- **Betonen:** Gieren ist farbig hervorgehoben, weil es die Schwäche der Odometrie ausgleicht.
+- **Zeigen:** Eine Sensor-App auf dem Smartphone macht alle drei Drehungen sichtbar.
+- **Einbau:** fest am Rahmen, weit weg vom Mulchwerk.
+:::
+
 ## Hang oder Gas?
 
 ::: {.nl-aufgabe}
@@ -590,7 +696,9 @@ $$\text{gemessen} = a + g \cdot \sin(\text{Hang}), \quad g = 9{,}81\ \text{m/s}^
 :::
 
 ::: {.notes}
-Lösung: Gas auf 1,7 m/s². Umgekehrt: Hang 10° und Bremse −1,7 m/s² ergeben 0°. Smartphone mit Sensor-App zeigen: auf dem Tisch schieben und kippen.
+- **Lösung:** Hang 0° und Gas 1,7 m/s² melden 10°. Umgekehrt ergeben Hang 10° und Bremse −1,7 m/s² genau 0°.
+- **Vorführen:** Smartphone mit Sensor-App auf dem Tisch schieben und danach kippen. Beides sieht gleich aus.
+- **Frage:** Wie kann man beides unterscheiden? Beim Gasgeben dreht sich die Maschine nicht, der Drehratensensor hilft.
 :::
 
 ## Warum reicht die IMU allein nicht?
@@ -635,6 +743,13 @@ Unser Beispiel mit 0,05 °/s entspricht 180° pro Stunde, also einer einfachen I
 **Weiterlernen**
 
 - 🌐 [VectorNav: What is an Inertial Measurement Unit?](https://www.vectornav.com/resources/detail/what-is-an-inertial-measurement-unit) – Aufbau, Prinzip und Güteklassen, Englisch
+:::
+
+::: {.notes}
+- **Vor dem Bild schätzen lassen:** Wie groß ist der Ortsfehler nach einer Minute? Die 90 m überraschen fast alle.
+- **Erklären:** einmal aufsummiert wächst der Fehler gleichmäßig, zweimal aufsummiert mit dem Quadrat der Zeit.
+- **Praxistipp:** Nach dem Einschalten kurz stillstehen, dann lässt sich der feste Fehler abziehen.
+- **Fazit:** Eine IMU ist kein Ortssensor.
 :::
 
 ## Rad oder IMU? Beide!
@@ -683,6 +798,13 @@ Dieses Prinzip, Sensoren mit verschiedenen Schwächen zu kombinieren, heißt **S
 - 📖 [SeeTree: Tree Detection and Orchard Localization](https://arxiv.org/abs/2504.10764) – Ortung in einer Obstanlage mit Kamera und Odometrie, frei zugänglich, Englisch
 :::
 
+::: {.notes}
+- **Zuerst fragen:** Welche Größe würden Sie von welchem Sensor nehmen?
+- **Antwort:** Strecke vom Rad, Drehung von der IMU. Die Rechnung aus 3.2 bleibt sonst gleich.
+- **Praxisbeleg:** Beim Reihenwechsel in einer echten Obstanlage waren 78,6 % richtig nur mit Rädern, 97,4 % mit Rädern und IMU.
+- **Begriff einführen:** Sensorfusion, ausführlich in Kapitel 4.
+:::
+
 ## Zwischenstand: IMU
 
 ```{python}
@@ -706,9 +828,20 @@ Eigene Darstellung
 **Noch offen:** Beide Sensoren schauen nur nach innen. Sie sagen, wie sich der Mulcher bewegt hat, aber nicht, **wo auf der Welt** er steht. Beim Einschalten weiß er es gar nicht, und mit der Zeit driftet alles weg. Er braucht einen Blick von außen.
 :::
 
+::: {.notes}
+- **Stand:** Der Mulcher kennt seine Bewegung einige Minuten lang gut.
+- **Frage:** Er wird irgendwo eingeschaltet. Was weiß er über seinen Ort? Gar nichts.
+- **Überleitung:** Er braucht einen Blick von außen.
+:::
+
 ## 3.4 Ort bestimmen: GNSS {#sec-position .unterkapitel}
 
 Frage 3: Wo bin ich?
+
+::: {.notes}
+- **Einstiegsfrage:** Wie genau ist die Position im Smartphone? Meist einige Meter.
+- **Praxisfrage:** Wer arbeitet zu Hause mit Lenksystem und RTK? Erfahrungen kurz sammeln.
+:::
 
 ## Wie findet man seinen Ort aus Abständen?
 
@@ -743,7 +876,11 @@ Mehr als vier machen das Ergebnis genauer. Unter freiem Himmel sieht ein moderne
 :::
 
 ::: {.notes}
-Bei drei Sendern und 50 ns liegen die Kreise 15 m daneben. Häkchen setzen: Der Uhrfehler wird gefunden. Frage: Warum fällt der Uhrfehler bei zwei Sendern niemandem auf?
+- **Vorgehen:** Sender von 1 auf 3 erhöhen und jedes Mal fragen, wo der Mulcher stehen könnte.
+- **Lösung:** ohne Uhrfehler drei Sender für genau einen Ort.
+- **Dann 50 ns einstellen:** Die Kreise liegen 15 m daneben. Häkchen setzen, der Uhrfehler wird gefunden.
+- **Frage:** Warum fällt der Uhrfehler bei zwei Sendern niemandem auf? Zwei Kreise schneiden sich trotzdem.
+- **Klarstellen:** in der Ebene drei Sender, im Raum vier Satelliten.
 :::
 
 ## Warum ist GNSS nur auf Meter genau?
@@ -779,6 +916,13 @@ Beim Umweg an der Hallenwand hilft das nicht, denn die Halle steht nur beim Mulc
 - 🌐 [NovAtel: GNSS Error Sources](https://novatel.com/an-introduction-to-gnss/gnss-error-sources) – jede Fehlerquelle einzeln erklärt, Englisch
 :::
 
+::: {.notes}
+- **Zuerst links:** den direkten Weg und den Umweg über die Hallenwand verfolgen.
+- **Dann rechts die Häkchen:** Welche Fehler sieht ein Nachbar genauso?
+- **Betonen:** Der Umweg entsteht nur am eigenen Ort. Dagegen hilft keine Korrektur.
+- **Überleitung:** Genau auf dieser Idee beruht RTK.
+:::
+
 ## Meter oder Zentimeter?
 
 ```{python}
@@ -809,6 +953,13 @@ Bei **RTK** (Real-Time Kinematic) steht eine zweite Antenne an einem genau bekan
 
 - 🌐 [SAPOS-Broschüre 2025](https://zentrale-stelle-sapos.de/wp-content/uploads/2025/09/20250918_SAPOS-Broschuere_2025_de_web.pdf) – Dienste und Genauigkeiten im Überblick
 - 🌐 [SAPOS in Niedersachsen](https://www.topagrar.com/technik/news/sapos-bleibt-in-niedersachsen-dauerhaft-gebuehrenfrei-13428853.html) – dauerhaft gebührenfrei, auch für Landwirte
+:::
+
+::: {.notes}
+- **Prinzip in einem Satz:** Die Basisstation kennt ihren Ort und verrät den aktuellen Fehler.
+- **Bild für die Trägerwelle:** ein Maßband mit sehr feinen Strichen, aber ohne Zahlen.
+- **Rechts:** Der grüne Streifen ist 1 m breit. Die orangen Punkte liegen oft daneben.
+- **Praxis:** SAPOS ist in Niedersachsen kostenfrei. NTRIP als Begriff für das Praktikum nennen.
 :::
 
 ## Was heißt FIX, was heißt FLOAT?
@@ -850,6 +1001,13 @@ Der Empfänger liefert **immer** eine Position. Ob sie auf 1 cm oder auf 2 m sti
 - 🌐 [OxTS: RTK float und RTK integer](https://www.oxts.com/?p=22445) – warum FLOAT schlechter ist, Englisch
 :::
 
+::: {.notes}
+- **Von links nach rechts erzählen** wie eine Fahrt. An jeder Farbgrenze fragen: Was soll der Mulcher jetzt tun?
+- **Lösung:** FIX normal fahren, FLOAT langsamer und zweiter Sensor, ohne Korrektur GNSS ignorieren oder anhalten.
+- **Auf die Stelle bei 76 bis 84 m zeigen:** Der Himmel ist wieder frei, der Status aber noch FLOAT.
+- **Merksatz:** Nie eine Position ohne Status verwenden.
+:::
+
 ## Wohin schaut der Mulcher?
 
 ```{python}
@@ -879,6 +1037,13 @@ Das ist nicht viel, aber über 50 m Gasse sind 0,3° noch 26 cm. Dafür driftet 
 **Lösung 3: ein Kompass.** Er wäre billig, wird aber von Motoren, Stahl und Stromkabeln abgelenkt.
 
 **Was nehmen wir?** Zwei Antennen kosten mehr und brauchen beide freie Sicht. Unser Mulcher hat ein enges Budget und fährt vom Hof ohnehin erst ein Stück geradeaus. Wir nehmen deshalb **eine Antenne** und bestimmen die Richtung beim Losfahren. Danach übernimmt die IMU. Bei einem Traktor mit angehobenem Pflug, der im Stand schon die richtige Richtung kennen muss, würde man anders entscheiden.
+:::
+
+::: {.notes}
+- **Frage:** Der Mulcher steht auf dem Hof und kennt seinen Ort auf 2 cm. In welche Richtung schaut er? Das weiß er nicht.
+- **Drei Lösungen vergleichen:** losfahren, zweite Antenne, Kompass.
+- **Unsere Entscheidung begründen:** eine Antenne reicht, weil der Mulcher ohnehin erst losfährt. Danach übernimmt die IMU.
+- **Gegenbeispiel:** Wann lohnt sich die zweite Antenne? Wenn die Maschine schon im Stand die Richtung kennen muss.
 :::
 
 ## Von Grad zu Metern
@@ -912,6 +1077,13 @@ GNSS liefert **geografische Breite und Länge** in Grad. Das ist weltweit eindeu
 - [Kapitel 12.3](../kapitel12/kapitel12.html#/sec-schnittstellen){target="_blank"}: Koordinatensysteme in ROS 2
 :::
 
+::: {.notes}
+- **Einstieg:** Wie weit ist es von 7,9725280° bis 7,9725300°? Niemand sieht das den Zahlen an (rund 14 cm).
+- **Betonen:** Ein Grad nach Osten ist bei uns kürzer als ein Grad nach Norden.
+- **Typischer Fehler:** eine RTK-Position mit fünf Nachkommastellen speichern.
+- **Praktikum:** Wird die Blickrichtung falsch gesetzt, liegt die ganze Karte verdreht.
+:::
+
 ## Zwischenstand: GNSS
 
 ```{python}
@@ -935,9 +1107,20 @@ Eigene Darstellung
 **Noch offen:** Ausgerechnet dort, wo der Mulcher arbeitet, nämlich zwischen den Bäumen, wird GNSS unzuverlässig. Und selbst mit perfekter Position weiß er nichts von dem Ast, der seit gestern in der Gasse liegt. Er muss anfangen, nach vorn zu schauen.
 :::
 
+::: {.notes}
+- **Stand:** Auf dem Feldweg perfekt, unter den Kronen unsicher.
+- **Frage:** Was würde der Mulcher über einen Ast in der Gasse wissen? Nichts, denn GNSS sieht keine Umgebung.
+- **Überleitung:** Er muss anfangen, nach vorn zu schauen.
+:::
+
 ## 3.5 Umgebungssensoren {#sec-umgebung .unterkapitel}
 
 Frage 4: Was ist um mich herum?
+
+::: {.notes}
+- **Ziel des Abschnitts:** jeden Umgebungssensor mit einer Stärke und einer Schwäche beschreiben können.
+- **Einstiegsfrage:** Welche Abstandssensoren hat Ihr Auto? (Parksensoren, Radar, Kamera)
+:::
 
 ## Wie misst man Abstände?
 
@@ -968,6 +1151,12 @@ Aus dem Prinzip folgen die Schwächen. Laserpulse treffen auch Staubkörner und 
 **Weiterlernen**
 
 - 📖 [Sensing Technology Survey for Obstacle Detection in Vegetation](https://www.mdpi.com/2673-7590/1/3/36/htm) – Übersichtsartikel mit Feldversuchen, frei zugänglich
+:::
+
+::: {.notes}
+- **Zwei Tricks an die Tafel:** Laufzeit und Bildversatz. Dann jede Kachel zuordnen lassen.
+- **Laufzeit:** Gewitter als Beispiel. Warum durch zwei teilen? Das Signal läuft hin und zurück.
+- **Bildversatz:** Daumen abwechselnd mit dem linken und rechten Auge ansehen lassen.
 :::
 
 ## Was sieht ein LiDAR?
@@ -1001,7 +1190,11 @@ Es gibt also keine richtige Einbauhöhe für einen LiDAR mit einer einzigen Mess
 :::
 
 ::: {.notes}
-Umgebung zunächst ausgeblendet lassen und Vermutungen sammeln. Dann Einbauhöhe auf 30 cm. Mit dem Regler „Fahrt“ zeigen, wie sich die Punkte verschieben: Daraus berechnet Kapitel 4 die Bewegung.
+- **Umgebung zunächst ausgeblendet lassen** und Vermutungen sammeln.
+- **Lösung:** zwei Baumreihen, eine Lücke in der oberen Reihe, ein Mensch in der Gasse, ein Pfahl weiter hinten.
+- **Es fehlt die Kiste:** Sie ist 30 cm hoch, der Strahl läuft in 80 cm Höhe darüber hinweg.
+- **Dann Einbauhöhe auf 30 cm:** Die Kiste wird erfassbar, aber 201 von 232 Punkten sind Gras.
+- **Regler „Fahrt“:** Die Punkte verschieben sich. Daraus berechnet Kapitel 4 die Bewegung.
 :::
 
 ## Eine Ebene oder viele?
@@ -1041,6 +1234,13 @@ Ein **3D-LiDAR** misst in vielen Ebenen übereinander oder tastet den Raum in ei
 - 🌐 [Livox Mid-360, technische Daten](https://www.livoxtech.com/mid-360/specs) – ein echtes Datenblatt zum Üben, Englisch
 :::
 
+::: {.notes}
+- **Oben beginnen:** Was sieht der 2D-LiDAR? Nur den Menschen.
+- **Dann unten zählen lassen:** Wie viele Strahlen treffen das Rehkitz? Nur einer.
+- **Frage:** Reicht ein Treffer, um anzuhalten? Diskutieren, es könnte auch ein Grasbüschel sein.
+- **Klarstellen:** Das ist ein Navigationssensor, kein geprüftes Sicherheitsbauteil.
+:::
+
 ## Was fehlt dem Kamerabild?
 
 ```{python}
@@ -1073,6 +1273,13 @@ Eine Kamera liefert ein Bild aus Millionen **Bildpunkten** (Pixeln). Für den Re
 **Im Detail:**
 
 - [Kapitel 7.1](../kapitel07/kapitel07.html#/sec-einordnung){target="_blank"}: wie aus Bildpunkten Bedeutung wird
+:::
+
+::: {.notes}
+- **Zuerst nur die beiden Bilder rechts zeigen:** Welcher Stamm ist näher? Man kann es nicht sagen.
+- **Dann links erklären:** Beide liegen im selben Blickwinkel.
+- **Frage:** Wie schätzen Sie selbst mit einem Auge Entfernungen? (bekannte Größe, Boden, Verdeckung)
+- **Überleitung:** Ein zweites Auge hilft.
 :::
 
 ## Wie sieht man mit zwei Augen Tiefe?
@@ -1109,7 +1316,10 @@ Umgestellt bekommt man die Entfernung. In 4 m Abstand und mit 10 cm zwischen den
 :::
 
 ::: {.notes}
-Lösung: 11 cm und 71 cm. Mit 50 cm Augenabstand sind es bei 10 m noch 14 cm.
+- **Lösung:** 11 cm bei 4 m, 71 cm bei 10 m. Mit 50 cm Augenabstand sind es bei 10 m noch 14 cm.
+- **Betonen:** Doppelte Entfernung, vierfacher Fehler.
+- **Frage:** Warum baut man den Augenabstand nicht einfach auf 2 m? Zu sperrig, und nahe Dinge sieht nur noch eine Kamera.
+- **Grenze:** glatte Wand oder gleichmäßiges Gras, dort findet der Rechner keine Entsprechung.
 :::
 
 ## Was können Ultraschall, Radar und Wärmebild?
@@ -1142,6 +1352,13 @@ Eigene Darstellung, Wärmebild simuliert; @lohar2021
 - 📖 [Sensing Technology Survey for Obstacle Detection in Vegetation](https://www.mdpi.com/2673-7590/1/3/36/htm) – Übersichtsartikel mit Feldversuchen, frei zugänglich
 :::
 
+::: {.notes}
+- **Je Sensor eine Frage:** Was kann er, was sonst keiner kann?
+- **Ultraschall:** Der Pfosten könnte an allen drei Stellen stehen.
+- **Radar:** Sirene des Krankenwagens als Beispiel für den Doppler-Effekt.
+- **Wärmebild:** Wer hat schon bei der Rehkitzsuche geholfen? Wann wird geflogen? In der Morgendämmerung, wegen des Temperaturunterschieds.
+:::
+
 ## Welcher Sensor sieht noch etwas?
 
 ::: {.nl-aufgabe}
@@ -1170,6 +1387,13 @@ Erinnern Sie sich an die Einteilung vom Anfang: Oft hilft es schon, einen aktive
 - 📖 [Ambient awareness for agricultural robotic vehicles](https://arxiv.org/abs/2104.05270) – Stereo, LiDAR, Radar und Wärmebild im Feld, frei zugänglich
 :::
 
+::: {.notes}
+- **Zuerst Nacht und Baumkronen einschalten.** RTK-GNSS und Kamera fallen aus.
+- **Lösung:** LiDAR für die Stämme und Wärmebild für Menschen und Tiere. Radar ist ebenfalls vertretbar.
+- **Dann hohes Gras dazu:** Jetzt wird auch der LiDAR stark gestört.
+- **Merksatz:** Zwei verschiedene Schwächen sind besser als zweimal derselbe Sensor.
+:::
+
 ## Zwischenstand: Umgebung
 
 ```{python}
@@ -1193,9 +1417,20 @@ Eigene Darstellung
 **Noch offen:** Tiere im hohen Gras sind weiterhin schwer zu finden. Und bisher dreht sich alles ums Fahren. Der Auftrag lautet aber Mulchen. Woher weiß die Maschine, ob ihre **Arbeit** gelingt?
 :::
 
+::: {.notes}
+- **Stand:** Der LiDAR schließt die Lücke, die GNSS unter den Kronen lässt.
+- **Offen lassen und ansprechen:** Tiere im hohen Gras findet er immer noch nicht zuverlässig.
+- **Überleitung:** Bisher ging es ums Fahren. Der Auftrag lautet aber Mulchen.
+:::
+
 ## 3.6 Pflanzen- und Prozesssensoren {#sec-pflanze .unterkapitel}
 
 Frage 5: Wie läuft die Arbeit?
+
+::: {.notes}
+- **Einstiegsfrage:** Woran merken Sie auf dem Traktor, dass die Arbeit gut läuft?
+- **Zwei Teile:** erst die Pflanze, dann der Prozess im Gerät.
+:::
 
 ## Was verrät Licht über eine Pflanze?
 
@@ -1228,6 +1463,13 @@ Einfache Systeme an der Feldspritze nutzen genau diesen Effekt: Sie leuchten mit
 - [Kapitel 6.3](../kapitel06/kapitel06.html#/sec-smart){target="_blank"}: Spritzen nur dort, wo etwas wächst
 :::
 
+::: {.notes}
+- **Frage:** Warum ist ein Blatt grün? Weil es Grün übrig lässt.
+- **Auf den Sprung zwischen Rot und Infrarot zeigen:** Er ist das Kennzeichen lebender Pflanzen.
+- **Vergleichen lassen:** Woran erkennt man das gestresste Blatt, woran den Boden?
+- **Überleitung:** Wie macht man daraus eine einzige Zahl?
+:::
+
 ## Geht es der Pflanze gut?
 
 ::: {.nl-aufgabe}
@@ -1255,6 +1497,13 @@ Offener Boden liegt nahe null bis etwa 0,2, dichte vitale Bestände erreichen of
 Der NDVI sagt, **dass** etwas nicht stimmt, aber nicht **was**. Stickstoffmangel, Trockenheit und Krankheit können ähnlich aussehen. In dichten Beständen ändert er sich kaum noch. Er taugt gut, um Zonen im Feld zu vergleichen, und schlecht als alleinige Diagnose. Solche Sensoren sitzen am Fahrzeug, an der Drohne oder im Satelliten.
 
 **Braucht unser Mulcher das?** Nein. Für ihn zählt, wie **viel** Gras da steht, nicht wie es ihm geht. Für andere Roboter, etwa zum Düngen, ist es der wichtigste Sensor überhaupt.
+:::
+
+::: {.notes}
+- **Lösung:** In Prozentpunkten ändert sich das Infrarot stärker, von 54 auf 32. Im Verhältnis ändert sich Rot stärker, es steigt etwa auf das Fünffache.
+- **Deshalb verrechnet der NDVI beide.** Er fällt von rund 0,85 auf 0,22.
+- **Frage:** Warum teilt man durch die Summe? Damit Wolken das Ergebnis kaum ändern.
+- **Betonen:** Er zeigt, dass etwas nicht stimmt, aber nicht was.
 :::
 
 ## Wie hoch ist das Gras?
@@ -1299,6 +1548,13 @@ Der Sensor sitzt 80 cm über dem Boden und misst 48 cm bis zu den Grasspitzen. A
 - 📖 [Ultrasonic Arrays for Remote Sensing of Pasture Biomass](https://www.mdpi.com/2072-4292/12/1/111) – was einfache Ultraschallsensoren im Gras messen und was nicht, frei zugänglich, Englisch
 :::
 
+::: {.notes}
+- **Rechnung vorlesen:** 80 cm Einbauhöhe minus 48 cm gemessen sind 32 cm Gras.
+- **Frage:** Der Mulcher federt 5 cm ein. Was meldet der Ultraschall? 5 cm höheres Gras.
+- **Betonen:** Der LiDAR ist schon an Bord, die Messung gibt es fast umsonst.
+- **Vorausblick:** In Kapitel 8 regelt der Mulcher damit sein Tempo.
+:::
+
 ## Der Motor als Sensor
 
 ```{python}
@@ -1337,7 +1593,10 @@ Das Schöne daran: Strom und Drehzahl misst der Motorregler ohnehin. Diese Senso
 :::
 
 ::: {.notes}
-Durch eigene Messung des Mulchers ersetzen, sobald vorhanden.
+- **Beispiel:** Rasenmäher, der im hohen Gras in die Knie geht.
+- **Oben und unten vergleichen:** An der ersten Stelle wird die Grenze gerade erreicht, an der zweiten deutlich überschritten.
+- **Frage:** Hoher Strom, aber kurzes Gras. Was ist los? Stumpfe Messer oder ein schleifendes Lager.
+- Die Daten sind simuliert. Durch eine eigene Messung des Mulchers ersetzen, sobald vorhanden.
 :::
 
 ## Was misst man bei welcher Arbeit?
@@ -1373,6 +1632,12 @@ Navigationssensoren sind bei fast allen Feldrobotern gleich. Die Prozesssensoren
 - [Kapitel 8.1](../kapitel08/kapitel08.html#/sec-qualitaet){target="_blank"}: gute Arbeit messbar machen
 :::
 
+::: {.notes}
+- **Rechte Spalte abdecken** und raten lassen, woran man gute Arbeit erkennt.
+- **Unterschied betonen:** Der Vorgang ist sofort messbar, das Ergebnis zählt für den Landwirt.
+- **Übung:** eine Zeile für eine Arbeit aus dem eigenen Betrieb ergänzen, zu zweit, dann zwei Beispiele vorstellen.
+:::
+
 ## Zwischenstand: Arbeit
 
 ```{python}
@@ -1398,9 +1663,19 @@ Eigene Darstellung
 **Noch offen:** Auf dem Feld gibt es Staub, Gegenlicht und nasse Blätter. Sensoren werden schmutzig, verdreht und langsam. Kann sich der Mulcher auf das verlassen, was sie melden?
 :::
 
+::: {.notes}
+- **Stand:** Fünf Fragen sind beantwortet, auf dem Papier und bei schönem Wetter.
+- **Frage:** Was kann auf dem Feld alles schiefgehen? Stichworte sammeln und für 3.7 stehen lassen.
+:::
+
 ## 3.7 Sensoren im Feldeinsatz {#sec-stoerung .unterkapitel}
 
 Frage 6: Kann ich mich darauf verlassen?
+
+::: {.notes}
+- **Einstieg:** an die gesammelten Stichworte anknüpfen.
+- **Ziel des Abschnitts:** falsche Messwerte erkennen, statt ihnen blind zu folgen.
+:::
 
 ## Dieselbe Reihe, vier Bilder
 
@@ -1436,7 +1711,10 @@ Die Bilder sind künstlich erzeugt. Für die Bewertung eines echten Systems brau
 :::
 
 ::: {.notes}
-Eigene Aufnahmen vom Testfeld einsetzen, sobald freigegeben.
+- **Zu jedem Bild fragen:** Welcher andere Sensor hilft hier?
+- **Drei Strategien an die Tafel:** vermeiden, ergänzen, erkennen.
+- **Betonen:** Ein ausgefallener Sensor ist harmloser als einer, der plausibel lügt.
+- Die Bilder sind künstlich. Eigene Aufnahmen vom Testfeld einsetzen, sobald freigegeben.
 :::
 
 ## Woran merkt man, dass ein Sensor lügt?
@@ -1480,6 +1758,13 @@ Bei 0,5 statt 1,2 m/s sind das rund 60 %. Das ist auch eine Information über de
 - [Kapitel 9.2](../kapitel09/kapitel09.html#/sec-reaktion){target="_blank"}: was die Maschine dann tun soll
 :::
 
+::: {.notes}
+- **Zuerst ohne Erklärung fragen:** Wem glauben Sie bei 20 s, wem bei 45 s, und warum?
+- **Lösung:** Bei 20 s rutschen die Räder, bei 45 s springt GNSS.
+- **Betonen:** Der Unterschied zeigt nur, dass etwas nicht stimmt. Wer recht hat, weiß man nur, wenn man die Schwächen kennt.
+- **Vier Prüfungen nennen:** Daten da? Wert möglich? Änderung zu schnell? Änderung überhaupt?
+:::
+
 ## Stimmen Ort und Zeit der Messung?
 
 ::: {.nl-aufgabe}
@@ -1515,7 +1800,10 @@ Der Fehler wächst mit der Entfernung. Deshalb fällt er beim Test auf dem Hof k
 :::
 
 ::: {.notes}
-Lösung: ab 2° (28 cm). Eine halbe Sekunde macht bei 4 km/h 56 cm längs.
+- **Lösung:** ab 2° liegt der Baum 28 cm daneben. Eine halbe Sekunde macht bei 4 km/h 56 cm in Längsrichtung.
+- **Frage:** Warum fällt eine verdrehte Halterung auf dem Hof nicht auf? Weil der Fehler mit der Entfernung wächst.
+- **Abhilfe:** Einbaulage kalibrieren und jede Messung mit Zeitstempel versehen.
+- **Praktikum:** Doppelte Bäume in der Karte sind fast immer ein Einbau- oder Zeitfehler.
 :::
 
 ## Wer führt in welchem Abschnitt?
@@ -1551,7 +1839,10 @@ Begleiten wir den Mulcher einen Arbeitstag lang. Die Tabelle zeigt, welcher Sens
 :::
 
 ::: {.notes}
-Tabelle zuerst abdecken und Spalte für Spalte raten lassen.
+- **Tabelle zuerst abdecken** und Spalte für Spalte raten lassen.
+- **Schwierigste Stelle:** das Vorgewende. Die Räder rutschen, RTK ist oft noch auf FLOAT, und die Stämme bleiben zurück.
+- **Merksatz für Tests:** nicht in der Mitte der Gasse testen, sondern beim Hinein- und Herausfahren.
+- Die Einstufung ist eine eigene Einschätzung, Widerspruch ist willkommen.
 :::
 
 ## Endstand: Der Mulcher nimmt wahr
@@ -1577,9 +1868,20 @@ Eigene Darstellung
 **Noch offen:** Alle sechs Fragen sind einzeln beantwortet. Aber passt alles zusammen auf eine Maschine, und reicht das Geld?
 :::
 
+::: {.notes}
+- **Rückblick:** eine Person nennt zu jeder der sechs Fragen den passenden Sensor.
+- **Betonen:** Die sechste Antwort ist kein Bauteil, sondern Misstrauen.
+- **Überleitung:** Passt alles auf eine Maschine, und reicht das Geld?
+:::
+
 ## 3.8 Sensorkonzept für den Mulcher {#sec-konzept .unterkapitel}
 
 Passt alles zusammen, und reicht das Geld?
+
+::: {.notes}
+- **Ziel des Abschnitts:** aus Einzelteilen ein begründetes Konzept machen.
+- **Einstiegsfrage:** Welchen Sensor würden Sie als ersten streichen?
+:::
 
 ## Welche Sensoren braucht der Mulcher?
 
@@ -1615,6 +1917,12 @@ Auf freier Fläche führt RTK-GNSS. Zwischen den Bäumen übernimmt der LiDAR, d
 
 - [Kapitel 2.3](../kapitel02/kapitel02.html#/sec-sensoren){target="_blank"}: wo die Sensoren sitzen
 - [Kapitel 9.2](../kapitel09/kapitel09.html#/sec-reaktion){target="_blank"}: was bei einem Ausfall passiert
+:::
+
+::: {.notes}
+- **Vorgehen in fünf Schritten nennen:** Aufgaben, Sensor je Aufgabe, zweiter Sensor mit anderen Schwächen, Ausfall, Preis.
+- **Frage je Sensor:** Was passiert, wenn er ausfällt? Ohne LiDAR muss der Mulcher in der Gasse anhalten, ohne hintere Kamera kann er weiterarbeiten.
+- **Rückverweis:** Wo die Sensoren sitzen, stand in Kapitel 2.3.
 :::
 
 ## Stellen Sie Ihr Sensorpaket zusammen
@@ -1664,7 +1972,11 @@ Die Bewertung zählt nur, ob null, ein oder zwei Sensoren beitragen. In der Prax
 :::
 
 ::: {.notes}
-Lösung: 3.000 € genau, offen bleibt die Nacht. Alternative: RTK weglassen und Radar plus Ultraschall nehmen, dann fehlt der Ort auf freier Fläche. Diskussion: Würden Sie nachts fahren?
+- **In kleinen Gruppen arbeiten lassen,** danach zwei Pakete vergleichen.
+- **Eine Lösung für genau 3.000 €:** IMU, RTK-GNSS, LiDAR, beide Kameras. Offen bleibt die Nacht, dort sieht nur der LiDAR Hindernisse.
+- **Größter Ausfall:** der LiDAR. In der Gasse fehlt dann die Ortung ganz.
+- **Diskussion:** Würden Sie nachts fahren? Eine Anforderung zu streichen kostet nichts.
+- **Klarstellen:** Preise sind Annahmen, und „gut abgedeckt“ heißt nicht „sicher für Menschen“.
 :::
 
 ## Spickzettel: Sensoren im Vergleich
@@ -1689,6 +2001,11 @@ Die Tabelle fasst das Kapitel auf einer Seite zusammen. Lesen Sie sie auf zwei A
 **Zeilenweise,** wenn Sie einen Sensor vor sich haben: Was kann er, und wann darf ich ihm nicht glauben?
 
 **Spaltenweise,** wenn Sie ein Sensorkonzept bauen: Suchen Sie zwei Sensoren, bei denen in der letzten Spalte **etwas Verschiedenes** steht. RTK-GNSS und LiDAR sind ein gutes Paar, weil der eine Bäume hasst und der andere sie braucht. Räder und IMU sind ein gutes Paar, weil der eine mit der Strecke driftet und der andere mit der Zeit.
+:::
+
+::: {.notes}
+- Nicht vorlesen. Die Tabelle ist zum Nachschlagen gedacht.
+- **Übung:** Suchen Sie zwei Zeilen, bei denen in der letzten Spalte etwas ganz Verschiedenes steht. Das sind gute Partner, zum Beispiel RTK-GNSS und LiDAR.
 :::
 
 ## Kapitel 3 auf einen Blick
@@ -1728,7 +2045,20 @@ Die Tabelle fasst das Kapitel auf einer Seite zusammen. Lesen Sie sie auf zwei A
 21. ein Sensorpaket für 3.000 € begründen und sagen, was damit nicht geht?
 :::
 
+::: {.notes}
+- **Drei Fragen zum Abschluss** aus der Selbstkontrolle stellen, zum Beispiel:
+- Was ist Odometrie, und warum wächst ihr Fehler ohne Grenze?
+- Wie dicht liegen LiDAR-Strahlen mit 0,5° in 15 m Entfernung? Rund 13 cm.
+- Wie lange braucht ein Laserpuls für 15 m hin und zurück? 100 Nanosekunden.
+- **Ausblick auf Kapitel 4:** Wie wird aus vielen unsicheren Messwerten eine Position?
+:::
+
 ## Quellen {.quellen}
 
 ::: {#refs}
+:::
+
+::: {.notes}
+- Zum Nachlesen. Als Einstieg eignet sich der frei zugängliche Überblick „Sensors for Mobile Robots“.
+- Die vollständige Liste zum Weiterlernen steht bei jeder Folie unter „Mehr dazu“.
 :::

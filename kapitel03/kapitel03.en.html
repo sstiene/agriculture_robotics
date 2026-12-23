@@ -153,7 +153,7 @@
   <div class="reveal">
     <div class="slides">
 
-<section id="title-slide" class="quarto-title-block center">
+<section id="title-slide" data-notes="Welcome and review: in chapter 2 the mulcher was built, today it gets its senses. Note for the students: key I opens “Learn more”, the study script contains all texts for reading up." class="quarto-title-block center">
   <h1 class="title">Chapter 3 · Sensors for Environment and Process</h1>
   <p class="subtitle">Agricultural Robotics</p>
 
@@ -181,10 +181,43 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 <li><a href="#/sec-konzept"><span class="nr">3.8</span>Sensor concept for the mulcher</a></li>
 </ul>
 </div>
+<aside class="notes">
+<ul>
+<li><strong>Opening:</strong> in chapter 2 we decided where the sensors sit. Today is about how they measure and when they can be believed.</li>
+<li><strong>Structure:</strong> 3.2 to 3.7 each answer one question of the mulcher, 3.8 puts everything together into a concept.</li>
+<li>The numbers are clickable in case a section is skipped.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="sec-grundlagen" class="slide level2 unterkapitel">
 <h2>3.1 What sensors do</h2>
 <p>Six questions our mulcher has to answer</p>
+<aside class="notes">
+<ul>
+<li><strong>Aim of the section:</strong> a common language for the rest of the chapter: kinds of sensors, key parameters and two kinds of error.</li>
+<li><strong>Opening question:</strong> who has already used a sensor today? (smartphone, car, milking parlour, scales)</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="where-are-we-in-the-cycle" class="slide level2">
 <h2>Where are we in the cycle?</h2>
@@ -196,6 +229,23 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 <p>Sensors appear at two points in the cycle. When <strong>driving</strong> they answer the questions “Where am I?” and “What is around me?”. When <strong>assessing the result</strong> they show whether the work succeeded. Many projects equip only the first half and are later surprised by mulcher B from <a href="../kapitel01/kapitel01.en.html" target="_blank">chapter 1</a>.</p>
 <p>In <a href="../kapitel02/kapitel02.en.html" target="_blank">chapter 2</a> we decided <strong>where</strong> the sensors sit on the mulcher and where they look. Here we look at <strong>which</strong> sensors they are, how they measure and when they can be believed. The order leads from the inside out: first the mulcher measures itself, then its place, then its surroundings and finally its work.</p>
 </div>
+<aside class="notes">
+<ul>
+<li>Two phases are coloured: driving and assessing the result.</li>
+<li><strong>Recall mulcher B from chapter 1:</strong> it drives perfectly but does not notice that it mulches badly.</li>
+<li><strong>Question:</strong> which of the two phases comes to mind first when you hear “sensor”? Usually driving.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="which-senses-do-we-replace" class="slide level2">
 <h2>Which senses do we replace?</h2>
@@ -230,6 +280,24 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 <li>📖 <a href="https://arxiv.org/abs/2206.03223">Sensors for Mobile Robots</a> – overview of all sensors in this chapter, open access</li>
 </ul>
 </div>
+<aside class="notes">
+<ul>
+<li><strong>Procedure:</strong> discuss only the left column first and let them guess which sensor replaces it.</li>
+<li><strong>Question:</strong> what else does a driver notice that is missing here? (smell of a hot belt, vibration, gut feeling)</li>
+<li><strong>Emphasise:</strong> the last row is often forgotten. A robot simply keeps driving with a dirty camera.</li>
+<li>The numbers on the right are the map of the chapter.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="internal-or-external-active-or-passive" class="slide level2">
 <h2>Internal or external, active or passive?</h2>
@@ -250,7 +318,12 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 <p><strong>Two borderline cases:</strong> GNSS is passive although radio is involved, because the receiver only listens. And the motor current is an internal reading that nevertheless reveals something about the surroundings: dense grass makes the mower deck work harder.</p>
 </div>
 <aside class="notes">
-<p>Usable at night: all except the camera. The most common mistake is to see GNSS as an active sensor.</p>
+<ul>
+<li><strong>Procedure:</strong> ask for a show of hands, then solve it together.</li>
+<li><strong>Solution:</strong> internal: encoder, motor current, IMU. External passive: camera, GNSS. External active: lidar, ultrasound.</li>
+<li><strong>Usable at night:</strong> all except the camera.</li>
+<li><strong>Most common mistake:</strong> GNSS as an active sensor. The receiver only listens.</li>
+</ul>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -328,7 +401,12 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 </ul>
 </div>
 <aside class="notes">
-<p>Solution: 0.2° gives three hits at 10 m. Then set the distance to 20 m: it takes 0.1°.</p>
+<ul>
+<li><strong>Let them guess first,</strong> then adjust the angular resolution.</li>
+<li><strong>Solution:</strong> 0.2° gives three hits at 10 m. Then set the distance to 20 m: it takes 0.1°.</li>
+<li><strong>Emphasise:</strong> the range in the brochure does not help if the trunk disappears between two beams.</li>
+<li><strong>Extra:</strong> set the speed to 10 km/h and point out the distance driven between two rotations.</li>
+</ul>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -361,6 +439,24 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 </ul>
 <p>The second case is the more pleasant one, because you see scatter immediately. A sensor never recognises a fixed offset by itself. You need a comparison from outside, such as a tape measure or a known point.</p>
 </div>
+<aside class="notes">
+<ul>
+<li><strong>Question before explaining:</strong> which of the two middle targets do you prefer? The third, because you can see scatter but not an offset.</li>
+<li><strong>Example:</strong> the same track ten times, but always 20 cm too far to the left.</li>
+<li><strong>Terms on the board:</strong> precision, trueness, accuracy.</li>
+<li><strong>Transition:</strong> which errors can you get rid of, and how?</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="which-error-can-you-get-rid-of" class="slide level2">
 <h2>Which error can you get rid of?</h2>
@@ -387,7 +483,12 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 </ul>
 </div>
 <aside class="notes">
-<p>Let them average first and ask whether the result is good now. Then tick the box.</p>
+<ul>
+<li><strong>Procedure:</strong> slowly drag the readings from 1 to 100. Then ask: is the result good now?</li>
+<li><strong>Solution:</strong> the scatter falls to 0.5 cm, the offset of 6 cm stays. Only now tick “calibrated”.</li>
+<li><strong>Key point:</strong> average random errors, calibrate systematic ones.</li>
+<li><strong>Preview:</strong> both return with odometry.</li>
+</ul>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -414,10 +515,43 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 <p>The picture shows our mulcher from <a href="../kapitel02/kapitel02.en.html" target="_blank">chapter 2</a> from above, with empty places for the sensors. Dashed parts are still missing. An interim result follows after every section, and the bottom line shows what the mulcher knows by then.</p>
 <p>We start with the simplest sense: it is already built into the wheel motors and costs almost nothing.</p>
 </div>
+<aside class="notes">
+<ul>
+<li>Explain the picture, it returns after every section: the mulcher on the left, the questions on the right, what it already knows at the bottom.</li>
+<li><strong>Transition:</strong> we start with the sense that is already in the wheel motors.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="sec-odometrie" class="slide level2 unterkapitel">
 <h2>3.2 Counting wheels: odometry</h2>
 <p>Question 1: How far have I driven?</p>
+<aside class="notes">
+<ul>
+<li><strong>The most important section for the lab course.</strong> The students do not know odometry yet, so take your time.</li>
+<li><strong>Everyday question:</strong> how does a bicycle computer know how far you have ridden?</li>
+<li><strong>Thread:</strong> pulses, distance, two wheels, position, errors.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="how-do-you-count-wheel-turns" class="slide level2">
 <h2>How do you count wheel turns?</h2>
@@ -447,7 +581,12 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 </ul>
 </div>
 <aside class="notes">
-<p>Procedure: reset the counters, twice forwards, twice backwards. Red still shows pulses, green is at 0. A small encoder to pass around helps.</p>
+<ul>
+<li><strong>Procedure:</strong> reset the counters, three times forwards, three times backwards.</li>
+<li><strong>Solution:</strong> red shows 6 pulses, green is at 0. A single light sensor does not know the direction.</li>
+<li><strong>Point out:</strong> in the signal plot, which track switches first.</li>
+<li>A real encoder to pass around helps a lot.</li>
+</ul>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -478,6 +617,23 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 <p><strong>What it really depends on</strong> is the diameter. A pneumatic tyre is not a rigid circle. If it is a little flatter than assumed, every turn becomes shorter. A difference of just 2%, i.e.&nbsp;8 mm in diameter, adds up to a whole metre over a 50 m row. You know this from a bicycle computer: it only shows the right value if you have set the right wheel circumference.</p>
 <p><strong>Dividing distance by time</strong> gives the speed. So the encoder is also the speedometer.</p>
 </div>
+<aside class="notes">
+<ul>
+<li><strong>Calculate along on the board:</strong> 2,500 / 1,000 = 2.5 turns, times 1.26 m = 3.14 m.</li>
+<li><strong>Question:</strong> what happens if the tyre loses air? Every turn becomes shorter, and the mulcher believes it has driven further.</li>
+<li><strong>Number to remember:</strong> a 2% error in circumference is a whole metre over a 50 m row.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="what-do-two-wheels-reveal" class="slide level2">
 <h2>What do two wheels reveal?</h2>
@@ -506,6 +662,24 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 <li><a href="../kapitel02/kapitel02.en.html#/sec-fahrwerk" target="_blank">Chapter 2.4</a>: the same formulas for speeds instead of distances</li>
 </ul>
 </div>
+<aside class="notes">
+<ul>
+<li><strong>Demonstrate:</strong> two students carry a pole. One walks faster, the pole turns.</li>
+<li><strong>Order:</strong> first the three pictures, then the two formulas.</li>
+<li><strong>Question:</strong> what changes with half the track width? The rotation doubles.</li>
+<li><strong>Note:</strong> briefly recall radians, 1 is about 57°.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="this-is-odometry-step-by-step" class="slide level2">
 <h2>This is odometry: step by step</h2>
@@ -539,7 +713,13 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 </ul>
 </div>
 <aside class="notes">
-<p>One solution: once left −0.2 and right +0.2, then three times 1.5 and 1.5 (x = 4.14, y = 1.75). Calculate one step on the board. Take your time, this is the key slide.</p>
+<ul>
+<li><strong>Key slide of the chapter, take your time.</strong></li>
+<li><strong>Opening:</strong> walking through your flat with closed eyes, counting steps.</li>
+<li><strong>Calculate one step on the board</strong> with the initial values 1.0 and 1.4 m: distance 1.2 m, rotation 23°, new position x = 1.18 m and y = 0.24 m.</li>
+<li><strong>One solution to reach the tree:</strong> once left −0.2 and right +0.2, then three times 1.5 and 1.5. Result x = 4.14 m, y = 1.75 m.</li>
+<li><strong>Emphasise:</strong> every step builds on the previous one. Nobody checks.</li>
+</ul>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -580,6 +760,24 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 <li>📖 <a href="https://cs.au.dk/~ocaprani/legolab/DigitalControl.dir/NXT/Lesson10.dir/paper58.pdf">Measurement and Correction of Systematic Odometry Errors</a> – Borenstein and Feng, the classic on calibration</li>
 </ul>
 </div>
+<aside class="notes">
+<ul>
+<li><strong>Ask first:</strong> which assumptions are hidden in our calculation? (circumference known, track width known, no slipping)</li>
+<li><strong>Emphasise:</strong> left unequal to right is the most treacherous error. 0.1% gives almost 3° after 50 m.</li>
+<li><strong>Blue and red:</strong> link them to the two kinds of error from 3.1.</li>
+<li><strong>Calibration:</strong> drive a square in both directions and measure the distance to the start.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="why-does-odometry-lose-its-way" class="slide level2">
 <h2>Why does odometry lose its way?</h2>
@@ -605,6 +803,24 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 <li><a href="../kapitel04/kapitel04.en.html#/sec-filter" target="_blank">Chapter 4.2</a>: how to combine odometry and GNSS</li>
 </ul>
 </div>
+<aside class="notes">
+<ul>
+<li><strong>Read the left side:</strong> where is the mulcher really, where does it believe it is?</li>
+<li><strong>Question on the right side:</strong> why does the error fall in between? Outward and return trips partly cancel out.</li>
+<li><strong>Emphasise:</strong> it still grows without limit.</li>
+<li><strong>Conclusion:</strong> very good over a few metres, needs help over long distances.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="which-error-does-the-most-damage" class="slide level2">
 <h2>Which error does the most damage?</h2>
@@ -666,7 +882,12 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 <p><strong>What does this mean for the design?</strong> Wheels measure distance quite well. For <strong>rotation</strong> a separate sensor is worthwhile. That is the topic of the next section.</p>
 </div>
 <aside class="notes">
-<p>Dangerous in the very first row: right vs.&nbsp;left. Only after turning: track width and slip. Closing question: which of these errors can you find by driving a square in the farmyard?</p>
+<ul>
+<li><strong>Procedure:</strong> adjust only one slider at a time, the others at 0. “Right vs.&nbsp;left” starts at 0.1%.</li>
+<li><strong>Solution:</strong> dangerous in the very first row is “right vs.&nbsp;left”, 1.3 m almost only sideways. Track width and slip only do damage after turning.</li>
+<li><strong>Emphasise:</strong> sideways counts, lengthwise hardly. The trunk is only about 50 cm away.</li>
+<li><strong>Extra question:</strong> which errors can you find by driving a square in the farmyard? The three systematic ones.</li>
+</ul>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -693,10 +914,43 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 <p><strong>The price:</strong> hardly any money, but some work. Wheel circumference and track width have to be calibrated, and again after changing tyres.</p>
 <p><strong>Still open:</strong> the distance is quite good, the rotation is not. When turning on grass the wheels slip, and an error of just a few degrees leads to the trunk in the next row. The mulcher needs a feeling for rotation that does not depend on the ground.</p>
 </div>
+<aside class="notes">
+<ul>
+<li><strong>Ask for a short summary:</strong> what is odometry in one sentence?</li>
+<li><strong>Status:</strong> distance good, rotation poor.</li>
+<li><strong>Transition:</strong> we need a feeling for rotation that does not depend on the ground.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="sec-imu" class="slide level2 unterkapitel">
 <h2>3.3 Feeling rotation: IMU</h2>
 <p>Question 2: Which way am I turning?</p>
+<aside class="notes">
+<ul>
+<li><strong>Opening question:</strong> how do you notice on a bus, with your eyes closed, that it is turning?</li>
+<li><strong>Aim of the section:</strong> know what an IMU does well (rotation, short term) and what it does not (position).</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="what-does-an-imu-feel" class="slide level2">
 <h2>What does an IMU feel?</h2>
@@ -719,6 +973,24 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 <p><strong>The great advantage:</strong> an IMU needs nothing from outside. No light, no sky, no contact with the ground. It does not care about slipping wheels. And it is fast: 100 readings per second and more are normal.</p>
 <p><strong>Mounting matters:</strong> fixed firmly to the frame, far away from the mower deck. To the IMU vibrations are real movements, and they end up in every reading.</p>
 </div>
+<aside class="notes">
+<ul>
+<li><strong>Demonstrate with your hand or a book:</strong> pitch, roll, yaw. The students join in.</li>
+<li><strong>Emphasise:</strong> yaw is highlighted because it makes up for the weakness of odometry.</li>
+<li><strong>Show:</strong> a sensor app on a smartphone makes all three rotations visible.</li>
+<li><strong>Mounting:</strong> fixed to the frame, far away from the mower deck.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="slope-or-throttle" class="slide level2">
 <h2>Slope or throttle?</h2>
@@ -740,7 +1012,11 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 <p><strong>What does this mean for the mulcher?</strong> It then knows pitch and roll reliably. For yaw the trick does not help: if the machine turns on level ground, the direction of gravity does not change.</p>
 </div>
 <aside class="notes">
-<p>Solution: throttle at 1.7 m/s². The other way round: slope 10° and brake −1.7 m/s² give 0°. Demonstrate with a smartphone sensor app: slide it on the table and tilt it.</p>
+<ul>
+<li><strong>Solution:</strong> slope 0° and throttle 1.7 m/s² report 10°. The other way round, slope 10° and brake −1.7 m/s² give exactly 0°.</li>
+<li><strong>Demonstrate:</strong> slide a smartphone with a sensor app across the table, then tilt it. Both look the same.</li>
+<li><strong>Question:</strong> how can you tell them apart? When accelerating the machine does not rotate, so the turn-rate sensor helps.</li>
+</ul>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -809,6 +1085,24 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 <li>🌐 <a href="https://www.vectornav.com/resources/detail/what-is-an-inertial-measurement-unit">VectorNav: What is an Inertial Measurement Unit?</a> – design, principle and grades</li>
 </ul>
 </div>
+<aside class="notes">
+<ul>
+<li><strong>Let them estimate before showing the picture:</strong> how large is the position error after one minute? Almost everyone is surprised by the 90 m.</li>
+<li><strong>Explain:</strong> summed once, the error grows steadily; summed twice, with the square of time.</li>
+<li><strong>Practical tip:</strong> stand still briefly after switching on, then the fixed error can be subtracted.</li>
+<li><strong>Conclusion:</strong> an IMU is not a position sensor.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="wheel-or-imu-both" class="slide level2">
 <h2>Wheel or IMU? Both!</h2>
@@ -861,6 +1155,24 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 <li>📖 <a href="https://arxiv.org/abs/2504.10764">SeeTree: Tree Detection and Orchard Localization</a> – localisation in an orchard with camera and odometry, open access</li>
 </ul>
 </div>
+<aside class="notes">
+<ul>
+<li><strong>Ask first:</strong> which quantity would you take from which sensor?</li>
+<li><strong>Answer:</strong> distance from the wheel, rotation from the IMU. Otherwise the calculation from 3.2 stays the same.</li>
+<li><strong>Evidence from practice:</strong> when changing rows in a real orchard, 78.6% were correct with wheels only, 97.4% with wheels and IMU.</li>
+<li><strong>Introduce the term:</strong> sensor fusion, in detail in chapter 4.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="interim-result-imu" class="slide level2">
 <h2>Interim result: IMU</h2>
@@ -876,10 +1188,43 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 <p><strong>The price:</strong> about €400 in our calculation. And after being switched on it has to stand still briefly so that the bias can be determined.</p>
 <p><strong>Still open:</strong> both sensors only look inwards. They say how the mulcher has moved, but not <strong>where in the world</strong> it is. When switched on it does not know this at all, and over time everything drifts away. It needs a view from outside.</p>
 </div>
+<aside class="notes">
+<ul>
+<li><strong>Status:</strong> the mulcher knows its motion well for several minutes.</li>
+<li><strong>Question:</strong> it is switched on somewhere. What does it know about its position? Nothing at all.</li>
+<li><strong>Transition:</strong> it needs a view from outside.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="sec-position" class="slide level2 unterkapitel">
 <h2>3.4 Finding the place: GNSS</h2>
 <p>Question 3: Where am I?</p>
+<aside class="notes">
+<ul>
+<li><strong>Opening question:</strong> how accurate is the position on your smartphone? Usually a few metres.</li>
+<li><strong>Practical question:</strong> who works with a guidance system and RTK at home? Collect a few experiences.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="how-do-you-find-your-place-from-distances" class="slide level2">
 <h2>How do you find your place from distances?</h2>
@@ -906,7 +1251,13 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 <p>More than four make the result more accurate. Under an open sky a modern receiver often sees 20 or more.</p>
 </div>
 <aside class="notes">
-<p>With three transmitters and 50 ns the circles are 15 m off. Tick the box: the clock error is found. Question: why does nobody notice the clock error with two transmitters?</p>
+<ul>
+<li><strong>Procedure:</strong> increase the transmitters from 1 to 3 and ask each time where the mulcher could be.</li>
+<li><strong>Solution:</strong> without a clock error, three transmitters for exactly one place.</li>
+<li><strong>Then set 50 ns:</strong> the circles are 15 m off. Tick the box, and the clock error is found.</li>
+<li><strong>Question:</strong> why does nobody notice the clock error with two transmitters? Two circles still intersect.</li>
+<li><strong>Clarify:</strong> three transmitters in the plane, four satellites in space.</li>
+</ul>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -940,6 +1291,24 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 <li>🌐 <a href="https://novatel.com/an-introduction-to-gnss/gnss-error-sources">NovAtel: GNSS Error Sources</a> – every error source explained individually</li>
 </ul>
 </div>
+<aside class="notes">
+<ul>
+<li><strong>Left side first:</strong> follow the direct path and the detour via the barn wall.</li>
+<li><strong>Then the tick marks on the right:</strong> which errors does a neighbour see in the same way?</li>
+<li><strong>Emphasise:</strong> the detour only arises at your own location. No correction helps against it.</li>
+<li><strong>Transition:</strong> RTK is based on exactly this idea.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="metres-or-centimetres" class="slide level2">
 <h2>Metres or centimetres?</h2>
@@ -962,6 +1331,24 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 <li>🌐 <a href="https://www.topagrar.com/technik/news/sapos-bleibt-in-niedersachsen-dauerhaft-gebuehrenfrei-13428853.html">SAPOS in Lower Saxony</a> – permanently free of charge, also for farmers (in German)</li>
 </ul>
 </div>
+<aside class="notes">
+<ul>
+<li><strong>Principle in one sentence:</strong> the base station knows its position and reveals the current error.</li>
+<li><strong>Image for the carrier wave:</strong> a tape measure with very fine lines but no numbers.</li>
+<li><strong>On the right:</strong> the green strip is 1 m wide. The orange points are often outside it.</li>
+<li><strong>Practice:</strong> SAPOS is free of charge in Lower Saxony. Mention the term NTRIP for the lab course.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="what-does-fix-mean-what-does-float-mean" class="slide level2">
 <h2>What does FIX mean, what does FLOAT mean?</h2>
@@ -993,6 +1380,24 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 <li>🌐 <a href="https://www.oxts.com/?p=22445">OxTS: RTK float and RTK integer</a> – why FLOAT is worse</li>
 </ul>
 </div>
+<aside class="notes">
+<ul>
+<li><strong>Tell it from left to right</strong> like a drive. At every change of colour ask: what should the mulcher do now?</li>
+<li><strong>Solution:</strong> FIX drive normally, FLOAT slower and a second sensor, no correction ignore GNSS or stop.</li>
+<li><strong>Point to 76 to 84 m:</strong> the sky is clear again, but the status is still FLOAT.</li>
+<li><strong>Key point:</strong> never use a position without its status.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="which-way-is-the-mulcher-facing" class="slide level2">
 <h2>Which way is the mulcher facing?</h2>
@@ -1012,6 +1417,24 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 <p><strong>Solution 3: a compass.</strong> It would be cheap but is deflected by motors, steel and power cables.</p>
 <p><strong>What do we choose?</strong> Two antennas cost more, and both need a clear view. Our mulcher has a tight budget and drives a little way straight ahead from the farmyard anyway. So we take <strong>one antenna</strong> and determine the heading when setting off. After that the IMU takes over. For a tractor with a raised plough that has to know the right heading while still standing, you would decide differently.</p>
 </div>
+<aside class="notes">
+<ul>
+<li><strong>Question:</strong> the mulcher is in the farmyard and knows its position to 2 cm. Which way is it facing? It does not know.</li>
+<li><strong>Compare three solutions:</strong> start driving, second antenna, compass.</li>
+<li><strong>Justify our decision:</strong> one antenna is enough because the mulcher sets off anyway. After that the IMU takes over.</li>
+<li><strong>Counterexample:</strong> when is the second antenna worthwhile? When the machine has to know its heading while still standing.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="from-degrees-to-metres" class="slide level2">
 <h2>From degrees to metres</h2>
@@ -1033,6 +1456,24 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 <li><a href="../kapitel12/kapitel12.en.html#/sec-schnittstellen" target="_blank">Chapter 12.3</a>: coordinate frames in ROS 2</li>
 </ul>
 </div>
+<aside class="notes">
+<ul>
+<li><strong>Opening:</strong> how far is it from 7.9725280° to 7.9725300°? Nobody can tell from the numbers (about 14 cm).</li>
+<li><strong>Emphasise:</strong> here one degree east is shorter than one degree north.</li>
+<li><strong>Typical mistake:</strong> storing an RTK position with five decimal places.</li>
+<li><strong>Lab course:</strong> if the heading is set wrongly, the whole map is rotated.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="interim-result-gnss" class="slide level2">
 <h2>Interim result: GNSS</h2>
@@ -1048,10 +1489,43 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 <p><strong>The price:</strong> about €900 in our calculation. Plus a data connection, which is not good everywhere in rural areas.</p>
 <p><strong>Still open:</strong> precisely where the mulcher works, namely between the trees, GNSS becomes unreliable. And even with a perfect position it knows nothing about the branch that has been lying in the row since yesterday. It has to start looking ahead.</p>
 </div>
+<aside class="notes">
+<ul>
+<li><strong>Status:</strong> perfect on the farm track, unreliable under the canopy.</li>
+<li><strong>Question:</strong> what would the mulcher know about a branch in the row? Nothing, because GNSS does not see the surroundings.</li>
+<li><strong>Transition:</strong> it has to start looking ahead.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="sec-umgebung" class="slide level2 unterkapitel">
 <h2>3.5 Environment sensors</h2>
 <p>Question 4: What is around me?</p>
+<aside class="notes">
+<ul>
+<li><strong>Aim of the section:</strong> be able to describe every environment sensor with one strength and one weakness.</li>
+<li><strong>Opening question:</strong> which distance sensors does your car have? (parking sensors, radar, camera)</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="how-do-you-measure-distances" class="slide level2">
 <h2>How do you measure distances?</h2>
@@ -1076,6 +1550,23 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 <li>📖 <a href="https://www.mdpi.com/2673-7590/1/3/36/htm">Sensing Technology Survey for Obstacle Detection in Vegetation</a> – review article with field trials, open access</li>
 </ul>
 </div>
+<aside class="notes">
+<ul>
+<li><strong>Two tricks on the board:</strong> travel time and image shift. Then let them assign every tile.</li>
+<li><strong>Travel time:</strong> thunderstorms as an example. Why divide by two? The signal goes there and back.</li>
+<li><strong>Image shift:</strong> look at your thumb with the left and right eye in turn.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="what-does-a-lidar-see" class="slide level2">
 <h2>What does a lidar see?</h2>
@@ -1101,7 +1592,13 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 </ul>
 </div>
 <aside class="notes">
-<p>Leave the surroundings hidden at first and collect guesses. Then set the height to 30 cm. Use the “Drive” slider to show how the points shift: chapter 4 calculates motion from this.</p>
+<ul>
+<li><strong>Leave the surroundings hidden at first</strong> and collect guesses.</li>
+<li><strong>Solution:</strong> two rows of trees, a gap in the upper row, a person in the row, a post further back.</li>
+<li><strong>The crate is missing:</strong> it is 30 cm high, and the beam passes over it at 80 cm.</li>
+<li><strong>Then set the height to 30 cm:</strong> the crate can now be detected, but 201 of 232 points are grass.</li>
+<li><strong>“Drive” slider:</strong> the points shift. Chapter 4 calculates motion from this.</li>
+</ul>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1139,6 +1636,24 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 <li>🌐 <a href="https://www.livoxtech.com/mid-360/specs">Livox Mid-360, specifications</a> – a real data sheet for practice</li>
 </ul>
 </div>
+<aside class="notes">
+<ul>
+<li><strong>Start at the top:</strong> what does the 2D lidar see? Only the person.</li>
+<li><strong>Then count at the bottom:</strong> how many beams hit the fawn? Only one.</li>
+<li><strong>Question:</strong> is one hit enough to stop? Discuss, it could also be a tuft of grass.</li>
+<li><strong>Clarify:</strong> this is a navigation sensor, not a certified safety component.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="what-is-missing-from-the-camera-image" class="slide level2">
 <h2>What is missing from the camera image?</h2>
@@ -1165,6 +1680,24 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 <li><a href="../kapitel07/kapitel07.en.html#/sec-einordnung" target="_blank">Chapter 7.1</a>: how pixels gain meaning</li>
 </ul>
 </div>
+<aside class="notes">
+<ul>
+<li><strong>First show only the two images on the right:</strong> which trunk is closer? You cannot tell.</li>
+<li><strong>Then explain the left side:</strong> both lie within the same viewing angle.</li>
+<li><strong>Question:</strong> how do you estimate distances with one eye? (known size, ground, occlusion)</li>
+<li><strong>Transition:</strong> a second eye helps.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="how-do-two-eyes-see-depth" class="slide level2">
 <h2>How do two eyes see depth?</h2>
@@ -1192,7 +1725,12 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 <p><strong>Compared with lidar,</strong> stereo is cheaper and delivers colour and depth at the same time. Lidar stays accurate to a few centimetres even far away and works at night.</p>
 </div>
 <aside class="notes">
-<p>Solution: 11 cm and 71 cm. With a 50 cm baseline it is still 14 cm at 10 m.</p>
+<ul>
+<li><strong>Solution:</strong> 11 cm at 4 m, 71 cm at 10 m. With a 50 cm baseline it is still 14 cm at 10 m.</li>
+<li><strong>Emphasise:</strong> twice the distance, four times the error.</li>
+<li><strong>Question:</strong> why not simply make the baseline 2 m? Too bulky, and near things are only seen by one camera.</li>
+<li><strong>Limit:</strong> on a smooth wall or uniform grass the computer finds no match.</li>
+</ul>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1225,6 +1763,24 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 <li>📖 <a href="https://www.mdpi.com/2673-7590/1/3/36/htm">Sensing Technology Survey for Obstacle Detection in Vegetation</a> – review article with field trials, open access</li>
 </ul>
 </div>
+<aside class="notes">
+<ul>
+<li><strong>One question per sensor:</strong> what can it do that no other can?</li>
+<li><strong>Ultrasound:</strong> the post could be in any of the three places.</li>
+<li><strong>Radar:</strong> the siren of an ambulance as an example of the Doppler effect.</li>
+<li><strong>Thermal camera:</strong> who has helped search for fawns? When do they fly? At dawn, because of the temperature difference.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="which-sensor-can-still-see" class="slide level2">
 <h2>Which sensor can still see?</h2>
@@ -1248,6 +1804,24 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 <li>📖 <a href="https://arxiv.org/abs/2104.05270">Ambient awareness for agricultural robotic vehicles</a> – stereo, lidar, radar and thermal camera in the field, open access</li>
 </ul>
 </div>
+<aside class="notes">
+<ul>
+<li><strong>First switch on night and tree canopy.</strong> RTK GNSS and the camera drop out.</li>
+<li><strong>Solution:</strong> lidar for the trunks and a thermal camera for people and animals. Radar is also defensible.</li>
+<li><strong>Then add tall grass:</strong> now the lidar is badly disturbed too.</li>
+<li><strong>Key point:</strong> two different weaknesses are better than the same sensor twice.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="interim-result-surroundings" class="slide level2">
 <h2>Interim result: surroundings</h2>
@@ -1263,10 +1837,43 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 <p><strong>The price:</strong> in our calculation about €1,000 for the lidar and €350 for the camera. Plus a computer that can process this amount of data.</p>
 <p><strong>Still open:</strong> animals in tall grass are still hard to find. And so far everything has been about driving. But the job is mulching. How does the machine know whether its <strong>work</strong> succeeds?</p>
 </div>
+<aside class="notes">
+<ul>
+<li><strong>Status:</strong> the lidar closes the gap that GNSS leaves under the canopy.</li>
+<li><strong>Mention what is still open:</strong> it still does not find animals in tall grass reliably.</li>
+<li><strong>Transition:</strong> so far it was about driving. But the job is mulching.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="sec-pflanze" class="slide level2 unterkapitel">
 <h2>3.6 Plant and process sensors</h2>
 <p>Question 5: How is the work going?</p>
+<aside class="notes">
+<ul>
+<li><strong>Opening question:</strong> how do you notice on the tractor that the work is going well?</li>
+<li><strong>Two parts:</strong> first the plant, then the process in the implement.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="what-does-light-reveal-about-a-plant" class="slide level2">
 <h2>What does light reveal about a plant?</h2>
@@ -1288,6 +1895,24 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 <li><a href="../kapitel06/kapitel06.en.html#/sec-smart" target="_blank">Chapter 6.3</a>: spraying only where something grows</li>
 </ul>
 </div>
+<aside class="notes">
+<ul>
+<li><strong>Question:</strong> why is a leaf green? Because it leaves the green.</li>
+<li><strong>Point to the jump between red and infrared:</strong> it is the hallmark of living plants.</li>
+<li><strong>Let them compare:</strong> how do you recognise the stressed leaf, how the soil?</li>
+<li><strong>Transition:</strong> how do you turn this into a single number?</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="is-the-plant-doing-well" class="slide level2">
 <h2>Is the plant doing well?</h2>
@@ -1309,6 +1934,24 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 <p>The NDVI says <strong>that</strong> something is wrong, but not <strong>what</strong>. Nitrogen deficiency, drought and disease can look similar. In dense crops it hardly changes any more. It is good for comparing zones within a field and poor as the sole diagnosis. Such sensors sit on the vehicle, on a drone or in a satellite.</p>
 <p><strong>Does our mulcher need this?</strong> No.&nbsp;What counts for it is <strong>how much</strong> grass there is, not how it is doing. For other robots, for example for fertilising, it is the most important sensor of all.</p>
 </div>
+<aside class="notes">
+<ul>
+<li><strong>Solution:</strong> in percentage points infrared changes more, from 54 to 32. In relative terms red changes more, it rises about fivefold.</li>
+<li><strong>That is why the NDVI combines both.</strong> It falls from about 0.85 to 0.22.</li>
+<li><strong>Question:</strong> why divide by the sum? So that clouds hardly change the result.</li>
+<li><strong>Emphasise:</strong> it shows that something is wrong, but not what.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="how-tall-is-the-grass" class="slide level2">
 <h2>How tall is the grass?</h2>
@@ -1340,6 +1983,24 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 <li>📖 <a href="https://www.mdpi.com/2072-4292/12/1/111">Ultrasonic Arrays for Remote Sensing of Pasture Biomass</a> – what simple ultrasonic sensors measure in grass and what they do not, open access</li>
 </ul>
 </div>
+<aside class="notes">
+<ul>
+<li><strong>Read out the calculation:</strong> 80 cm mounting height minus 48 cm measured is 32 cm of grass.</li>
+<li><strong>Question:</strong> the suspension compresses by 5 cm. What does the ultrasound report? Grass that is 5 cm taller.</li>
+<li><strong>Emphasise:</strong> the lidar is already on board, the measurement comes almost for free.</li>
+<li><strong>Preview:</strong> in chapter 8 the mulcher uses this to control its speed.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="the-motor-as-a-sensor" class="slide level2">
 <h2>The motor as a sensor</h2>
@@ -1398,7 +2059,12 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 </ul>
 </div>
 <aside class="notes">
-<p>Replace with own measurement of the mulcher as soon as available.</p>
+<ul>
+<li><strong>Example:</strong> a lawnmower struggling in tall grass.</li>
+<li><strong>Compare top and bottom:</strong> at the first spot the limit is only just reached, at the second it is clearly exceeded.</li>
+<li><strong>Question:</strong> high current but short grass. What is wrong? Blunt blades or a dragging bearing.</li>
+<li>The data are simulated. Replace with an own measurement of the mulcher as soon as available.</li>
+</ul>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1432,6 +2098,23 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 <li><a href="../kapitel08/kapitel08.en.html#/sec-qualitaet" target="_blank">Chapter 8.1</a>: making good work measurable</li>
 </ul>
 </div>
+<aside class="notes">
+<ul>
+<li><strong>Cover the right column</strong> and let them guess how to recognise good work.</li>
+<li><strong>Emphasise the difference:</strong> the process can be measured immediately, the result is what counts for the farmer.</li>
+<li><strong>Exercise:</strong> add a row for a task on your own farm, in pairs, then present two examples.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="interim-result-work" class="slide level2">
 <h2>Interim result: work</h2>
@@ -1448,10 +2131,42 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 <p><strong>All senses are now in place.</strong> Five questions are answered, at least on paper and in fine weather.</p>
 <p><strong>Still open:</strong> in the field there is dust, backlight and wet leaves. Sensors become dirty, twisted and slow. Can the mulcher rely on what they report?</p>
 </div>
+<aside class="notes">
+<ul>
+<li><strong>Status:</strong> five questions are answered, on paper and in fine weather.</li>
+<li><strong>Question:</strong> what can go wrong in the field? Collect keywords and leave them up for 3.7.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="sec-stoerung" class="slide level2 unterkapitel">
 <h2>3.7 Sensors in the field</h2>
 <p>Question 6: Can I rely on it?</p>
+<aside class="notes">
+<ul>
+<li><strong>Opening:</strong> pick up the collected keywords.</li>
+<li><strong>Aim of the section:</strong> recognise wrong readings instead of following them blindly.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="the-same-row-four-images" class="slide level2">
 <h2>The same row, four images</h2>
@@ -1478,7 +2193,12 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 </ul>
 </div>
 <aside class="notes">
-<p>Insert own recordings from the test field as soon as they are released.</p>
+<ul>
+<li><strong>Ask for every image:</strong> which other sensor helps here?</li>
+<li><strong>Three strategies on the board:</strong> avoid, complement, detect.</li>
+<li><strong>Emphasise:</strong> a failed sensor is more harmless than one that lies plausibly.</li>
+<li>The images are artificial. Insert own recordings from the test field as soon as they are released.</li>
+</ul>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1520,6 +2240,24 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 <li><a href="../kapitel09/kapitel09.en.html#/sec-reaktion" target="_blank">Chapter 9.2</a>: what the machine should do then</li>
 </ul>
 </div>
+<aside class="notes">
+<ul>
+<li><strong>Ask first without explaining:</strong> whom do you believe at 20 s, whom at 45 s, and why?</li>
+<li><strong>Solution:</strong> at 20 s the wheels slip, at 45 s GNSS jumps.</li>
+<li><strong>Emphasise:</strong> the difference only shows that something is wrong. You only know who is right if you know the weaknesses.</li>
+<li><strong>Name four checks:</strong> data there? Value possible? Changing too fast? Changing at all?</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="are-place-and-time-of-the-reading-correct" class="slide level2">
 <h2>Are place and time of the reading correct?</h2>
@@ -1547,7 +2285,12 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 </ul>
 </div>
 <aside class="notes">
-<p>Solution: from 2° (28 cm). Half a second means 56 cm lengthwise at 4 km/h.</p>
+<ul>
+<li><strong>Solution:</strong> from 2° the tree is 28 cm off. Half a second means 56 cm lengthwise at 4 km/h.</li>
+<li><strong>Question:</strong> why does a twisted bracket go unnoticed in the farmyard? Because the error grows with distance.</li>
+<li><strong>Remedy:</strong> calibrate the mounting position and give every reading a time stamp.</li>
+<li><strong>Lab course:</strong> duplicate trees in the map are almost always a mounting or timing error.</li>
+</ul>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1586,7 +2329,12 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 </ul>
 </div>
 <aside class="notes">
-<p>Cover the table first and let them guess column by column.</p>
+<ul>
+<li><strong>Cover the table first</strong> and let them guess column by column.</li>
+<li><strong>Most difficult place:</strong> the headland. The wheels slip, RTK is often still at FLOAT, and the trunks are left behind.</li>
+<li><strong>Key point for tests:</strong> do not test in the middle of the row but when driving in and out.</li>
+<li>The rating is an own assessment, disagreement is welcome.</li>
+</ul>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1613,10 +2361,43 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 <p><strong>The price:</strong> it stops more often than strictly necessary. But a machine that never stops is either perfect or reckless.</p>
 <p><strong>Still open:</strong> all six questions are answered one by one. But does it all fit together on one machine, and is there enough money?</p>
 </div>
+<aside class="notes">
+<ul>
+<li><strong>Review:</strong> one person names the matching sensor for each of the six questions.</li>
+<li><strong>Emphasise:</strong> the sixth answer is not a component but distrust.</li>
+<li><strong>Transition:</strong> does it all fit on one machine, and is there enough money?</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="sec-konzept" class="slide level2 unterkapitel">
 <h2>3.8 Sensor concept for the mulcher</h2>
 <p>Does it all fit together, and is there enough money?</p>
+<aside class="notes">
+<ul>
+<li><strong>Aim of the section:</strong> turn individual parts into a justified concept.</li>
+<li><strong>Opening question:</strong> which sensor would you drop first?</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="which-sensors-does-the-mulcher-need" class="slide level2">
 <h2>Which sensors does the mulcher need?</h2>
@@ -1645,6 +2426,23 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 <li><a href="../kapitel09/kapitel09.en.html#/sec-reaktion" target="_blank">Chapter 9.2</a>: what happens when one fails</li>
 </ul>
 </div>
+<aside class="notes">
+<ul>
+<li><strong>Name the five steps:</strong> tasks, a sensor per task, a second sensor with different weaknesses, failure, price.</li>
+<li><strong>Question for every sensor:</strong> what happens if it fails? Without the lidar the mulcher has to stop in the row, without the rear camera it can continue working.</li>
+<li><strong>Reference back:</strong> chapter 2.3 covered where the sensors sit.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="put-together-your-sensor-package" class="slide level2">
 <h2>Put together your sensor package</h2>
@@ -1724,7 +2522,13 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 </ul>
 </div>
 <aside class="notes">
-<p>Solution: exactly €3,000, night remains open. Alternative: drop RTK and take radar plus ultrasound, then the place in the open is missing. Discussion: would you drive at night?</p>
+<ul>
+<li><strong>Let them work in small groups,</strong> then compare two packages.</li>
+<li><strong>One solution for exactly €3,000:</strong> IMU, RTK GNSS, lidar, both cameras. Night remains open, when only the lidar sees obstacles.</li>
+<li><strong>Biggest failure:</strong> the lidar. Localisation in the row is then gone completely.</li>
+<li><strong>Discussion:</strong> would you drive at night? Dropping a requirement costs nothing.</li>
+<li><strong>Clarify:</strong> the prices are assumptions, and “well covered” does not mean “safe for people”.</li>
+</ul>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1816,6 +2620,22 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 <p><strong>Row by row</strong> when you have a sensor in front of you: what can it do, and when must I not believe it?</p>
 <p><strong>Column by column</strong> when you build a sensor concept: look for two sensors that have <strong>something different</strong> in the last column. RTK GNSS and lidar are a good pair because one hates trees and the other needs them. Wheels and IMU are a good pair because one drifts with distance and the other with time.</p>
 </div>
+<aside class="notes">
+<ul>
+<li>Do not read it out. The table is meant for reference.</li>
+<li><strong>Exercise:</strong> find two rows with something completely different in the last column. These are good partners, for example RTK GNSS and lidar.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="chapter-3-at-a-glance" class="slide level2">
 <h2>Chapter 3 at a glance</h2>
@@ -1855,6 +2675,25 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 <li>justify a sensor package for €3,000 and say what it cannot do?</li>
 </ol>
 </div>
+<aside class="notes">
+<ul>
+<li><strong>Three closing questions</strong> from the self-check, for example:</li>
+<li>What is odometry, and why does its error grow without limit?</li>
+<li>How far apart are lidar beams with 0.5° at 15 m? About 13 cm.</li>
+<li>How long does a laser pulse take for 15 m there and back? 100 nanoseconds.</li>
+<li><strong>Outlook on chapter 4:</strong> how do many uncertain readings become one position?</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="references" class="slide level2 quellen smaller scrollable">
 <h2>References</h2>
@@ -1887,6 +2726,22 @@ VectorNav. 2026. <em>What Is an Inertial Measurement Unit?</em> <a href="https:/
 Zentrale Stelle SAPOS. 2025. <em>SAPOS-Broschüre</em>. <a href="https://zentrale-stelle-sapos.de/wp-content/uploads/2025/09/20250918_SAPOS-Broschuere_2025_de_web.pdf">https://zentrale-stelle-sapos.de/wp-content/uploads/2025/09/20250918_SAPOS-Broschuere_2025_de_web.pdf</a>.
 </div>
 </div>
+<aside class="notes">
+<ul>
+<li>For further reading. The freely accessible overview “Sensors for Mobile Robots” is a good starting point.</li>
+<li>The complete list for further learning is on every slide under “Learn more”.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 
 </section>
     </div>

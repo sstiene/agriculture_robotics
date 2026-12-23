@@ -21,6 +21,8 @@ format:
       method: mathjax
       url: libs/mathjax/tex-svg-full.js
     include-after-body: widgets.html
+title-slide-attributes:
+  data-notes: 'Welcome and review: in chapter 2 the mulcher was built, today it gets its senses. Note for the students: key I opens “Learn more”, the study script contains all texts for reading up.'
 execute:
   echo: false
 ---

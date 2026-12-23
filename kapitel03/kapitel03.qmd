@@ -21,6 +21,8 @@ format:
       method: mathjax
       url: libs/mathjax/tex-svg-full.js
     include-after-body: widgets.html
+title-slide-attributes:
+  data-notes: 'Begrüßung und Rückblick: In Kapitel 2 wurde der Mulcher gebaut, heute bekommt er seine Sinne. Hinweis für die Studierenden: Taste I öffnet „Mehr dazu“, das Lernskript enthält alle Texte zum Nachlesen.'
 execute:
   echo: false
 ---
