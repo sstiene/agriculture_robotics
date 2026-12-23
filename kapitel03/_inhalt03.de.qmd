@@ -297,7 +297,7 @@ Frage 1: Wie weit bin ich gefahren?
 ::: {.notes}
 - **Wichtigster Abschnitt für das Praktikum.** Die Studierenden kennen Odometrie noch nicht, deshalb Zeit lassen.
 - **Alltagsfrage:** Woher weiß ein Fahrradcomputer, wie weit Sie gefahren sind?
-- **Roter Faden:** Impulse, Weg, zwei Räder, Position, Fehler.
+- **Roter Faden:** Impulse, Weg, zwei Räder, Herleitung, Position, Fehler.
 :::
 
 ## Wie zählt man Radumdrehungen?
@@ -418,15 +418,215 @@ Bei gelenkten Rädern (Ackermann) nimmt man statt des Unterschieds den Lenkwinke
 
 ::: {.notes}
 - **Vorführen:** Zwei Studierende tragen eine Stange. Einer geht schneller, die Stange dreht sich.
-- **Reihenfolge:** erst die drei Bilder, dann die beiden Formeln.
+- **Reihenfolge:** erst die drei Bilder, dann die beiden Regeln. Die Herleitung kommt auf der nächsten Folie.
 - **Frage:** Was ändert sich bei halber Spurbreite? Die Drehung verdoppelt sich.
 - **Hinweis:** Bogenmaß kurz wiederholen, 1 entspricht rund 57°.
+:::
+
+## Warum Mittelwert und Unterschied?
+
+```{python}
+#| fig-align: center
+herleitung(L)
+```
+
+::: {.kern}
+Zwei Radwege genügen. Den Kurvenradius muss man nicht kennen.
+:::
+
+::: {.quelle}
+Eigene Darstellung [→ Im Detail: [Kapitel 2.4](../kapitel02/kapitel02.html#/sec-fahrwerk){target="_blank"}]{style="font-size: 1.25em; line-height: 1; font-weight: bold; margin-left: .8em;"}
+:::
+
+::: {.vertiefung}
+Auf der vorigen Folie haben wir zwei Regeln benutzt: Der Mittelwert der Radwege ist die Strecke, ihr Unterschied durch die Spurbreite ist die Drehung. Hier sehen Sie, **woher sie kommen**. Man braucht dafür nur einen Satz über Kreise.
+
+**Der Satz:** Wer auf einem Kreis mit Radius $R$ um den Winkel $\Delta\theta$ weiterfährt, legt den Weg $\Delta\theta \cdot R$ zurück. Der Winkel steht dabei im Bogenmaß. Zur Probe: Ein ganzer Kreis hat den Winkel $2\pi$, also den Weg $2\pi R$. Das ist der bekannte Umfang.
+
+**Das Bild:** In einer Kurve dreht sich die Maschine um einen Punkt, den **Momentanpol** aus [Kapitel 2](../kapitel02/kapitel02.html){target="_blank"}. Beide Räder und die Mitte fahren Bögen um denselben Punkt und mit **demselben Winkel**. Nur ihre Radien sind verschieden. Die Mitte hat den Radius $R$, das linke Rad ist um eine halbe Spurbreite näher am Pol, das rechte um eine halbe weiter weg.
+
+**Schritt 1, die drei Bögen aufschreiben:**
+
+$$s_l = \Delta\theta \left(R - \tfrac{b}{2}\right) \qquad s_r = \Delta\theta \left(R + \tfrac{b}{2}\right) \qquad d = \Delta\theta \cdot R$$
+
+Die Drehgeber liefern $s_l$ und $s_r$. Die Spurbreite $b$ hat man gemessen. Unbekannt sind $\Delta\theta$ und $R$: zwei Gleichungen, zwei Unbekannte.
+
+**Schritt 2, voneinander abziehen:** Der Radius fällt weg.
+
+$$s_r - s_l = \Delta\theta \cdot b \quad\Rightarrow\quad \Delta\theta = \frac{s_r - s_l}{b}$$
+
+**Schritt 3, addieren:** Die Spurbreite fällt weg, und übrig bleibt zweimal der Weg der Mitte.
+
+$$s_r + s_l = 2 \cdot \Delta\theta \cdot R = 2d \quad\Rightarrow\quad d = \frac{s_l + s_r}{2}$$
+
+**Und wenn die Maschine geradeaus fährt?** Dann ist $s_l = s_r$ und die Drehung null. Der Momentanpol liegt unendlich weit weg. Weil $R$ in den fertigen Formeln nicht mehr vorkommt, stört das nicht.
+
+**Wer den Radius trotzdem braucht,** bekommt ihn aus $R = d / \Delta\theta$. Mit den Wegen 1,0 m und 1,4 m und 1 m Spurbreite: $d$ = 1,2 m, $\Delta\theta$ = 0,4, also $R$ = 3 m.
+
+**Dasselbe mit Geschwindigkeiten:** Teilt man alle Wege durch die Zeit, werden daraus die Formeln aus [Kapitel 2.4](../kapitel02/kapitel02.html#/sec-fahrwerk){target="_blank"}: $v = \frac{v_r + v_l}{2}$ und $\omega = \frac{v_r - v_l}{b}$.
+:::
+
+::: {.notes}
+- **Einstieg:** Bisher haben wir die beiden Regeln nur geglaubt. Jetzt rechnen wir nach.
+- **Am besten an der Tafel entwickeln,** die Folie danach als Zusammenfassung zeigen.
+- **Vorwissen auffrischen:** Bogenlänge = Winkel mal Radius, am ganzen Kreis prüfen (2π mal R).
+- **Fragen:** Was ist an allen drei Bögen gleich? Der Winkel. Was kennen wir nicht? Winkel und Radius.
+- **Betonen:** Beim Abziehen verschwindet der Radius. Deshalb genügen zwei Drehgeber.
+:::
+
+## Wie kommt man zum neuen Ort?
+
+```{python}
+#| fig-align: center
+ortneu(L)
+```
+
+::: {.kern}
+Kosinus sagt, wie weit nach rechts. Sinus sagt, wie weit nach oben.
+:::
+
+::: {.quelle}
+Eigene Darstellung, Fahrt geradeaus
+:::
+
+::: {.vertiefung}
+Wir wissen jetzt, **wie weit** der Mulcher gefahren ist. Gesucht ist, **wo** er danach steht. Wir fangen mit dem einfachen Fall an: Er fährt ein Stück geradeaus.
+
+**Das Koordinatensystem:** Ein Ort besteht aus zwei Zahlen, $x$ (nach rechts) und $y$ (nach oben). Die Blickrichtung $\theta$ (sprich: Theta) wird von der $x$-Achse aus gegen den Uhrzeigersinn gemessen. Bei 0° schaut der Mulcher nach rechts, bei 90° nach oben.
+
+**Die Frage lautet also:** Wie viel von der Strecke $d$ geht nach rechts, wie viel nach oben? Zeichnet man beides ein, entsteht ein **rechtwinkliges Dreieck**. Die Strecke $d$ ist die lange Seite (Hypotenuse), $\Delta x$ liegt am Winkel an, $\Delta y$ liegt ihm gegenüber. Aus der Schule wissen Sie:
+
+$$\cos\theta = \frac{\text{Ankathete}}{\text{Hypotenuse}} = \frac{\Delta x}{d} \qquad \sin\theta = \frac{\text{Gegenkathete}}{\text{Hypotenuse}} = \frac{\Delta y}{d}$$
+
+Beide Gleichungen mal $d$ ergeben:
+
+$$\Delta x = d \cdot \cos\theta \qquad \Delta y = d \cdot \sin\theta$$
+
+**Zwei Proben,** mit denen man sich nie vertut:
+
+- Blick nach rechts, $\theta$ = 0°: $\cos$ ist 1, $\sin$ ist 0. Die ganze Strecke geht nach rechts. Stimmt.
+- Blick nach oben, $\theta$ = 90°: $\cos$ ist 0, $\sin$ ist 1. Die ganze Strecke geht nach oben. Stimmt auch.
+
+**Das Beispiel im Bild:** 2 m in Richtung 30° sind $2 \cdot 0{,}87 = 1{,}73$ m nach rechts und $2 \cdot 0{,}5 = 1{,}00$ m nach oben. Beides zusammen ist mehr als 2 m, denn man geht hier zwei Seiten des Dreiecks statt der kurzen dritten.
+
+**Der letzte Schritt** ist der einfachste und zugleich der wichtigste: Das Stück wird auf den **alten Ort addiert**. Dadurch hängt jeder neue Ort am vorigen.
+
+**Achtung beim Taschenrechner:** Er muss auf Grad (DEG) stehen, wenn Sie Grad eingeben. Programme wie Python erwarten das Bogenmaß.
+:::
+
+::: {.notes}
+- **Zuerst fragen:** Der Mulcher schaut nach rechts und fährt 2 m. Welche Koordinate ändert sich? Und wenn er nach oben schaut?
+- **Dann der Zwischenfall 30°:** Dreieck an der Tafel zeichnen, Sinus und Kosinus auffrischen.
+- **Beide Proben machen lassen:** 0° und 90°.
+- **Typischer Fehler:** Taschenrechner steht auf Bogenmaß. Bei sin 30° muss 0,5 herauskommen.
+- **Überleitung:** Und wenn sich die Maschine während der Fahrt dreht?
+:::
+
+## Welche Richtung gilt in der Kurve?
+
+```{python}
+#| fig-align: center
+halberwinkel(L)
+```
+
+::: {.kern}
+In der Kurve rechnet man mit der Richtung auf halbem Weg.
+:::
+
+::: {.quelle}
+Eigene Rechnung; Kurve im Bild übertrieben, Zahlen für 23°
+:::
+
+::: {.vertiefung}
+Auf der vorigen Folie blieb die Richtung $\theta$ gleich. In der Kurve ändert sie sich **während** des Schritts. Welchen Winkel setzt man in Kosinus und Sinus ein?
+
+**Drei Kandidaten:**
+
+- Die **alte** Richtung $\theta$: Man tut so, als käme keine Kurve. Der berechnete Ort liegt zu weit außen.
+- Die **neue** Richtung $\theta + \Delta\theta$: Man tut so, als hätte sich die Maschine sofort gedreht. Der Ort liegt zu weit innen.
+- Die **mittlere** Richtung $\theta + \frac{\Delta\theta}{2}$: Sie trifft fast genau.
+
+**Warum ausgerechnet die Mitte?** Verbinden Sie Anfang und Ende des Bogens mit einer geraden Linie. Der Bogen ist vor und hinter der Mitte gleich geformt, er ist symmetrisch. Deshalb zeigt die gerade Linie genau in die Richtung, in die die Maschine auf halbem Weg schaut. Diese **Richtung** stimmt also exakt, auch bei großen Winkeln.
+
+**Der kleine Rest:** Die gerade Linie ist etwas kürzer als der Bogen. Wir setzen trotzdem die Bogenlänge $d$ ein. Bei 1,2 m und 23° macht das 0,8 cm aus. Ein echter Roboter rechnet viele Male pro Sekunde und dreht sich je Schritt nur um Bruchteile eines Grads. Dann ist der Unterschied nicht mehr messbar.
+
+**Die fertigen Formeln:**
+
+$$x_\text{neu} = x + d \cdot \cos\left(\theta + \tfrac{\Delta\theta}{2}\right) \qquad y_\text{neu} = y + d \cdot \sin\left(\theta + \tfrac{\Delta\theta}{2}\right) \qquad \theta_\text{neu} = \theta + \Delta\theta$$
+
+**Geht es auch ganz genau?** Ja. Man berechnet den Momentanpol und dreht den alten Ort um den Winkel $\Delta\theta$ um ihn herum. Das führt auf
+
+$$x_\text{neu} = x + R\,\big(\sin(\theta + \Delta\theta) - \sin\theta\big) \qquad y_\text{neu} = y - R\,\big(\cos(\theta + \Delta\theta) - \cos\theta\big)$$
+
+mit $R = d/\Delta\theta$. Bei Geradeausfahrt müsste man allerdings durch null teilen und braucht eine Sonderregel. Deshalb ist die Näherung mit dem halben Winkel in der Praxis beliebt.
+:::
+
+::: {.notes}
+- **Abstimmen lassen:** alte, neue oder mittlere Richtung? Dann erst die Zahlen rechts besprechen.
+- **Begründung mit der Hand zeigen:** einen Bogen in die Luft zeichnen, die gerade Verbindung zeigt in die Richtung auf halbem Weg.
+- **Betonen:** Das Bild ist übertrieben. In Wirklichkeit dreht sich der Mulcher je Schritt nur um Bruchteile eines Grads.
+- **Für Interessierte:** Die exakte Lösung über den Momentanpol steht unter „Mehr dazu“.
+:::
+
+## Ein Schritt, von Hand gerechnet
+
+::: {.nl-aufgabe}
+**Aufgabe:** Rechnen Sie den nächsten Schritt selbst: links 1,1 m, rechts 0,9 m. Wo steht der Mulcher, und wohin schaut er?
+:::
+
+| Schritt | Formel | Zahlen |
+|:--|:--|:--|
+| **Start** | $x,\ y,\ \theta$ | 2,00 m, 1,00 m, 30° |
+| **Gemessen** | $s_l,\ s_r$ | links 0,9 m, rechts 1,1 m |
+| **1 Strecke** | $d = \frac{s_l + s_r}{2}$ | (0,9 + 1,1) / 2 = **1,0 m** |
+| **2 Drehung** | $\Delta\theta = \frac{s_r - s_l}{b}$ | (1,1 − 0,9) / 1 = 0,2 = **11,5°** |
+| **3 Mittlere Richtung** | $\theta + \frac{\Delta\theta}{2}$ | 30° + 5,7° = **35,7°** |
+| **4 Neuer Ort** | $x + d \cdot \cos(\dots)$ | 2,00 + 1,0 · cos 35,7° = **2,81 m** |
+| | $y + d \cdot \sin(\dots)$ | 1,00 + 1,0 · sin 35,7° = **1,58 m** |
+| **5 Neue Richtung** | $\theta + \Delta\theta$ | 30° + 11,5° = **41,5°** |
+
+: {tbl-colwidths="[24,26,50]"}
+
+::: {.quelle}
+Eigenes Rechenbeispiel, Spurbreite b = 1 m
+:::
+
+::: {.vertiefung}
+Hier kommen die letzten drei Folien zusammen. Es sind immer dieselben **fünf Schritte**, und mehr macht auch die Software im Roboter nicht.
+
+**Gegeben** sind die alte Pose, also Ort und Blickrichtung, und die beiden Radwege aus den Drehgebern. **Gesucht** ist die neue Pose.
+
+**Worauf man achten muss:**
+
+- **Bogenmaß und Grad:** Die Formel für die Drehung liefert Bogenmaß. Umrechnen: mal 180 durch $\pi$, also mal 57,3. Aus 0,2 werden 11,5°.
+- **Reihenfolge:** Erst den Ort mit der mittleren Richtung berechnen, danach die Richtung aktualisieren. Wer es andersherum macht, rechnet mit einem falschen Winkel.
+- **Vorzeichen:** Eine Linkskurve ist positiv, eine Rechtskurve negativ.
+
+**Lösung der Aufgabe.** Wir starten dort, wo der erste Schritt aufgehört hat: 2,81 m, 1,58 m, 41,5°.
+
+1. Strecke: (1,1 + 0,9) / 2 = 1,0 m
+2. Drehung: (0,9 − 1,1) / 1 = −0,2 = −11,5° (Rechtskurve)
+3. Mittlere Richtung: 41,5° − 5,7° = 35,7° (gerundet)
+4. Neuer Ort: 2,81 + 0,81 = **3,62 m** und 1,58 + 0,58 = **2,17 m**
+5. Neue Richtung: 41,5° − 11,5° = **30°**
+
+Der Mulcher schaut wieder in dieselbe Richtung wie am Anfang, steht aber etwas versetzt. So sieht ein Spurwechsel aus: ein kleiner Bogen nach links und einer zurück nach rechts.
+
+**Beachten Sie,** dass der zweite Schritt mit dem **Ergebnis** des ersten beginnt. Hätten Sie sich im ersten verrechnet, wäre auch der zweite falsch, ohne dass es jemand merkt.
+:::
+
+::: {.notes}
+- **Zeile für Zeile** gemeinsam durchgehen und bei jeder sagen, von welcher Folie die Formel kommt.
+- **Dann 5 Minuten zu zweit** den nächsten Schritt rechnen lassen.
+- **Lösung:** Strecke 1,0 m, Drehung −11,5°, mittlere Richtung 35,7°, neuer Ort x = 3,62 m und y = 2,17 m, neue Richtung wieder 30°.
+- **Häufige Fehler:** Taschenrechner auf Bogenmaß, Vorzeichen der Drehung, alte statt mittlere Richtung.
+- **Überleitung:** Genau das macht das nächste Widget, nur viel schneller.
 :::
 
 ## Das ist Odometrie: Schritt für Schritt
 
 ::: {.nl-aufgabe}
-**Aufgabe:** Fahren Sie mit höchstens fünf Schritten zum Baum bei (4 | 2). Rechnen Sie einen Schritt von Hand nach.
+**Aufgabe:** Rechnen Sie den ersten Schritt mit den Startwerten nach. Fahren Sie dann mit höchstens fünf Schritten zum Baum bei (4 | 2).
 :::
 
 ::: {.nn-widget data-widget="odoschritt"}
@@ -446,11 +646,11 @@ Jetzt setzen wir alles zusammen. **Odometrie** kommt aus dem Griechischen und he
 **Was in jedem Schritt passiert:**
 
 1. Wege links und rechts aus den Impulsen berechnen.
-2. Daraus Strecke $d$ und Drehung $\Delta\theta$ bilden (vorige Folie).
+2. Daraus Strecke $d$ und Drehung $\Delta\theta$ bilden.
 3. Die Strecke in Blickrichtung anhängen: $x_\text{neu} = x + d \cdot \cos(\theta + \tfrac{\Delta\theta}{2})$ und $y_\text{neu} = y + d \cdot \sin(\theta + \tfrac{\Delta\theta}{2})$.
 4. Die Blickrichtung aktualisieren: $\theta_\text{neu} = \theta + \Delta\theta$.
 
-**Warum der halbe Winkel?** Während des Schritts dreht sich die Maschine. Im Mittel schaut sie in die Richtung zwischen alt und neu.
+Woher diese Formeln kommen, zeigen die vier Folien davor.
 
 **Ein Beispiel mit den Startwerten:** links 1,0 m, rechts 1,4 m. Strecke 1,2 m, Drehung 0,4 = 23°. Der Mulcher fährt im Mittel in Richtung 11,5°. Also $x = 1{,}2 \cdot \cos 11{,}5° = 1{,}18$ m und $y = 1{,}2 \cdot \sin 11{,}5° = 0{,}24$ m.
 
@@ -466,7 +666,7 @@ Im Praktikum heißt das Ergebnis `odom` und kommt fertig aus dem Roboter. Jetzt 
 ::: {.notes}
 - **Kernfolie des Kapitels, Zeit lassen.**
 - **Einstieg:** mit geschlossenen Augen durch die Wohnung gehen und Schritte zählen.
-- **Einen Schritt an der Tafel rechnen,** mit den Startwerten 1,0 und 1,4 m: Strecke 1,2 m, Drehung 23°, neu bei x = 1,18 m und y = 0,24 m.
+- **Ersten Schritt nachrechnen lassen,** mit den Startwerten 1,0 und 1,4 m: Strecke 1,2 m, Drehung 23°, neu bei x = 1,18 m und y = 0,24 m.
 - **Eine Lösung zum Baum:** einmal links −0,2 und rechts +0,2, dann dreimal 1,5 und 1,5. Ergebnis x = 4,14 m, y = 1,75 m.
 - **Betonen:** Jeder Schritt baut auf dem vorigen auf. Niemand prüft nach.
 :::
@@ -2027,22 +2227,23 @@ Die Tabelle fasst das Kapitel auf einer Seite zusammen. Lesen Sie sie auf zwei A
 3. erklären, warum Mitteln gegen einen systematischen Fehler nicht hilft?
 4. beschreiben, wie ein Drehgeber die Drehrichtung erkennt?
 5. aus Impulsen und Raddurchmesser den gefahrenen Weg berechnen?
-6. aus den Wegen zweier Räder Strecke und Drehung bestimmen?
-7. in eigenen Worten sagen, was Odometrie ist und warum ihr Fehler unbegrenzt wächst?
-8. beschreiben, warum ein Winkelfehler der Odometrie besonders schadet?
-9. erklären, warum eine IMU Hang und Beschleunigung verwechseln kann?
-10. begründen, warum man die Strecke vom Rad und die Drehung von der IMU nimmt?
-11. erklären, wozu ein GNSS-Empfänger einen vierten Satelliten braucht?
-12. erklären, wie RTK Zentimeter erreicht und warum es unter Bäumen versagt?
-13. sagen, was der Mulcher bei FIX, FLOAT und ohne Korrektur tun soll?
-14. die Laufzeit eines Laserpulses für 15 m berechnen?
-15. erklären, warum ein LiDAR mit einer Ebene eine niedrige Kiste übersieht?
-16. begründen, warum Stereokameras in der Ferne ungenau werden?
-17. zwei Sensoren mit verschiedenen Schwächen für eine Nachtfahrt auswählen?
-18. den NDVI berechnen und seine Grenzen nennen?
-19. begründen, welche Prozessgrößen Sie beim Mulcher messen würden?
-20. drei einfache Prüfungen nennen, mit denen ein Roboter falsche Messwerte bemerkt?
-21. ein Sensorpaket für 3.000 € begründen und sagen, was damit nicht geht?
+6. herleiten, wie man aus den Wegen zweier Räder Strecke und Drehung bestimmt?
+7. aus einer alten Pose und zwei Radwegen die neue Pose berechnen?
+8. in eigenen Worten sagen, was Odometrie ist und warum ihr Fehler unbegrenzt wächst?
+9. beschreiben, warum ein Winkelfehler der Odometrie besonders schadet?
+10. erklären, warum eine IMU Hang und Beschleunigung verwechseln kann?
+11. begründen, warum man die Strecke vom Rad und die Drehung von der IMU nimmt?
+12. erklären, wozu ein GNSS-Empfänger einen vierten Satelliten braucht?
+13. erklären, wie RTK Zentimeter erreicht und warum es unter Bäumen versagt?
+14. sagen, was der Mulcher bei FIX, FLOAT und ohne Korrektur tun soll?
+15. die Laufzeit eines Laserpulses für 15 m berechnen?
+16. erklären, warum ein LiDAR mit einer Ebene eine niedrige Kiste übersieht?
+17. begründen, warum Stereokameras in der Ferne ungenau werden?
+18. zwei Sensoren mit verschiedenen Schwächen für eine Nachtfahrt auswählen?
+19. den NDVI berechnen und seine Grenzen nennen?
+20. begründen, welche Prozessgrößen Sie beim Mulcher messen würden?
+21. drei einfache Prüfungen nennen, mit denen ein Roboter falsche Messwerte bemerkt?
+22. ein Sensorpaket für 3.000 € begründen und sagen, was damit nicht geht?
 :::
 
 ::: {.notes}

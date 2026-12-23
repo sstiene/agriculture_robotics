@@ -251,7 +251,7 @@
   }
   // Schmale Spalte (Lernskript, Handy): Zeichnung und Regler untereinander. Auf verborgenen Folien ist die Breite 0, dort gilt die breite Fassung.
   const stil = document.createElement('style');
-  stil.textContent = '.k3.schmal > div { grid-template-columns: minmax(0, 1fr) !important; } .k3 .sch { max-width: 400px; margin: 0 auto; } .k3.eng .k1-spa, .k3.eng > div > div > div { grid-template-columns: minmax(0, 1fr) !important; } .k3.eng .zo { grid-template-columns: minmax(0, 1fr) !important; } .k3.eng .k1-kar label { grid-template-columns: 110px minmax(0, 1fr) 74px !important; } .k3.eng .k1-leiste label { flex-wrap: wrap; } .k3.eng input[type=range] { max-width: 250px; }';
+  stil.textContent = '.reveal .slides section.unterkapitel .uk-inhalt:has(li:nth-child(9)) { columns: 2; column-gap: 2.5em; } .k3.schmal > div { grid-template-columns: minmax(0, 1fr) !important; } .k3 .sch { max-width: 400px; margin: 0 auto; } .k3.eng .k1-spa, .k3.eng > div > div > div { grid-template-columns: minmax(0, 1fr) !important; } .k3.eng .zo { grid-template-columns: minmax(0, 1fr) !important; } .k3.eng .k1-kar label { grid-template-columns: 110px minmax(0, 1fr) 74px !important; } .k3.eng .k1-leiste label { flex-wrap: wrap; } .k3.eng input[type=range] { max-width: 250px; }';
   document.head.append(stil);
   const breite = f => root => { f(root); root.classList.add('k3'); const m = () => { const b = root.offsetWidth; root.classList.toggle('schmal', b > 0 && b < 1000); root.classList.toggle('eng', b > 0 && b < 600); }; m(); window.addEventListener('resize', m); };
   const NEU = { einordnen, stamm, mitteln, encoder, odoschritt, odofehler, hang, satelliten, lidarscan, stereo, einbau, paket };

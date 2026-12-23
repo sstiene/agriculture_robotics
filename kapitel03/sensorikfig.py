@@ -506,3 +506,67 @@ def fahrt(L='de', figsize=(11.5, 4.6)):
         y = 6.75 - 1.27 * i; ax.text(.4, y, n, fontsize=15, va='center', weight='bold')
         for x, z in zip(X, w): _feld(ax, x - 1.55, y - .5, 3.1, 1.0, {'+': G, 'o': O, '.': R_}[z], 'none', r=.15); ax.text(x, y - .02, _de(L, {'+': 'führt', 'o': 'hilft', '.': 'unsicher'}, {'+': 'leads', 'o': 'helps', '.': 'unreliable'})[z], ha='center', va='center', fontsize=13.5, color='#59636d' if z == '.' else 'white', weight='bold')
     ax.text(11.5, .55, 'Im Vorgewende führt keiner allein: Dort braucht es alle zusammen.' if D else 'On the headland no sensor leads alone: there it takes all of them together.', ha='center', va='center', fontsize=14, color='#333')
+
+
+# ---------------------------------------------------------------- Herleitung der Odometrie
+def _wagen(ax, x, y, w, b, s=1., blass=False):
+    """Differentialantrieb von oben, w = Blickrichtung in Radiant (0 = nach rechts), b = Spurbreite."""
+    from matplotlib.transforms import Affine2D
+    T = Affine2D().rotate(w).translate(x, y) + ax.transData; c, k = ('#C9D8F2', '#b9c2ca') if blass else (BLUE, '#222'); z = 3 if blass else 6
+    ax.add_patch(FancyBboxPatch((-.62 * s, -b * .32), 1.24 * s, b * .64, boxstyle='round,pad=0,rounding_size=.14', fc=c, ec='none', transform=T, zorder=z))
+    for q in (-b / 2, b / 2): ax.add_patch(Rectangle((-.42 * s, q - .15 * s), .84 * s, .3 * s, fc=k, transform=T, zorder=z + 1))
+    ax.add_patch(Polygon([(.12 * s, -.22 * s), (.12 * s, .22 * s), (.5 * s, 0)], fc='white', transform=T, zorder=z + 1))
+
+
+def _schritt(ax, y, h, nr, titel, c, zeilen, x=11.7, w=11.1, fs=18):
+    _feld(ax, x, y, w, h, 'white', c, 2.4); ax.add_patch(Circle((x + .75, y + h - .62), .42, fc=c)); ax.text(x + .75, y + h - .64, str(nr), ha='center', va='center', fontsize=14, weight='bold', color='white')
+    ax.text(x + 1.4, y + h - .62, titel, va='center', fontsize=14.5, weight='bold', color=c)
+    for dx, dy, t in zeilen: ax.text(x + dx, y + dy, t, va='center', fontsize=fs)
+
+
+@_show
+def herleitung(L='de', figsize=(11.5, 4.6)):
+    """Strecke und Drehung aus zwei Bögen um den Momentanpol."""
+    D = L == 'de'; fig, ax = _leer(figsize, 23, 9.2); px, py, R, b, a = 1.0, 1.75, 6.1, 2.8, np.radians(47); t = np.linspace(0, a, 60)
+    ax.add_patch(Wedge((px, py), 1.9, 0, 47, fc=PURPLE, alpha=.16)); ax.text(px + 2.35 * np.cos(a / 2), py + 2.35 * np.sin(a / 2), r'$\Delta\theta$', fontsize=20, color=PURPLE, ha='center', va='center')
+    for w in (0, a): ax.plot([px, px + (R + b / 2) * np.cos(w)], [py, py + (R + b / 2) * np.sin(w)], color='#9aa5ae', lw=1.6, ls='--', zorder=1)
+    _wagen(ax, px + R, py, np.pi / 2, b, 1., True); _wagen(ax, px + R * np.cos(a), py + R * np.sin(a), np.pi / 2 + a, b)
+    for r, c, lw, n in ((R - b / 2, ORANGE, 4, '$s_l$'), (R, INK, 2.4, '$d$'), (R + b / 2, GREEN, 4, '$s_r$')):
+        ax.plot(px + r * np.cos(t), py + r * np.sin(t), color=c, lw=lw, ls='-' if r != R else (0, (5, 3)), zorder=8); m = a * .5; ax.text(px + (r + .05) * np.cos(m), py + (r + .05) * np.sin(m), n, fontsize=21, color={ORANGE: '#B35C0C', GREEN: '#12734c'}.get(c, c), ha='center', va='center', zorder=9, bbox=dict(fc='white', ec='none', pad=1.5))
+    ax.add_patch(Circle((px, py), .2, fc=RED, zorder=9)); ax.text(px - .7, py + 5.6, 'Momentanpol:\num ihn dreht sich\ndie Maschine' if D else 'Centre of rotation:\nthe machine turns\naround it', fontsize=13, color=RED, va='center', linespacing=1.15); ax.plot([px, px], [py + .3, py + 4.7], color=RED, lw=1, ls=':')
+    ax.annotate('', (px, .75), (px + R, .75), arrowprops=dict(arrowstyle='<|-|>', color=INK, lw=1.8)); ax.text(px + R / 2, .32, '$R$', fontsize=18, ha='center', va='center')
+    ax.annotate('', (px + R - b / 2, .75), (px + R + b / 2, .75), arrowprops=dict(arrowstyle='-', color='none')); ax.annotate('', (px + R - b / 2, 8.75), (px + R - b / 2, 8.75), arrowprops=dict(arrowstyle='-', color='none'))
+    ax.annotate('', (px + R - b / 2, .95), (px + R + b / 2, .95), arrowprops=dict(arrowstyle='<|-|>', color=BLUE, lw=1.8)); ax.text(px + R + .75, .42, '$b$', fontsize=18, ha='center', va='center', color=BLUE)
+    _schritt(ax, 6.3, 2.75, 1, 'Jedes Rad fährt einen Bogen: Winkel mal Radius' if D else 'Each wheel follows an arc: angle times radius', INK, [(.7, .8, r'$s_l = \Delta\theta\,(R - \frac{b}{2})$'), (6.0, .8, r'$s_r = \Delta\theta\,(R + \frac{b}{2})$')])
+    _schritt(ax, 3.25, 2.75, 2, 'Abziehen: R fällt weg' if D else 'Subtract: R drops out', PURPLE, [(.7, .85, r'$s_r - s_l = \Delta\theta \cdot b$'), (6.0, 1.0, r'$\Rightarrow\ \ \Delta\theta = \dfrac{s_r - s_l}{b}$')], fs=19)
+    _schritt(ax, .2, 2.75, 3, 'Addieren: b fällt weg' if D else 'Add: b drops out', GOLD, [(.7, .85, r'$s_r + s_l = 2\,\Delta\theta\,R = 2\,d$'), (6.0, 1.0, r'$\Rightarrow\ \ d = \dfrac{s_l + s_r}{2}$')], fs=19)
+
+
+@_show
+def ortneu(L='de', figsize=(11.5, 4.5)):
+    """Eine Strecke in Blickrichtung zerlegen: Kosinus für x, Sinus für y."""
+    D = L == 'de'; fig, ax = _leer(figsize, 23, 9.0); K = lambda t: t if D else t.replace('{,}', '.'); x, y, d, a = 2.6, 2.4, 7.2, np.radians(30); X, Y = x + d * np.cos(a), y + d * np.sin(a)
+    pfeil(ax, (.7, .7), (10.6, .7), '#777', 2.2); pfeil(ax, (.7, .7), (.7, 8.5), '#777', 2.2); ax.text(10.7, .35, 'x', fontsize=16, ha='center', va='center'); ax.text(.3, 8.5, 'y', fontsize=16, ha='center', va='center')
+    _wagen(ax, x, y, a, 1.5, .95, True); _wagen(ax, X, Y, a, 1.5, .95)
+    ax.plot([x, X], [y, y], color=RED, lw=4, zorder=8); ax.plot([X, X], [y, Y], color=BLUE, lw=4, zorder=8); ax.plot([x, X], [y, Y], color=GOLD, lw=4.5, zorder=9); ax.add_patch(Rectangle((X - .45, y), .45, .45, fc='none', ec='#777', lw=1.5))
+    ax.add_patch(Wedge((x, y), 2.6, 0, 30, fc=PURPLE, alpha=.18, zorder=2)); ax.text(x + 3.05 * np.cos(a / 2), y + 3.05 * np.sin(a / 2), r'$\theta$', fontsize=20, color=PURPLE, ha='center', va='center')
+    ax.text((x + X) / 2 - .35, (y + Y) / 2 + .65, '$d$', fontsize=22, color='#8a6400', ha='center', va='center', zorder=10); ax.text((x + X) / 2 + .6, y - .6, r'$\Delta x$', fontsize=20, color=RED, ha='center', va='center'); ax.text(X + .75, (y + Y) / 2 - .35, r'$\Delta y$', fontsize=20, color=BLUE, ha='center', va='center')
+    ax.text(x - .1, y - 1.2, 'vorher' if D else 'before', fontsize=13, color='#59636d', ha='center', va='center'); ax.text(X - .2, Y + 1.25, 'nachher' if D else 'after', fontsize=13, weight='bold', ha='center', va='center')
+    _schritt(ax, 6.15, 2.65, 1, 'Wie weit nach rechts?' if D else 'How far to the right?', RED, [(.7, .8, r'$\Delta x = d \cdot \cos\theta$'), (5.6, .8, K(r'$2\,\mathrm{m} \cdot \cos 30^\circ = 1{,}73\,\mathrm{m}$'))], x=12.1, w=10.7, fs=17)
+    _schritt(ax, 3.2, 2.65, 2, 'Wie weit nach oben?' if D else 'How far up?', BLUE, [(.7, .8, r'$\Delta y = d \cdot \sin\theta$'), (5.6, .8, K(r'$2\,\mathrm{m} \cdot \sin 30^\circ = 1{,}00\,\mathrm{m}$'))], x=12.1, w=10.7, fs=17)
+    _schritt(ax, .25, 2.65, 3, 'Auf den alten Ort addieren' if D else 'Add to the old place', GREEN, [(.7, .8, (r'$x_\mathrm{neu} = x + \Delta x$' if D else r'$x_\mathrm{new} = x + \Delta x$')), (5.6, .8, (r'$y_\mathrm{neu} = y + \Delta y$' if D else r'$y_\mathrm{new} = y + \Delta y$'))], x=12.1, w=10.7, fs=17)
+
+
+@_show
+def halberwinkel(L='de', figsize=(11.5, 4.5)):
+    """In der Kurve: alte, neue oder mittlere Richtung? Zahlen für d = 1,2 m und 23 Grad (0,4 rad)."""
+    D = L == 'de'; fig, ax = _leer(figsize, 23, 9.0); a = np.radians(62); x, y, d = 1.7, 1.6, 7.6; R = d / a; t = np.linspace(0, a, 80); E = (x + R * np.sin(a), y + R * (1 - np.cos(a)))
+    ax.plot(x + R * np.sin(t), y + R * (1 - np.cos(t)), color=INK, lw=5, zorder=7, solid_capstyle='round')
+    for w, c, n in ((0, RED, r'$\theta$'), (a, ORANGE, r'$\theta + \Delta\theta$'), (a / 2, GREEN, r'$\theta + \frac{\Delta\theta}{2}$')):
+        q = (x + d * np.cos(w), y + d * np.sin(w)); ax.plot([x, q[0]], [y, q[1]], color=c, lw=3.4, ls='-' if w == a / 2 else (0, (5, 3)), zorder=6); ax.plot(*q, 'o', color=c, ms=13, zorder=8)
+        if w == a / 2: ax.text(q[0] + .45, q[1] + .55, n, fontsize=18, color='#12734c', ha='left', va='center')
+        else: ax.text(q[0] + (.3 if w == 0 else .35), q[1] + (.75 if w == 0 else .35), n, fontsize=18, color='#B35C0C' if c == ORANGE else c, ha='center' if w == 0 else 'left', va='center')
+    _wagen(ax, x, y, 0, 1.5, .95, True); _wagen(ax, *E, a, 1.5, .95); ax.text(4.9, 1.0, 'alte Richtung' if D else 'old direction', fontsize=13, color=RED, ha='center', va='center'); ax.text(2.0, 6.0, 'neue\nRichtung' if D else 'new\ndirection', fontsize=13, color='#B35C0C', ha='center', va='center', linespacing=1.1); ax.text(7.7, 3.0, 'wirklicher\nBogen' if D else 'real arc', fontsize=13, weight='bold', ha='center', va='center', linespacing=1.1)
+    ax.text(17.4, 8.55, 'Fehler nach einem Schritt mit 1,2 m und 23°' if D else 'Error after one step of 1.2 m and 23°', ha='center', va='center', fontsize=13.5, color='#59636d')
+    for i, (c, n, u, f) in enumerate(((RED, 'alte Richtung' if D else 'old direction', 'als gäbe es keine Kurve' if D else 'as if there were no bend', '24 cm'), (ORANGE, 'neue Richtung' if D else 'new direction', 'als wäre er sofort gedreht' if D else 'as if it had turned at once', '24 cm'), (GREEN, 'mittlere Richtung' if D else 'middle direction', 'genau dazwischen' if D else 'exactly in between', '< 1 cm'))):
+        yy = 5.75 - 2.72 * i; _feld(ax, 12.1, yy, 10.7, 2.35, '#EEF7F1' if i == 2 else 'white', c, 3 if i == 2 else 2.2); ax.text(12.7, yy + 1.55, n, fontsize=16, weight='bold', color='#B35C0C' if c == ORANGE else c, va='center'); ax.text(12.7, yy + .75, u, fontsize=13.5, color='#444', va='center'); ax.text(22.2, yy + 1.18, f, fontsize=22, weight='bold', color='#B35C0C' if c == ORANGE else c, ha='right', va='center')

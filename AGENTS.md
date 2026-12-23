@@ -142,7 +142,8 @@ loss_example(L, figsize=(10, 3.1))
   key sentence “Neu: … / New: …”, “Mehr dazu” with newly added, price, still open; keep its values in line with the texts (1.5 m, 10 kWh, curve radius a good 2 m, one machine).
 - Chapter 3 follows the same pattern as chapter 2: six questions of the mulcher (`sinne(L)`), one per section 3.2–3.7, each ending with an interim result `sensorplan(L, n)`
   (n answered questions, key sentence “Neu: … / New: …”, “Mehr dazu” with newly added, price, still open). 3.8 combines them into the sensor concept. Students have no prior knowledge of odometry:
-  3.2 builds it up from encoder → distance → two wheels → pose. Prices in widget `paket` are assumptions and add up to the €3,000 sensor budget of ch. 2; numbers in the texts match the widgets' models, keep both in line.
+  3.2 builds it up from encoder → distance → two wheels → derivation (`herleitung`, `ortneu`, `halberwinkel`) → one step by hand → pose widget. The derivation is deliberately included here
+  (exception to “do not derive”): no task may use a formula that has not been explained before. Section dividers with 9 or more slides get a two-column list (CSS in sensorik.js). Prices in widget `paket` are assumptions and add up to the €3,000 sensor budget of ch. 2; numbers in the texts match the widgets' models, keep both in line.
 - Simulated or invented numbers are labelled as such in the source line (“Simulierte …”, “Beispielwerte”).
 - Legal content (ch. 10, 11) carries its status date; check it before every semester. ISO 18497:2024 has four parts.
 

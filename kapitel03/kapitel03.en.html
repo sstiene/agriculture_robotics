@@ -539,7 +539,7 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 <ul>
 <li><strong>The most important section for the lab course.</strong> The students do not know odometry yet, so take your time.</li>
 <li><strong>Everyday question:</strong> how does a bicycle computer know how far you have ridden?</li>
-<li><strong>Thread:</strong> pulses, distance, two wheels, position, errors.</li>
+<li><strong>Thread:</strong> pulses, distance, two wheels, derivation, position, errors.</li>
 </ul>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -665,9 +665,246 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 <aside class="notes">
 <ul>
 <li><strong>Demonstrate:</strong> two students carry a pole. One walks faster, the pole turns.</li>
-<li><strong>Order:</strong> first the three pictures, then the two formulas.</li>
+<li><strong>Order:</strong> first the three pictures, then the two rules. The derivation follows on the next slide.</li>
 <li><strong>Question:</strong> what changes with half the track width? The rotation doubles.</li>
 <li><strong>Note:</strong> briefly recall radians, 1 is about 57°.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="why-mean-and-difference" class="slide level2">
+<h2>Why mean and difference?</h2>
+
+<img data-src="kapitel03.en_files/figure-revealjs/cell-9-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<p>Two wheel distances are enough. You do not need to know the radius of the bend.</p>
+</div>
+<div class="quelle">
+<p>Own illustration <span style="font-size: 1.25em; line-height: 1; font-weight: bold; margin-left: .8em;">→ In detail: <a href="../kapitel02/kapitel02.en.html#/sec-fahrwerk" target="_blank">Chapter 2.4</a></span></p>
+</div>
+<div class="vertiefung">
+<p>On the previous slide we used two rules: the mean of the wheel distances is the distance, their difference divided by the track width is the rotation. Here you see <strong>where they come from</strong>. All you need is one fact about circles.</p>
+<p><strong>The fact:</strong> if you move along a circle of radius <span class="math inline">\(R\)</span> by the angle <span class="math inline">\(\Delta\theta\)</span>, you cover the distance <span class="math inline">\(\Delta\theta \cdot R\)</span>. The angle is in radians. As a check: a full circle has the angle <span class="math inline">\(2\pi\)</span>, so the distance is <span class="math inline">\(2\pi R\)</span>. That is the familiar circumference.</p>
+<p><strong>The picture:</strong> in a bend the machine turns around a point, the <strong>centre of rotation</strong> from <a href="../kapitel02/kapitel02.en.html" target="_blank">chapter 2</a>. Both wheels and the centre of the machine follow arcs around the same point and through <strong>the same angle</strong>. Only their radii differ. The centre has the radius <span class="math inline">\(R\)</span>, the left wheel is half a track width closer to the point, the right wheel half a track width further away.</p>
+<p><strong>Step 1, write down the three arcs:</strong></p>
+<p><span class="math display">\[s_l = \Delta\theta \left(R - \tfrac{b}{2}\right) \qquad s_r = \Delta\theta \left(R + \tfrac{b}{2}\right) \qquad d = \Delta\theta \cdot R\]</span></p>
+<p>The encoders deliver <span class="math inline">\(s_l\)</span> and <span class="math inline">\(s_r\)</span>. The track width <span class="math inline">\(b\)</span> has been measured. Unknown are <span class="math inline">\(\Delta\theta\)</span> and <span class="math inline">\(R\)</span>: two equations, two unknowns.</p>
+<p><strong>Step 2, subtract one from the other:</strong> the radius drops out.</p>
+<p><span class="math display">\[s_r - s_l = \Delta\theta \cdot b \quad\Rightarrow\quad \Delta\theta = \frac{s_r - s_l}{b}\]</span></p>
+<p><strong>Step 3, add them:</strong> the track width drops out, and what remains is twice the distance of the centre.</p>
+<p><span class="math display">\[s_r + s_l = 2 \cdot \Delta\theta \cdot R = 2d \quad\Rightarrow\quad d = \frac{s_l + s_r}{2}\]</span></p>
+<p><strong>And if the machine drives straight on?</strong> Then <span class="math inline">\(s_l = s_r\)</span> and the rotation is zero. The centre of rotation is infinitely far away. Because <span class="math inline">\(R\)</span> no longer appears in the final formulas, this does not matter.</p>
+<p><strong>If you need the radius anyway,</strong> you get it from <span class="math inline">\(R = d / \Delta\theta\)</span>. With distances of 1.0 m and 1.4 m and a track width of 1 m: <span class="math inline">\(d\)</span> = 1.2 m, <span class="math inline">\(\Delta\theta\)</span> = 0.4, so <span class="math inline">\(R\)</span> = 3 m.</p>
+<p><strong>The same with speeds:</strong> divide all distances by time and you get the formulas from <a href="../kapitel02/kapitel02.en.html#/sec-fahrwerk" target="_blank">chapter 2.4</a>: <span class="math inline">\(v = \frac{v_r + v_l}{2}\)</span> and <span class="math inline">\(\omega = \frac{v_r - v_l}{b}\)</span>.</p>
+</div>
+<aside class="notes">
+<ul>
+<li><strong>Opening:</strong> so far we have simply believed the two rules. Now we check them.</li>
+<li><strong>Best developed on the board,</strong> then show the slide as a summary.</li>
+<li><strong>Refresh prior knowledge:</strong> arc length = angle times radius, check it with a full circle (2π times R).</li>
+<li><strong>Questions:</strong> what is the same for all three arcs? The angle. What do we not know? Angle and radius.</li>
+<li><strong>Emphasise:</strong> subtracting makes the radius disappear. That is why two encoders are enough.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="how-do-you-get-to-the-new-place" class="slide level2">
+<h2>How do you get to the new place?</h2>
+
+<img data-src="kapitel03.en_files/figure-revealjs/cell-10-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<p>Cosine says how far to the right. Sine says how far up.</p>
+</div>
+<div class="quelle">
+<p>Own illustration, driving straight on</p>
+</div>
+<div class="vertiefung">
+<p>We now know <strong>how far</strong> the mulcher has driven. We want to know <strong>where</strong> it is afterwards. We start with the simple case: it drives straight on for a bit.</p>
+<p><strong>The coordinate system:</strong> a place consists of two numbers, <span class="math inline">\(x\)</span> (to the right) and <span class="math inline">\(y\)</span> (up). The heading <span class="math inline">\(\theta\)</span> (theta) is measured anticlockwise from the <span class="math inline">\(x\)</span> axis. At 0° the mulcher faces right, at 90° it faces up.</p>
+<p><strong>So the question is:</strong> how much of the distance <span class="math inline">\(d\)</span> goes to the right, how much goes up? Drawing both gives a <strong>right-angled triangle</strong>. The distance <span class="math inline">\(d\)</span> is the long side (hypotenuse), <span class="math inline">\(\Delta x\)</span> is adjacent to the angle, <span class="math inline">\(\Delta y\)</span> is opposite. You know from school:</p>
+<p><span class="math display">\[\cos\theta = \frac{\text{adjacent}}{\text{hypotenuse}} = \frac{\Delta x}{d} \qquad \sin\theta = \frac{\text{opposite}}{\text{hypotenuse}} = \frac{\Delta y}{d}\]</span></p>
+<p>Multiplying both equations by <span class="math inline">\(d\)</span> gives:</p>
+<p><span class="math display">\[\Delta x = d \cdot \cos\theta \qquad \Delta y = d \cdot \sin\theta\]</span></p>
+<p><strong>Two checks</strong> that keep you from mixing them up:</p>
+<ul>
+<li>Facing right, <span class="math inline">\(\theta\)</span> = 0°: <span class="math inline">\(\cos\)</span> is 1, <span class="math inline">\(\sin\)</span> is 0. The whole distance goes to the right. Correct.</li>
+<li>Facing up, <span class="math inline">\(\theta\)</span> = 90°: <span class="math inline">\(\cos\)</span> is 0, <span class="math inline">\(\sin\)</span> is 1. The whole distance goes up. Also correct.</li>
+</ul>
+<p><strong>The example in the picture:</strong> 2 m in the direction 30° are <span class="math inline">\(2 \cdot 0.87 = 1.73\)</span> m to the right and <span class="math inline">\(2 \cdot 0.5 = 1.00\)</span> m up. Together that is more than 2 m, because here you walk along two sides of the triangle instead of the short third one.</p>
+<p><strong>The last step</strong> is the simplest and at the same time the most important: the piece is <strong>added to the old place</strong>. So every new place depends on the previous one.</p>
+<p><strong>Careful with the calculator:</strong> it has to be set to degrees (DEG) if you enter degrees. Programs such as Python expect radians.</p>
+</div>
+<aside class="notes">
+<ul>
+<li><strong>Ask first:</strong> the mulcher faces right and drives 2 m. Which coordinate changes? And if it faces up?</li>
+<li><strong>Then the case in between, 30°:</strong> draw the triangle on the board, refresh sine and cosine.</li>
+<li><strong>Let them do both checks:</strong> 0° and 90°.</li>
+<li><strong>Typical mistake:</strong> the calculator is set to radians. sin 30° must give 0.5.</li>
+<li><strong>Transition:</strong> and what if the machine turns while driving?</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="which-direction-counts-in-a-bend" class="slide level2">
+<h2>Which direction counts in a bend?</h2>
+
+<img data-src="kapitel03.en_files/figure-revealjs/cell-11-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<p>In a bend you calculate with the direction at the halfway point.</p>
+</div>
+<div class="quelle">
+<p>Own calculation; bend exaggerated in the picture, numbers for 23°</p>
+</div>
+<div class="vertiefung">
+<p>On the previous slide the direction <span class="math inline">\(\theta\)</span> stayed the same. In a bend it changes <strong>during</strong> the step. Which angle do you use in cosine and sine?</p>
+<p><strong>Three candidates:</strong></p>
+<ul>
+<li>The <strong>old</strong> direction <span class="math inline">\(\theta\)</span>: you pretend there is no bend. The calculated place is too far outside.</li>
+<li>The <strong>new</strong> direction <span class="math inline">\(\theta + \Delta\theta\)</span>: you pretend the machine had turned at once. The place is too far inside.</li>
+<li>The <strong>middle</strong> direction <span class="math inline">\(\theta + \frac{\Delta\theta}{2}\)</span>: it is almost exactly right.</li>
+</ul>
+<p><strong>Why the middle of all things?</strong> Connect the start and end of the arc with a straight line. The arc has the same shape before and after its middle, it is symmetrical. That is why the straight line points exactly in the direction the machine faces at the halfway point. So this <strong>direction</strong> is exact, even for large angles.</p>
+<p><strong>The small remainder:</strong> the straight line is slightly shorter than the arc. We still use the arc length <span class="math inline">\(d\)</span>. For 1.2 m and 23° this makes a difference of 0.8 cm. A real robot calculates many times per second and turns by only fractions of a degree per step. The difference is then no longer measurable.</p>
+<p><strong>The final formulas:</strong></p>
+<p><span class="math display">\[x_\text{new} = x + d \cdot \cos\left(\theta + \tfrac{\Delta\theta}{2}\right) \qquad y_\text{new} = y + d \cdot \sin\left(\theta + \tfrac{\Delta\theta}{2}\right) \qquad \theta_\text{new} = \theta + \Delta\theta\]</span></p>
+<p><strong>Can it be done exactly?</strong> Yes. You calculate the centre of rotation and turn the old place around it by the angle <span class="math inline">\(\Delta\theta\)</span>. This leads to</p>
+<p><span class="math display">\[x_\text{new} = x + R\,\big(\sin(\theta + \Delta\theta) - \sin\theta\big) \qquad y_\text{new} = y - R\,\big(\cos(\theta + \Delta\theta) - \cos\theta\big)\]</span></p>
+<p>with <span class="math inline">\(R = d/\Delta\theta\)</span>. When driving straight on, however, you would have to divide by zero and need a special rule. That is why the approximation with half the angle is popular in practice.</p>
+</div>
+<aside class="notes">
+<ul>
+<li><strong>Take a vote:</strong> old, new or middle direction? Only then discuss the numbers on the right.</li>
+<li><strong>Show the reason with your hand:</strong> draw an arc in the air; the straight connection points in the direction at the halfway point.</li>
+<li><strong>Emphasise:</strong> the picture is exaggerated. In reality the mulcher turns by only fractions of a degree per step.</li>
+<li><strong>For those interested:</strong> the exact solution via the centre of rotation is under “Learn more”.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="one-step-calculated-by-hand" class="slide level2">
+<h2>One step, calculated by hand</h2>
+<div class="nl-aufgabe">
+<p><strong>Task:</strong> Calculate the next step yourself: left 1.1 m, right 0.9 m. Where is the mulcher, and which way is it facing?</p>
+</div>
+<table class="caption-top">
+<colgroup>
+<col style="width: 24%">
+<col style="width: 26%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Step</th>
+<th style="text-align: left;">Formula</th>
+<th style="text-align: left;">Numbers</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Start</strong></td>
+<td style="text-align: left;"><span class="math inline">\(x,\ y,\ \theta\)</span></td>
+<td style="text-align: left;">2.00 m, 1.00 m, 30°</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Measured</strong></td>
+<td style="text-align: left;"><span class="math inline">\(s_l,\ s_r\)</span></td>
+<td style="text-align: left;">left 0.9 m, right 1.1 m</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>1 Distance</strong></td>
+<td style="text-align: left;"><span class="math inline">\(d = \frac{s_l + s_r}{2}\)</span></td>
+<td style="text-align: left;">(0.9 + 1.1) / 2 = <strong>1.0 m</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>2 Rotation</strong></td>
+<td style="text-align: left;"><span class="math inline">\(\Delta\theta = \frac{s_r - s_l}{b}\)</span></td>
+<td style="text-align: left;">(1.1 − 0.9) / 1 = 0.2 = <strong>11.5°</strong></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>3 Middle direction</strong></td>
+<td style="text-align: left;"><span class="math inline">\(\theta + \frac{\Delta\theta}{2}\)</span></td>
+<td style="text-align: left;">30° + 5.7° = <strong>35.7°</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>4 New place</strong></td>
+<td style="text-align: left;"><span class="math inline">\(x + d \cdot \cos(\dots)\)</span></td>
+<td style="text-align: left;">2.00 + 1.0 · cos 35.7° = <strong>2.81 m</strong></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(y + d \cdot \sin(\dots)\)</span></td>
+<td style="text-align: left;">1.00 + 1.0 · sin 35.7° = <strong>1.58 m</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>5 New direction</strong></td>
+<td style="text-align: left;"><span class="math inline">\(\theta + \Delta\theta\)</span></td>
+<td style="text-align: left;">30° + 11.5° = <strong>41.5°</strong></td>
+</tr>
+</tbody>
+</table>
+<div class="quelle">
+<p>Own worked example, track width b = 1 m</p>
+</div>
+<div class="vertiefung">
+<p>Here the last three slides come together. It is always the same <strong>five steps</strong>, and the software in the robot does nothing more.</p>
+<p><strong>Given</strong> are the old pose, i.e.&nbsp;place and heading, and the two wheel distances from the encoders. <strong>Wanted</strong> is the new pose.</p>
+<p><strong>What to watch out for:</strong></p>
+<ul>
+<li><strong>Radians and degrees:</strong> the formula for the rotation gives radians. To convert, multiply by 180 and divide by <span class="math inline">\(\pi\)</span>, i.e.&nbsp;multiply by 57.3. 0.2 becomes 11.5°.</li>
+<li><strong>Order:</strong> first calculate the place with the middle direction, then update the direction. If you do it the other way round, you calculate with a wrong angle.</li>
+<li><strong>Sign:</strong> a left bend is positive, a right bend negative.</li>
+</ul>
+<p><strong>Solution to the task.</strong> We start where the first step ended: 2.81 m, 1.58 m, 41.5°.</p>
+<ol type="1">
+<li>Distance: (1.1 + 0.9) / 2 = 1.0 m</li>
+<li>Rotation: (0.9 − 1.1) / 1 = −0.2 = −11.5° (right bend)</li>
+<li>Middle direction: 41.5° − 5.7° = 35.7° (rounded)</li>
+<li>New place: 2.81 + 0.81 = <strong>3.62 m</strong> and 1.58 + 0.58 = <strong>2.17 m</strong></li>
+<li>New direction: 41.5° − 11.5° = <strong>30°</strong></li>
+</ol>
+<p>The mulcher faces the same way as at the beginning again but is slightly offset. This is what a lane change looks like: a small bend to the left and one back to the right.</p>
+<p><strong>Note</strong> that the second step starts with the <strong>result</strong> of the first. If you had made a mistake in the first, the second would be wrong too, without anyone noticing.</p>
+</div>
+<aside class="notes">
+<ul>
+<li><strong>Go through it row by row</strong> together and say for each which slide the formula comes from.</li>
+<li><strong>Then 5 minutes in pairs</strong> to calculate the next step.</li>
+<li><strong>Solution:</strong> distance 1.0 m, rotation −11.5°, middle direction 35.7°, new place x = 3.62 m and y = 2.17 m, new direction 30° again.</li>
+<li><strong>Common mistakes:</strong> calculator set to radians, sign of the rotation, old instead of middle direction.</li>
+<li><strong>Transition:</strong> this is exactly what the next widget does, only much faster.</li>
 </ul>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -684,7 +921,7 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 <section id="this-is-odometry-step-by-step" class="slide level2">
 <h2>This is odometry: step by step</h2>
 <div class="nl-aufgabe">
-<p><strong>Task:</strong> Drive to the tree at (4 | 2) in at most five steps. Check one step by hand.</p>
+<p><strong>Task:</strong> Check the first step by hand using the initial values. Then drive to the tree at (4 | 2) in at most five steps.</p>
 </div>
 <div class="nn-widget" data-widget="odoschritt">
 
@@ -699,11 +936,11 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 <p><strong>What happens in every step:</strong></p>
 <ol type="1">
 <li>Calculate the left and right distances from the pulses.</li>
-<li>From these form the distance <span class="math inline">\(d\)</span> and the rotation <span class="math inline">\(\Delta\theta\)</span> (previous slide).</li>
+<li>From these form the distance <span class="math inline">\(d\)</span> and the rotation <span class="math inline">\(\Delta\theta\)</span>.</li>
 <li>Append the distance in the direction the robot faces: <span class="math inline">\(x_\text{new} = x + d \cdot \cos(\theta + \tfrac{\Delta\theta}{2})\)</span> and <span class="math inline">\(y_\text{new} = y + d \cdot \sin(\theta + \tfrac{\Delta\theta}{2})\)</span>.</li>
 <li>Update the direction: <span class="math inline">\(\theta_\text{new} = \theta + \Delta\theta\)</span>.</li>
 </ol>
-<p><strong>Why half the angle?</strong> The machine turns during the step. On average it faces the direction between old and new.</p>
+<p>The four slides before this one show where these formulas come from.</p>
 <p><strong>An example with the initial values:</strong> left 1.0 m, right 1.4 m. Distance 1.2 m, rotation 0.4 = 23°. On average the mulcher drives in the direction 11.5°. So <span class="math inline">\(x = 1.2 \cdot \cos 11.5° = 1.18\)</span> m and <span class="math inline">\(y = 1.2 \cdot \sin 11.5° = 0.24\)</span> m.</p>
 <p><strong>The important idea:</strong> every new pose builds on the old one. Nobody checks whether it is right. If one step was wrong, all following ones stay wrong. That is what the next slides are about.</p>
 <p>In the lab course the result is called <code>odom</code> and comes ready-made from the robot. Now you know what is behind it.</p>
@@ -716,7 +953,7 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 <ul>
 <li><strong>Key slide of the chapter, take your time.</strong></li>
 <li><strong>Opening:</strong> walking through your flat with closed eyes, counting steps.</li>
-<li><strong>Calculate one step on the board</strong> with the initial values 1.0 and 1.4 m: distance 1.2 m, rotation 23°, new position x = 1.18 m and y = 0.24 m.</li>
+<li><strong>Let them check the first step</strong> with the initial values 1.0 and 1.4 m: distance 1.2 m, rotation 23°, new position x = 1.18 m and y = 0.24 m.</li>
 <li><strong>One solution to reach the tree:</strong> once left −0.2 and right +0.2, then three times 1.5 and 1.5. Result x = 4.14 m, y = 1.75 m.</li>
 <li><strong>Emphasise:</strong> every step builds on the previous one. Nobody checks.</li>
 </ul>
@@ -735,7 +972,7 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 <section id="where-do-the-errors-come-from" class="slide level2">
 <h2>Where do the errors come from?</h2>
 
-<img data-src="kapitel03.en_files/figure-revealjs/cell-9-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<img data-src="kapitel03.en_files/figure-revealjs/cell-12-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
 <p>Three errors can be calibrated, slip cannot.</p>
 </div>
 <div class="quelle">
@@ -782,7 +1019,7 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 <section id="why-does-odometry-lose-its-way" class="slide level2">
 <h2>Why does odometry lose its way?</h2>
 
-<img data-src="kapitel03.en_files/figure-revealjs/cell-10-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<img data-src="kapitel03.en_files/figure-revealjs/cell-13-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
 <p>Accurate over a short distance, wrong over a long one.</p>
 </div>
 <div class="quelle">
@@ -903,7 +1140,7 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 <section id="interim-result-encoders" class="slide level2">
 <h2>Interim result: encoders</h2>
 
-<img data-src="kapitel03.en_files/figure-revealjs/cell-11-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<img data-src="kapitel03.en_files/figure-revealjs/cell-14-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
 <p>New: encoders. The mulcher knows its way, but only for a short time.</p>
 </div>
 <div class="quelle">
@@ -955,7 +1192,7 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 <section id="what-does-an-imu-feel" class="slide level2">
 <h2>What does an IMU feel?</h2>
 
-<img data-src="kapitel03.en_files/figure-revealjs/cell-12-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<img data-src="kapitel03.en_files/figure-revealjs/cell-15-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
 <p>Three rotations, three accelerations, a hundred times per second.</p>
 </div>
 <div class="quelle">
@@ -1032,7 +1269,7 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 <section id="why-is-the-imu-not-enough-on-its-own" class="slide level2">
 <h2>Why is the IMU not enough on its own?</h2>
 
-<img data-src="kapitel03.en_files/figure-revealjs/cell-13-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<img data-src="kapitel03.en_files/figure-revealjs/cell-16-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
 <p>Summing up errors gives drift. Summed twice, it gets out of control.</p>
 </div>
 <div class="quelle">
@@ -1107,7 +1344,7 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 <section id="wheel-or-imu-both" class="slide level2">
 <h2>Wheel or IMU? Both!</h2>
 
-<img data-src="kapitel03.en_files/figure-revealjs/cell-14-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<img data-src="kapitel03.en_files/figure-revealjs/cell-17-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
 <p>Distance from the wheel, rotation from the IMU.</p>
 </div>
 <div class="quelle">
@@ -1177,7 +1414,7 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 <section id="interim-result-imu" class="slide level2">
 <h2>Interim result: IMU</h2>
 
-<img data-src="kapitel03.en_files/figure-revealjs/cell-15-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<img data-src="kapitel03.en_files/figure-revealjs/cell-18-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
 <p>New: IMU. The mulcher feels its rotation even when the wheels slip.</p>
 </div>
 <div class="quelle">
@@ -1273,7 +1510,7 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 <section id="why-is-gnss-only-accurate-to-metres" class="slide level2">
 <h2>Why is GNSS only accurate to metres?</h2>
 
-<img data-src="kapitel03.en_files/figure-revealjs/cell-16-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<img data-src="kapitel03.en_files/figure-revealjs/cell-19-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
 <p>The largest errors arise on the way. Detours arise right on site.</p>
 </div>
 <div class="quelle">
@@ -1313,7 +1550,7 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 <section id="metres-or-centimetres" class="slide level2">
 <h2>Metres or centimetres?</h2>
 
-<img data-src="kapitel03.en_files/figure-revealjs/cell-17-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<img data-src="kapitel03.en_files/figure-revealjs/cell-20-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
 <p>RTK is accurate to 1 to 2 cm, but only with a clear view of the sky.</p>
 </div>
 <div class="quelle">
@@ -1353,7 +1590,7 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 <section id="what-does-fix-mean-what-does-float-mean" class="slide level2">
 <h2>What does FIX mean, what does FLOAT mean?</h2>
 
-<img data-src="kapitel03.en_files/figure-revealjs/cell-18-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<img data-src="kapitel03.en_files/figure-revealjs/cell-21-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
 <p>A position without its status is worthless.</p>
 </div>
 <div class="quelle">
@@ -1402,7 +1639,7 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 <section id="which-way-is-the-mulcher-facing" class="slide level2">
 <h2>Which way is the mulcher facing?</h2>
 
-<img data-src="kapitel03.en_files/figure-revealjs/cell-19-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<img data-src="kapitel03.en_files/figure-revealjs/cell-22-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
 <p>GNSS knows the place but not the heading. A second antenna solves this.</p>
 </div>
 <div class="quelle">
@@ -1439,7 +1676,7 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 <section id="from-degrees-to-metres" class="slide level2">
 <h2>From degrees to metres</h2>
 
-<img data-src="kapitel03.en_files/figure-revealjs/cell-20-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<img data-src="kapitel03.en_files/figure-revealjs/cell-23-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
 <p>Navigation is done in metres from a fixed origin.</p>
 </div>
 <div class="quelle">
@@ -1478,7 +1715,7 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 <section id="interim-result-gnss" class="slide level2">
 <h2>Interim result: GNSS</h2>
 
-<img data-src="kapitel03.en_files/figure-revealjs/cell-21-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<img data-src="kapitel03.en_files/figure-revealjs/cell-24-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
 <p>New: RTK GNSS. The mulcher knows where it is as long as it sees the sky.</p>
 </div>
 <div class="quelle">
@@ -1530,7 +1767,7 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 <section id="how-do-you-measure-distances" class="slide level2">
 <h2>How do you measure distances?</h2>
 
-<img data-src="kapitel03.en_files/figure-revealjs/cell-22-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<img data-src="kapitel03.en_files/figure-revealjs/cell-25-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
 <p>Two tricks are enough: measure travel time or compare images.</p>
 </div>
 <div class="quelle">
@@ -1614,7 +1851,7 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 <section id="one-layer-or-many" class="slide level2">
 <h2>One layer or many?</h2>
 
-<img data-src="kapitel03.en_files/figure-revealjs/cell-23-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<img data-src="kapitel03.en_files/figure-revealjs/cell-26-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
 <p>Even 16 layers have gaps. Only one of them hits the fawn.</p>
 </div>
 <div class="quelle">
@@ -1658,7 +1895,7 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 <section id="what-is-missing-from-the-camera-image" class="slide level2">
 <h2>What is missing from the camera image?</h2>
 
-<img data-src="kapitel03.en_files/figure-revealjs/cell-24-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<img data-src="kapitel03.en_files/figure-revealjs/cell-27-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
 <p>A camera sees what it is, but not how far away it is.</p>
 </div>
 <div class="quelle">
@@ -1746,7 +1983,7 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 <section id="what-can-ultrasound-radar-and-thermal-cameras-do" class="slide level2">
 <h2>What can ultrasound, radar and thermal cameras do?</h2>
 
-<img data-src="kapitel03.en_files/figure-revealjs/cell-25-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<img data-src="kapitel03.en_files/figure-revealjs/cell-28-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
 <p>Three specialists: for close range, for poor visibility and for warm things.</p>
 </div>
 <div class="quelle">
@@ -1826,7 +2063,7 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 <section id="interim-result-surroundings" class="slide level2">
 <h2>Interim result: surroundings</h2>
 
-<img data-src="kapitel03.en_files/figure-revealjs/cell-26-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<img data-src="kapitel03.en_files/figure-revealjs/cell-29-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
 <p>New: lidar and front camera. The mulcher sees trunks and obstacles.</p>
 </div>
 <div class="quelle">
@@ -1878,7 +2115,7 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 <section id="what-does-light-reveal-about-a-plant" class="slide level2">
 <h2>What does light reveal about a plant?</h2>
 
-<img data-src="kapitel03.en_files/figure-revealjs/cell-27-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<img data-src="kapitel03.en_files/figure-revealjs/cell-30-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
 <p>Our eyes cannot see the most important thing about a plant.</p>
 </div>
 <div class="quelle">
@@ -1956,7 +2193,7 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 <section id="how-tall-is-the-grass" class="slide level2">
 <h2>How tall is the grass?</h2>
 
-<img data-src="kapitel03.en_files/figure-revealjs/cell-28-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<img data-src="kapitel03.en_files/figure-revealjs/cell-31-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
 <p>If you know the grass height in advance, you need not wait for the overload.</p>
 </div>
 <div class="quelle">
@@ -2005,7 +2242,7 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 <section id="the-motor-as-a-sensor" class="slide level2">
 <h2>The motor as a sensor</h2>
 
-<img data-src="kapitel03.en_files/figure-revealjs/cell-29-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<img data-src="kapitel03.en_files/figure-revealjs/cell-32-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
 <p>The motor current reveals how hard the mower deck is working.</p>
 </div>
 <div class="quelle">
@@ -2080,7 +2317,7 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 <section id="what-do-you-measure-for-which-work" class="slide level2">
 <h2>What do you measure for which work?</h2>
 
-<img data-src="kapitel03.en_files/figure-revealjs/cell-30-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<img data-src="kapitel03.en_files/figure-revealjs/cell-33-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
 <p>During work you measure the process, afterwards the result. You need both.</p>
 </div>
 <div class="quelle">
@@ -2119,7 +2356,7 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 <section id="interim-result-work" class="slide level2">
 <h2>Interim result: work</h2>
 
-<img data-src="kapitel03.en_files/figure-revealjs/cell-31-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<img data-src="kapitel03.en_files/figure-revealjs/cell-34-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
 <p>New: motor current and rear camera. The mulcher knows whether its work succeeds.</p>
 </div>
 <div class="quelle">
@@ -2171,7 +2408,7 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 <section id="the-same-row-four-images" class="slide level2">
 <h2>The same row, four images</h2>
 
-<img data-src="kapitel03.en_files/figure-revealjs/cell-32-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<img data-src="kapitel03.en_files/figure-revealjs/cell-35-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
 <p>Avoid, complement, detect: only all three make a system robust.</p>
 </div>
 <div class="quelle">
@@ -2214,7 +2451,7 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 <section id="how-do-you-notice-that-a-sensor-is-lying" class="slide level2">
 <h2>How do you notice that a sensor is lying?</h2>
 
-<img data-src="kapitel03.en_files/figure-revealjs/cell-33-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<img data-src="kapitel03.en_files/figure-revealjs/cell-36-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
 <p>Two sensors measure the same thing. If they disagree, something is wrong.</p>
 </div>
 <div class="quelle">
@@ -2306,7 +2543,7 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 <section id="which-sensor-leads-in-which-section" class="slide level2">
 <h2>Which sensor leads in which section?</h2>
 
-<img data-src="kapitel03.en_files/figure-revealjs/cell-34-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<img data-src="kapitel03.en_files/figure-revealjs/cell-37-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
 <p>No sensor carries the whole trip.</p>
 </div>
 <div class="quelle">
@@ -2350,7 +2587,7 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 <section id="final-state-the-mulcher-perceives" class="slide level2">
 <h2>Final state: the mulcher perceives</h2>
 
-<img data-src="kapitel03.en_files/figure-revealjs/cell-35-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<img data-src="kapitel03.en_files/figure-revealjs/cell-38-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
 <p>New: the mulcher checks its senses. All six questions are now answered.</p>
 </div>
 <div class="quelle">
@@ -2402,7 +2639,7 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 <section id="which-sensors-does-the-mulcher-need" class="slide level2">
 <h2>Which sensors does the mulcher need?</h2>
 
-<img data-src="kapitel03.en_files/figure-revealjs/cell-36-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<img data-src="kapitel03.en_files/figure-revealjs/cell-39-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
 <p>First the task, then the sensor.</p>
 </div>
 <div class="quelle">
@@ -2657,7 +2894,8 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 <li>explain why averaging does not help against a systematic error?</li>
 <li>describe how an encoder recognises the direction of rotation?</li>
 <li>calculate the distance driven from pulses and wheel diameter?</li>
-<li>determine distance and rotation from the distances of two wheels?</li>
+<li>derive how to determine distance and rotation from the distances of two wheels?</li>
+<li>calculate the new pose from an old pose and two wheel distances?</li>
 <li>say in your own words what odometry is and why its error grows without limit?</li>
 <li>describe why an angle error of odometry is especially harmful?</li>
 <li>explain why an IMU can confuse slope and acceleration?</li>
