@@ -349,7 +349,7 @@ Das Werkzeug bestimmt den Bedarf, nicht das Fahren.
 :::
 
 ::: {.quelle}
-Eigene Darstellung, Beispielwerte; @farmdroid2023; @agriexpo2024 [→ Im Detail: [Kapitel 3.3](../kapitel03/kapitel03.html#/sec-pflanze){target="_blank"}]{style="font-size: 1.25em; line-height: 1; font-weight: bold; margin-left: .8em;"}
+Eigene Darstellung, Beispielwerte; @farmdroid2023; @agriexpo2024 [→ Im Detail: [Kapitel 3.6](../kapitel03/kapitel03.html#/sec-pflanze){target="_blank"}]{style="font-size: 1.25em; line-height: 1; font-weight: bold; margin-left: .8em;"}
 :::
 
 ::: {.vertiefung}
@@ -361,7 +361,7 @@ Für die Automatisierung haben elektrische Antriebe einen besonderen Vorteil: Dr
 
 **Im Detail:**
 
-- [Kapitel 3.3](../kapitel03/kapitel03.html#/sec-pflanze){target="_blank"}: was der Motorstrom verrät
+- [Kapitel 3.6](../kapitel03/kapitel03.html#/sec-pflanze){target="_blank"}: was der Motorstrom verrät
 
 **Weiterlernen**
 
@@ -450,7 +450,7 @@ Der beste Sensor nützt nichts am falschen Platz.
 :::
 
 ::: {.quelle}
-Eigene schematische Darstellung, nicht maßstäblich [→ Im Detail: [Kapitel 3.4](../kapitel03/kapitel03.html#/sec-stoerung){target="_blank"}]{style="font-size: 1.25em; line-height: 1; font-weight: bold; margin-left: .8em;"}
+Eigene schematische Darstellung, nicht maßstäblich [→ Im Detail: [Kapitel 3.8](../kapitel03/kapitel03.html#/sec-konzept){target="_blank"}]{style="font-size: 1.25em; line-height: 1; font-weight: bold; margin-left: .8em;"}
 :::
 
 ::: {.vertiefung}
@@ -468,7 +468,7 @@ Arbeitsbreite und Akku stehen fest. Bevor wir Räder darunter bauen, klären wir
 
 **Im Detail:**
 
-- [Kapitel 3.4](../kapitel03/kapitel03.html#/sec-stoerung){target="_blank"}: welche Sensoren der Mulcher braucht und was sie im Feld stört
+- [Kapitel 3.8](../kapitel03/kapitel03.html#/sec-konzept){target="_blank"}: welche Sensoren der Mulcher braucht und was sie im Feld stört
 - [Kapitel 12.3](../kapitel12/kapitel12.html#/sec-schnittstellen){target="_blank"}: Schnittstellen in ROS 2
 :::
 
@@ -858,7 +858,7 @@ Vorn sehen, wohin es geht. Hinten sehen, was geschafft ist.
 :::
 
 ::: {.quelle}
-Eigene schematische Darstellung [→ Im Detail: [Kapitel 3.4](../kapitel03/kapitel03.html#/sec-stoerung){target="_blank"} · [Kapitel 12.2](../kapitel12/kapitel12.html#/sec-bausteine){target="_blank"}]{style="font-size: 1.25em; line-height: 1; font-weight: bold; margin-left: .8em;"}
+Eigene schematische Darstellung [→ Im Detail: [Kapitel 3.8](../kapitel03/kapitel03.html#/sec-konzept){target="_blank"} · [Kapitel 12.2](../kapitel12/kapitel12.html#/sec-bausteine){target="_blank"}]{style="font-size: 1.25em; line-height: 1; font-weight: bold; margin-left: .8em;"}
 :::
 
 ::: {.vertiefung}
@@ -870,7 +870,7 @@ Die Sensoren sind nach Aufgaben verteilt. Vorn schauen LiDAR und Kamera, wohin d
 
 **Im Detail:**
 
-- [Kapitel 3.4](../kapitel03/kapitel03.html#/sec-stoerung){target="_blank"}: welche Sensoren der Mulcher braucht
+- [Kapitel 3.8](../kapitel03/kapitel03.html#/sec-konzept){target="_blank"}: welche Sensoren der Mulcher braucht
 - [Kapitel 12.2](../kapitel12/kapitel12.html#/sec-bausteine){target="_blank"}: der Bauplan der Software
 :::
 

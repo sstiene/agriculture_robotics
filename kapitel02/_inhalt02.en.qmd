@@ -349,7 +349,7 @@ The tool determines the demand, not driving.
 :::
 
 ::: {.quelle}
-Own illustration, example values; @farmdroid2023; @agriexpo2024 [→ In detail: [Chapter 3.3](../kapitel03/kapitel03.en.html#/sec-pflanze){target="_blank"}]{style="font-size: 1.25em; line-height: 1; font-weight: bold; margin-left: .8em;"}
+Own illustration, example values; @farmdroid2023; @agriexpo2024 [→ In detail: [Chapter 3.6](../kapitel03/kapitel03.en.html#/sec-pflanze){target="_blank"}]{style="font-size: 1.25em; line-height: 1; font-weight: bold; margin-left: .8em;"}
 :::
 
 ::: {.vertiefung}
@@ -361,7 +361,7 @@ Electric drives have a special advantage for automation: speed and torque can be
 
 **In detail:**
 
-- [Chapter 3.3](../kapitel03/kapitel03.en.html#/sec-pflanze){target="_blank"}: what the motor current reveals
+- [Chapter 3.6](../kapitel03/kapitel03.en.html#/sec-pflanze){target="_blank"}: what the motor current reveals
 
 **Further learning**
 
@@ -450,7 +450,7 @@ The best sensor is useless in the wrong place.
 :::
 
 ::: {.quelle}
-Own schematic illustration, not to scale [→ In detail: [Chapter 3.4](../kapitel03/kapitel03.en.html#/sec-stoerung){target="_blank"}]{style="font-size: 1.25em; line-height: 1; font-weight: bold; margin-left: .8em;"}
+Own schematic illustration, not to scale [→ In detail: [Chapter 3.8](../kapitel03/kapitel03.en.html#/sec-konzept){target="_blank"}]{style="font-size: 1.25em; line-height: 1; font-weight: bold; margin-left: .8em;"}
 :::
 
 ::: {.vertiefung}
@@ -468,7 +468,7 @@ Working width and battery are decided. Before we put wheels under it, we clarify
 
 **In detail:**
 
-- [Chapter 3.4](../kapitel03/kapitel03.en.html#/sec-stoerung){target="_blank"}: which sensors the mulcher needs and what disturbs them in the field
+- [Chapter 3.8](../kapitel03/kapitel03.en.html#/sec-konzept){target="_blank"}: which sensors the mulcher needs and what disturbs them in the field
 - [Chapter 12.3](../kapitel12/kapitel12.en.html#/sec-schnittstellen){target="_blank"}: interfaces in ROS 2
 :::
 
@@ -858,7 +858,7 @@ Look ahead to see where to go. Look back to see what is done.
 :::
 
 ::: {.quelle}
-Own schematic illustration [→ In detail: [Chapter 3.4](../kapitel03/kapitel03.en.html#/sec-stoerung){target="_blank"} · [Chapter 12.2](../kapitel12/kapitel12.en.html#/sec-bausteine){target="_blank"}]{style="font-size: 1.25em; line-height: 1; font-weight: bold; margin-left: .8em;"}
+Own schematic illustration [→ In detail: [Chapter 3.8](../kapitel03/kapitel03.en.html#/sec-konzept){target="_blank"} · [Chapter 12.2](../kapitel12/kapitel12.en.html#/sec-bausteine){target="_blank"}]{style="font-size: 1.25em; line-height: 1; font-weight: bold; margin-left: .8em;"}
 :::
 
 ::: {.vertiefung}
@@ -870,7 +870,7 @@ Consider which parts you could leave out if the mulcher worked only in open mead
 
 **In detail:**
 
-- [Chapter 3.4](../kapitel03/kapitel03.en.html#/sec-stoerung){target="_blank"}: which sensors the mulcher needs
+- [Chapter 3.8](../kapitel03/kapitel03.en.html#/sec-konzept){target="_blank"}: which sensors the mulcher needs
 - [Chapter 12.2](../kapitel12/kapitel12.en.html#/sec-bausteine){target="_blank"}: the software blueprint
 :::
 

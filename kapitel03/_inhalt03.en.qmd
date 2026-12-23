@@ -9,15 +9,19 @@ L = 'en'
 ::: {.lernziele .zweispaltig}
 In this chapter you will learn:
 
-- [<span class="nr">3.1</span>Position and motion](#sec-position)
-- [<span class="nr">3.2</span>Environment sensors](#sec-umgebung)
-- [<span class="nr">3.3</span>Plant and process sensors](#sec-pflanze)
-- [<span class="nr">3.4</span>Sensors under field conditions](#sec-stoerung)
+- [<span class="nr">3.1</span>What sensors do](#sec-grundlagen)
+- [<span class="nr">3.2</span>Counting wheels: odometry](#sec-odometrie)
+- [<span class="nr">3.3</span>Feeling rotation: IMU](#sec-imu)
+- [<span class="nr">3.4</span>Finding the place: GNSS](#sec-position)
+- [<span class="nr">3.5</span>Environment sensors](#sec-umgebung)
+- [<span class="nr">3.6</span>Plant and process sensors](#sec-pflanze)
+- [<span class="nr">3.7</span>Sensors in the field](#sec-stoerung)
+- [<span class="nr">3.8</span>Sensor concept for the mulcher](#sec-konzept)
 :::
 
-## 3.1 Position and motion {#sec-position .unterkapitel}
+## 3.1 What sensors do {#sec-grundlagen .unterkapitel}
 
-GNSS, IMU and odometry
+Six questions our mulcher has to answer
 
 ## Where are we in the cycle?
 
@@ -31,9 +35,748 @@ Sensors help with driving and show how well the work was done.
 :::
 
 ::: {.vertiefung}
-Sensors appear at two points in the cycle. When **driving** they answer the questions “Where am I?” and “What is around me?”. When **assessing the result** they show whether the work succeeded. Many projects equip only the first half and are later surprised by mulcher B from chapter 1.
+Sensors appear at two points in the cycle. When **driving** they answer the questions “Where am I?” and “What is around me?”. When **assessing the result** they show whether the work succeeded. Many projects equip only the first half and are later surprised by mulcher B from [chapter 1](../kapitel01/kapitel01.en.html){target="_blank"}.
 
-This chapter sorts sensors by task: first position and motion, then the environment, then plants and process. It ends with the question of what dust, light and vegetation do to the readings.
+In [chapter 2](../kapitel02/kapitel02.en.html){target="_blank"} we decided **where** the sensors sit on the mulcher and where they look. Here we look at **which** sensors they are, how they measure and when they can be believed. The order leads from the inside out: first the mulcher measures itself, then its place, then its surroundings and finally its work.
+:::
+
+## Which senses do we replace?
+
+```{python}
+#| fig-align: center
+sinne(L)
+```
+
+::: {.kern}
+Without a driver, eyes, ears and feeling are missing. Sensors have to replace them.
+:::
+
+::: {.quelle}
+Own illustration [→ In detail: [Chapter 1.1](../kapitel01/kapitel01.en.html#/sec-motivation){target="_blank"} · [Chapter 2.3](../kapitel02/kapitel02.en.html#/sec-sensoren){target="_blank"}]{style="font-size: 1.25em; line-height: 1; font-weight: bold; margin-left: .8em;"}
+:::
+
+::: {.vertiefung}
+A **sensor** converts a physical quantity into a signal that a computer can process. That sounds dry. It becomes more vivid if you ask what the **driver** has been doing on the side all along.
+
+Drivers look at the speedometer, feel in the seat how the tractor tilts, and know their orchard by heart. They see the branch on the track, hear when the mower deck is working hard, and turn round to check whether the grass really is short. They notice all this without thinking about it. Once they get off, each of these perceptions has to be replaced individually.
+
+This gives us **six questions**. They form the structure of this chapter:
+
+1. How far have I driven? (3.2)
+2. Which way am I turning? (3.3)
+3. Where am I? (3.4)
+4. What is around me? (3.5)
+5. How is the work going? (3.6)
+6. Can I rely on it? (3.7)
+
+At the end (3.8) the answers become a **sensor concept** that also has to fit the budget.
+
+The sixth question is often forgotten. A driver notices when the windscreen is dirty and wipes it. A robot simply keeps driving with a dirty camera unless someone has taught it to recognise that.
+
+**In detail:**
+
+- [Chapter 1.1](../kapitel01/kapitel01.en.html#/sec-motivation){target="_blank"}: what the driver does besides steering
+- [Chapter 2.3](../kapitel02/kapitel02.en.html#/sec-sensoren){target="_blank"}: where the sensors sit on the mulcher
+
+**Further learning**
+
+- 📖 [Sensors for Mobile Robots](https://arxiv.org/abs/2206.03223) – overview of all sensors in this chapter, open access
+:::
+
+## Internal or external, active or passive?
+
+::: {.nl-aufgabe}
+**Task:** Sort the seven sensors. Which of them also work on a dark night?
+:::
+
+::: {.nn-widget data-widget="einordnen"}
+:::
+
+::: {.quelle}
+Classification after @andreasson2023
+:::
+
+::: {.vertiefung}
+Two questions are enough to classify any sensor roughly.
+
+**Does it measure inside or outside?** Internal sensors (technical term: **proprioceptive**) measure the state of the machine itself: wheel rotation, tilt, motor current, battery level. They need no view and work everywhere. In return they know nothing about the world. External sensors (**exteroceptive**) measure the surroundings: distances, colours, satellite signals. They can be disturbed by dust, darkness or leaves.
+
+**Does it send something out itself?** **Active** sensors send out light, sound or radio waves and wait for the echo. **Passive** sensors only collect what is there anyway. That is why a camera is blind at night and a lidar is not. In return, active sensors need more energy and can interfere with each other when two machines work side by side.
+
+**Why is this useful?** Because sensors in the same group often share the same weaknesses. If you only install passive external sensors, you have a problem at night. If you only install internal ones, you get lost over time, as 3.2 shows. A good sensor concept mixes them.
+
+**Two borderline cases:** GNSS is passive although radio is involved, because the receiver only listens. And the motor current is an internal reading that nevertheless reveals something about the surroundings: dense grass makes the mower deck work harder.
+:::
+
+::: {.notes}
+Usable at night: all except the camera. The most common mistake is to see GNSS as an active sensor.
+:::
+
+## What does the data sheet say?
+
+::: {.nl-aufgabe}
+**Task:** A young trunk is 10 cm thick. Which angular resolution does the lidar need so that at least three beams hit it at a distance of 10 m?
+:::
+
+::: {.nn-widget data-widget="stamm"}
+:::
+
+::: {.quelle}
+Simplified model: evenly spaced beams, one rotation
+:::
+
+::: {.vertiefung}
+Data sheets are full of numbers. Five of them almost always decide:
+
+| Parameter | Question | Lidar example |
+|---|---|---|
+| **Range** | How near and how far does it measure? | 0.1 to 40 m |
+| **Field of view** | Which angle does it cover? | 360° all around |
+| **Resolution** | Which differences can it still separate? | 0.5° between two beams |
+| **Measuring rate** | How often does it measure? | 10 rotations per second |
+| **Accuracy** | How far off is it? | 2 cm |
+
+**Why resolution often matters more than range:** the beams of a lidar spread apart. At 0.5° they are already 8.7 cm apart at a distance of 10 m, and 17.5 cm at 20 m. A trunk 10 cm thick can then disappear between two beams although it stands well within range. The calculation is simple:
+
+$$\text{beam spacing} = \text{distance} \cdot \tan(\text{angular resolution})$$
+
+**And the measuring rate?** At 4 km/h and 10 rotations per second the mulcher drives 11 cm between two readings. For a tractor at 15 km/h it would already be 42 cm.
+
+**Be careful with range:** manufacturers often state it for bright surfaces that reflect well. Dark, wet bark returns less light. Look for the figure “at 10% reflectivity”, it is the more honest one.
+
+A single hit is not enough to recognise a trunk: it could also be a blade of grass or a raindrop. [Chapter 4](../kapitel04/kapitel04.en.html){target="_blank"} shows how points become trees.
+
+**In detail:**
+
+- [Chapter 4.4](../kapitel04/kapitel04.en.html#/sec-umwelt){target="_blank"}: from the point cloud to the tree
+:::
+
+::: {.notes}
+Solution: 0.2° gives three hits at 10 m. Then set the distance to 20 m: it takes 0.1°.
+:::
+
+## Accurate or just reliably wrong?
+
+```{python}
+#| fig-align: center
+zielscheibe(L)
+```
+
+::: {.kern}
+Close together does not mean correct.
+:::
+
+::: {.quelle}
+Simulated readings
+:::
+
+::: {.vertiefung}
+In everyday language everything is simply “accurate”. Measurement technology distinguishes two things.
+
+**Precision** describes how close repeated readings are to each other. **Trueness** describes how close their mean is to the true value. Only when both are right is a sensor called **accurate**.
+
+An example from the field: a mulcher drives the same row ten times, and its tracks always lie within 2 cm of each other. That is very precise. But if the track is 20 cm too far to the left every time because the antenna is mounted at an angle, it brushes the same trunks every time.
+
+The difference matters in practice because the remedies differ:
+
+- **Precise but not true:** there is a fixed offset. You measure it once and subtract it. This is called **calibration**.
+- **True but not precise:** the values scatter. You measure several times and take the **mean**.
+
+The second case is the more pleasant one, because you see scatter immediately. A sensor never recognises a fixed offset by itself. You need a comparison from outside, such as a tape measure or a known point.
+:::
+
+## Which error can you get rid of?
+
+::: {.nl-aufgabe}
+**Task:** Average over 100 readings. Which error disappears, which one stays? What does calibration change?
+:::
+
+::: {.nn-widget data-widget="mitteln"}
+:::
+
+::: {.quelle}
+Simulation: distance measurement to a wall exactly 200 cm away
+:::
+
+::: {.vertiefung}
+Every reading is a little wrong. What matters is **how** it is wrong.
+
+**Random errors** are different every time, sometimes too large, sometimes too small. When averaging they partly cancel out. The scatter of the mean falls with the square root of the number of readings:
+
+$$\sigma_\text{mean} = \frac{\sigma}{\sqrt{n}}$$
+
+A scatter of 5 cm becomes 1 cm with 25 readings and 0.5 cm with 100. So four times as many readings only halve the error. And averaging takes time, during which the machine keeps moving.
+
+**Systematic errors** are the same every time. Averaging does not help at all: even after 200 readings the value is 6 cm off, it just looks very convincing now. The only remedy is to know the cause.
+
+**An example with a cause:** an ultrasonic sensor measures the travel time of sound. Sound is faster when it is warm: about 334 m/s at 5 °C, about 350 m/s at 30 °C. If the sensor always calculates with the same value, it is about 9 cm off at a distance of 2 m. If you measure the temperature as well, this error can be removed.
+
+This distinction returns shortly with odometry: a wrong wheel circumference is systematic, slip on wet grass is random.
+
+**In detail:**
+
+- [Chapter 4.2](../kapitel04/kapitel04.en.html#/sec-filter){target="_blank"}: how a filter calculates with scatter
+:::
+
+::: {.notes}
+Let them average first and ask whether the result is good now. Then tick the box.
+:::
+
+## Interim result: six open questions
+
+```{python}
+#| fig-align: center
+sensorplan(L, 0)
+```
+
+::: {.kern}
+The questions are clear. Now the mulcher gets one sense after another.
+:::
+
+::: {.quelle}
+Own illustration
+:::
+
+::: {.vertiefung}
+**What we already have:** we know what a sensor is, how to classify it, what counts in the data sheet and which two kinds of error exist.
+
+The picture shows our mulcher from [chapter 2](../kapitel02/kapitel02.en.html){target="_blank"} from above, with empty places for the sensors. Dashed parts are still missing. An interim result follows after every section, and the bottom line shows what the mulcher knows by then.
+
+We start with the simplest sense: it is already built into the wheel motors and costs almost nothing.
+:::
+
+## 3.2 Counting wheels: odometry {#sec-odometrie .unterkapitel}
+
+Question 1: How far have I driven?
+
+## How do you count wheel turns?
+
+::: {.nl-aufgabe}
+**Task:** Turn the wheel forwards first, then back by the same amount. Why does the sensor need two light barriers?
+:::
+
+::: {.nn-widget data-widget="encoder"}
+:::
+
+::: {.quelle}
+Own model with 12 slots; principle after @andreasson2023
+:::
+
+::: {.vertiefung}
+An **encoder** sits on the wheel motor. In the simplest design a disc with slots turns with the wheel. A lamp shines on one side, a light sensor sits on the other. As the wheel turns, bright and dark alternate. Each change to bright is a **pulse**, and a computer can count pulses.
+
+**The problem with direction:** a single light barrier only sees bright and dark. It cannot tell whether the wheel is turning forwards or backwards. If the mulcher drives one metre forwards and one metre back, it counts two metres. That is exactly what the red counter shows.
+
+**The solution** is a second light barrier B, offset by a quarter of a slot. When driving forwards, A becomes bright **before** B; when driving backwards, B **before** A. The order gives the direction. As a bonus there are now four changes per slot instead of one, so the resolution increases.
+
+**Two designs:**
+
+- **Incremental encoders** count pulses, as in the picture. They are simple and cheap. After switching on they start at zero and do not know how the wheel is positioned.
+- **Absolute encoders** have a pattern that looks different for every position. They know the angle immediately after switching on. Steering needs this, for example.
+
+Real encoders have hundreds to thousands of pulses per turn. They often sense magnets instead of slots, because then dust and dirt do not bother them. In the field that is a real advantage.
+
+**Further learning**
+
+- ▶ [What is the Difference between Absolute and Incremental Encoders?](https://www.youtube.com/watch?v=-Qk--Sjgq78) – RealPars, both designs compared
+- 📖 [Sensors for Mobile Robots](https://arxiv.org/abs/2206.03223) – with a section on encoders
+:::
+
+::: {.notes}
+Procedure: reset the counters, twice forwards, twice backwards. Red still shows pulses, green is at 0. A small encoder to pass around helps.
+:::
+
+## From pulse to distance
+
+```{python}
+#| fig-align: center
+radweg(L)
+```
+
+::: {.kern}
+A rolling wheel covers exactly its circumference per turn.
+:::
+
+::: {.quelle}
+Own worked example, wheel without slip
+:::
+
+::: {.vertiefung}
+Pulses are not yet a distance. Two steps are missing, and both are simple proportions.
+
+**Step 1, from pulses to turns:** the encoder delivers 1,000 pulses per turn. 2,500 were counted. So the wheel has turned 2.5 times.
+
+**Step 2, from turns to distance:** when the wheel rolls once, it covers its **circumference**. With a diameter of 40 cm that is $\pi \cdot 0.40$ m = 1.26 m. With 2.5 turns the mulcher gets 3.14 m.
+
+$$\text{distance} = \frac{\text{pulses}}{\text{pulses per turn}} \cdot \pi \cdot \text{wheel diameter}$$
+
+A single pulse here corresponds to 1.3 mm. That is much finer than we need. So resolution is **not** the problem of odometry.
+
+**What it really depends on** is the diameter. A pneumatic tyre is not a rigid circle. If it is a little flatter than assumed, every turn becomes shorter. A difference of just 2%, i.e. 8 mm in diameter, adds up to a whole metre over a 50 m row. You know this from a bicycle computer: it only shows the right value if you have set the right wheel circumference.
+
+**Dividing distance by time** gives the speed. So the encoder is also the speedometer.
+:::
+
+## What do two wheels reveal?
+
+```{python}
+#| fig-align: center
+raddifferenz(L)
+```
+
+::: {.kern}
+The mean gives the distance, the difference gives the rotation.
+:::
+
+::: {.quelle}
+Track width b = 1 m; distances of one step [→ In detail: [Chapter 2.4](../kapitel02/kapitel02.en.html#/sec-fahrwerk){target="_blank"}]{style="font-size: 1.25em; line-height: 1; font-weight: bold; margin-left: .8em;"}
+:::
+
+::: {.vertiefung}
+With one wheel you only know **how far** you have driven. With one wheel on the left and one on the right you also learn **which way**. Our mulcher has a differential drive, so it steers precisely through this difference ([chapter 2.4](../kapitel02/kapitel02.en.html#/sec-fahrwerk){target="_blank"}).
+
+**Imagine two people** carrying a pole between them. If both walk the same distance, the pole stays straight. If the person on the right walks further, the pole swings to the left. The shorter the pole, the stronger the swing.
+
+In formulas, with the left distance $s_l$, the right distance $s_r$ and the **track width** $b$ (the distance between the wheels):
+
+$$\text{distance } d = \frac{s_l + s_r}{2} \qquad \text{rotation } \Delta\theta = \frac{s_r - s_l}{b}$$
+
+**The three cases in the picture:**
+
+- **Both 1.0 m:** distance 1.0 m, no rotation.
+- **Left 0.9 m, right 1.1 m:** the centre has again covered 1.0 m. The difference of 0.2 m divided by 1 m track width gives 0.2. This is an angle in radians, converted $0.2 \cdot 180°/\pi$ = 11°.
+- **Left −0.2 m, right +0.2 m:** the centre stays put, the machine turns by 23°. (Our mulcher is not allowed to do this because of the turf, but it could.)
+
+**Radians** seem awkward here but are what makes the formula so simple: an angle of 1 (about 57°) means that the arc is exactly as long as the radius.
+
+With steered wheels (Ackermann) you use the steering angle instead of the difference. The idea stays the same.
+
+**In detail:**
+
+- [Chapter 2.4](../kapitel02/kapitel02.en.html#/sec-fahrwerk){target="_blank"}: the same formulas for speeds instead of distances
+:::
+
+## This is odometry: step by step
+
+::: {.nl-aufgabe}
+**Task:** Drive to the tree at (4 | 2) in at most five steps. Check one step by hand.
+:::
+
+::: {.nn-widget data-widget="odoschritt"}
+:::
+
+::: {.quelle}
+Own model, track width 1 m; dashed: the next step
+:::
+
+::: {.vertiefung}
+Now we put everything together. **Odometry** comes from Greek and means “measuring the way”. The robot remembers where it was, uses its wheels to measure a small piece of the way and calculates where it must be now. Then it starts again, many times per second.
+
+**This is how you walk through your flat in the dark:** three steps straight on, a quarter turn left, two steps. You see nothing and still know roughly where you are, because you kept count.
+
+**What the robot remembers** are three numbers: $x$ and $y$ for the place and the angle $\theta$ for the direction it faces. Together they are called the **pose**. At the start they are set to zero.
+
+**What happens in every step:**
+
+1. Calculate the left and right distances from the pulses.
+2. From these form the distance $d$ and the rotation $\Delta\theta$ (previous slide).
+3. Append the distance in the direction the robot faces: $x_\text{new} = x + d \cdot \cos(\theta + \tfrac{\Delta\theta}{2})$ and $y_\text{new} = y + d \cdot \sin(\theta + \tfrac{\Delta\theta}{2})$.
+4. Update the direction: $\theta_\text{new} = \theta + \Delta\theta$.
+
+**Why half the angle?** The machine turns during the step. On average it faces the direction between old and new.
+
+**An example with the initial values:** left 1.0 m, right 1.4 m. Distance 1.2 m, rotation 0.4 = 23°. On average the mulcher drives in the direction 11.5°. So $x = 1.2 \cdot \cos 11.5° = 1.18$ m and $y = 1.2 \cdot \sin 11.5° = 0.24$ m.
+
+**The important idea:** every new pose builds on the old one. Nobody checks whether it is right. If one step was wrong, all following ones stay wrong. That is what the next slides are about.
+
+In the lab course the result is called `odom` and comes ready-made from the robot. Now you know what is behind it.
+
+**In detail:**
+
+- [Chapter 4.1](../kapitel04/kapitel04.en.html#/sec-koppel){target="_blank"}: the same calculation under the name dead reckoning, with random errors
+:::
+
+::: {.notes}
+One solution: once left −0.2 and right +0.2, then three times 1.5 and 1.5 (x = 4.14, y = 1.75). Calculate one step on the board. Take your time, this is the key slide.
+:::
+
+## Where do the errors come from?
+
+```{python}
+#| fig-align: center
+fehlerquellen(L)
+```
+
+::: {.kern}
+Three errors can be calibrated, slip cannot.
+:::
+
+::: {.quelle}
+Own illustration; classification after @borenstein1996
+:::
+
+::: {.vertiefung}
+The calculation itself is exact. What is wrong are its **assumptions**: that we know the wheels exactly and that they do not slip.
+
+**Systematic errors** belong to the vehicle and are the same on every drive:
+
+- **Wrong wheel circumference:** the mulcher believes it has driven further or less far. The value changes with more load or less air in the tyre.
+- **Left and right unequal:** this is the most treacherous error. If the wheels differ by only 0.1%, driving straight looks like a gentle bend to the computer. After 50 m it believes one side has driven 5 cm further. With 1 m track width that is almost 3°.
+- **Track width uncertain:** the tyre touches the ground over an area, not at a point. So where exactly do you measure the distance? This error only acts in bends.
+
+**Random errors** come from the ground:
+
+- **Slip:** the wheel turns, but the machine does not move accordingly. On wet grass, on slopes and when accelerating this is normal. With a differential drive, sliding is even part of steering, because the wheels scrub sideways in every bend.
+- **Unevenness:** if a wheel runs through a hollow, it covers more distance than the machine.
+
+**How to calibrate:** let the robot drive a square, several times clockwise and several times anticlockwise, and measure how far from the start it ends up. From the difference between the two directions you can calculate the wheel difference and the track width. In the original paper on this method (UMBmark) the systematic error fell to between a tenth and a twentieth, though on a smooth indoor floor.
+
+**Further learning**
+
+- 📖 [Measurement and Correction of Systematic Odometry Errors](https://cs.au.dk/~ocaprani/legolab/DigitalControl.dir/NXT/Lesson10.dir/paper58.pdf) – Borenstein and Feng, the classic on calibration
+:::
+
+## Why does odometry lose its way?
+
+```{python}
+#| fig-align: center
+odometrie(L)
+```
+
+::: {.kern}
+Accurate over a short distance, wrong over a long one.
+:::
+
+::: {.quelle}
+Simulated: 3% distance error and slow angular drift [→ In detail: [Chapter 4.1](../kapitel04/kapitel04.en.html#/sec-koppel){target="_blank"}]{style="font-size: 1.25em; line-height: 1; font-weight: bold; margin-left: .8em;"}
+:::
+
+::: {.vertiefung}
+On the left you see a drive over four rows, once as it really was and once as the robot calculates it from its wheels. On the right you see how far apart the two are.
+
+Here odometry overestimates the distance by 3% and rotates imperceptibly. After the first row this is hardly noticeable; at the end it is more than five metres off. The error fluctuates with the direction of travel, because an outward trip that is too long and a return trip that is too long partly cancel out. Overall it grows, however, and it does so **without limit**.
+
+**Two conclusions for practice:**
+
+- **Over short distances odometry is very good.** Over a few metres it is more accurate than simple GNSS, and it is smooth, fast and independent of the sky. That is why almost every robot uses it.
+- **Over long distances it needs help.** From time to time something has to say where the machine really is: a satellite signal, a known tree, a charging station.
+
+GNSS behaves the other way round: individual readings scatter or drop out, but the error does not grow with distance. Together they are therefore better than either sensor alone. [Chapter 4](../kapitel04/kapitel04.en.html){target="_blank"} shows how to combine them.
+
+**In detail:**
+
+- [Chapter 4.1](../kapitel04/kapitel04.en.html#/sec-koppel){target="_blank"}: how large the uncertainty becomes
+- [Chapter 4.2](../kapitel04/kapitel04.en.html#/sec-filter){target="_blank"}: how to combine odometry and GNSS
+:::
+
+## Which error does the most damage?
+
+::: {.nl-aufgabe}
+**Task:** Try the four errors one at a time. Which one brings the mulcher to the trunks in the very first row, which one only after turning?
+:::
+
+::: {.nn-widget data-widget="odofehler"}
+:::
+
+::: {.quelle}
+Own simulation: four rows of 50 m, row spacing 3.5 m, track width 1 m
+:::
+
+::: {.vertiefung}
+Always adjust just one slider and set the others to zero. Then every error looks different:
+
+| Error | After 1 row | After 4 rows | How to recognise it |
+|---|---|---|---|
+| Circumference 2% too large | 1.0 m, lengthwise only | 6.4 m | rows too long, bends too wide |
+| Right 0.1% more than left | 1.3 m, almost only sideways | 5.8 m | straight rows become curved |
+| Track width 5% too large | 0 m | 15.5 m | rows straight but skewed after every turn |
+| 5% slip in the turn | 0 m | 13.1 m | like track width, but different every time |
+
+**Lengthwise or sideways makes a difference.** Being one metre too far along the row hardly bothers the mulcher. One metre sideways and it is in the tree, because there are only about 50 cm between mulcher and trunk. That is why the tiny difference between the left and right wheel is more dangerous than a clearly wrong circumference.
+
+**Angle errors are the worst.** A distance error of 1 m stays 1 m. An angle error of 3° costs a good 5 cm with every further metre, so 2.6 m after 50 m.
+
+**What does this mean for the design?** Wheels measure distance quite well. For **rotation** a separate sensor is worthwhile. That is the topic of the next section.
+:::
+
+::: {.notes}
+Dangerous in the very first row: right vs. left. Only after turning: track width and slip. Closing question: which of these errors can you find by driving a square in the farmyard?
+:::
+
+## Interim result: encoders
+
+```{python}
+#| fig-align: center
+sensorplan(L, 1)
+```
+
+::: {.kern}
+New: encoders. The mulcher knows its way, but only for a short time.
+:::
+
+::: {.quelle}
+Own illustration
+:::
+
+::: {.vertiefung}
+**Newly added:** four **encoders**, one on each wheel motor. They are usually already built into the motors because the motor control needs them anyway. The mulcher counts pulses, converts them into distances and uses these to update its pose. That is odometry.
+
+**The price:** hardly any money, but some work. Wheel circumference and track width have to be calibrated, and again after changing tyres.
+
+**Still open:** the distance is quite good, the rotation is not. When turning on grass the wheels slip, and an error of just a few degrees leads to the trunk in the next row. The mulcher needs a feeling for rotation that does not depend on the ground.
+:::
+
+## 3.3 Feeling rotation: IMU {#sec-imu .unterkapitel}
+
+Question 2: Which way am I turning?
+
+## What does an IMU feel?
+
+```{python}
+#| fig-align: center
+imuachsen(L)
+```
+
+::: {.kern}
+Three rotations, three accelerations, a hundred times per second.
+:::
+
+::: {.quelle}
+Own schematic illustration
+:::
+
+::: {.vertiefung}
+Close your eyes on a bus: you still notice when it brakes or turns. This feeling comes from the inner ear. In a robot the **IMU** (inertial measurement unit) takes over. It is a chip hardly larger than a fingernail and is also in every smartphone.
+
+Two kinds of sensors work in an IMU, each for all three directions in space:
+
+- The **turn-rate sensor** (often called gyroscope or gyro) measures **how fast** the machine is rotating, in degrees per second.
+- The **accelerometer** measures starting, braking and bends, and also gravity.
+
+Some also have a **magnetometer**, i.e. a compass. Next to electric motors and steel frames, however, it is hardly usable.
+
+**The three rotations** have names of their own that you may know from shipping: **pitch** (front up or down), **roll** (tipping sideways) and **yaw** (turning left or right). For navigation yaw is the most important: it is exactly the rotation that our odometry measures so badly. Pitch and roll tell the mulcher whether it is standing on a dangerously steep slope.
+
+**The great advantage:** an IMU needs nothing from outside. No light, no sky, no contact with the ground. It does not care about slipping wheels. And it is fast: 100 readings per second and more are normal.
+
+**Mounting matters:** fixed firmly to the frame, far away from the mower deck. To the IMU vibrations are real movements, and they end up in every reading.
+:::
+
+## Slope or throttle?
+
+::: {.nl-aufgabe}
+**Task:** The mulcher should be on level ground (slope 0°), but the IMU should report 10°. How do you do it? Does it also work the other way round?
+:::
+
+::: {.nn-widget data-widget="hang"}
+:::
+
+::: {.quelle}
+Own model; principle after @vectornav2026
+:::
+
+::: {.vertiefung}
+How does a chip measure acceleration? Inside it a tiny **mass hangs on springs**. When the machine starts moving, the mass lags behind slightly because of its inertia, and the springs deform. This deflection is measured. It is the same feeling that presses you into the seat when setting off.
+
+**This also works on a slope.** If the machine is tilted, gravity pulls the mass downhill, and the springs deform as well. So an IMU can determine tilt without moving:
+
+$$\text{measured} = a + g \cdot \sin(\text{slope}), \quad g = 9.81\ \text{m/s}^2$$
+
+**And here is the problem.** The formula contains two quantities, but only their sum is measured. The sensor cannot tell whether the machine is on a slope or accelerating. An acceleration of 1.7 m/s² looks exactly like a slope of 10°. Conversely, braking on a slope can look as if the machine were level. Einstein turned this observation into a famous theory; for us it is just a nuisance.
+
+**The solution** is to add the turn-rate sensor. When accelerating, the machine does not **rotate**. If one sensor reports 10° of tilt and the other no rotation, it was acceleration. So in the short term you believe the turn-rate sensor, in the long term the accelerometer, because nobody accelerates permanently. Many IMUs already do this calculation on the chip.
+
+**What does this mean for the mulcher?** It then knows pitch and roll reliably. For yaw the trick does not help: if the machine turns on level ground, the direction of gravity does not change.
+:::
+
+::: {.notes}
+Solution: throttle at 1.7 m/s². The other way round: slope 10° and brake −1.7 m/s² give 0°. Demonstrate with a smartphone sensor app: slide it on the table and tilt it.
+:::
+
+## Why is the IMU not enough on its own?
+
+```{python}
+#| fig-align: center
+drift(L)
+```
+
+::: {.kern}
+Summing up errors gives drift. Summed twice, it gets out of control.
+:::
+
+::: {.quelle}
+Calculation with a constant error: 0.05 °/s turn rate and 0.05 m/s² acceleration (example values)
+:::
+
+::: {.vertiefung}
+A turn-rate sensor measures degrees **per second**. To get the direction you have to **sum up** the values over time (integrate them). If you turn at 18 °/s for 5 seconds, you have turned by 90°.
+
+**The problem:** every sensor has a small fixed error, the **bias**. Even at a standstill it reports, for example, 0.05 °/s. This error is summed up too:
+
+- after 1 minute: 3°
+- after 5 minutes: 15°
+
+**For position it is far worse.** Summing acceleration gives speed, and summing again gives distance. A fixed error thus becomes a position error that grows with the **square** of time: $\tfrac{1}{2} \cdot 0.05 \cdot t^2$. After one minute that is 90 m, after five minutes more than 2 km. And the mulcher may not have moved at all.
+
+**The conclusion:** you do not measure position with the IMU. You use it for what it does well, namely rotation over a short time.
+
+**Standing still helps against bias.** If the mulcher knows for certain that it is standing, the turn rate must be zero. Whatever the sensor still reports is the bias, and that can be subtracted. This is why robots are often supposed to stand still for a few seconds after being switched on. Because the bias changes with temperature, this has to be repeated.
+
+**Better IMUs drift less.** One manufacturer names these grades:
+
+| Grade | Price | Remaining turn-rate drift | Use |
+|---|---|---|---|
+| Consumer | under $10 | not stated | smartphone |
+| Industrial | $100 to $1,000 | under 10° per hour | drones, robots |
+| Tactical | $5,000 to $50,000 | under 1° per hour | military |
+
+Our example of 0.05 °/s corresponds to 180° per hour, i.e. a simple IMU without bias correction. For a mulcher with a cost target of €15,000 only the industrial grade is an option.
+
+**Further learning**
+
+- 🌐 [VectorNav: What is an Inertial Measurement Unit?](https://www.vectornav.com/resources/detail/what-is-an-inertial-measurement-unit) – design, principle and grades
+:::
+
+## Wheel or IMU? Both!
+
+```{python}
+#| fig-align: center
+gyrodometrie(L)
+```
+
+::: {.kern}
+Distance from the wheel, rotation from the IMU.
+:::
+
+::: {.quelle}
+Simulated: 1% distance error, 8% slip in turns; orchard measurements @brown2025 [→ In detail: [Chapter 4.2](../kapitel04/kapitel04.en.html#/sec-filter){target="_blank"}]{style="font-size: 1.25em; line-height: 1; font-weight: bold; margin-left: .8em;"}
+:::
+
+::: {.vertiefung}
+We now have two sensors with exactly opposite weaknesses:
+
+| | Distance | Rotation |
+|---|---|---|
+| **Wheels** | good | poor, because they slip in bends |
+| **IMU** | useless | good, as long as it does not take too long |
+
+The solution is obvious: take from each what it does well. In the calculation from 3.2 the distance $d$ still comes from the wheels. The rotation $\Delta\theta$ no longer comes from the wheel difference but from the IMU. That is all.
+
+In the picture the mulcher drives four rows with slipping turns. With wheels alone, the calculated path turns a little too far at every turn. With the IMU the rows stay almost parallel.
+
+**Does this work in real orchards too?** A research group in the USA compared exactly this in 2025. Their system recognises trunks with a camera and derives the position from them; in between it bridges the gap with different kinds of odometry. When changing to the next row it found its position correctly this often:
+
+- wheels only: 78.6%
+- wheels plus IMU: 97.4%
+- motion from GNSS: 99.9%
+
+So an IMU for a few hundred euros turns an unreliable system into a usable one. And in the orchard of this study GNSS also delivered good values. Whether it stays that way under denser canopies is a question for the next section.
+
+This principle of combining sensors with different weaknesses is called **sensor fusion**. Here we did it by hand. [Chapter 4](../kapitel04/kapitel04.en.html){target="_blank"} shows how a filter continuously weighs whom to believe and how much.
+
+**In detail:**
+
+- [Chapter 4.2](../kapitel04/kapitel04.en.html#/sec-filter){target="_blank"}: combining wheels, IMU and GNSS with the Kalman filter
+
+**Further learning**
+
+- 📖 [SeeTree: Tree Detection and Orchard Localization](https://arxiv.org/abs/2504.10764) – localisation in an orchard with camera and odometry, open access
+:::
+
+## Interim result: IMU
+
+```{python}
+#| fig-align: center
+sensorplan(L, 2)
+```
+
+::: {.kern}
+New: IMU. The mulcher feels its rotation even when the wheels slip.
+:::
+
+::: {.quelle}
+Own illustration
+:::
+
+::: {.vertiefung}
+**Newly added:** an industrial-grade **IMU**, fixed to the frame near the centre of the vehicle. Wheels and IMU together give a motion estimate that stays usable for several minutes. As a bonus the mulcher now knows its tilt and can stop on a slope that is too steep.
+
+**The price:** about €400 in our calculation. And after being switched on it has to stand still briefly so that the bias can be determined.
+
+**Still open:** both sensors only look inwards. They say how the mulcher has moved, but not **where in the world** it is. When switched on it does not know this at all, and over time everything drifts away. It needs a view from outside.
+:::
+
+## 3.4 Finding the place: GNSS {#sec-position .unterkapitel}
+
+Question 3: Where am I?
+
+## How do you find your place from distances?
+
+::: {.nl-aufgabe}
+**Task:** How many transmitters does the mulcher need for exactly one place? Then set a clock error. What happens, and how does the tick box help?
+:::
+
+::: {.nn-widget data-widget="satelliten"}
+:::
+
+::: {.quelle}
+Own model in the plane, with radio masts instead of satellites
+:::
+
+::: {.vertiefung}
+**GNSS** (global navigation satellite system) is the umbrella term for GPS (USA), Galileo (Europe), GLONASS (Russia) and BeiDou (China). Modern receivers use all of them at once.
+
+**The basic idea:** every satellite constantly transmits: “I am here, and it is exactly this time.” The receiver compares the transmission time with its own clock. The travel time gives the distance:
+
+$$\text{distance} = \text{speed of light} \cdot \text{travel time}$$
+
+**One distance** is not enough, because the distance is the same everywhere on the circle around the transmitter. **Two distances** leave two places. **The third** decides. This method is called **trilateration**. It has nothing to do with angles, only with distances.
+
+**Why the clock is so important:** in one billionth of a second (1 nanosecond, ns) light travels 30 cm. If the receiver's clock is wrong by just one millionth of a second, that is 300 m. Satellites carry atomic clocks. An atomic clock in the mulcher would be a little expensive.
+
+**The trick with the additional satellite:** the clock error is **the same** for all distances. So the circles no longer meet in one point but are all a little too large or all a little too small. The receiver searches for the clock error at which everything fits together again. It treats it as a further unknown, and every unknown needs one more measurement.
+
+- In the **plane** (here): $x$, $y$ and the clock, so **three** transmitters.
+- In **space** (in reality): $x$, $y$, the height and the clock, so **four** satellites.
+
+More than four make the result more accurate. Under an open sky a modern receiver often sees 20 or more.
+:::
+
+::: {.notes}
+With three transmitters and 50 ns the circles are 15 m off. Tick the box: the clock error is found. Question: why does nobody notice the clock error with two transmitters?
+:::
+
+## Why is GNSS only accurate to metres?
+
+```{python}
+#| fig-align: center
+gnssfehler(L)
+```
+
+::: {.kern}
+The largest errors arise on the way. Detours arise right on site.
+:::
+
+::: {.quelle}
+Values after @novatel2026; own illustration, not to scale
+:::
+
+::: {.vertiefung}
+A satellite flies at an altitude of about 20,000 km. It is astonishing that this gives a position accurate to a few metres at all. What interferes is shown on the right of the picture. The values are typical orders of magnitude for the distance to **one** satellite.
+
+**Errors on the way:** in the **ionosphere**, an electrically charged layer at great height, the signal is delayed. How much depends on the sun and changes during the day. The **troposphere**, where the weather happens, adds a little more.
+
+**Errors at the satellite:** its orbit and its clock are not known with complete accuracy.
+
+**Errors on site:** if the signal first bounces off the wall of a barn, it takes a **detour**. The receiver then believes the satellite is further away. This is called **multipath**. And finally the receiver itself is noisy.
+
+**Look at the tick marks.** Two receivers a few kilometres apart receive almost the same signal through almost the same atmosphere. So they have almost **the same** errors. If one of them knows its position exactly, it can tell the other how large the error is at the moment. The next slide is based on this.
+
+It does not help with the detour via the barn wall, because the barn is only next to the mulcher. That is why GNSS is unreliable next to buildings and under trees even with correction.
+
+**Further learning**
+
+- 🌐 [NovAtel: GNSS Error Sources](https://novatel.com/an-introduction-to-gnss/gnss-error-sources) – every error source explained individually
 :::
 
 ## Metres or centimetres?
@@ -52,11 +795,15 @@ Simulated points; accuracies after @sapos2025
 :::
 
 ::: {.vertiefung}
-Satellite positioning measures the travel time of signals from several satellites. The atmosphere delays these signals, so simple receivers are off by several decimetres to metres. That is fine for car navigation but not for a row of plants.
+Simple receivers are off by several decimetres to metres. That is fine for car navigation but not for a row of plants.
 
-With **RTK** (real-time kinematic) a second antenna stands at a precisely known location. This base station sees the same disturbances as the machine and continuously sends **correction data**. With these and the carrier wave of the signal, the receiver reaches 1 to 2 cm. In Germany the **SAPOS** service provides such data via mobile internet; in Lower Saxony it is free of charge. The simpler SAPOS service without carrier phase achieves 0.3 to 0.8 m.
+With **RTK** (real-time kinematic) a second antenna stands at a precisely known location. This **base station** sees the same disturbances as the machine and continuously sends **correction data**.
 
-RTK needs a clear view of the sky, a data connection and some time after start-up. Under tree canopies and next to buildings satellites are missing or signals arrive by detours (**multipath**). The receiver then reports a poorer status. The machine must evaluate this status, otherwise it trusts a wrong position.
+**A second trick is added.** A simple receiver evaluates the **code** carried by the signal, which can only be read to within decimetres. RTK also measures the **carrier wave** itself. It is only about 19 cm long, and its position can be read to within millimetres. This is like a tape measure with very fine lines on which, unfortunately, the numbers are missing: you see exactly where you are between two lines but first have to find out between **which** ones. For this the receiver needs many satellites and some time.
+
+**Where do the correction data come from?** Either from your own base station on the farm or from a service. In Germany **SAPOS** provides such data via mobile internet; in Lower Saxony it is free of charge. The simpler SAPOS service without carrier phase achieves 0.3 to 0.8 m. The method that carries the data over the internet is called **NTRIP**. You will meet this abbreviation in the lab course and in every tractor terminal menu.
+
+**So RTK needs three things:** a clear view of the sky, a data connection and some time after start-up. If one of them is missing, it becomes inaccurate. The next slide shows how the mulcher notices this.
 
 **Further learning**
 
@@ -64,32 +811,133 @@ RTK needs a clear view of the sky, a data connection and some time after start-u
 - 🌐 [SAPOS in Lower Saxony](https://www.topagrar.com/technik/news/sapos-bleibt-in-niedersachsen-dauerhaft-gebuehrenfrei-13428853.html) – permanently free of charge, also for farmers (in German)
 :::
 
-## Why does odometry lose its way?
+## What does FIX mean, what does FLOAT mean?
 
 ```{python}
 #| fig-align: center
-odometrie(L)
+rtkstatus(L)
 ```
 
 ::: {.kern}
-Accurate over a short distance, wrong over a long one.
+A position without its status is worthless.
 :::
 
 ::: {.quelle}
-Simulated: 3% distance error and slow angular drift
+Simulated drive, orders of magnitude after @oxts2026 and @sapos2025
 :::
 
 ::: {.vertiefung}
-**Odometry** counts wheel revolutions and converts them into distance. An **IMU** (inertial measurement unit) measures accelerations and turning rates, often a hundred times per second. Neither needs a view of the outside, and both deliver smooth, fast data.
+The receiver **always** delivers a position. Whether it is right to within 1 cm or 2 m is only shown by the **status**:
 
-Their drawback: small errors add up. In the picture odometry overestimates the distance by 3% and rotates imperceptibly. After the first row this is hardly noticeable; at the end it is more than five metres off. The error fluctuates with the direction of travel but grows overall. An error in angle is especially treacherous because it affects every further metre. Slip on wet grass increases the error.
+- **FIX:** the receiver knows between which lines of the tape measure it is. The position is right to within 1 to 2 cm.
+- **FLOAT:** it is not sure yet and calculates with an estimate. An error of 20 to 40 cm is typical.
+- **No correction:** only simple GNSS is left. The error is in the range of metres.
 
-GNSS behaves the other way round: individual readings scatter or drop out, but the error does not grow with distance. Together they are therefore better than either sensor alone. Chapter 4 shows how to combine them.
+**Read the picture from left to right.** In the open everything is fine. Under the first canopies satellites are missing and the status drops to FLOAT. In the middle it is only good for metres. When driving out, FIX does not return immediately, because the receiver has to count the lines again. **That is why the last metres in the row are still critical although the sky already looks clear.**
+
+**The dashed line** is the room between mulcher and trunk. If the error is above it, the mulcher would brush a tree if it relied on GNSS alone.
+
+**What does the machine have to do?** Read the status with **every** position and act accordingly:
+
+- FIX: drive normally.
+- FLOAT: drive more slowly and add a second sensor.
+- No correction: ignore GNSS, continue with lidar, wheels and IMU, or stop.
+
+**Very rarely even FIX is wrong.** The receiver can miscount and report a wrong position with the best status. That is why you also check whether the position matches the movement (3.7).
+
+**Further learning**
+
+- 🌐 [OxTS: RTK float and RTK integer](https://www.oxts.com/?p=22445) – why FLOAT is worse
 :::
 
-## 3.2 Environment sensors {#sec-umgebung .unterkapitel}
+## Which way is the mulcher facing?
 
-Lidar, camera, radar, ultrasound
+```{python}
+#| fig-align: center
+richtung(L)
+```
+
+::: {.kern}
+GNSS knows the place but not the heading. A second antenna solves this.
+:::
+
+::: {.quelle}
+Own schematic illustration
+:::
+
+::: {.vertiefung}
+A place is a point, and a point has no front. When the mulcher is in the farmyard after being switched on, it knows to within 2 cm **where** it is. It does not know whether it is facing the gate or the barn.
+
+**Solution 1: start driving.** Two places one after the other give a direction. This only works in motion and becomes inaccurate at low speed. If the machine drives backwards, the result is wrong by 180° unless you also ask the wheels.
+
+**Solution 2: two antennas.** With two antennas on the roof, one at the front and one at the back, you measure both places at the same time. The line between them is the heading, even when standing. The further apart the antennas, the more accurate:
+
+$$\text{angle error} \approx \frac{\text{position error}}{\text{antenna distance}} = \frac{5\ \text{mm}}{1\ \text{m}} \approx 0.3°$$
+
+That is not much, but over a 50 m row 0.3° is still 26 cm. In return this angle does not drift, unlike the one from the IMU.
+
+**Solution 3: a compass.** It would be cheap but is deflected by motors, steel and power cables.
+
+**What do we choose?** Two antennas cost more, and both need a clear view. Our mulcher has a tight budget and drives a little way straight ahead from the farmyard anyway. So we take **one antenna** and determine the heading when setting off. After that the IMU takes over. For a tractor with a raised plough that has to know the right heading while still standing, you would decide differently.
+:::
+
+## From degrees to metres
+
+```{python}
+#| fig-align: center
+koordinaten(L)
+```
+
+::: {.kern}
+Navigation is done in metres from a fixed origin.
+:::
+
+::: {.quelle}
+Own illustration, example values for 52° north
+:::
+
+::: {.vertiefung}
+GNSS delivers **geographic latitude and longitude** in degrees. This is unique worldwide but impractical for driving. How far is it from 7.9725280° to 7.9725300°? You cannot tell from the numbers.
+
+**Degrees are not the same length everywhere.** One degree north is about 111 km everywhere. One degree east is also 111 km at the equator, but only 68 km here, because the meridians converge towards the pole: $111 \cdot \cos(52.4°) = 68$. If you treat degrees like metres, you distort your field.
+
+**That is why coordinates are converted.** You choose a fixed **origin**, such as the farm gate, and give all places in metres to the east ($x$) and north ($y$). On a single field you may treat the earth as flat. For larger areas the earth is divided into strips; this is called **UTM** and is found on many maps.
+
+**Watch the decimal places.** The fifth place corresponds to about one metre, the seventh to about one centimetre. A popular mistake is to store an expensively measured RTK position with five decimal places. The accuracy is then gone.
+
+**In the lab course** a building block in ROS 2 does this conversion. It needs three things: the origin, the GNSS position and the heading. If the heading is missing or wrong, the whole map is rotated.
+
+**In detail:**
+
+- [Chapter 12.3](../kapitel12/kapitel12.en.html#/sec-schnittstellen){target="_blank"}: coordinate frames in ROS 2
+:::
+
+## Interim result: GNSS
+
+```{python}
+#| fig-align: center
+sensorplan(L, 3)
+```
+
+::: {.kern}
+New: RTK GNSS. The mulcher knows where it is as long as it sees the sky.
+:::
+
+::: {.quelle}
+Own illustration
+:::
+
+::: {.vertiefung}
+**Newly added:** an **RTK receiver** with one antenna right at the top. The correction data arrive via mobile internet. On the farm track and in open orchards this gives the mulcher a position to within 1 to 2 cm that does not drift. The IMU and the wheels bridge short gaps.
+
+**The price:** about €900 in our calculation. Plus a data connection, which is not good everywhere in rural areas.
+
+**Still open:** precisely where the mulcher works, namely between the trees, GNSS becomes unreliable. And even with a perfect position it knows nothing about the branch that has been lying in the row since yesterday. It has to start looking ahead.
+:::
+
+## 3.5 Environment sensors {#sec-umgebung .unterkapitel}
+
+Question 4: What is around me?
 
 ## How do you measure distances?
 
@@ -107,14 +955,190 @@ Own schematic illustration
 :::
 
 ::: {.vertiefung}
-Almost all distance sensors use one of two tricks. The first is **travel time**: a signal goes to the object and back, giving $d = \frac{c \cdot t}{2}$. **Lidar** uses laser light. For 10 m, light needs only 67 billionths of a second there and back. **Radar** works with radio waves and uses the frequency shift to detect how fast an object is approaching. **Ultrasound** uses sound, is cheap and reaches only a few metres.
+Almost all distance sensors use one of two tricks. The first is **travel time**: a signal goes to the object and back, giving $d = \frac{c \cdot t}{2}$. You divide by two because the signal covers the distance twice. You know this from thunderstorms and from echoes in the mountains.
 
-The second trick is **image shift**. A stereo camera looks at the same spot from two viewpoints. Near objects shift a lot between the images, distant ones hardly at all. You know this from looking at your thumb with your left and right eye in turn.
+- **Lidar** (light detection and ranging) uses laser light. For 10 m, light needs only 67 billionths of a second there and back. To measure to within 2 cm, time has to be taken to about a tenth of a billionth of a second. That makes lidar more expensive than ultrasound.
+- **Radar** works with radio waves and uses the frequency shift to detect how fast an object is approaching.
+- **Ultrasound** uses sound, is cheap and reaches only a few metres. Sound is almost a million times slower than light, so simple electronics are enough.
 
-The weaknesses follow from the principle. Laser pulses also hit dust particles and blades of grass. Stereo cameras need light and texture. Radar penetrates dust but delivers only a coarse picture.
+The second trick is **image shift**. A **stereo camera** looks at the same spot from two viewpoints. Near objects shift a lot between the images, distant ones hardly at all. You know this from looking at your thumb with your left and right eye in turn.
+
+The weaknesses follow from the principle. Laser pulses also hit dust particles and blades of grass. Stereo cameras need light and texture. Radar penetrates dust but delivers only a coarse picture. The next slides go through the sensors one by one.
 
 **Further learning**
 
+- 📖 [Sensing Technology Survey for Obstacle Detection in Vegetation](https://www.mdpi.com/2673-7590/1/3/36/htm) – review article with field trials, open access
+:::
+
+## What does a lidar see?
+
+::: {.nl-aufgabe}
+**Task:** Every point is an echo. What is here? Guess first, then show the surroundings. Which obstacle is missing from the scan?
+:::
+
+::: {.nn-widget data-widget="lidarscan"}
+:::
+
+::: {.quelle}
+Simulated lidar with one measuring layer, seen from above [→ In detail: [Chapter 4.4](../kapitel04/kapitel04.en.html#/sec-umwelt){target="_blank"}]{style="font-size: 1.25em; line-height: 1; font-weight: bold; margin-left: .8em;"}
+:::
+
+::: {.vertiefung}
+A **lidar** sends laser pulses in many directions and measures the distance for each one. Angle and distance give a point. All points together are called a **point cloud**. The robot gets nothing more: no colours, no names, only points.
+
+**What you can recognise in the picture:** two rows of small groups, which are the trunks. Near trunks consist of several points, distant ones of a single one. One tree is missing from a row. Something else is standing in the row, and further back there is a point that does not fit into the line.
+
+**What you cannot recognise:** that one of them is a person and the other a post. Lidar measures **shape**, not meaning. And you only see the front. What lies behind a trunk stays hidden.
+
+**The missing obstacle** is the crate. It is 30 cm high, and the beam passes over it at a height of 80 cm. For the robot it does not exist. Mount the sensor lower and it appears. But now most beams hit grass, and the trunks behind disappear. In our simulation, 201 of 232 points are just blades of grass at a mounting height of 30 cm.
+
+So there is no right mounting height for a lidar with a single measuring layer. The next slide shows the way out.
+
+**In detail:**
+
+- [Chapter 2.3](../kapitel02/kapitel02.en.html#/sec-sensoren){target="_blank"}: mounting position and viewing direction on the mulcher
+- [Chapter 4.4](../kapitel04/kapitel04.en.html#/sec-umwelt){target="_blank"}: how points become trunks
+:::
+
+::: {.notes}
+Leave the surroundings hidden at first and collect guesses. Then set the height to 30 cm. Use the “Drive” slider to show how the points shift: chapter 4 calculates motion from this.
+:::
+
+## One layer or many?
+
+```{python}
+#| fig-align: center
+ebenen(L)
+```
+
+::: {.kern}
+Even 16 layers have gaps. Only one of them hits the fawn.
+:::
+
+::: {.quelle}
+Own calculation, sensor at a height of 90 cm; example with 16 layers from −15° to +15° [→ In detail: [Chapter 10.1](../kapitel10/kapitel10.en.html#/sec-gefahren){target="_blank"}]{style="font-size: 1.25em; line-height: 1; font-weight: bold; margin-left: .8em;"}
+:::
+
+::: {.vertiefung}
+A **2D lidar** measures in a single layer, as on the previous slide. It is inexpensive and good enough to find trunks. It misses what lies below or above.
+
+A **3D lidar** measures in many layers one above the other or scans the space in a changing pattern. It sees ground, trunks and canopies and can even determine heights.
+
+**But it has gaps too.** In the picture there are 2° between two layers. At a distance of 9.5 m that is 33 cm, more than the height of the fawn. It is hit by only **one** layer. The person gets several hits. And both hide what stands behind them.
+
+**Driving closer helps,** because the layers move together. But then there is less time to brake. Exactly this relationship between range, resolution and braking distance decides how fast the mulcher may drive.
+
+**What can you buy?** For a long time 3D lidars cost many thousands of euros. Now there are compact models for robots. One example is the Livox Mid-360: 360° all around, 40 m range at 10% reflectivity, 200,000 points per second, for about €770 in shops (as of December 2026). But read the data sheet carefully: its field of view goes from −7° to +52°. So it mainly looks **upwards**. That is good for tree canopies, but for a fawn in the grass you would have to mount it tilted or upside down.
+
+**Important:** such a lidar is a navigation sensor, not a certified safety component. The protection of people must not rely on it alone.
+
+**In detail:**
+
+- [Chapter 10.1](../kapitel10/kapitel10.en.html#/sec-gefahren){target="_blank"}: protective field and stopping distance
+
+**Further learning**
+
+- 🌐 [Livox Mid-360, specifications](https://www.livoxtech.com/mid-360/specs) – a real data sheet for practice
+:::
+
+## What is missing from the camera image?
+
+```{python}
+#| fig-align: center
+kamera(L)
+```
+
+::: {.kern}
+A camera sees what it is, but not how far away it is.
+:::
+
+::: {.quelle}
+Own illustration [→ In detail: [Chapter 7.1](../kapitel07/kapitel07.en.html#/sec-einordnung){target="_blank"}]{style="font-size: 1.25em; line-height: 1; font-weight: bold; margin-left: .8em;"}
+:::
+
+::: {.vertiefung}
+A camera delivers an image made of millions of **pixels**. For the computer each pixel is just a set of three numbers, the brightness of red, green and blue. This contains far more information than a point cloud: colour, texture, writing. Only the camera shows whether an apple is ripe or a branch is green.
+
+**In return something crucial is missing: distance.** Every pixel stands for a **direction**, not a place. In the picture above, a thin trunk at 4 m and a thick trunk at 12 m are exactly the same width. From a single photo you cannot tell which it is.
+
+**How do you still get the distance?** There are four ways:
+
+- **Prior knowledge:** if you know that the trunks are about 10 cm thick, you can calculate. With people you estimate via body height in the same way.
+- **Ground:** if the camera is at a known height and the ground is level, the lowest point of an object in the image reveals its distance. We used this for the field of view in [chapter 2.3](../kapitel02/kapitel02.en.html#/sec-sensoren){target="_blank"}.
+- **Second image:** two cameras side by side, the stereo camera on the next slide.
+- **Another sensor:** the lidar measures the distance, the camera says what it is. This combination is very common in field robotics.
+
+**Two practical pitfalls:** in low light the camera has to expose for longer, and moving machines then deliver blurred images. And colours depend on the weather: the same leaf looks different in the morning than at noon.
+
+**In detail:**
+
+- [Chapter 7.1](../kapitel07/kapitel07.en.html#/sec-einordnung){target="_blank"}: how pixels gain meaning
+:::
+
+## How do two eyes see depth?
+
+::: {.nl-aufgabe}
+**Task:** How large is the depth error at 4 m, how large at 10 m? Which baseline makes it small again?
+:::
+
+::: {.nn-widget data-widget="stereo"}
+:::
+
+::: {.quelle}
+Own model: focal length 700 pixels, shift accurate to half a pixel
+:::
+
+::: {.vertiefung}
+Hold your thumb in front of your nose and close one eye after the other: it jumps back and forth. Stretch out your arm and it jumps less. A tree on the horizon does not jump at all. A **stereo camera** measures this jump, the **disparity**:
+
+$$\text{disparity} = \frac{\text{focal length} \cdot \text{baseline}}{\text{distance}}$$
+
+Rearranged, this gives the distance. At 4 m and with 10 cm between the cameras it is 17.5 pixels, at 10 m only 7.
+
+**Why does it become so inaccurate far away?** The computer does not find the same spot in both images quite exactly, perhaps to within half a pixel. With a disparity of 17.5 pixels this hardly matters, with 7 it matters a lot. The error grows with the **square** of the distance:
+
+- 4 m: ± 11 cm
+- 10 m: ± 71 cm
+- 20 m: ± 2.9 m
+
+**What helps?** A larger baseline. With 50 cm the error at 10 m falls to ± 14 cm. In return the device becomes bulky, and very near things are only seen by one of the two cameras.
+
+**One more limit:** the computer has to find the same spot in both images. On a smooth, single-coloured wall it cannot, in uniform grass only poorly. Some cameras therefore project an invisible infrared pattern onto the scene. In sunlight, however, this pattern is drowned out. You may use such **RGB-D cameras** (colour plus depth) in the lab course.
+
+**Compared with lidar,** stereo is cheaper and delivers colour and depth at the same time. Lidar stays accurate to a few centimetres even far away and works at night.
+:::
+
+::: {.notes}
+Solution: 11 cm and 71 cm. With a 50 cm baseline it is still 14 cm at 10 m.
+:::
+
+## What can ultrasound, radar and thermal cameras do?
+
+```{python}
+#| fig-align: center
+weitere(L)
+```
+
+::: {.kern}
+Three specialists: for close range, for poor visibility and for warm things.
+:::
+
+::: {.quelle}
+Own illustration, thermal image simulated; @lohar2021
+:::
+
+::: {.vertiefung}
+**Ultrasound** costs a few euros and measures the distance to the **nearest** object somewhere in its wide sound cone. It does not know where in the cone. In the picture the post could be in any of the three places, the reading would always be 3 m. Soft things such as grass or clothing also absorb the sound. It is well suited as a parking aid and for grass height (3.6).
+
+**Radar** uses radio waves, which are much longer than light waves. They simply pass dust particles and fog droplets. In addition radar uses the **Doppler effect** to measure directly how fast something is approaching, just as the siren of an ambulance sounds higher when it comes towards you. The price is a coarse picture: radar says “something is moving ahead” but hardly what it is.
+
+**Thermal cameras** see the heat radiation that every body gives off. People and animals glow brightly against cool grass, even at night and partly through blades of grass. Many know this from **searching for fawns** by drone. This also shows the limit: a difference of about 8 to 10 °C between fawn and surroundings is needed. That is why the search takes place at dawn. On a summer afternoon the ground is as warm as the animal, and it disappears in the image.
+
+**For the mulcher** this is a serious issue. It works exactly where fawns, hedgehogs and hares sit in the grass, and none of the previous sensors finds them reliably. An honest answer can also be: search the area by drone beforehand and do not mulch at dusk.
+
+**Further learning**
+
+- 🌐 [top agrar: fawn rescue](https://www.topagrar.com/acker/news/kitzrettung-was-sie-als-landwirt-wissen-muessen-13377425.html) – thermal imaging in practice and legal duties (in German)
 - 📖 [Sensing Technology Survey for Obstacle Detection in Vegetation](https://www.mdpi.com/2673-7590/1/3/36/htm) – review article with field trials, open access
 :::
 
@@ -134,24 +1158,80 @@ Own teaching assessment based on @lohar2021
 ::: {.vertiefung}
 No sensor can do everything. A camera sees colours and therefore also what an object is, but it needs light. Lidar measures at night just as well as by day but loses range in dust and tall grass. Radar remains usable in dust but has low resolution. Thermal cameras find people and animals well, especially against a cool background.
 
-A review of obstacles in vegetation reaches the same conclusion: thermal imaging and, in one trial, lidar found hidden objects, ordinary cameras much less so. Radar detects hidden things easily but with coarse resolution. The levels in the exercise are a teaching assessment and depend on the model in practice.
+A review of obstacles in vegetation comes to the same conclusion: thermal cameras and, in one trial, lidar found hidden objects; ordinary cameras did much worse. Radar detects hidden things easily but resolves them coarsely. The levels in the exercise are a teaching assessment and depend on the model in practice.
 
-Two sensors with **different** weaknesses are therefore worth more than two identical ones. This is called **diverse redundancy**. The same sun blinds two cameras.
+Two sensors with **different** weaknesses are therefore worth more than two identical ones. This is called **diverse redundancy**. Two cameras are blinded by the same sun.
+
+Remember the classification from the beginning: it often helps just to mix an active and a passive sensor.
 
 **Further learning**
 
 - 📖 [Sensing Technology Survey for Obstacle Detection in Vegetation](https://www.mdpi.com/2673-7590/1/3/36/htm) – review article with field trials, open access
-- 📖 [Ambient awareness for agricultural robotic vehicles](https://arxiv.org/abs/2104.05270) – stereo, lidar, radar and thermal imaging in the field, open access
+- 📖 [Ambient awareness for agricultural robotic vehicles](https://arxiv.org/abs/2104.05270) – stereo, lidar, radar and thermal camera in the field, open access
 :::
 
-## 3.3 Plant and process sensors {#sec-pflanze .unterkapitel}
+## Interim result: surroundings
 
-What the machine knows about its work
+```{python}
+#| fig-align: center
+sensorplan(L, 4)
+```
 
-## Is the plant healthy?
+::: {.kern}
+New: lidar and front camera. The mulcher sees trunks and obstacles.
+:::
+
+::: {.quelle}
+Own illustration
+:::
+
+::: {.vertiefung}
+**Newly added:** a **3D lidar** and a **front camera**. The lidar finds the trunks on the left and right, even at night. This closes the gap that GNSS leaves under the canopies. The camera says what lies in front of the machine. An active and a passive sensor complement each other.
+
+**The price:** in our calculation about €1,000 for the lidar and €350 for the camera. Plus a computer that can process this amount of data.
+
+**Still open:** animals in tall grass are still hard to find. And so far everything has been about driving. But the job is mulching. How does the machine know whether its **work** succeeds?
+:::
+
+## 3.6 Plant and process sensors {#sec-pflanze .unterkapitel}
+
+Question 5: How is the work going?
+
+## What does light reveal about a plant?
+
+```{python}
+#| fig-align: center
+spektrum(L)
+```
+
+::: {.kern}
+Our eyes cannot see the most important thing about a plant.
+:::
+
+::: {.quelle}
+Simplified, simulated spectral curves
+:::
+
+::: {.vertiefung}
+Why is a leaf green? Because it **leaves** the green. Its pigment chlorophyll mainly absorbs blue and red light and uses it for photosynthesis. It reflects the green remainder, and that is what we see.
+
+**To the right of red something astonishing happens.** In the **near infrared** (NIR), which our eyes can no longer perceive, the leaf suddenly becomes very bright. Here it reflects about half of the light. The plant cannot use this radiation for photosynthesis, and the cell structure in the leaf scatters it in all directions like a sponge. If we could see infrared, a meadow would glow brightly.
+
+**If the plant is under stress,** it breaks down chlorophyll. Less red is absorbed, and the leaf looks yellowish. At the same time the cell structure suffers, and NIR decreases. **Bare soil**, in contrast, rises steadily without a jump.
+
+**So the jump between red and NIR is the hallmark of living plants.** A **multispectral camera** specifically measures a few colour ranges, including these two. This allows two things: separating plants reliably from soil and comparing their condition. The next slide shows how to turn two readings into one number.
+
+Simple systems on field sprayers use exactly this effect: they shine red and NIR onto the ground and open the nozzle only where something living grows.
+
+**In detail:**
+
+- [Chapter 6.3](../kapitel06/kapitel06.en.html#/sec-smart){target="_blank"}: spraying only where something grows
+:::
+
+## Is the plant doing well?
 
 ::: {.nl-aufgabe}
-**Task:** Move the slider from healthy to stressed. Which of the two bands changes more?
+**Task:** Move the slider from healthy to stressed. Which of the two colours changes more?
 :::
 
 ::: {.nn-widget data-widget="ndvi"}
@@ -162,11 +1242,61 @@ Simplified, simulated spectral curve
 :::
 
 ::: {.vertiefung}
-Healthy leaves absorb red light for photosynthesis and strongly reflect near infrared (NIR). Our eye sees only the green remainder; a **multispectral camera** measures both ranges. When the plant comes under stress, reflectance in the red rises and in the NIR it falls.
+Healthy leaves absorb red light and strongly reflect near infrared. The larger the difference, the more vital the crop. You could simply subtract one value from the other. But then the result would be smaller under clouds than in sunshine, because less light arrives everywhere.
 
-The **NDVI** (normalised difference vegetation index) sums this up in one number: $NDVI = \frac{NIR - Red}{NIR + Red}$. Bare soil is close to zero; dense healthy stands often reach 0.8 and more. The curves here are simplified and simulated.
+That is why you divide by the sum. This makes the **NDVI** (Normalized Difference Vegetation Index) largely independent of brightness:
 
-The NDVI tells you **that** something is wrong but not **what**. Nitrogen deficiency, drought and disease can look alike. In dense stands it hardly changes any more. It is good for comparing zones in a field and poor as the sole diagnosis. Such sensors sit on the vehicle, on a drone or in a satellite.
+$$NDVI = \frac{NIR - Red}{NIR + Red}$$
+
+**An example:** if a leaf reflects 45% of the NIR and 5% of the red, the NDVI is $(45 - 5)/(45 + 5) = 0.8$. If the light is halved, all four numbers are halved, and the result stays 0.8.
+
+Bare soil is close to zero up to about 0.2, dense vital crops often reach 0.8 and more. The curves here are simplified and simulated.
+
+The NDVI says **that** something is wrong, but not **what**. Nitrogen deficiency, drought and disease can look similar. In dense crops it hardly changes any more. It is good for comparing zones within a field and poor as the sole diagnosis. Such sensors sit on the vehicle, on a drone or in a satellite.
+
+**Does our mulcher need this?** No. What counts for it is **how much** grass there is, not how it is doing. For other robots, for example for fertilising, it is the most important sensor of all.
+:::
+
+## How tall is the grass?
+
+```{python}
+#| fig-align: center
+grashoehe(L)
+```
+
+::: {.kern}
+If you know the grass height in advance, you need not wait for the overload.
+:::
+
+::: {.quelle}
+Own illustration, example values; limits after @legg2020 [→ In detail: [Chapter 8.2](../kapitel08/kapitel08.en.html#/sec-regelung){target="_blank"}]{style="font-size: 1.25em; line-height: 1; font-weight: bold; margin-left: .8em;"}
+:::
+
+::: {.vertiefung}
+For the mulcher, grass height is the most important quantity ahead of the machine. It decides how hard the mower deck will have to work in a moment. If the mulcher knows it a few metres in advance, it can slow down **beforehand**.
+
+**It can hardly be measured directly.** You calculate it from two distances:
+
+$$\text{grass height} = \text{mounting height} - \text{measured distance}$$
+
+The sensor sits 80 cm above the ground and measures 48 cm to the tips of the grass. So the grass is 32 cm tall.
+
+**Two ways compared:**
+
+- **Ultrasound** delivers a single value, roughly the upper tips. Simple and cheap.
+- **Lidar** delivers many points. Some are caught at the tips, others fall through to the ground. From the distribution you can also estimate how **dense** the grass is. The lidar is on board anyway, so you get this measurement almost for free.
+
+**The hidden error:** the calculation assumes that the sensor is always 80 cm above the ground. If the mulcher drives through a hollow or pitches when braking, this is no longer true. 5 cm of suspension travel then looks like grass that is 5 cm taller. If the lidar sees the ground between the blades, it can measure the mounting height itself. And the IMU knows the pitch. Here it pays off that the sensors work together.
+
+**Height is not mass.** Tall, loose grass can be easier to mulch than short, dense, wet grass. Only the motor reveals the rest.
+
+**In detail:**
+
+- [Chapter 8.2](../kapitel08/kapitel08.en.html#/sec-regelung){target="_blank"}: driving with foresight using map and sensor
+
+**Further learning**
+
+- 📖 [Ultrasonic Arrays for Remote Sensing of Pasture Biomass](https://www.mdpi.com/2072-4292/12/1/111) – what simple ultrasonic sensors measure in grass and what they do not, open access
 :::
 
 ## The motor as a sensor
@@ -177,28 +1307,100 @@ strom(L)
 ```
 
 ::: {.kern}
-Motor current reveals how hard the blades are working.
+The motor current reveals how hard the mower deck is working.
 :::
 
 ::: {.quelle}
-Simulated example values
+Simulated example values [→ In detail: [Chapter 6.3](../kapitel06/kapitel06.en.html#/sec-smart){target="_blank"} · [Chapter 8.2](../kapitel08/kapitel08.en.html#/sec-regelung){target="_blank"} · [Chapter 9.1](../kapitel09/kapitel09.en.html#/sec-stoerungen){target="_blank"}]{style="font-size: 1.25em; line-height: 1; font-weight: bold; margin-left: .8em;"}
 :::
 
 ::: {.vertiefung}
-To work, the machine needs **process sensors**. They do not measure the environment but what is happening in the implement: force, torque, rotational speed, pressure, flow or fill level. With electric drives the motor itself delivers the most important signal, because the current rises with the load.
+For working, the machine needs **process sensors**. They do not measure the surroundings but what is happening in the implement: force, torque, speed, pressure, flow or fill level. With electric drives the motor itself delivers the most important signal, because the current rises with the load. You know this from a lawnmower that struggles in tall grass.
 
-The picture shows simulated data. Where the grass is dense the current rises. If it exceeds the limit, the blades may stall. The machine could respond by driving more slowly. This idea returns in chapter 6 as load control, in chapter 8 as a control loop and in chapter 9 as fault detection.
+**How to read the picture:** the vegetation is at the top, the corresponding current below. Where the grass is dense, the current rises. At the first spot it only just reaches the limit. At the second it clearly exceeds it, and the mower deck is about to stall. The machine could respond and drive more slowly. This idea returns in [chapter 6](../kapitel06/kapitel06.en.html){target="_blank"} as load control, in [chapter 8](../kapitel08/kapitel08.en.html){target="_blank"} as a control loop and in [chapter 9](../kapitel09/kapitel09.en.html){target="_blank"} as fault detection.
 
-A single value is ambiguous. High current can mean dense grass, a blunt blade or a branch. Only together with rotor speed, driving speed and the camera image does it become a clear statement.
+**A single value is ambiguous.** High current can mean dense grass, a blunt blade or a branch. Only several quantities together give a statement:
+
+| Current | Blade speed | Grass height | Suspicion |
+|---|---|---|---|
+| high | normal | high | dense vegetation, drive more slowly |
+| high | normal | low | blunt blades or a dragging bearing |
+| very high | collapses | any | blockage, switch off immediately |
+| low | normal | high | blade not engaging, belt broken? |
+
+The nice thing: the motor controller measures current and speed anyway. These sensors cost almost nothing, you just have to use their values.
+
+**In detail:**
+
+- [Chapter 6.3](../kapitel06/kapitel06.en.html#/sec-smart){target="_blank"}: driving more slowly when the load rises
+- [Chapter 9.1](../kapitel09/kapitel09.en.html#/sec-stoerungen){target="_blank"}: detecting blockages and wear
 :::
 
 ::: {.notes}
 Replace with own measurement of the mulcher as soon as available.
 :::
 
-## 3.4 Sensors under field conditions {#sec-stoerung .unterkapitel}
+## What do you measure for which work?
 
-Dust, light and vegetation
+```{python}
+#| fig-align: center
+prozess(L)
+```
+
+::: {.kern}
+During work you measure the process, afterwards the result. You need both.
+:::
+
+::: {.quelle}
+Own compilation [→ In detail: [Chapter 8.1](../kapitel08/kapitel08.en.html#/sec-qualitaet){target="_blank"}]{style="font-size: 1.25em; line-height: 1; font-weight: bold; margin-left: .8em;"}
+:::
+
+::: {.vertiefung}
+Navigation sensors are the same on almost all field robots. Process sensors, in contrast, depend entirely on the **work**. Read the table row by row and ask yourself each time: how would an experienced driver notice that something is going wrong?
+
+**The middle column** measures the **process**. These values are available immediately and are suitable for control. If the pressure at the sprayer is wrong, the machine can respond within the next second.
+
+**The right column** measures the **result**. This is what matters to the farmer. But this information often comes late: whether sowing was even only shows after emergence.
+
+**Why is the process not enough?** Because it is only a stand-in. The right pressure at the nozzle does not guarantee the right deposit on the leaf if the wind blows it away. And a steady motor current does not guarantee short grass: perhaps it was only flattened.
+
+**With our mulcher** both measurements are close together. The rear camera sees the mown strip one second after the mower deck has passed over it. If there are still blades standing, the mulcher can slow down immediately or mark the spot for a second pass.
+
+**Exercise:** add a row for a task on your own farm, such as fertilising, irrigating or pruning.
+
+**In detail:**
+
+- [Chapter 8.1](../kapitel08/kapitel08.en.html#/sec-qualitaet){target="_blank"}: making good work measurable
+:::
+
+## Interim result: work
+
+```{python}
+#| fig-align: center
+sensorplan(L, 5)
+```
+
+::: {.kern}
+New: motor current and rear camera. The mulcher knows whether its work succeeds.
+:::
+
+::: {.quelle}
+Own illustration
+:::
+
+::: {.vertiefung}
+**Newly added:** **current and speed** of the mower deck, both almost free of charge from the motor controller. Plus a second **camera at the rear** that checks the mown strip. The lidar delivers the grass height ahead of the machine as a by-product.
+
+**The price:** about €350 for the camera. However, it sits in the dirtiest place on the whole machine.
+
+**All senses are now in place.** Five questions are answered, at least on paper and in fine weather.
+
+**Still open:** in the field there is dust, backlight and wet leaves. Sensors become dirty, twisted and slow. Can the mulcher rely on what they report?
+:::
+
+## 3.7 Sensors in the field {#sec-stoerung .unterkapitel}
+
+Question 6: Can I rely on it?
 
 ## The same row, four images
 
@@ -212,24 +1414,172 @@ Avoid, complement, detect: only all three make a system robust.
 :::
 
 ::: {.quelle}
-Computer-generated images
+Artificially generated images
 :::
 
 ::: {.vertiefung}
-A data sheet describes the sensor in the laboratory. The field adds conditions that are not listed there. **Backlight** overexposes part of the image and lets the rest disappear in shadow. **Dust** lays a veil over the scene; lidar then measures points in the air. **Dirt on the lens** always covers the same spots, and that makes it detectable: if an area of the image does not change while driving, something is wrong.
+A data sheet describes the sensor in the laboratory. In the field there are conditions it does not mention. **Backlight** overexposes part of the image and makes the rest disappear in shadow. **Dust** puts a veil over the scene; lidar then measures points in the air. **Dirt on the lens** always covers the same spots, and that makes it detectable: if part of the image does not change while driving, something is wrong.
 
-Three strategies help. **Avoid:** mount the sensor high, shield it, use a wiper or compressed air. **Complement:** use a second sensor with different weaknesses. **Detect:** monitor your own data quality and drive more slowly or stop when in doubt.
+Three strategies help:
 
-The images are computer-generated. To assess a real system you need recordings from your own area of use, especially the bad ones.
+- **Avoid:** mount the sensor high, shield it, use a wiper or compressed air.
+- **Complement:** use a second sensor with different weaknesses.
+- **Detect:** monitor your own data quality and drive more slowly or stop when in doubt.
+
+**The third strategy is the most important,** because the first two fail at some point. The dangerous sensor is not the one that fails. You notice a failure. The dangerous sensor is the one that keeps delivering plausible but wrong values.
+
+The images are artificially generated. To evaluate a real system you need recordings from your own area of operation, especially the bad ones.
 
 **Further learning**
 
-- 📖 [Ambient awareness for agricultural robotic vehicles](https://arxiv.org/abs/2104.05270) – stereo, lidar, radar and thermal imaging in the field, open access
+- 📖 [Ambient awareness for agricultural robotic vehicles](https://arxiv.org/abs/2104.05270) – stereo, lidar, radar and thermal camera in the field, open access
 :::
 
 ::: {.notes}
-Use own recordings from the test field once released.
+Insert own recordings from the test field as soon as they are released.
 :::
+
+## How do you notice that a sensor is lying?
+
+```{python}
+#| fig-align: center
+plausibel(L)
+```
+
+::: {.kern}
+Two sensors measure the same thing. If they disagree, something is wrong.
+:::
+
+::: {.quelle}
+Simulated readings [→ In detail: [Chapter 9.1](../kapitel09/kapitel09.en.html#/sec-stoerungen){target="_blank"}]{style="font-size: 1.25em; line-height: 1; font-weight: bold; margin-left: .8em;"}
+:::
+
+::: {.vertiefung}
+A single sensor cannot notice its own error. Two sensors can check each other. In the picture the mulcher measures its speed twice: via the wheels and via GNSS. Most of the time the two lines coincide.
+
+**At 17 to 25 seconds** the wheels report slightly more than before, but GNSS only half as much. A machine does not get slower when accelerating. So the wheels are **slipping**. The difference even lets you calculate the **slip**:
+
+$$\text{slip} = 1 - \frac{\text{real speed}}{\text{speed from the wheels}}$$
+
+At 0.5 instead of 1.2 m/s that is about 60%. This is also information about the ground: it is wet here.
+
+**At 40 to 50 seconds** GNSS jumps about wildly while the wheels run on steadily. A heavy machine cannot change its speed that quickly. So GNSS is wrong; the mulcher is probably passing under trees.
+
+**How do you know which one is right?** Because you know the weaknesses of the sensors. That is why we discussed them in such detail in this chapter. The gap between the lines only says **that** something is wrong.
+
+**Four simple checks that almost always work:**
+
+- **Is data still arriving?** If the last reading is older than half a second, the sensor is considered to have failed.
+- **Is the value within the possible range?** 40 km/h for the mulcher is a measurement error.
+- **Is it changing too fast?** Nobody jumps two metres in a tenth of a second.
+- **Is it still changing at all?** An image that stays the same while driving comes from a dirty or frozen camera.
+
+**In detail:**
+
+- [Chapter 9.1](../kapitel09/kapitel09.en.html#/sec-stoerungen){target="_blank"}: recognising faults by their signature
+- [Chapter 9.2](../kapitel09/kapitel09.en.html#/sec-reaktion){target="_blank"}: what the machine should do then
+:::
+
+## Are place and time of the reading correct?
+
+::: {.nl-aufgabe}
+**Task:** From which twist is a tree 8 m away more than 25 cm off? How does a delay of half a second compare?
+:::
+
+::: {.nn-widget data-widget="einbau"}
+:::
+
+::: {.quelle}
+Own calculation [→ In detail: [Chapter 7.4](../kapitel07/kapitel07.en.html#/sec-echtzeit){target="_blank"} · [Chapter 12.3](../kapitel12/kapitel12.en.html#/sec-schnittstellen){target="_blank"}]{style="font-size: 1.25em; line-height: 1; font-weight: bold; margin-left: .8em;"}
+:::
+
+::: {.vertiefung}
+The sensor can measure perfectly and the tree can still be in the wrong place. Two pieces of information belong to every reading: **from where** and **when**.
+
+**From where:** the lidar reports “8 m straight ahead”, as seen **from the sensor**. Where that is for the mulcher depends on where the sensor sits and how it is rotated. If the bracket is twisted by just 2°, a tree 8 m away is already 28 cm off:
+
+$$\text{sideways error} = \text{distance} \cdot \sin(\text{twist})$$
+
+The error grows with distance. That is why it is hardly noticeable when testing in the farmyard and very noticeable in the row. Determining the position and rotation of every sensor is called **extrinsic calibration**. It is done after installation and repeated if someone has bumped into the sensor.
+
+**When:** time passes until the image has been taken, transferred and evaluated. The mulcher keeps driving during this time. At 4 km/h and 100 ms that is 11 cm, at 500 ms already 56 cm. The tree is then closer than the computer believes.
+
+**The remedy costs nothing:** every reading gets a **time stamp**. If you know that it is 100 ms old and know the motion since then thanks to wheels and IMU, you can remove the shift. This only works if all sensors use the same clock.
+
+**In the lab course** you describe the position and rotation of the sensors in the so-called **TF tree**. If all trees appear twice in the map there, or move along when the robot turns, it is almost always one of these two pieces of information that is wrong, not the sensor.
+
+**In detail:**
+
+- [Chapter 7.4](../kapitel07/kapitel07.en.html#/sec-echtzeit){target="_blank"}: does the tool still hit despite the delay?
+- [Chapter 12.3](../kapitel12/kapitel12.en.html#/sec-schnittstellen){target="_blank"}: coordinate frames and their chain
+:::
+
+::: {.notes}
+Solution: from 2° (28 cm). Half a second means 56 cm lengthwise at 4 km/h.
+:::
+
+## Which sensor leads in which section?
+
+```{python}
+#| fig-align: center
+fahrt(L)
+```
+
+::: {.kern}
+No sensor carries the whole trip.
+:::
+
+::: {.quelle}
+Own assessment of who helps with localisation [→ In detail: [Chapter 4.5](../kapitel04/kapitel04.en.html#/sec-reihen){target="_blank"} · [Chapter 5.3](../kapitel05/kapitel05.en.html#/sec-mission){target="_blank"}]{style="font-size: 1.25em; line-height: 1; font-weight: bold; margin-left: .8em;"}
+:::
+
+::: {.vertiefung}
+Let us accompany the mulcher for a working day. The table shows which sensor tells it **where it is** in which section.
+
+- **Farmyard:** the walls of the barn reflect satellite signals, so GNSS is unreliable. In return there are many corners and walls that the lidar can use for orientation.
+- **Farm track:** the sky is clear, RTK leads to within centimetres. The lidar has little to hold on to here.
+- **Row under canopy:** now it is the other way round. GNSS becomes unreliable, but there are trunks on the left and right. The lidar leads.
+- **Headland:** the most difficult place. The trunks are left behind, the sky is only half clear, and RTK may still be at FLOAT. And of all places the wheels slip here when turning. The IMU saves the rotation, but no sensor can lead alone.
+- **Night drive:** the camera drops out. The lidar notices no difference.
+
+**The most important insight** is not in a row but between the columns: at every transition the leading sensor changes. Most errors happen at exactly these transitions. So if you test a robot, do not just test in the middle of the row but when driving in and out.
+
+**In detail:**
+
+- [Chapter 4.5](../kapitel04/kapitel04.en.html#/sec-reihen){target="_blank"}: following the rows with lidar
+- [Chapter 5.3](../kapitel05/kapitel05.en.html#/sec-mission){target="_blank"}: a whole working day as a plan
+:::
+
+::: {.notes}
+Cover the table first and let them guess column by column.
+:::
+
+## Final state: the mulcher perceives
+
+```{python}
+#| fig-align: center
+sensorplan(L, 6)
+```
+
+::: {.kern}
+New: the mulcher checks its senses. All six questions are now answered.
+:::
+
+::: {.quelle}
+Own illustration
+:::
+
+::: {.vertiefung}
+**Newly added:** not another sensor but distrust. The mulcher compares its sensors with each other, watches status and time stamps, and drives more slowly or stops when in doubt.
+
+**The price:** it stops more often than strictly necessary. But a machine that never stops is either perfect or reckless.
+
+**Still open:** all six questions are answered one by one. But does it all fit together on one machine, and is there enough money?
+:::
+
+## 3.8 Sensor concept for the mulcher {#sec-konzept .unterkapitel}
+
+Does it all fit together, and is there enough money?
 
 ## Which sensors does the mulcher need?
 
@@ -243,34 +1593,139 @@ First the task, then the sensor.
 :::
 
 ::: {.quelle}
-Own schematic illustration, not to scale
+Own schematic illustration, not to scale [→ In detail: [Chapter 2.3](../kapitel02/kapitel02.en.html#/sec-sensoren){target="_blank"} · [Chapter 9.2](../kapitel09/kapitel09.en.html#/sec-reaktion){target="_blank"}]{style="font-size: 1.25em; line-height: 1; font-weight: bold; margin-left: .8em;"}
 :::
 
 ::: {.vertiefung}
-A sensor concept starts not with a catalogue but with the tasks. The mulcher must know its **position**, detect **obstacles**, monitor its **load** and check the **result**. Every task needs at least one sensor.
+A sensor concept does not start with the catalogue but with the tasks. The mulcher must know its **position**, detect **obstacles**, monitor its **load** and check the **result**. Every task needs at least one sensor.
 
-In the open, RTK GNSS leads. Between the trees the lidar takes over, seeing the trunks on the left and right. The IMU bridges short gaps. The front camera looks for obstacles, the rear one checks the mown strip. Current and rotor speed come from the drive and cost almost nothing.
+In the open, RTK GNSS leads. Between the trees the lidar takes over, which sees the trunks on the left and right. Wheels and IMU bridge short gaps. The front camera looks for obstacles, the rear one checks the mown strip. Current and speed come from the drive and cost almost nothing.
 
-For each sensor ask: what happens if it fails? Without lidar the machine loses its bearings between the trees and has to stop. If the rear camera fails it can keep working but no longer knows how well. Answers like these lead to the fault concept in chapter 9.
+**How to arrive at a sensor concept:**
+
+1. Write down all tasks, including the inconvenient ones (night, dust, animals).
+2. For every task find a sensor that fulfils it.
+3. For important tasks add a second one with **different** weaknesses.
+4. Ask: what happens if it fails?
+5. Add up the price, drop tasks or restrict conditions.
+
+**The fourth step** is the most instructive. If the lidar fails, the machine loses its orientation between the trees and has to stop. If the rear camera fails, it can continue working but no longer knows how well. Such answers lead to the fault concept in [chapter 9](../kapitel09/kapitel09.en.html){target="_blank"}.
+
+**In detail:**
+
+- [Chapter 2.3](../kapitel02/kapitel02.en.html#/sec-sensoren){target="_blank"}: where the sensors sit
+- [Chapter 9.2](../kapitel09/kapitel09.en.html#/sec-reaktion){target="_blank"}: what happens when one fails
+:::
+
+## Put together your sensor package
+
+::: {.nl-aufgabe}
+**Task:** Cover as many tasks as possible with at most €3,000. Then let every sensor fail in turn. What hurts?
+:::
+
+::: {.nn-widget data-widget="paket"}
+:::
+
+::: {.quelle}
+Assumed example prices; budget from the cost estimate in chapter 2 [→ In detail: [Chapter 2.7](../kapitel02/kapitel02.en.html#/sec-konzepte){target="_blank"} · [Chapter 10.2](../kapitel10/kapitel10.en.html#/sec-normen){target="_blank"}]{style="font-size: 1.25em; line-height: 1; font-weight: bold; margin-left: .8em;"}
+:::
+
+::: {.vertiefung}
+In [chapter 2](../kapitel02/kapitel02.en.html){target="_blank"} we planned **€3,000** for all sensors together. Here you see how quickly the money is gone.
+
+**Our proposal** uses up the budget exactly:
+
+| Sensor | Price (assumed) | Task |
+|---|---|---|
+| Encoders, motor current | included | distance, load of the mower deck |
+| IMU | €400 | rotation |
+| RTK GNSS | €900 | place with open sky |
+| Lidar | €1,000 | place in the row, obstacles |
+| Front camera | €350 | detecting and naming obstacles |
+| Rear camera | €350 | checking the mown strip |
+| **Total** | **€3,000** | |
+
+This covers five tasks well. **Only at night is there just one sensor left for obstacles,** the lidar. A thermal camera would help but costs another half of the budget.
+
+**There are two ways forward.** You can spend more money or **restrict the task**: the mulcher only drives by day. This costs nothing, and because mulching is not urgent, it hardly matters. Good development work often means dropping a requirement instead of buying a component. This is recorded in the so-called **operational design domain**: where, when and in what weather may the machine work?
+
+**The failure test:** if the lidar fails, localisation in the row is gone completely. It is the most important sensor. If the IMU fails, things only become less accurate.
+
+**An important restriction:** “well covered” here means that the machine can do its work. It does **not** mean that people are safe. For that the standards require certified components, such as a safety edge or a safety laser scanner. Such a scanner for outdoor use alone costs more than €6,000. That is why the cost estimate has a separate item for safety, with a safety edge and an emergency stop.
+
+The rating only counts whether zero, one or two sensors contribute. In practice quality matters. Ultrasound contributes nothing in this calculation because it is too unreliable in grass.
+
+**What we have now:** six answers and a sensor concept but no overall picture yet. The wheels say one thing, GNSS says another, the lidar sees points. How do these many uncertain readings become **one** position that can be followed? That is the topic of [chapter 4](../kapitel04/kapitel04.en.html){target="_blank"}.
+
+**In detail:**
+
+- [Chapter 2.7](../kapitel02/kapitel02.en.html#/sec-konzepte){target="_blank"}: the complete cost estimate
+- [Chapter 10.2](../kapitel10/kapitel10.en.html#/sec-normen){target="_blank"}: what safety functions have to achieve
+:::
+
+::: {.notes}
+Solution: exactly €3,000, night remains open. Alternative: drop RTK and take radar plus ultrasound, then the place in the open is missing. Discussion: would you drive at night?
+:::
+
+## Cheat sheet: sensors compared
+
+| Sensor | Measures | Strong | Weak |
+|:--|:--|:--|:--|
+| **Encoder** | wheel rotation, hence distance | cheap, smooth, always there | slip, drifts with distance |
+| **IMU** | turn rate, acceleration | fast, needs no view | drifts with time, no place |
+| **RTK GNSS** | place on earth | 1 to 2 cm, does not drift | trees, buildings, data connection |
+| **Lidar** | distances, shape | accurate, also at night | dust, grass, no meaning |
+| **Camera** | colour, texture | recognises what it is | light, no distance |
+| **Stereo camera** | colour and depth | inexpensive, dense | inaccurate far away |
+| **Radar** | distance, speed | dust, fog | coarse picture |
+| **Thermal camera** | temperature | people, animals | warm ground, expensive |
+| **Motor current** | load on the implement | almost free | ambiguous |
+
+: {.striped .spick tbl-colwidths="[17,25,28,30]"}
+
+::: {.vertiefung}
+The table summarises the chapter on one page. Read it in two ways.
+
+**Row by row** when you have a sensor in front of you: what can it do, and when must I not believe it?
+
+**Column by column** when you build a sensor concept: look for two sensors that have **something different** in the last column. RTK GNSS and lidar are a good pair because one hates trees and the other needs them. Wheels and IMU are a good pair because one drifts with distance and the other with time.
 :::
 
 ## Chapter 3 at a glance
 
-- **RTK GNSS** measures to 1 to 2 cm but needs a clear view
-- **Odometry and IMU** are accurate briefly and drift over time
-- **No sensor can do everything:** combine different weaknesses
+- **Errors:** average random ones away, calibrate systematic ones
+- **Odometry:** count wheels, the mean is distance, the difference is rotation
+- **IMU:** feels rotation without looking outside, drifts with time
+- **RTK GNSS:** 1 to 2 cm, but only with status FIX and a clear sky
+- **Lidar and camera:** one measures shape, the other recognises meaning
 - **Process sensors** make the work measurable
+- **No sensor can do everything:** combine different weaknesses and cross-check
 - **Sensor concept:** first the task, then the sensor
 
 ::: {.vertiefung}
 **Self-check** – can you …
 
-1. explain how RTK reaches centimetres and why it fails under trees?
-2. describe why an angular error in odometry is especially harmful?
-3. calculate the travel time of a laser pulse for 15 m?
-4. choose two sensors with different weaknesses for a night drive?
-5. calculate the NDVI and name its limits?
-6. explain which process variables you would measure on the mulcher?
+1. classify sensors as internal or external, active or passive?
+2. calculate how close together the beams of a lidar are at 15 m?
+3. explain why averaging does not help against a systematic error?
+4. describe how an encoder recognises the direction of rotation?
+5. calculate the distance driven from pulses and wheel diameter?
+6. determine distance and rotation from the distances of two wheels?
+7. say in your own words what odometry is and why its error grows without limit?
+8. describe why an angle error of odometry is especially harmful?
+9. explain why an IMU can confuse slope and acceleration?
+10. justify why distance is taken from the wheel and rotation from the IMU?
+11. explain why a GNSS receiver needs a fourth satellite?
+12. explain how RTK reaches centimetres and why it fails under trees?
+13. say what the mulcher should do with FIX, FLOAT and no correction?
+14. calculate the travel time of a laser pulse for 15 m?
+15. explain why a lidar with one layer misses a low crate?
+16. justify why stereo cameras become inaccurate far away?
+17. choose two sensors with different weaknesses for a night drive?
+18. calculate the NDVI and name its limits?
+19. justify which process quantities you would measure on the mulcher?
+20. name three simple checks with which a robot notices wrong readings?
+21. justify a sensor package for €3,000 and say what it cannot do?
 :::
 
 ## References {.quellen}

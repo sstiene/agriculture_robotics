@@ -16,7 +16,7 @@ the human wins.
   Running example through many chapters: an autonomous electric mulcher in orchard rows. Programming ROS 2 is taught in the lab course;
   the lecture uses the concepts students know from there (building blocks, interfaces, frames), mainly in ch. 12.
 - References to other chapters: visible in the `.quelle` line ("→ Im Detail: Kapitel 11.2") plus a list "Im Detail" in "Mehr dazu", as relative links
-  `../kapitel11/kapitel11.html#/sec-…` (so far in ch. 2; update them when chapters are renumbered). `tools/downloads.py` makes them absolute in the PDF.
+  `../kapitel11/kapitel11.html#/sec-…` (so far in ch. 2 and 3; update them when chapters are renumbered). `tools/downloads.py` makes them absolute in the PDF.
 - Competence goal: students understand how navigation algorithms work in principle and integrate existing ones into their own use case.
   They do not derive or implement the algorithms. Planned: re-cut into 12 lectures; ch. 12 will then become lecture 8.
 - Lab course: six sessions synchronised with chapters 2, 3, 4, 5, 6–7 and 8 (section `#praktikum` in index.html, generic –
@@ -137,9 +137,12 @@ loss_example(L, figsize=(10, 3.1))
   `feldrobotik(ax, art, …)` from agrarfig.py: coloured = the robot, grey = conventional. Bus systems belong in ch. 6, not in ch. 2.
 - Chapter 2 tells one design task: job → variants (`varianten(L)`: same colours, prices and work shares as widget `betrieb`, keep both in line) → class → tool and energy → sensor configuration → chassis → computers → implement → number of machines → cost check. Result: one mulcher (mulching is not time-critical), estimated at €40,000
   against a maximum of about €15,400 at 30 ha (same model as widget `betrieb`): technically feasible, not economical; fleets add cost, not benefit.
-  Sections 2.2–2.7 answer six numbered questions. Sensor configuration (2.3) covers where sensors sit and look; which sensors is ch. 3.4. The mower deck counts as present only after 2.6
+  Sections 2.2–2.7 answer six numbered questions. Sensor configuration (2.3) covers where sensors sit and look; which sensors is ch. 3.8. The mower deck counts as present only after 2.6
   (before that only its width is fixed). Every section ends with an interim-result slide: `bauplan(L, n)` with n answered questions marks part n as new and shows what the robot can do;
   key sentence “Neu: … / New: …”, “Mehr dazu” with newly added, price, still open; keep its values in line with the texts (1.5 m, 10 kWh, curve radius a good 2 m, one machine).
+- Chapter 3 follows the same pattern as chapter 2: six questions of the mulcher (`sinne(L)`), one per section 3.2–3.7, each ending with an interim result `sensorplan(L, n)`
+  (n answered questions, key sentence “Neu: … / New: …”, “Mehr dazu” with newly added, price, still open). 3.8 combines them into the sensor concept. Students have no prior knowledge of odometry:
+  3.2 builds it up from encoder → distance → two wheels → pose. Prices in widget `paket` are assumptions and add up to the €3,000 sensor budget of ch. 2; numbers in the texts match the widgets' models, keep both in line.
 - Simulated or invented numbers are labelled as such in the source line (“Simulierte …”, “Beispielwerte”).
 - Legal content (ch. 10, 11) carries its status date; check it before every semester. ISO 18497:2024 has four parts.
 
@@ -157,7 +160,7 @@ loss_example(L, figsize=(10, 3.1))
   List every new widget here with its data attributes.
   Widgets built on agrar.js (no data attributes except `film`; all calculation models and assumptions are in the widget source):
   ch. 1 einfuehrung.js: `fahrer`, `hackroboter`, `groesse`, `autonomie`, `klassen` · ch. 2 maschine.js: `kinematik`, `vorgewende`, `betrieb`, `traeger`, `energie`, `blickfeld`, `kostennutzen`, `amortisation` (these two and `betrieb` share one cost model: purchase price / service life, default 8 years, + 7 % per year) ·
-  ch. 3 sensorik.js: `sensorwahl`, `ndvi` · ch. 4 lokalisierung.js: `koppel`, `fusion`, `partikel`, `reihe`, and filter.js: `kalman1d`, `bewegung`, `sensormodell`, `pfschritte` ·
+  ch. 3 sensorik.js: `einordnen`, `stamm`, `mitteln`, `encoder`, `odoschritt`, `odofehler`, `hang`, `satelliten`, `lidarscan`, `stereo`, `sensorwahl`, `ndvi`, `einbau`, `paket` (new ones stack vertically in narrow columns via `breite`) · ch. 4 lokalisierung.js: `koppel`, `fusion`, `partikel`, `reihe`, and filter.js: `kalman1d`, `bewegung`, `sensormodell`, `pfschritte` ·
   ch. 5 planung.js: `bahnen`, `wende`, `purepursuit`, `stanley`, `entscheiden` · ch. 6 geraet.js: `sectioncontrol`, `intelligenz`, `spot`, `last` ·
   ch. 7 ki.js: `suchspiel`, `schwelle`, `latenz` · ch. 8 qualitaet.js: `mulchbild`, `regelkreis`, `pareto` ·
   ch. 9 stoerung.js: `alarm`, `leitstand`, `aufsicht` · ch. 10 sicherheit.js: `risiko`, `schutzfeld` ·

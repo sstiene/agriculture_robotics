@@ -517,7 +517,7 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 <p>The tool determines the demand, not driving.</p>
 </div>
 <div class="quelle">
-<p>Own illustration, example values; <span class="citation" data-cites="farmdroid2023">FarmDroid (<a href="#/references" role="doc-biblioref" onclick="">2023</a>)</span>; <span class="citation" data-cites="agriexpo2024">AgriExpo (<a href="#/references" role="doc-biblioref" onclick="">2024</a>)</span> <span style="font-size: 1.25em; line-height: 1; font-weight: bold; margin-left: .8em;">→ In detail: <a href="../kapitel03/kapitel03.en.html#/sec-pflanze" target="_blank">Chapter 3.3</a></span></p>
+<p>Own illustration, example values; <span class="citation" data-cites="farmdroid2023">FarmDroid (<a href="#/references" role="doc-biblioref" onclick="">2023</a>)</span>; <span class="citation" data-cites="agriexpo2024">AgriExpo (<a href="#/references" role="doc-biblioref" onclick="">2024</a>)</span> <span style="font-size: 1.25em; line-height: 1; font-weight: bold; margin-left: .8em;">→ In detail: <a href="../kapitel03/kapitel03.en.html#/sec-pflanze" target="_blank">Chapter 3.6</a></span></p>
 </div>
 <div class="vertiefung">
 <p>We start with the <strong>tool</strong>, not with the chassis. After all, the job is mulching, not driving. In many operations the tool also needs more energy than driving. When mulching dense grass the blades can use most of it; the figures in the picture are example values. Anyone who wants more range should therefore look at the work process first, for instance cutting height, rotor speed and sharp blades.</p>
@@ -525,7 +525,7 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 <p>Electric drives have a special advantage for automation: speed and torque can be controlled precisely, and the motor current reveals the load. The drive thus becomes a sensor as well. A mechanical power take-off lacks this information.</p>
 <p><strong>In detail:</strong></p>
 <ul>
-<li><a href="../kapitel03/kapitel03.en.html#/sec-pflanze" target="_blank">Chapter 3.3</a>: what the motor current reveals</li>
+<li><a href="../kapitel03/kapitel03.en.html#/sec-pflanze" target="_blank">Chapter 3.6</a>: what the motor current reveals</li>
 </ul>
 <p><strong>Further learning</strong></p>
 <ul>
@@ -604,7 +604,7 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 <p>The best sensor is useless in the wrong place.</p>
 </div>
 <div class="quelle">
-<p>Own schematic illustration, not to scale <span style="font-size: 1.25em; line-height: 1; font-weight: bold; margin-left: .8em;">→ In detail: <a href="../kapitel03/kapitel03.en.html#/sec-stoerung" target="_blank">Chapter 3.4</a></span></p>
+<p>Own schematic illustration, not to scale <span style="font-size: 1.25em; line-height: 1; font-weight: bold; margin-left: .8em;">→ In detail: <a href="../kapitel03/kapitel03.en.html#/sec-konzept" target="_blank">Chapter 3.8</a></span></p>
 </div>
 <div class="vertiefung">
 <p>Working width and battery are decided. Before we put wheels under it, we clarify what the machine has to perceive. Sensors need good places, and these are scarce. The <strong>sensor configuration</strong> covers three questions: which sensors? Where do they sit? Where do they look? <a href="../kapitel03/kapitel03.en.html" target="_blank">Chapter 3</a> answers the first question in detail. Here we deal with the other two.</p>
@@ -620,7 +620,7 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 <p><strong>Calibrating the position:</strong> every sensor measures from its own place. For the measurements to fit together, the machine must know the position and viewing direction of each sensor precisely. An example: if the camera is turned by only 2°, a trunk 5 m away is already about 17 cm off (<span class="math inline">\(5 \cdot \tan 2°\)</span>). Rigid mounts are therefore important. After every modification the sensors are calibrated again.</p>
 <p><strong>In detail:</strong></p>
 <ul>
-<li><a href="../kapitel03/kapitel03.en.html#/sec-stoerung" target="_blank">Chapter 3.4</a>: which sensors the mulcher needs and what disturbs them in the field</li>
+<li><a href="../kapitel03/kapitel03.en.html#/sec-konzept" target="_blank">Chapter 3.8</a>: which sensors the mulcher needs and what disturbs them in the field</li>
 <li><a href="../kapitel12/kapitel12.en.html#/sec-schnittstellen" target="_blank">Chapter 12.3</a>: interfaces in ROS 2</li>
 </ul>
 </div>
@@ -980,7 +980,7 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 <p>Look ahead to see where to go. Look back to see what is done.</p>
 </div>
 <div class="quelle">
-<p>Own schematic illustration <span style="font-size: 1.25em; line-height: 1; font-weight: bold; margin-left: .8em;">→ In detail: <a href="../kapitel03/kapitel03.en.html#/sec-stoerung" target="_blank">Chapter 3.4</a> · <a href="../kapitel12/kapitel12.en.html#/sec-bausteine" target="_blank">Chapter 12.2</a></span></p>
+<p>Own schematic illustration <span style="font-size: 1.25em; line-height: 1; font-weight: bold; margin-left: .8em;">→ In detail: <a href="../kapitel03/kapitel03.en.html#/sec-konzept" target="_blank">Chapter 3.8</a> · <a href="../kapitel12/kapitel12.en.html#/sec-bausteine" target="_blank">Chapter 12.2</a></span></p>
 </div>
 <div class="vertiefung">
 <p>Five of the six questions are answered and all parts are in place. Four wheel motors move it as a <strong>differential drive</strong>. The blades have their <strong>own motor</strong>, whose current indicates the load. A <strong>computer with ROS 2</strong> processes the sensor data. The <strong>emergency stop</strong> acts directly on the drives, independently of everything else.</p>
@@ -988,7 +988,7 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 <p>Consider which parts you could leave out if the mulcher worked only in open meadows without trees, and which under no circumstances. <a href="../kapitel03/kapitel03.en.html" target="_blank">Chapter 3</a> covers the sensors one by one.</p>
 <p><strong>In detail:</strong></p>
 <ul>
-<li><a href="../kapitel03/kapitel03.en.html#/sec-stoerung" target="_blank">Chapter 3.4</a>: which sensors the mulcher needs</li>
+<li><a href="../kapitel03/kapitel03.en.html#/sec-konzept" target="_blank">Chapter 3.8</a>: which sensors the mulcher needs</li>
 <li><a href="../kapitel12/kapitel12.en.html#/sec-bausteine" target="_blank">Chapter 12.2</a>: the software blueprint</li>
 </ul>
 </div>
