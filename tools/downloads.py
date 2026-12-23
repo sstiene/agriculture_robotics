@@ -49,6 +49,9 @@ def pdf(kap, ziel):
                     d.innerHTML = t + '<br><a href="' + u + '" style="color:#0070C0;font-weight:bold">' + u + '</a>';
                     s.append(d);
                 }""", [HINWEIS[lang], url])
+                pg.evaluate("""u => document.querySelectorAll('a[href]').forEach(a => {   // relative Links (andere Kapitel, Sprachen) zeigen im PDF auf die Online-Folien
+                    const h = a.getAttribute('href'); if (!/^(#|[a-z]+:)/i.test(h)) a.setAttribute('href', new URL(h, u).href);
+                })""", url)
                 pg.pdf(path=str(ziel / out), width='1280px', height='720px', print_background=True, prefer_css_page_size=True)
                 print('  PDF:', ziel / out)
             b.close()

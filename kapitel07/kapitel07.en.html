@@ -34,7 +34,26 @@
       margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
       vertical-align: middle;
     }
-  </style>
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }  </style>
   <link rel="stylesheet" href="kapitel07.en_files/libs/revealjs/dist/theme/quarto-6cea7cacd6d1f5f3b36ead3e09593da4.css">
   <link href="kapitel07.en_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="kapitel07.en_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
@@ -149,7 +168,6 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 </section>
 <section id="learning-objectives" class="slide level2">
 <h2>Learning objectives</h2>
-<!-- DRAFT (06 Dec 2026): slide titles only; content follows once the German draft is final. -->
 <div class="lernziele zweispaltig">
 <p>In this chapter you will learn:</p>
 <ul>
@@ -162,157 +180,289 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 </section>
 <section id="sec-einordnung" class="slide level2 unterkapitel">
 <h2>7.1 Semantics instead of geometry</h2>
+<p>Looking back at chapter 4</p>
 </section>
 <section id="where-are-we-in-the-cycle" class="slide level2">
 <h2>Where are we in the cycle?</h2>
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>Draft</strong> – the English text will be added once the German version of this slide is final.</p>
-</div>
-</div>
+
+<img data-src="kapitel07.en_files/figure-revealjs/cell-3-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<p>To work, the machine must understand what it sees.</p>
 </div>
 <div class="vertiefung">
-<p><em>Draft – explanation and further-learning links will follow.</em></p>
+<p>Chapter 4 was about <strong>where</strong> something is. For working that is not enough. Anyone who wants to hoe, harvest or spray must know <strong>what</strong> is there: crop or weed, ripe or unripe, healthy or diseased.</p>
+<p>Computer vision with artificial intelligence helps at two points in the cycle. When <strong>working</strong> it triggers an action such as opening a nozzle. When <strong>assessing the result</strong> it checks whether the action succeeded. This chapter shows how this works and why it fails in practice. How neural networks work inside is covered in the lecture “Fundamentals of AI”.</p>
 </div>
 </section>
-<section id="what-is-it" class="slide level2">
-<h2>What is it?</h2>
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>Draft</strong> – the English text will be added once the German version of this slide is final.</p>
+<section id="can-you-find-the-weeds" class="slide level2">
+<h2>Can you find the weeds?</h2>
+<div class="nl-aufgabe">
+<p><strong>Task:</strong> Click on all the weeds and check. How did you recognise them?</p>
 </div>
-</div>
+<div class="nn-widget" data-widget="suchspiel">
+
 </div>
 <div class="vertiefung">
-<p><em>Draft – explanation and further-learning links will follow.</em></p>
+<p>Among the crop plants with smooth leaves grow weeds with lobed leaves. Colour and size do not help; both vary in both species. You probably needed several seconds and perhaps got one wrong.</p>
+<p>At 5 km/h a hoeing machine sees 1.4 m of new row every second, on several rows at once, with wind, shadows and overlapping leaves. Fixed rules such as “green means weed” only work as long as the crop has not emerged. This is called <strong>green-on-brown</strong>. The hard task is <strong>green-on-green</strong>.</p>
+<p>That is why the features are learned from examples. A neural network finds out by itself that leaf edges matter more than shades of colour, provided the examples show it.</p>
+<p><strong>Further learning</strong></p>
+<ul>
+<li>📖 <a href="https://arxiv.org/abs/2401.13931">Precision Robotic Spot-Spraying</a> – from camera image to nozzle, open access</li>
+</ul>
 </div>
+<aside class="notes">
+<p>As a contest with a time limit: 27 plants in 5 seconds.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
-<section id="tasks-in-the-field" class="slide level2">
-<h2>Tasks in the field</h2>
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>Draft</strong> – the English text will be added once the German version of this slide is final.</p>
+<section id="four-questions-for-an-image" class="slide level2">
+<h2>Four questions for an image</h2>
+
+<img data-src="kapitel07.en_files/figure-revealjs/cell-4-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<p>Same method, very different consequences of an error.</p>
 </div>
-</div>
+<div class="quelle">
+<p>Own drawings</p>
 </div>
 <div class="vertiefung">
-<p><em>Draft – explanation and further-learning links will follow.</em></p>
+<p>The same methods solve very different tasks. With <strong>weeds</strong> speed counts, and one missed seedling is tolerable. With <strong>harvesting</strong> the right moment matters, and the fruit is often half hidden behind leaves. <strong>Diseases</strong> at first show only as small spots; this needs sharp images and expert knowledge when labelling.</p>
+<p>For <strong>people</strong> other standards apply. An error that may occur once in a hundred cases with weeds is unacceptable here. That is why one never relies on the camera alone (chapter 10).</p>
+<p>Before every project ask: which decision should the image trigger, and what does an error in either direction cost?</p>
 </div>
+<aside class="notes">
+<p>Replace with example images from the group’s projects once released.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="sec-methoden" class="slide level2 unterkapitel">
 <h2>7.2 Methods</h2>
+<p>Recognise, frame, colour in</p>
 </section>
-<section id="classification-detection-segmentation" class="slide level2">
-<h2>Classification, detection, segmentation</h2>
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>Draft</strong> – the English text will be added once the German version of this slide is final.</p>
+<section id="how-precise-does-it-have-to-be" class="slide level2">
+<h2>How precise does it have to be?</h2>
+
+<img data-src="kapitel07.en_files/figure-revealjs/cell-5-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<p>As precise as necessary, not as precise as possible.</p>
 </div>
-</div>
+<div class="quelle">
+<p>Own drawings</p>
 </div>
 <div class="vertiefung">
-<p><em>Draft – explanation and further-learning links will follow.</em></p>
+<p>Three methods answer three questions of different precision. <strong>Classification</strong> gives the whole image a label. That is enough to decide whether a trip is worthwhile. <strong>Detection</strong> draws frames around each object, the <strong>bounding boxes</strong>. These suffice to open a nozzle or guide a blade. <strong>Segmentation</strong> assigns a class to every pixel. Only this provides the exact shape and thus leaf area or the point at which a laser should aim.</p>
+<p>Effort grows with precision. A label takes a second, a box a few seconds, a clean mask can take minutes. The network also needs longer to compute.</p>
+<p>So choose the <strong>simplest</strong> method that is good enough for the action. If you switch a nozzle 25 cm wide, you do not need a pixel-perfect mask.</p>
+<p><strong>Further learning</strong></p>
+<ul>
+<li>📖 <a href="https://arxiv.org/abs/2306.04557">PhenoBench</a> – large dataset of sugar beet and weeds, open access</li>
+<li>🌐 <a href="https://sstiene.github.io/grundlagen_der_ki/">Fundamentals of AI</a> – sister lecture: neural networks and CNNs in detail</li>
+</ul>
 </div>
 </section>
-<section id="models-in-practice" class="slide level2">
-<h2>Models in practice</h2>
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>Draft</strong> – the English text will be added once the German version of this slide is final.</p>
+<section id="nobody-starts-from-scratch" class="slide level2">
+<h2>Nobody starts from scratch</h2>
+
+<img data-src="kapitel07.en_files/figure-revealjs/cell-6-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<p>The loop back to better images is the real work.</p>
 </div>
-</div>
+<div class="quelle">
+<p>Own illustration</p>
 </div>
 <div class="vertiefung">
-<p><em>Draft – explanation and further-learning links will follow.</em></p>
+<p>Training a network from scratch takes millions of images. In practice you start with a <strong>pretrained model</strong>, for example from the YOLO family. It knows edges, surfaces and shapes from everyday images. This knowledge is transferred to the new task, which is called <strong>transfer learning</strong>.</p>
+<p>A few hundred to a thousand own images are often enough. During <strong>fine-tuning</strong> the model adapts to crops and weeds. Then comes the most important step, and the one most often skipped: testing on fields the model has <strong>never</strong> seen.</p>
+<p>Finally it has to fit on the machine’s computer. To this end it is made smaller, for instance by calculating with less precise numbers (<strong>quantisation</strong>), and its speed is measured where it will run. The red arrow is the real work: collect errors, supply suitable images, train again.</p>
+<p><strong>Further learning</strong></p>
+<ul>
+<li>🌐 <a href="https://sstiene.github.io/grundlagen_der_ki/">Fundamentals of AI</a> – sister lecture: neural networks and CNNs in detail</li>
+</ul>
 </div>
 </section>
 <section id="sec-daten" class="slide level2 unterkapitel">
 <h2>7.3 Data</h2>
+<p>No good AI without good data</p>
 </section>
-<section id="data-collection-and-annotation" class="slide level2">
-<h2>Data collection and annotation</h2>
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>Draft</strong> – the English text will be added once the German version of this slide is final.</p>
+<section id="twelve-times-the-same-plant" class="slide level2">
+<h2>Twelve times the same plant</h2>
+
+<img data-src="kapitel07.en_files/figure-revealjs/cell-7-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<p>Variety beats quantity.</p>
 </div>
-</div>
+<div class="quelle">
+<p>Own drawings</p>
 </div>
 <div class="vertiefung">
-<p><em>Draft – explanation and further-learning links will follow.</em></p>
+<p>To us this is always the same crop. To a network it is twelve different images. Growth, light, moisture and shadows change colour, size and outline more than the difference between some species. What is missing in the training data the model will not recognise reliably later.</p>
+<p>Good <strong>data collection</strong> therefore plans for variety: several sites, varieties, growth stages, times of day and years. A thousand images from one morning count for less than two hundred from twenty days.</p>
+<p>Then comes <strong>annotation</strong>: people label every image, usually with tools such as CVAT or Label Studio. This is expensive and error-prone. Define beforehand what counts as a weed. Does volunteer rapeseed? Two people independently labelling the same images quickly show where the rules are unclear.</p>
+<p><strong>Further learning</strong></p>
+<ul>
+<li>📖 <a href="https://arxiv.org/abs/2306.04557">PhenoBench</a> – large dataset of sugar beet and weeds, open access</li>
+</ul>
 </div>
+<aside class="notes">
+<p>Question: which row or column would you most likely forget?</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
-<section id="bias-and-generalisation" class="slide level2">
-<h2>Bias and generalisation</h2>
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>Draft</strong> – the English text will be added once the German version of this slide is final.</p>
+<section id="good-in-the-lab-weak-in-the-field" class="slide level2">
+<h2>Good in the lab, weak in the field</h2>
+
+<img data-src="kapitel07.en_files/figure-revealjs/cell-8-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<p>What counts is the field the model does not know yet.</p>
 </div>
-</div>
+<div class="quelle">
+<p>Data: <span class="citation" data-cites="chalmers2026">Chalmers Research (<a href="#/references" role="doc-biblioref" onclick="">2026</a>)</span> (one representative experiment); cf. <span class="citation" data-cites="weyler2024"><span class="nocase">Weyler et al.</span> (<a href="#/references" role="doc-biblioref" onclick="">2024</a>)</span></p>
 </div>
 <div class="vertiefung">
-<p><em>Draft – explanation and further-learning links will follow.</em></p>
+<p>A study from 2026 trained models on one dataset and tested them on another. In a typical example detection quality fell from 0.67 to 0.41. Both datasets show crops and weeds; only camera, field and labelling differ. Experts call this <strong>domain shift</strong>.</p>
+<p>The reason is easy to see. The model learns everything that helps in training, including incidental things such as soil colour or image sharpness. If these change, it loses its footing.</p>
+<p>So always test on <strong>unknown</strong> fields and years. If images from the same field are split randomly between training and test, you mainly measure the model’s memory. For this reason the PhenoBench dataset contains a test field that does not occur in training. Ask manufacturers, too, where their figures were measured.</p>
+<p><strong>Further learning</strong></p>
+<ul>
+<li>🌐 <a href="https://research.chalmers.se/en/publication/554205">Crop–weed visual perception under dataset shift</a> – 2026 study, abstract</li>
+<li>📖 <a href="https://arxiv.org/abs/2306.04557">PhenoBench</a> – large dataset of sugar beet and weeds, open access</li>
+</ul>
 </div>
 </section>
 <section id="sec-echtzeit" class="slide level2 unterkapitel">
 <h2>7.4 From detection to action</h2>
+<p>Deciding, hitting, computing</p>
 </section>
-<section id="latency-and-speed" class="slide level2">
-<h2>Latency and speed</h2>
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>Draft</strong> – the English text will be added once the German version of this slide is final.</p>
+<section id="when-does-it-hoe" class="slide level2">
+<h2>When does it hoe?</h2>
+<div class="nl-aufgabe">
+<p><strong>Task:</strong> Choose a threshold for lettuce and one for cereals. Justify the difference.</p>
 </div>
+<div class="nn-widget" data-widget="schwelle">
+
 </div>
+<div class="quelle">
+<p>Simulated model outputs</p>
 </div>
 <div class="vertiefung">
-<p><em>Draft – explanation and further-learning links will follow.</em></p>
+<p>A network does not say “weed” but “72% weed”. <strong>We</strong> decide from which value the blade hoes. This <strong>threshold</strong> is not a technical detail but a decision about errors.</p>
+<p>A low threshold catches almost all weeds and damages crop plants in the process. A high one spares the crop and leaves weeds standing. As long as the two clouds of points overlap, no threshold can avoid both errors. Only a better model moves them further apart.</p>
+<p>Where the threshold should lie depends on the farm. With lettuce every lost plant is expensive. In dense cereals one damaged plant hardly matters. And where people are to be detected, the threshold is set so low that the machine stops once too often rather than once too rarely.</p>
 </div>
 </section>
-<section id="computing-in-the-field" class="slide level2">
-<h2>Computing in the field</h2>
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>Draft</strong> – the English text will be added once the German version of this slide is final.</p>
+<section id="does-the-tool-still-hit" class="slide level2">
+<h2>Does the tool still hit?</h2>
+<div class="nl-aufgabe">
+<p><strong>Task:</strong> With a distance of 60 cm and a latency of 300 ms, how fast may the machine drive at most?</p>
 </div>
+<div class="nn-widget" data-widget="latenz">
+
 </div>
+<div class="quelle">
+<p>Own calculation</p>
 </div>
 <div class="vertiefung">
-<p><em>Draft – explanation and further-learning links will follow.</em></p>
+<p>Time passes between image and action: capture, compute, decide, open the valve. The machine does not stand still during this <strong>latency</strong>; it keeps driving. The distance is <span class="math inline">\(s = v \cdot t\)</span>. At 5 km/h (1.4 m/s) and 100 ms this is 14 cm.</p>
+<p>That is why the camera sits <strong>in front of</strong> the tool. If the distance is larger than the travel during the latency, the machine waits for the remainder and hits. If it is smaller, every reaction comes too late, however good the model is.</p>
+<p>A constant delay can be compensated, a <strong>fluctuating</strong> one cannot. If detection takes sometimes 50 and sometimes 150 ms, the tool misses by up to 14 cm at 5 km/h. So the time of capture is stored with each image and used as the starting point. In the lab course you will determine this lead time for a nozzle.</p>
+</div>
+<aside class="notes">
+<p>Solution: 0.6 m / 0.3 s = 2 m/s = 7.2 km/h.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="large-and-clever-or-small-and-fast" class="slide level2">
+<h2>Large and clever or small and fast?</h2>
+
+<img data-src="kapitel07.en_files/figure-revealjs/cell-9-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<p>First fast enough, then as good as possible.</p>
+</div>
+<div class="quelle">
+<p>Example values with a typical curve</p>
+</div>
+<div class="vertiefung">
+<p>There is no data centre in the field. The computer sits in a dustproof housing, gets hot and runs on battery. Small computers with a graphics processor, such as NVIDIA’s Jetson family, are common.</p>
+<p>Larger models detect a little better and take much longer. The relationship is not linear: at first more computation brings a lot, later hardly anything. The points in the picture are example values; the shape of the curve is typical. When choosing, the first question is whether the model is <strong>fast enough</strong>, and only among the fast ones which detects best.</p>
+<p>Several cameras across the working width share the computing time. Six cameras at 10 images per second each need 60 images per second. Forget that and you choose a model that only works in a test with one camera.</p>
 </div>
 </section>
-<section id="lab-course-computer-vision" class="slide level2">
-<h2>Lab course: computer vision</h2>
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>Draft</strong> – the English text will be added once the German version of this slide is final.</p>
-</div>
-</div>
+<section id="in-the-lab-course-from-image-to-nozzle" class="slide level2">
+<h2>In the lab course: from image to nozzle</h2>
+
+<img data-src="kapitel07.en_files/figure-revealjs/cell-10-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<p>Camera, detection, action: three programs you can check one by one.</p>
 </div>
 <div class="vertiefung">
-<p><em>Draft – explanation and further-learning links will follow.</em></p>
+<p>In the fifth lab session you rebuild the whole chain with ROS 2. One <strong>node</strong> reads the camera, a second detects tree trunks with a pretrained model, a third calculates the lead time and switches a virtual spray nozzle.</p>
+<p>The nodes do not know each other. They exchange messages over <strong>topics</strong>. This has an advantage: you can replace the detection node with another without changing the rest. And you can observe each stage separately when something goes wrong.</p>
+<p>Measure the latency first. A typical pitfall is not the model but the time stamp. The names in the picture are simplified and may differ in the lab guide.</p>
+<p><strong>Further learning</strong></p>
+<ul>
+<li>🌐 <a href="https://sstiene.github.io/agriculture_robotics/">Course overview with lab sessions</a> – all six sessions</li>
+</ul>
 </div>
 </section>
 <section id="chapter-7-at-a-glance" class="slide level2">
 <h2>Chapter 7 at a glance</h2>
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>Draft</strong> – summary follows.</p>
-</div>
-</div>
-</div>
+<ul>
+<li><strong>Semantics</strong> says what something is and triggers the action</li>
+<li><strong>Choose the method:</strong> as precise as the action requires</li>
+<li><strong>Data:</strong> variety beats quantity, test on unknown fields</li>
+<li><strong>Threshold:</strong> a decision between two errors</li>
+<li><strong>Latency</strong> times speed must be less than the distance to the tool</li>
+</ul>
 <div class="vertiefung">
-<p><em>Draft.</em></p>
+<p><strong>Self-check</strong> – can you …</p>
+<ol type="1">
+<li>explain when segmentation is needed instead of detection?</li>
+<li>describe the path from pretrained model to machine?</li>
+<li>explain why a test on the same field is misleading?</li>
+<li>name the consequences of a low and a high threshold?</li>
+<li>calculate how far the machine travels at 8 km/h and 150 ms?</li>
+<li>explain why the largest model is often not the best?</li>
+</ol>
+</div>
+</section>
+<section id="references" class="slide level2 quellen smaller scrollable">
+<h2>References</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-chalmers2026" class="csl-entry" role="listitem">
+Chalmers Research. 2026. <em>Reproducible Reliability Benchmarking for Crop–Weed Visual Perception Under Dataset Shift</em>. <a href="https://research.chalmers.se/en/publication/554205">https://research.chalmers.se/en/publication/554205</a>.
+</div>
+<div id="ref-weyler2024" class="csl-entry" role="listitem">
+<span class="nocase">Weyler, Jan, Federico Magistri, Elias Marks, Yue Linn Chong, Matteo Sodano, et al.</span> 2024. <span>“PhenoBench: A Large Dataset and Benchmarks for Semantic Image Interpretation in the Agricultural Domain.”</span> <em>IEEE Transactions on Pattern Analysis and Machine Intelligence</em> 46 (12): 9583–94. <a href="https://arxiv.org/abs/2306.04557">https://arxiv.org/abs/2306.04557</a>.
+</div>
 </div>
 
 </section>
@@ -534,6 +684,8 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
         ]
       });
     </script>
+    <script src="agrar.js"></script>
+    <script src="ki.js"></script>
     <script src="../kurs.js"></script>
     <script src="widgets.js"></script>
     <script id="quarto-html-after-body" type="application/javascript">

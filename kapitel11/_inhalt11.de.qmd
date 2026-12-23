@@ -1,6 +1,10 @@
 ## Lernziele
 
-<!-- ENTWURF (Stand 06.12.2026): Stichpunkte und geplante Darstellungen. Abbildungen, Erklärtexte (vertiefung) und englische Fassung folgen. -->
+```{python}
+#| include: false
+from betriebfig import *
+L = 'de'
+```
 
 ::: {.lernziele .zweispaltig}
 In diesem Kapitel lernen Sie:
@@ -16,212 +20,220 @@ Nachweisen, was getan wurde
 
 ## Einordnung: Wo stehen wir im Kreislauf?
 
-:::: {.columns}
-::: {.column width="52%"}
-- Schwerpunkt dieses Kapitels: **Ergebnis erfassen und Planen (Betrieb)**
-- Kreislauf: Planen – Fahren – Arbeiten – Ergebnis erfassen – Anpassen
-:::
-::: {.column width="48%"}
-::: {.callout-note appearance="simple" icon=false}
-**🖼 Geplante Darstellung**
+```{python}
+#| fig-align: center
+kreislauf(L, aktiv=[3, 0])
+```
 
-Wiederkehrende Kreislaufgrafik aus Kapitel 1; die Phasen dieses Kapitels farbig hervorgehoben, die übrigen grau.
+::: {.kern}
+Was heute erfasst wird, plant morgen mit.
 :::
-:::
-::::
 
 ::: {.vertiefung}
-**Kernaussage:** Dieses Kapitel vertieft den Kreislauf im Bereich Ergebnis erfassen und Planen (Betrieb).
+Der Kreislauf schließt sich, und zwar jetzt auf der Ebene des ganzen Betriebs. Bisher ging es um einen Arbeitsgang: planen, fahren, arbeiten, messen, nachstellen. Nun geht es um die Saison und das Konto. Was die Maschine **erfasst**, wird zum Nachweis, zur Rechnung und zur Grundlage für den nächsten **Plan**.
 
-*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+Drei Fragen bleiben für das letzte Kapitel: Was passiert mit den Daten? Rechnet sich das Ganze? Und wie verändert es die Arbeit der Menschen auf dem Betrieb?
 :::
 
-## Dokumentation und Rückverfolgbarkeit
+## Der Bericht schreibt sich selbst
 
-:::: {.columns}
-::: {.column width="52%"}
-- Pflichten: Pflanzenschutz, Düngung
-- Automatisch: wer, wann, wo, was, wie viel
-- ISOBUS TC-BAS/TC-GEO als Datenquelle
-:::
-::: {.column width="48%"}
-::: {.callout-note appearance="simple" icon=false}
-**🖼 Geplante Darstellung**
+```{python}
+#| fig-align: center
+aufzeichnung(L)
+```
 
-Datensatz eines Arbeitsgangs als Karte und Tabelle.
+::: {.quelle}
+Beispieldaten; @aef2020; @lwk2026
 :::
-:::
-::::
 
 ::: {.vertiefung}
-**Kernaussage:** Autonome Maschinen dokumentieren ihre Arbeit automatisch und lückenlos.
+Eine autonome Maschine weiß ohnehin, wo sie ist, was sie tut und wann. Sie muss es nur aufschreiben. Links steht das Ergebnis als **Karte**, rechts als **Tabelle**. Beide stammen aus denselben Messwerten.
 
-*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+Der Standard dafür kommt aus der ISOBUS-Welt. **TC-BAS** erfasst Summen je Auftrag, also Fläche, Zeit und Menge. **TC-GEO** hält die Werte zu jedem Ort fest und macht daraus eine Karte.
+
+Für Pflanzenschutz und Düngung sind Aufzeichnungen **Pflicht**. Anwendungen von Pflanzenschutzmitteln müssen ab dem 1. Januar 2027 elektronisch dokumentiert sein. Beim Mulchen verlangt das niemand, nützlich ist es trotzdem. Beachten Sie die rote Stelle: Eine ehrliche Aufzeichnung zeigt auch, was **nicht** erledigt wurde.
+
+**Weiterlernen**
+
+- 📖 [AEF: ISOBUS-Funktionalitäten](https://www.aef-online.org/fileadmin/MEDIA/downloads/2020/AEF_Handfan_dt_01.pdf) – was TC-BAS und TC-GEO aufzeichnen
+- 🌐 [Landwirtschaftskammer Niedersachsen: Dokumentationspflicht](https://www.pflanzenschutzdienst-niedersachsen.de/pflanzenschutz/news/29578_Dokumentationspflicht_von_Pflanzenschutzmittel-Anwendungen_Neue_Vorgaben_ab_2026) – aktuelle Vorgaben zum Pflanzenschutz
 :::
 
-## Datenformate und FMIS
+## Vom Feld ins Büro und zurück
 
-:::: {.columns}
-::: {.column width="52%"}
-- Farm-Management-Informationssysteme
-- ISO-XML, Herstellerformate, Schnittstellen
-- Daten aus dem Feld zurück in die Planung
-:::
-::: {.column width="48%"}
-::: {.callout-note appearance="simple" icon=false}
-**🖼 Geplante Darstellung**
+```{python}
+#| fig-align: center
+datenfluss(L)
+```
 
-Datenfluss: Maschine → Terminal → Cloud/FMIS → Planung → Applikationskarte → Maschine.
+::: {.quelle}
+Eigene Darstellung
 :::
-:::
-::::
 
 ::: {.vertiefung}
-**Kernaussage:** Daten schließen den Kreislauf: Ergebnisse der Arbeit fließen in die nächste Planung.
+Aufgezeichnete Daten nützen wenig, wenn sie auf der Maschine bleiben. Sie wandern in die **Betriebssoftware**, im Fachjargon Farm-Management-Informationssystem oder kurz **FMIS**. Dort liegen Schläge, Aufträge, Betriebsmittel und Ergebnisse zusammen.
 
-*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+Damit Maschine und Software verschiedener Hersteller sich verstehen, gibt es ein gemeinsames Dateiformat: **ISO-XML**. Es funktioniert in beide Richtungen. Hin kommen Aufträge und Applikationskarten, zurück die erledigte Arbeit. Daneben gibt es Schnittstellen der Hersteller, die bequemer sind, aber nur untereinander passen.
+
+Ein Beispiel für den Rückweg: Reihe 4 zeigt drei Mal hintereinander hohen Aufwuchs und hohen Strombedarf. Der nächste Auftrag plant dort weniger Tempo ein oder kommt eine Woche früher.
+
+**Weiterlernen**
+
+- 📖 [AEF: ISOBUS-Funktionalitäten](https://www.aef-online.org/fileadmin/MEDIA/downloads/2020/AEF_Handfan_dt_01.pdf) – was TC-BAS und TC-GEO aufzeichnen
 :::
 
-## Datensouveränität
+## Wem gehören die Daten?
 
-:::: {.columns}
-::: {.column width="52%"}
-- Wem gehören Maschinendaten?
-- Datenzugang nach EU Data Act
-- Vertrauen als Voraussetzung für Akzeptanz
-:::
-::: {.column width="48%"}
-::: {.callout-note appearance="simple" icon=false}
-**🖼 Geplante Darstellung**
+```{python}
+#| fig-align: center
+datenhoheit(L)
+```
 
-Akteure Landwirt – Hersteller – Dienstleister mit Datenflüssen und Fragezeichen.
+::: {.quelle}
+Vereinfacht nach @praxisagrar2025
 :::
-:::
-::::
 
 ::: {.vertiefung}
-**Kernaussage:** Wer die Daten kontrolliert, ist eine Kernfrage für die Akzeptanz digitaler und autonomer Landtechnik.
+Die überraschende Antwort: juristisch niemandem. An Daten gibt es in Deutschland kein Eigentum wie an einem Traktor. Entscheidend ist, wer sie **nutzen** und weitergeben darf.
 
-*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+Das regelt seit dem 12. September 2025 der **EU Data Act**. Wer eine vernetzte Maschine nutzt, darf auf die Daten zugreifen, die dabei entstehen, und sie an Dritte weitergeben lassen, etwa an die Beratung oder an andere Software. Der Hersteller braucht für seine eigene Nutzung einen **Vertrag** mit dem Nutzer.
+
+Warum ist das wichtig? Ertragskarten verraten viel über einen Betrieb, zum Beispiel vor Pachtverhandlungen. Wer fürchtet, dass seine Daten irgendwo landen, schaltet die Aufzeichnung ab. Lesen Sie deshalb vor dem Kauf, was der Vertrag zu Daten sagt. Dies ist ein Überblick, keine Rechtsberatung.
+
+**Weiterlernen**
+
+- 🌐 [Praxis-Agrar: EU Data Act](https://www.praxis-agrar.de/pflanze/ackerbau/digitalisierung/eu-data-act-neue-chancen-fuer-agrarbetriebe) – was sich für Betriebe ändert
 :::
 
 ::: {.notes}
-Aktuellen Stand des EU Data Act für Agrardaten vor der Vorlesung prüfen.
+Stand Dezember 2026. Vor der Vorlesung prüfen.
 :::
 
 ## 11.2 Wirtschaftlichkeit {#sec-wirtschaft .unterkapitel}
 
 Rechnet sich das?
 
-## Kostenvergleich
+## Ab wann lohnt sich der Roboter?
 
-:::: {.columns}
-::: {.column width="52%"}
-- Investition, Abschreibung, Wartung, Energie
-- Eingesparte Arbeitszeit und Betriebsmittel
-- Auslastung über die Saison
-- Dienstleister und Lohnunternehmer als Modell
+::: {.nl-aufgabe}
+**Aufgabe:** Was senkt die Kosten stärker: halber Kaufpreis, doppelte Fläche oder keine Aufsicht?
 :::
-::: {.column width="48%"}
-::: {.callout-note appearance="simple" icon=false}
-**🖼 Geplante Darstellung**
 
-Balkendiagramm Kosten je ha: konventionell vs. Roboter (Beispielrechnung, Annahmen offenlegen); Interaktiv: Auslastung per Schieberegler.
+::: {.nn-widget data-widget="kosten"}
 :::
+
+::: {.quelle}
+Beispielrechnung, Annahmen unter „Mehr dazu“; vgl. @lowenberg2021
 :::
-::::
 
 ::: {.vertiefung}
-**Kernaussage:** Ob sich ein Roboter rechnet, hängt vor allem an seiner Auslastung.
+Ein Roboter kostet Geld, auch wenn er in der Halle steht. Diese **festen Kosten** verteilen sich auf die bearbeitete Fläche. Bei 50 ha im Jahr sind sie erdrückend, bei 300 ha kaum noch zu sehen. Deshalb fällt die blaue Kurve erst steil und dann immer flacher.
 
-*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+**Die Annahmen der Rechnung:** 8 Jahre Nutzung ohne Restwert, 4 % Zinsen auf den halben Kaufpreis, 5 % Wartung im Jahr, 6 €/ha Energie, 0,5 ha/h Flächenleistung, 25 € Stundenlohn für die Aufsicht. Mehrmaliges Mulchen derselben Fläche zählt mehrfach. Alle Werte sind Beispiele, keine Marktpreise.
+
+Schieben Sie die **Aufsicht** auf 100 %. Allein der Lohn kostet dann 50 €/ha, und der Vorteil verschwindet. Zum selben Ergebnis kommt eine Studie aus Großbritannien für kleine und mittlere Betriebe. Nicht berücksichtigt ist, was die gewonnene Zeit des Betriebsleiters wert ist und ob überhaupt jemand zum Fahren da wäre.
+
+**Weiterlernen**
+
+- 📖 [Lessons to be learned in adoption of autonomous equipment for field crops](https://uknowledge.uky.edu/agecon_facpub/27) – warum Aufsicht und Regeln über den Nutzen entscheiden, auf Englisch
+- 📖 [Economically optimal farmer supervision of crop robots](https://doi.org/10.1016/j.atech.2022.100110) – wie viel Aufsicht sich lohnt, frei zugänglich, auf Englisch
 :::
 
-## Flottengröße
+## Wie viele Maschinen brauche ich?
 
-:::: {.columns}
-::: {.column width="52%"}
-- Wie viele Roboter für die Arbeit im Arbeitsfenster?
-- Flächenleistung × Einsatzstunden × Tage
-- Aufsichtsaufwand pro Roboter
+::: {.nl-aufgabe}
+**Aufgabe:** Zwei Tage fallen durch Regen aus. Wie ändert sich die Flotte, und was könnten Sie stattdessen tun?
 :::
-::: {.column width="48%"}
-::: {.callout-note appearance="simple" icon=false}
-**🖼 Geplante Darstellung**
 
-Rechenbeispiel als Formel und kleines Widget.
+::: {.nn-widget data-widget="flotte"}
 :::
+
+::: {.quelle}
+Eigene Rechnung, Beispielwerte
 :::
-::::
 
 ::: {.vertiefung}
-**Kernaussage:** Die Flottengröße folgt aus Arbeitsfenster und Flächenleistung – und begrenzt wird sie durch die Aufsicht.
+Feldarbeit hat ein **Zeitfenster**. Unkraut muss klein sein, der Boden trocken, die Ernte steht bevor. Die Rechnung dazu ist kurz: Fläche geteilt durch Tage mal Stunden mal Flächenleistung, dann aufrunden.
 
-*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+Interessant ist, woran man drehen kann. Wer nicht nur 10, sondern 20 Stunden am Tag arbeiten lässt, braucht halb so viele Maschinen. Genau das ist ein Vorteil autonomer Technik, sofern Lärm, Tau und Tierschutz es zulassen. Beim Mulchen spricht vieles gegen die Nacht, weil dann Igel und andere Tiere unterwegs sind.
+
+Viele kleine Maschinen haben einen weiteren Vorzug. Fällt eine von acht aus, fehlt ein Achtel der Leistung. Fällt die eine große aus, steht alles. Dafür steigt der Aufwand für die Aufsicht (Kapitel 9). Rechnen Sie außerdem Regentage und Ladezeiten ab.
 :::
 
 ## 11.3 Akzeptanz und Ausblick {#sec-ausblick .unterkapitel}
 
 Wie geht es weiter?
 
-## Akzeptanz und Arbeitsorganisation
+## Was macht der Landwirt dann den ganzen Tag?
 
-:::: {.columns}
-::: {.column width="52%"}
-- Neue Rollen: vom Fahrer zum Flottenmanager
-- Qualifikation und Vertrauen
-- Gesellschaftliche Wahrnehmung
-:::
-::: {.column width="48%"}
-::: {.callout-note appearance="simple" icon=false}
-**🖼 Geplante Darstellung**
+```{python}
+#| fig-align: center
+arbeitstag(L)
+```
 
-Vorher/Nachher Arbeitstag eines Landwirts als zwei Zeitleisten.
+::: {.quelle}
+Eigenes Beispiel, keine Erhebung
 :::
-:::
-::::
 
 ::: {.vertiefung}
-**Kernaussage:** Autonome Landtechnik verändert Arbeit eher, als dass sie sie abschafft.
+Heute sitzt jemand neun Stunden auf dem Schlepper. Mit Robotern beginnt der Tag mit einem Kontrollgang, dann bleibt Zeit für die Arbeit an Bäumen und Früchten. Um halb elf meldet sich eine Maschine, jemand fährt hin. Die Mulcher arbeiten weiter, auch in der Mittagspause.
 
-*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+Das Bild ist ein Beispiel und zeigt eine gute Seite. Die andere: Man ist nie ganz fertig, das Telefon kann immer klingeln. Eintönige Stunden fallen weg, dafür kommen Störungssuche und Planung hinzu. Autonome Technik **verschiebt** Arbeit eher, als dass sie sie abschafft.
+
+Ob Betriebe sie annehmen, hängt vor allem am **Vertrauen**. Das wächst mit nachvollziehbarem Verhalten: Eine Maschine, die sagt, warum sie stehen bleibt, wird eher akzeptiert als eine, die nur schweigt. Auch Nachbarn und Spaziergänger wollen wissen, was dort fährt.
 :::
 
-## Ausblick
+::: {.notes}
+Diskussion: Würden Sie diesen Tag tauschen wollen?
+:::
 
-:::: {.columns}
-::: {.column width="52%"}
-- Schwärme und heterogene Flotten
-- Drohnen und Bodenroboter im Verbund
-- KI-Agenten für Planung und Leitstand
-- Forschung an der Hochschule: Testfeld für autonome Landmaschinen
-:::
-::: {.column width="48%"}
-::: {.callout-note appearance="simple" icon=false}
-**🖼 Geplante Darstellung**
+## Wohin geht die Reise?
 
-Collage aus Schlagworten; eigenes Foto vom Testfeld.
+```{python}
+#| fig-align: center
+ausblick(L)
+```
+
+::: {.kern}
+Der Kreislauf bleibt, die Beteiligten werden mehr.
 :::
+
+::: {.quelle}
+Eigene Darstellung
 :::
-::::
 
 ::: {.vertiefung}
-**Kernaussage:** Die Entwicklung geht von einzelnen Maschinen zu vernetzten Systemen, in denen Planung, Arbeit und Auswertung zusammenwachsen.
+Bisher arbeitet meist eine Maschine an einer Aufgabe. Der nächste Schritt sind **Verbünde**. Eine Drohne fliegt voraus und sieht, wo Gras hoch steht oder Unkraut wächst. Ein KI-Agent macht daraus einen Vorschlag: welche Maschine, wohin, in welcher Reihenfolge. Ein Mensch prüft und entscheidet. Bodenroboter führen aus und melden zurück.
 
-*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+Sie erkennen den Kreislauf wieder, nur verteilt auf mehrere Beteiligte. Alles aus dieser Vorlesung kehrt darin zurück: Lokalisierung, Wahrnehmung, Gerätesteuerung, Qualitätsmessung, Störungen und Sicherheit.
+
+Offen ist vieles davon: Wie einigen sich Maschinen verschiedener Hersteller? Wie bleibt der Vorschlag eines Agenten nachvollziehbar? Und wie weist man Sicherheit für ein ganzes System nach? An solchen Fragen wird auch auf Testfeldern an Hochschulen geforscht. Vielleicht ist eine davon Ihre Abschlussarbeit.
+:::
+
+::: {.notes}
+Hier passt ein eigenes Foto vom Testfeld.
 :::
 
 ## Kapitel 11 auf einen Blick
 
-- Autonome Maschinen dokumentieren automatisch
-- Daten schließen den Kreislauf zur Planung
-- Wirtschaftlichkeit hängt an Auslastung und Aufsicht
-- Autonomie verändert Rollen und Arbeitsorganisation
+- **Aufzeichnung:** wer, wann, wo, was, wie viel, auch das Ausgelassene
+- **Kreislauf:** aus der Arbeit von heute wird der Plan für morgen
+- **Data Act:** Nutzer haben Zugang, Hersteller brauchen einen Vertrag
+- **Kosten** hängen an Auslastung und Aufsicht
+- **Arbeit** verschiebt sich: weniger fahren, mehr entscheiden
 
 ::: {.vertiefung}
 **Zur Selbstkontrolle** – können Sie …
 
-1. Welche Daten dokumentiert ein Arbeitsgang?
-2. Wovon hängt die Wirtschaftlichkeit eines Feldroboters vor allem ab?
-3. Wie verändert sich die Rolle des Landwirts?
+1. nennen, welche Daten ein Arbeitsgang liefert und wozu sie dienen?
+2. den Weg der Daten von der Maschine bis zum nächsten Auftrag beschreiben?
+3. erklären, was der Data Act dem Nutzer einer Maschine erlaubt?
+4. begründen, warum Kosten je Hektar mit der Fläche sinken?
+5. die Flottengröße für 30 ha in 4 Tagen bei 12 h/Tag und 0,5 ha/h berechnen?
+6. beschreiben, wie sich die Rolle des Landwirts verändert?
+:::
+
+## Quellen {.quellen}
+
+::: {#refs}
 :::

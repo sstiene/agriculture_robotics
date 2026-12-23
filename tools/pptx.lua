@@ -24,6 +24,9 @@ local inner = {
     if c:includes('quelle') then   -- Quellenzeile -> Sprechernotizen (sonst eigene Folie ohne Titel)
       return pandoc.Div(pandoc.List({ pandoc.Para({ pandoc.Strong({ pandoc.Str(DE and 'Quelle:' or 'Source:') }) }) }) .. d.content, pandoc.Attr('', { 'notes' }))
     end
+    if c:includes('kern') then   -- Kernsatz unter dem Bild -> Sprechernotizen (sonst wird das Bild auf eine Spalte verkleinert)
+      return pandoc.Div(d.content, pandoc.Attr('', { 'notes' }))
+    end
     if c:includes('notes') or c:includes('columns') or c:includes('column') then return nil end
     for _, k in ipairs({ 'fragment', 'haken', 'nl-aufgabe', 'uk-inhalt', 'lernziele', 'zweispaltig', 'r-stack', 'callout' }) do
       if c:includes(k) then return d.content end

@@ -1,6 +1,10 @@
 ## Lernziele
 
-<!-- ENTWURF (Stand 06.12.2026): Stichpunkte und geplante Darstellungen. Abbildungen, Erklärtexte (vertiefung) und englische Fassung folgen. -->
+```{python}
+#| include: false
+from kifig import *
+L = 'de'
+```
 
 ::: {.lernziele .zweispaltig}
 In diesem Kapitel lernen Sie:
@@ -17,260 +21,311 @@ Rückblick auf Kapitel 4
 
 ## Einordnung: Wo stehen wir im Kreislauf?
 
-:::: {.columns}
-::: {.column width="52%"}
-- Schwerpunkt dieses Kapitels: **Arbeiten und Ergebnis erfassen (Wahrnehmung)**
-- Kreislauf: Planen – Fahren – Arbeiten – Ergebnis erfassen – Anpassen
-:::
-::: {.column width="48%"}
-::: {.callout-note appearance="simple" icon=false}
-**🖼 Geplante Darstellung**
+```{python}
+#| fig-align: center
+kreislauf(L, aktiv=[2, 3])
+```
 
-Wiederkehrende Kreislaufgrafik aus Kapitel 1; die Phasen dieses Kapitels farbig hervorgehoben, die übrigen grau.
+::: {.kern}
+Zum Arbeiten muss die Maschine verstehen, was sie sieht.
 :::
-:::
-::::
 
 ::: {.vertiefung}
-**Kernaussage:** Dieses Kapitel vertieft den Kreislauf im Bereich Arbeiten und Ergebnis erfassen (Wahrnehmung).
+In Kapitel 4 ging es darum, **wo** etwas ist. Zum Arbeiten genügt das nicht. Wer hacken, ernten oder spritzen will, muss wissen, **was** dort steht: Kultur oder Unkraut, reif oder unreif, gesund oder krank.
 
-*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+Bildverarbeitung mit künstlicher Intelligenz hilft an zwei Stellen des Kreislaufs. Beim **Arbeiten** löst sie eine Aktion aus, etwa das Öffnen einer Düse. Beim **Erfassen des Ergebnisses** prüft sie, ob die Aktion gelungen ist. Dieses Kapitel zeigt, wie das funktioniert und woran es in der Praxis scheitert. Wie neuronale Netze innen arbeiten, behandelt die Vorlesung „Grundlagen der KI“.
 :::
 
-## Was ist es?
+## Finden Sie das Unkraut?
 
-:::: {.columns}
-::: {.column width="52%"}
-- Kapitel 4: Wo ist etwas? Reihen, Stämme, Hindernisse
-- Jetzt: Kultur oder Unkraut? Reif oder unreif? Gesund oder krank?
-- Grundlage für Entscheidungen beim Arbeiten
+::: {.nl-aufgabe}
+**Aufgabe:** Klicken Sie alle Unkräuter an und werten Sie aus. Woran haben Sie sie erkannt?
 :::
-::: {.column width="48%"}
-::: {.callout-note appearance="simple" icon=false}
-**🖼 Geplante Darstellung**
 
-Dasselbe Feldbild zweimal: links mit Geometrie-Boxen, rechts mit semantischen Klassen eingefärbt.
+::: {.nn-widget data-widget="suchspiel"}
 :::
-:::
-::::
 
 ::: {.vertiefung}
-**Kernaussage:** Semantische Wahrnehmung beantwortet, was ein Objekt ist – das ist die Grundlage für selektives Arbeiten.
+Zwischen den Kulturpflanzen mit glatten Blättern wächst Unkraut mit gebuchteten Blättern. Farbe und Größe helfen nicht, beide schwanken bei beiden Arten. Sie haben vermutlich einige Sekunden gebraucht und sich vielleicht einmal vertan.
 
-*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+Eine Hackmaschine sieht bei 5 km/h jede Sekunde 1,4 m neue Reihe, auf mehreren Reihen zugleich, bei Wind, Schatten und überlappenden Blättern. Feste Regeln wie „grün heißt Unkraut“ funktionieren nur, solange die Kultur noch nicht aufgelaufen ist. Man nennt das **Grün auf Braun**. Die schwierige Aufgabe heißt **Grün auf Grün**.
+
+Deshalb lernt man die Merkmale aus Beispielen. Ein neuronales Netz findet selbst heraus, dass Blattränder wichtiger sind als Farbtöne, sofern die Beispiele das hergeben.
+
+**Weiterlernen**
+
+- 📖 [Precision Robotic Spot-Spraying](https://arxiv.org/abs/2401.13931) – vom Kamerabild bis zur Düse, frei zugänglich
 :::
 
-## Aufgaben im Feld
+::: {.notes}
+Als Wettbewerb mit Zeitlimit: 27 Pflanzen in 5 Sekunden.
+:::
 
-:::: {.columns}
-::: {.column width="52%"}
-- Kultur-Unkraut-Unterscheidung
-- Früchte erkennen und Reife bestimmen
-- Pflanzenzustand, Krankheiten, Schädlinge
-- Personen und Tiere (Sicherheit, Kapitel 10)
-:::
-::: {.column width="48%"}
-::: {.callout-note appearance="simple" icon=false}
-**🖼 Geplante Darstellung**
+## Vier Fragen an ein Bild
 
-Vier Kacheln mit eigenen Beispielbildern aus Projekten der AG; je Kachel eine Aufgabe.
+```{python}
+#| fig-align: center
+aufgaben(L)
+```
+
+::: {.kern}
+Gleiche Methode, sehr verschiedene Folgen eines Fehlers.
 :::
+
+::: {.quelle}
+Eigene Zeichnungen
 :::
-::::
 
 ::: {.vertiefung}
-**Kernaussage:** Die gleichen Methoden lösen sehr unterschiedliche Aufgaben – vom Unkraut bis zum Menschen vor der Maschine.
+Die gleichen Methoden lösen sehr verschiedene Aufgaben. Beim **Unkraut** zählt Tempo, und ein übersehenes Pflänzchen ist zu verschmerzen. Bei der **Ernte** kommt es auf den richtigen Zeitpunkt an, und die Frucht hängt oft halb verdeckt hinter Blättern. **Krankheiten** zeigen sich anfangs nur an kleinen Flecken; hier braucht man scharfe Bilder und Fachwissen beim Beschriften.
 
-*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+Bei **Menschen** gelten andere Maßstäbe. Ein Fehler, der beim Unkraut einmal unter hundert Fällen vorkommen darf, ist hier nicht hinnehmbar. Deshalb verlässt man sich nie allein auf die Kamera (Kapitel 10).
+
+Fragen Sie vor jedem Projekt: Welche Entscheidung soll das Bild auslösen, und was kostet ein Fehler in die eine und in die andere Richtung?
+:::
+
+::: {.notes}
+Durch Beispielbilder aus Projekten der Arbeitsgruppe ersetzen, sobald freigegeben.
 :::
 
 ## 7.2 Methoden {#sec-methoden .unterkapitel}
 
-Erkennen, segmentieren, verfolgen
+Erkennen, einrahmen, ausmalen
 
-## Klassifikation, Detektion, Segmentierung
+## Wie genau muss es sein?
 
-:::: {.columns}
-::: {.column width="52%"}
-- Klassifikation: Was ist im Bild?
-- Detektion: Wo ist es? (Bounding Box)
-- Segmentierung: Welche Pixel gehören dazu?
-- Verweis: Grundlagen der KI (CNNs)
-:::
-::: {.column width="48%"}
-::: {.callout-note appearance="simple" icon=false}
-**🖼 Geplante Darstellung**
+```{python}
+#| fig-align: center
+methoden(L)
+```
 
-Dasselbe Bild dreimal: Label, Boxen, Masken.
+::: {.kern}
+So genau wie nötig, nicht so genau wie möglich.
 :::
+
+::: {.quelle}
+Eigene Zeichnungen
 :::
-::::
 
 ::: {.vertiefung}
-**Kernaussage:** Welche Methode passt, hängt davon ab, was das Gerät für seine Aktion wissen muss.
+Drei Methoden beantworten drei verschieden genaue Fragen. Die **Klassifikation** gibt dem ganzen Bild ein Etikett. Das reicht, um zu entscheiden, ob sich eine Fahrt lohnt. Die **Detektion** zeichnet Rahmen um jedes Objekt, die **Bounding Boxes**. Damit lässt sich eine Düse öffnen oder ein Messer führen. Die **Segmentierung** ordnet jedem Pixel eine Klasse zu. Erst sie liefert die genaue Form und damit Blattfläche oder den Punkt, auf den ein Laser zielen soll.
 
-*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+Mit der Genauigkeit wächst der Aufwand. Ein Etikett ist in einer Sekunde vergeben, ein Rahmen in wenigen, eine saubere Maske kann Minuten dauern. Auch das Netz rechnet länger.
+
+Wählen Sie deshalb die **einfachste** Methode, die für die Aktion genügt. Wer eine 25 cm breite Düse schaltet, braucht keine pixelgenaue Maske.
+
+**Weiterlernen**
+
+- 📖 [PhenoBench](https://arxiv.org/abs/2306.04557) – großer Datensatz mit Zuckerrüben und Unkraut, frei zugänglich
+- 🌐 [Grundlagen der KI](https://sstiene.github.io/grundlagen_der_ki/) – Schwestervorlesung: neuronale Netze und CNNs im Detail
 :::
 
-## Modelle in der Praxis
+## Niemand fängt bei null an
 
-:::: {.columns}
-::: {.column width="52%"}
-- Vortrainierte Netze, z. B. YOLO-Familie
-- Feinjustierung auf eigene Daten
-- Kleine Modelle für Embedded-Rechner
-:::
-::: {.column width="48%"}
-::: {.callout-note appearance="simple" icon=false}
-**🖼 Geplante Darstellung**
+```{python}
+#| fig-align: center
+pipeline(L)
+```
 
-Pipeline-Skizze: vortrainiertes Modell → eigene Bilder → Feinjustierung → Export auf Jetson.
+::: {.kern}
+Die Schleife zurück zu besseren Bildern ist die eigentliche Arbeit.
 :::
+
+::: {.quelle}
+Eigene Darstellung
 :::
-::::
 
 ::: {.vertiefung}
-**Kernaussage:** In der Praxis wird selten von null trainiert; vortrainierte Modelle werden mit eigenen Daten angepasst.
+Ein Netz von Grund auf zu trainieren braucht Millionen Bilder. In der Praxis beginnt man mit einem **vortrainierten Modell**, zum Beispiel aus der YOLO-Familie. Es kennt Kanten, Flächen und Formen aus Alltagsbildern. Dieses Wissen überträgt man auf die neue Aufgabe und spricht von **Transferlernen**.
 
-*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+Dafür genügen oft einige Hundert bis Tausend eigene Bilder. Beim **Feinjustieren** passt sich das Modell an Kultur und Unkraut an. Danach folgt der wichtigste und am häufigsten übersprungene Schritt: die Prüfung auf Feldern, die das Modell **nie** gesehen hat.
+
+Zuletzt muss es auf den Rechner der Maschine passen. Dazu verkleinert man es, etwa indem man mit ungenaueren Zahlen rechnet (**Quantisierung**), und misst die Geschwindigkeit dort, wo es laufen soll. Der rote Pfeil ist die eigentliche Arbeit: Fehler sammeln, passende Bilder nachliefern, neu trainieren.
+
+**Weiterlernen**
+
+- 🌐 [Grundlagen der KI](https://sstiene.github.io/grundlagen_der_ki/) – Schwestervorlesung: neuronale Netze und CNNs im Detail
 :::
 
 ## 7.3 Daten {#sec-daten .unterkapitel}
 
 Ohne gute Daten keine gute KI
 
-## Datenerhebung und Annotation
+## Zwölfmal dieselbe Pflanze
 
-:::: {.columns}
-::: {.column width="52%"}
-- Bilder über Saison, Tageszeit, Wetter, Standorte
-- Annotation ist teuer und fehleranfällig
-- Klassendefinitionen festlegen
-- Werkzeuge: z. B. CVAT, Label Studio
-:::
-::: {.column width="48%"}
-::: {.callout-note appearance="simple" icon=false}
-**🖼 Geplante Darstellung**
+```{python}
+#| fig-align: center
+saison(L)
+```
 
-Zeitachse über die Saison mit Pflanzenbildern in verschiedenen Stadien; Annotationsbeispiel mit Masken.
+::: {.kern}
+Vielfalt schlägt Menge.
 :::
+
+::: {.quelle}
+Eigene Zeichnungen
 :::
-::::
 
 ::: {.vertiefung}
-**Kernaussage:** Die Datenbasis entscheidet über die Qualität – sie muss die Vielfalt der Feldbedingungen abdecken.
+Für uns ist das immer dieselbe Kultur. Für ein Netz sind es zwölf verschiedene Bilder. Wachstum, Licht, Nässe und Schatten verändern Farbe, Größe und Umriss stärker als der Unterschied zwischen manchen Arten. Was in den Trainingsdaten fehlt, erkennt das Modell später nicht zuverlässig.
 
-*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+Eine gute **Datenerhebung** plant deshalb Vielfalt: mehrere Standorte, Sorten, Stadien, Tageszeiten und Jahre. Tausend Bilder von einem Vormittag zählen weniger als zweihundert von zwanzig Tagen.
+
+Danach kommt die **Annotation**: Menschen beschriften jedes Bild, meist mit Werkzeugen wie CVAT oder Label Studio. Das ist teuer und fehleranfällig. Legen Sie vorher fest, was als Unkraut gilt. Zählt Ausfallraps dazu? Zwei Personen, die unabhängig dieselben Bilder beschriften, zeigen schnell, wo die Regeln unklar sind.
+
+**Weiterlernen**
+
+- 📖 [PhenoBench](https://arxiv.org/abs/2306.04557) – großer Datensatz mit Zuckerrüben und Unkraut, frei zugänglich
 :::
 
-## Verzerrung und Generalisierung
+::: {.notes}
+Frage: Welche Zeile oder Spalte würden Sie am ehesten vergessen?
+:::
 
-:::: {.columns}
-::: {.column width="52%"}
-- Training nur auf einem Feld → versagt auf dem nächsten
-- Unausgewogene Klassen
-- Validierung auf neuen Standorten und Jahren
-:::
-::: {.column width="48%"}
-::: {.callout-note appearance="simple" icon=false}
-**🖼 Geplante Darstellung**
+## Gut im Labor, schwach auf dem Acker
 
-Balkendiagramm Genauigkeit: Trainingsfeld vs. neues Feld vs. neues Jahr (beispielhafte Werte, als solche kennzeichnen).
+```{python}
+#| fig-align: center
+transfer(L)
+```
+
+::: {.kern}
+Entscheidend ist das Feld, das das Modell noch nicht kennt.
 :::
+
+::: {.quelle}
+Daten: @chalmers2026 (ein repräsentatives Experiment); vgl. @weyler2024
 :::
-::::
 
 ::: {.vertiefung}
-**Kernaussage:** Modelle müssen auf unbekannten Feldern getestet werden; sonst überschätzt man ihre Leistung.
+Eine Studie von 2026 hat Modelle auf einem Datensatz trainiert und auf einem anderen geprüft. In einem typischen Beispiel sank die Trefferqualität von 0,67 auf 0,41. Beide Datensätze zeigen Kulturpflanzen und Unkraut, nur Kamera, Feld und Beschriftung unterscheiden sich. Fachleute nennen das **Domänenverschiebung**.
 
-*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+Der Grund ist einleuchtend. Das Modell lernt alles, was im Training hilft, auch Zufälliges wie die Bodenfarbe oder die Bildschärfe. Ändern sich diese Dinge, fehlt ihm die Grundlage.
+
+Prüfen Sie deshalb immer auf **unbekannten** Feldern und Jahren. Wer Bilder desselben Feldes zufällig auf Training und Test verteilt, misst vor allem das Gedächtnis des Modells. Der Datensatz PhenoBench enthält aus diesem Grund ein Testfeld, das im Training nicht vorkommt. Fragen Sie auch Hersteller, wo ihre Zahlen gemessen wurden.
+
+**Weiterlernen**
+
+- 🌐 [Crop–weed visual perception under dataset shift](https://research.chalmers.se/en/publication/554205) – Studie von 2026, Zusammenfassung auf Englisch
+- 📖 [PhenoBench](https://arxiv.org/abs/2306.04557) – großer Datensatz mit Zuckerrüben und Unkraut, frei zugänglich
 :::
 
 ## 7.4 Von der Erkennung zur Aktion {#sec-echtzeit .unterkapitel}
 
-Echtzeit und Aktorik
+Entscheiden, treffen, rechnen
 
-## Latenz und Geschwindigkeit
+## Ab wann wird gehackt?
 
-:::: {.columns}
-::: {.column width="52%"}
-- Bild → Inferenz → Entscheidung → Aktor
-- Bei 5 km/h fährt die Maschine ≈ 1,4 m pro Sekunde
-- 100 ms Latenz ≈ 14 cm Versatz
-- Abstand Kamera–Werkzeug muss passen
+::: {.nl-aufgabe}
+**Aufgabe:** Wählen Sie eine Schwelle für Salat und eine für Getreide. Begründen Sie den Unterschied.
 :::
-::: {.column width="48%"}
-::: {.callout-note appearance="simple" icon=false}
-**🖼 Geplante Darstellung**
 
-Seitenansicht Gerät mit Kamera vorne, Werkzeug hinten; Zeitachse mit Latenzanteilen; kleines Rechenwidget Geschwindigkeit × Latenz.
+::: {.nn-widget data-widget="schwelle"}
 :::
+
+::: {.quelle}
+Simulierte Modellausgaben
 :::
-::::
 
 ::: {.vertiefung}
-**Kernaussage:** Latenz und Fahrgeschwindigkeit bestimmen, ob das Werkzeug die erkannte Pflanze noch trifft.
+Ein Netz sagt nicht „Unkraut“, sondern „zu 72 % Unkraut“. Ab welchem Wert das Messer hackt, legen **wir** fest. Diese **Schwelle** ist keine technische Einzelheit, sondern eine Entscheidung über Fehler.
 
-*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+Eine niedrige Schwelle erwischt fast alles Unkraut und beschädigt dabei Kulturpflanzen. Eine hohe schont die Kultur und lässt Unkraut stehen. Solange sich die beiden Punktwolken überlappen, kann keine Schwelle beide Fehler vermeiden. Nur ein besseres Modell schiebt sie weiter auseinander.
+
+Wo die Schwelle liegen soll, hängt vom Betrieb ab. Bei Salat ist jede verlorene Pflanze teuer. Im dichten Getreide stört eine beschädigte Pflanze kaum. Und wo Menschen erkannt werden sollen, setzt man die Schwelle so niedrig, dass die Maschine lieber einmal zu oft anhält.
 :::
 
-## Rechenleistung im Feld
+## Trifft das Werkzeug noch?
 
-:::: {.columns}
-::: {.column width="52%"}
-- Embedded-GPUs wie Jetson Orin
-- Modellgröße vs. Bildrate vs. Genauigkeit
-- Mehrere Kameras über die Arbeitsbreite
+::: {.nl-aufgabe}
+**Aufgabe:** Wie schnell darf die Maschine bei 60 cm Abstand und 300 ms Latenz höchstens fahren?
 :::
-::: {.column width="48%"}
-::: {.callout-note appearance="simple" icon=false}
-**🖼 Geplante Darstellung**
 
-Dreieck Genauigkeit – Geschwindigkeit – Energie; Beispielmodelle darauf eingeordnet.
+::: {.nn-widget data-widget="latenz"}
 :::
+
+::: {.quelle}
+Eigene Rechnung
 :::
-::::
 
 ::: {.vertiefung}
-**Kernaussage:** Im Feld muss die KI mit begrenzter Rechenleistung und Energie auskommen.
+Zwischen Bild und Aktion vergeht Zeit: aufnehmen, rechnen, entscheiden, Ventil öffnen. Diese **Latenz** legt die Maschine nicht im Stand zurück, sie fährt weiter. Der Weg ist $s = v \cdot t$. Bei 5 km/h (1,4 m/s) und 100 ms sind das 14 cm.
 
-*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+Deshalb sitzt die Kamera **vor** dem Werkzeug. Ist der Abstand größer als der Weg während der Latenz, wartet die Maschine den Rest ab und trifft. Ist er kleiner, kommt jede Reaktion zu spät, egal wie gut das Modell erkennt.
+
+Eine konstante Verzögerung lässt sich ausgleichen, eine **schwankende** nicht. Dauert die Erkennung mal 50, mal 150 ms, verfehlt das Werkzeug bei 5 km/h um bis zu 14 cm. Darum merkt man sich zu jedem Bild den Zeitpunkt der Aufnahme und rechnet von dort aus. Im Praktikum bestimmen Sie diesen Vorlauf für eine Düse.
 :::
 
-## Praktikum: Bildverarbeitung
+::: {.notes}
+Lösung: 0,6 m / 0,3 s = 2 m/s = 7,2 km/h.
+:::
 
-:::: {.columns}
-::: {.column width="52%"}
-- Kamera-Node in ROS 2
-- Detektion mit vortrainiertem Modell
-- Ergebnis als Topic für die Steuerung
-:::
-::: {.column width="48%"}
-::: {.callout-note appearance="simple" icon=false}
-**🖼 Geplante Darstellung**
+## Groß und klug oder klein und schnell?
 
-ROS-2-Graph: camera → detector → action node.
+```{python}
+#| fig-align: center
+rechenleistung(L)
+```
+
+::: {.kern}
+Erst schnell genug, dann so gut wie möglich.
 :::
+
+::: {.quelle}
+Beispielwerte mit typischem Verlauf
 :::
-::::
 
 ::: {.vertiefung}
-**Kernaussage:** Im Praktikum wird die Kette Kamera – Erkennung – Aktion als ROS-2-Graph aufgebaut.
+Auf dem Feld gibt es kein Rechenzentrum. Der Rechner sitzt in einem staubdichten Gehäuse, wird heiß und hängt am Akku. Üblich sind kleine Rechner mit Grafikprozessor wie die Jetson-Familie von NVIDIA.
 
-*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+Größere Modelle erkennen etwas besser und rechnen viel länger. Der Zusammenhang ist nicht linear: Am Anfang bringt mehr Rechenaufwand viel, später kaum noch etwas. Die Punkte im Bild sind Beispielwerte, die Form der Kurve ist typisch. Für die Auswahl zählt zuerst, ob das Modell **schnell genug** ist, und erst unter den schnellen, welches am besten erkennt.
+
+Mehrere Kameras über die Arbeitsbreite teilen sich die Rechenzeit. Sechs Kameras mit je 10 Bildern pro Sekunde brauchen 60 Bilder pro Sekunde. Wer das vergisst, wählt ein Modell, das nur im Test mit einer Kamera funktioniert.
+:::
+
+## Im Praktikum: vom Bild zur Düse
+
+```{python}
+#| fig-align: center
+graph(L)
+```
+
+::: {.kern}
+Kamera, Erkennung, Aktion: drei Programme, die man einzeln prüfen kann.
+:::
+
+::: {.vertiefung}
+Im fünften Praktikumstermin bauen Sie die ganze Kette mit ROS 2 nach. Ein **Node** liest die Kamera, ein zweiter erkennt Baumstämme mit einem vortrainierten Modell, ein dritter rechnet den Vorlauf aus und schaltet eine virtuelle Spritzdüse.
+
+Die Nodes kennen sich nicht gegenseitig. Sie tauschen Nachrichten über **Topics** aus. Das hat einen Vorteil: Sie können den Erkennungs-Node durch einen anderen ersetzen, ohne am Rest etwas zu ändern. Und Sie können jede Stufe einzeln beobachten, wenn etwas schiefgeht.
+
+Messen Sie dabei zuerst die Latenz. Ein typischer Stolperstein ist nicht das Modell, sondern der Zeitstempel. Die Namen im Bild sind vereinfacht und können in der Anleitung anders lauten.
+
+**Weiterlernen**
+
+- 🌐 [Kursübersicht mit Praktikum](https://sstiene.github.io/agriculture_robotics/) – alle sechs Termine
 :::
 
 ## Kapitel 7 auf einen Blick
 
-- Semantische Wahrnehmung ergänzt die geometrische
-- Detektion und Segmentierung sind die wichtigsten Methoden
-- Daten und Annotation bestimmen die Qualität
-- Latenz und Geschwindigkeit müssen zur Werkzeuggeometrie passen
+- **Semantik** sagt, was etwas ist, und löst die Aktion aus
+- **Methode wählen:** so genau wie für die Aktion nötig
+- **Daten:** Vielfalt schlägt Menge, Prüfung auf fremden Feldern
+- **Schwelle:** eine Entscheidung zwischen zwei Fehlern
+- **Latenz** mal Tempo muss kleiner sein als der Abstand zum Werkzeug
 
 ::: {.vertiefung}
 **Zur Selbstkontrolle** – können Sie …
 
-1. Wann braucht man Segmentierung statt Detektion?
-2. Wie viel Versatz entsteht bei 8 km/h und 150 ms Latenz?
-3. Warum sollte man ein Modell auf einem anderen Feld testen?
+1. erklären, wann Segmentierung statt Detektion nötig ist?
+2. den Weg vom vortrainierten Modell zur Maschine beschreiben?
+3. begründen, warum ein Test auf demselben Feld täuscht?
+4. die Folgen einer niedrigen und einer hohen Schwelle nennen?
+5. berechnen, wie weit die Maschine bei 8 km/h und 150 ms fährt?
+6. erklären, warum das größte Modell oft nicht das beste ist?
+:::
+
+## Quellen {.quellen}
+
+::: {#refs}
 :::

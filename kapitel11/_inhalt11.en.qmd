@@ -1,6 +1,10 @@
 ## Learning objectives
 
-<!-- DRAFT (06 Dec 2026): slide titles only; content follows once the German draft is final. -->
+```{python}
+#| include: false
+from betriebfig import *
+L = 'en'
+```
 
 ::: {.lernziele .zweispaltig}
 In this chapter you will learn:
@@ -12,102 +16,224 @@ In this chapter you will learn:
 
 ## 11.1 Documentation {#sec-doku .unterkapitel}
 
-
+Proving what was done
 
 ## Where are we in the cycle?
 
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
+```{python}
+#| fig-align: center
+kreislauf(L, aktiv=[3, 0])
+```
+
+::: {.kern}
+What is recorded today helps plan tomorrow.
 :::
 
 ::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
+The cycle closes, now at the level of the whole farm. So far we looked at one operation: plan, drive, work, measure, adjust. Now it is about the season and the bank account. What the machine **records** becomes a proof, an invoice and the basis for the next **plan**.
+
+Three questions remain for the last chapter: what happens to the data? Does it all pay off? And how does it change the work of the people on the farm?
 :::
 
-## Documentation and traceability
+## The report writes itself
 
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
-:::
+```{python}
+#| fig-align: center
+aufzeichnung(L)
+```
 
-::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
-:::
-
-## Data formats and FMIS
-
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
+::: {.quelle}
+Example data; @aef2020; @lwk2026
 :::
 
 ::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
+An autonomous machine knows anyway where it is, what it is doing and when. It only has to write it down. On the left you see the result as a **map**, on the right as a **table**. Both come from the same readings.
+
+The standard for this comes from the ISOBUS world. **TC-BAS** records totals per job: area, time and quantity. **TC-GEO** stores the values for each location and turns them into a map.
+
+For crop protection and fertilising, records are **mandatory** in Germany. Applications of plant protection products must be documented electronically from 1 January 2027. Nobody requires this for mulching, but it is useful all the same. Note the red spot: an honest record also shows what was **not** done.
+
+**Further learning**
+
+- 📖 [AEF: ISOBUS functionalities](https://www.aef-online.org/fileadmin/MEDIA/downloads/2020/AEF_Handfan_dt_01.pdf) – what TC-BAS and TC-GEO record (in German)
+- 🌐 [Chamber of Agriculture Lower Saxony: record keeping](https://www.pflanzenschutzdienst-niedersachsen.de/pflanzenschutz/news/29578_Dokumentationspflicht_von_Pflanzenschutzmittel-Anwendungen_Neue_Vorgaben_ab_2026) – current rules on crop protection (in German)
 :::
 
-## Data sovereignty
+## From the field to the office and back
 
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
+```{python}
+#| fig-align: center
+datenfluss(L)
+```
+
+::: {.quelle}
+Own illustration
 :::
 
 ::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
+Recorded data are of little use if they stay on the machine. They move into the **farm software**, known in technical jargon as a farm management information system or **FMIS**. This is where fields, jobs, inputs and results come together.
+
+So that machines and software from different manufacturers understand each other there is a common file format: **ISO-XML**. It works in both directions. Jobs and application maps go in, completed work comes back. There are also manufacturers' own interfaces, which are more convenient but only fit each other.
+
+An example of the return path: row 4 shows tall growth and high current demand three times in a row. The next job plans a lower speed there or comes a week earlier.
+
+**Further learning**
+
+- 📖 [AEF: ISOBUS functionalities](https://www.aef-online.org/fileadmin/MEDIA/downloads/2020/AEF_Handfan_dt_01.pdf) – what TC-BAS and TC-GEO record (in German)
+:::
+
+## Who owns the data?
+
+```{python}
+#| fig-align: center
+datenhoheit(L)
+```
+
+::: {.quelle}
+Simplified after @praxisagrar2025
+:::
+
+::: {.vertiefung}
+The surprising answer: legally, nobody. In Germany there is no ownership of data as there is of a tractor. What matters is who may **use** them and pass them on.
+
+Since 12 September 2025 this has been governed by the **EU Data Act**. Anyone who uses a connected machine may access the data generated in the process and have them passed on to third parties, such as advisers or other software. The manufacturer needs a **contract** with the user for its own use.
+
+Why does this matter? Yield maps reveal a lot about a farm, for example before lease negotiations. Anyone who fears that their data will end up somewhere switches recording off. So before buying, read what the contract says about data. This is an overview, not legal advice.
+
+**Further learning**
+
+- 🌐 [Praxis-Agrar: EU Data Act](https://www.praxis-agrar.de/pflanze/ackerbau/digitalisierung/eu-data-act-neue-chancen-fuer-agrarbetriebe) – what changes for farms (in German)
+:::
+
+::: {.notes}
+Status December 2026. Check before the lecture.
 :::
 
 ## 11.2 Economics {#sec-wirtschaft .unterkapitel}
 
+Does it pay off?
 
+## When does the robot pay off?
 
-## Cost comparison
+::: {.nl-aufgabe}
+**Task:** What lowers the cost more: half the price, twice the area or no supervision?
+:::
 
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
+::: {.nn-widget data-widget="kosten"}
+:::
+
+::: {.quelle}
+Example calculation, assumptions under “Learn more”; cf. @lowenberg2021
 :::
 
 ::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
+A robot costs money even when it stands in the shed. These **fixed costs** are spread over the area worked. At 50 ha per year they are crushing, at 300 ha barely visible. That is why the blue curve first falls steeply and then flattens out.
+
+**The assumptions of the calculation:** 8 years of use without residual value, 4% interest on half the purchase price, 5% maintenance per year, 6 €/ha energy, 0.5 ha/h output, 25 € hourly wage for supervision. Mulching the same area several times counts several times. All values are examples, not market prices.
+
+Move **supervision** to 100%. Wages alone then cost 50 €/ha and the advantage disappears. A study from Britain reaches the same conclusion for small and medium-sized farms. Not included is what the farm manager's freed-up time is worth and whether anyone would be available to drive at all.
+
+**Further learning**
+
+- 📖 [Lessons to be learned in adoption of autonomous equipment for field crops](https://uknowledge.uky.edu/agecon_facpub/27) – why supervision and rules decide the benefit
+- 📖 [Economically optimal farmer supervision of crop robots](https://doi.org/10.1016/j.atech.2022.100110) – how much supervision pays off, open access
 :::
 
-## Fleet size
+## How many machines do I need?
 
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
+::: {.nl-aufgabe}
+**Task:** Two days are lost to rain. How does the fleet change, and what could you do instead?
+:::
+
+::: {.nn-widget data-widget="flotte"}
+:::
+
+::: {.quelle}
+Own calculation, example values
 :::
 
 ::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
+Field work has a **time window**. Weeds must be small, the soil dry, harvest is approaching. The calculation is short: area divided by days times hours times output, then round up.
+
+The interesting part is what you can change. If you let machines work 20 hours a day instead of 10, you need half as many. This is precisely an advantage of autonomous technology, provided noise, dew and animal welfare allow it. For mulching there is much to be said against the night, because hedgehogs and other animals are out and about.
+
+Many small machines have another advantage. If one of eight fails, an eighth of the output is missing. If the single large one fails, everything stops. In return the effort of supervision rises (chapter 9). Also subtract rainy days and charging times.
 :::
 
 ## 11.3 Acceptance and outlook {#sec-ausblick .unterkapitel}
 
+What comes next?
 
+## What does the farmer do all day then?
 
-## Acceptance and work organisation
+```{python}
+#| fig-align: center
+arbeitstag(L)
+```
 
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
+::: {.quelle}
+Own example, not a survey
 :::
 
 ::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
+Today someone sits on the tractor for nine hours. With robots the day begins with an inspection round, then there is time to work on trees and fruit. At half past ten a machine reports a fault, and someone goes there. The mulchers keep working, even during the lunch break.
+
+The picture is an example and shows a good side. The other side: you are never quite finished, the phone can always ring. Monotonous hours disappear, while troubleshooting and planning are added. Autonomous technology **shifts** work rather than abolishing it.
+
+Whether farms accept it depends above all on **trust**. Trust grows with understandable behaviour: a machine that says why it has stopped is more likely to be accepted than one that stays silent. Neighbours and walkers also want to know what is driving there.
 :::
 
-## Outlook
+::: {.notes}
+Discussion: would you want to swap to this day?
+:::
 
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
+## Where is this heading?
+
+```{python}
+#| fig-align: center
+ausblick(L)
+```
+
+::: {.kern}
+The cycle remains, with more participants.
+:::
+
+::: {.quelle}
+Own illustration
 :::
 
 ::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
+So far one machine usually works on one task. The next step is **cooperation**. A drone flies ahead and sees where grass is tall or weeds are growing. An AI agent turns this into a suggestion: which machine, where, in what order. A human checks and decides. Ground robots carry it out and report back.
+
+You will recognise the cycle, only spread over several participants. Everything from this course returns in it: localisation, perception, implement control, quality measurement, faults and safety.
+
+Much of this is open: how do machines from different manufacturers agree? How does an agent's suggestion remain understandable? And how do you prove safety for a whole system? Such questions are also being researched on university test fields. Perhaps one of them will be your thesis.
+:::
+
+::: {.notes}
+An own photo of the test field would fit here.
 :::
 
 ## Chapter 11 at a glance
 
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – summary follows.
-:::
+- **Records:** who, when, where, what, how much, including what was skipped
+- **Cycle:** today's work becomes tomorrow's plan
+- **Data Act:** users have access, manufacturers need a contract
+- **Cost** depends on utilisation and supervision
+- **Work** shifts: less driving, more deciding
 
 ::: {.vertiefung}
-*Draft.*
+**Self-check** – can you …
+
+1. say which data an operation delivers and what they are for?
+2. describe the path of the data from the machine to the next job?
+3. explain what the Data Act allows the user of a machine?
+4. explain why the cost per hectare falls with area?
+5. calculate the fleet size for 30 ha in 4 days at 12 h/day and 0.5 ha/h?
+6. describe how the farmer's role changes?
+:::
+
+## References {.quellen}
+
+::: {#refs}
 :::

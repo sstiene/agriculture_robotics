@@ -34,7 +34,26 @@
       margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
       vertical-align: middle;
     }
-  </style>
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }  </style>
   <link rel="stylesheet" href="kapitel10_files/libs/revealjs/dist/theme/quarto-6cea7cacd6d1f5f3b36ead3e09593da4.css">
   <link href="kapitel10_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="kapitel10_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
@@ -149,7 +168,6 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Hochschule Osnabrück
 </section>
 <section id="lernziele" class="slide level2">
 <h2>Lernziele</h2>
-<!-- ENTWURF (Stand 06.12.2026): Stichpunkte und geplante Darstellungen. Abbildungen, Erklärtexte (vertiefung) und englische Fassung folgen. -->
 <div class="lernziele zweispaltig">
 <p>In diesem Kapitel lernen Sie:</p>
 <ul>
@@ -165,185 +183,50 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Hochschule Osnabrück
 </section>
 <section id="einordnung-wo-stehen-wir-im-kreislauf" class="slide level2">
 <h2>Einordnung: Wo stehen wir im Kreislauf?</h2>
-<div class="columns">
-<div class="column" style="width:52%;">
-<ul>
-<li>Schwerpunkt dieses Kapitels: <strong>Alle Phasen (Rahmenbedingungen)</strong></li>
-<li>Kreislauf: Planen – Fahren – Arbeiten – Ergebnis erfassen – Anpassen</li>
-</ul>
-</div><div class="column" style="width:48%;">
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>🖼 Geplante Darstellung</strong></p>
-<p>Wiederkehrende Kreislaufgrafik aus Kapitel 1; die Phasen dieses Kapitels farbig hervorgehoben, die übrigen grau.</p>
+
+<img data-src="kapitel10_files/figure-revealjs/cell-3-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<p>Sicherheit gehört in jede Phase, nicht ans Ende.</p>
 </div>
-</div>
-</div>
-</div></div>
 <div class="vertiefung">
-<p><strong>Kernaussage:</strong> Dieses Kapitel vertieft den Kreislauf im Bereich Alle Phasen (Rahmenbedingungen).</p>
-<p><em>Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.</em></p>
+<p>In diesem Bild ist alles farbig, und das ist Absicht. Sicherheit lässt sich nicht als sechste Phase anhängen. Schon beim <strong>Planen</strong> legt man fest, welche Fläche die Maschine nicht verlassen darf. Beim <strong>Fahren</strong> muss sie Menschen erkennen, beim <strong>Arbeiten</strong> drehen sich Messer, und beim <strong>Anpassen</strong> darf sie keine Schutzfunktion lockern.</p>
+<p>Das Kapitel geht vom Konkreten zum Allgemeinen: zuerst die Gefahren am Mulcher, dann die Normen, die daraus Regeln machen, zuletzt das Recht. Es gibt einen Überblick und ersetzt keine Rechtsberatung. Der Stand ist Dezember 2026.</p>
 </div>
 </section>
-<section id="gefährdungen-durch-autonome-maschinen" class="slide level2">
-<h2>Gefährdungen durch autonome Maschinen</h2>
-<div class="columns">
-<div class="column" style="width:52%;">
-<ul>
-<li>Personen und Tiere im Arbeitsbereich</li>
-<li>Bewegte Werkzeuge (Mulchwerk, Zapfwelle)</li>
-<li>Fehlwahrnehmung, Fehlentscheidung</li>
-<li>Cyberangriffe und Fehlbedienung</li>
-</ul>
-</div><div class="column" style="width:48%;">
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>🖼 Geplante Darstellung</strong></p>
-<p>Risikomatrix Schwere × Wahrscheinlichkeit mit eingetragenen Gefährdungen.</p>
+<section id="was-kann-am-mulcher-passieren" class="slide level2">
+<h2>Was kann am Mulcher passieren?</h2>
+<div class="nl-aufgabe">
+<p><strong>Aufgabe:</strong> Welche Gefährdung fehlt in der Liste? Schalten Sie dann die Maßnahmen ein und vergleichen Sie.</p>
 </div>
+<div class="nn-widget" data-widget="risiko">
+
 </div>
+<div class="quelle">
+<p>Lehrbeispiel, keine geprüfte Risikobeurteilung</p>
 </div>
-</div></div>
 <div class="vertiefung">
-<p><strong>Kernaussage:</strong> Neben der Fahrt bergen auch die Werkzeuge Gefahren; Fehlwahrnehmung ist eine neue Gefährdungsart.</p>
-<p><em>Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.</em></p>
+<p>Eine <strong>Risikobeurteilung</strong> steht am Anfang jeder Maschine. Man listet Gefährdungen auf und schätzt für jede, wie <strong>schwer</strong> der Schaden wäre und wie <strong>wahrscheinlich</strong> er ist. Rot heißt: so nicht. Gelb heißt: mindern, soweit es geht. Grün bedeutet vertretbar und nie „ausgeschlossen“.</p>
+<p>Achten Sie darauf, was Maßnahmen bewirken. Ein Zusammenstoß mit einem Menschen bleibt tödlich, auch mit Kamera; er wird nur seltener. Ein abgeschlossener Hauptschalter dagegen nimmt der Gefahr beim Reinigen auch die Schwere. Die übliche Reihenfolge lautet: Gefahr durch Konstruktion <strong>vermeiden</strong>, dann technisch <strong>schützen</strong>, erst zuletzt <strong>warnen</strong>.</p>
+<p>Neu bei autonomen Maschinen ist die <strong>Fehlwahrnehmung</strong>. Hier ist nichts kaputt, und trotzdem geschieht das Falsche. Die Zahlen in der Matrix sind ein Lehrbeispiel, keine geprüfte Beurteilung.</p>
 </div>
 </section>
-<section id="schutzmaßnahmen" class="slide level2">
-<h2>Schutzmaßnahmen</h2>
-<div class="columns">
-<div class="column" style="width:52%;">
-<ul>
-<li>Personen- und Tiererkennung</li>
-<li>Schutzfelder mit gestaffelten Reaktionen (verlangsamen, halten)</li>
-<li>Not-Halt am Fahrzeug und per Funk</li>
-<li>Arbeitsbereich abgrenzen und kennzeichnen</li>
-</ul>
-</div><div class="column" style="width:48%;">
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>🖼 Geplante Darstellung</strong></p>
-<p>Draufsicht Maschine mit Warn- und Schutzfeld als Zonen; Person nähert sich, Reaktion je Zone.</p>
+<section id="steht-sie-noch-rechtzeitig" class="slide level2">
+<h2>Steht sie noch rechtzeitig?</h2>
+<div class="nl-aufgabe">
+<p><strong>Aufgabe:</strong> Der Sensor erkennt Menschen im hohen Gras nur bis 4 m sicher. Wie schnell darf die Maschine fahren?</p>
 </div>
+<div class="nn-widget" data-widget="schutzfeld">
+
 </div>
+<div class="quelle">
+<p>Eigene Rechnung, Beispielwerte</p>
 </div>
-</div></div>
 <div class="vertiefung">
-<p><strong>Kernaussage:</strong> Gestaffelte Schutzfelder und ein zuverlässiger Not-Halt sind der Kern des Sicherheitskonzepts.</p>
-<p><em>Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.</em></p>
-</div>
-</section>
-<section id="sec-normen" class="slide level2 unterkapitel">
-<h2>10.2 Normen</h2>
-<p>ISO 18497 und funktionale Sicherheit</p>
-</section>
-<section id="iso-184972024" class="slide level2">
-<h2>ISO 18497:2024</h2>
-<div class="columns">
-<div class="column" style="width:52%;">
-<ul>
-<li>Teil 1: Gestaltungsgrundsätze und Begriffe</li>
-<li>Teil 2: Schutzsysteme gegen Hindernisse</li>
-<li>Teil 3: autonome Betriebszonen</li>
-<li>Ersetzt die Fassung von 2018</li>
-</ul>
-</div><div class="column" style="width:48%;">
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>🖼 Geplante Darstellung</strong></p>
-<p>Drei Kästen für die Teile mit je einem Kernbegriff; Zeitachse 2018 → 2024.</p>
-</div>
-</div>
-</div>
-</div></div>
-<div class="vertiefung">
-<p><strong>Kernaussage:</strong> ISO 18497 regelt die Sicherheit hochautomatisierter Landmaschinen von den Begriffen bis zum Betriebsbereich.</p>
-<p><em>Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.</em></p>
-</div>
-</section>
-<section id="funktionale-sicherheit" class="slide level2">
-<h2>Funktionale Sicherheit</h2>
-<div class="columns">
-<div class="column" style="width:52%;">
-<ul>
-<li>ISO 25119: funktionale Sicherheit von Landmaschinen-Steuerungen</li>
-<li>Performance Levels und Diagnosedeckung</li>
-<li>Herausforderung: KI-basierte Wahrnehmung nachweisen</li>
-</ul>
-</div><div class="column" style="width:48%;">
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>🖼 Geplante Darstellung</strong></p>
-<p>Schema Sicherheitsfunktion: Sensor → Logik → Aktor mit Diagnose; Fragezeichen beim KI-Baustein.</p>
-</div>
-</div>
-</div>
-</div></div>
-<div class="vertiefung">
-<p><strong>Kernaussage:</strong> Klassische Sicherheitsnachweise stoßen bei lernenden Wahrnehmungssystemen an Grenzen.</p>
-<p><em>Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.</em></p>
-</div>
-</section>
-<section id="sec-recht" class="slide level2 unterkapitel">
-<h2>10.3 Recht</h2>
-<p>Was ab 2027 gilt</p>
-</section>
-<section id="eu-maschinenverordnung-20231230" class="slide level2">
-<h2>EU-Maschinenverordnung 2023/1230</h2>
-<div class="columns">
-<div class="column" style="width:52%;">
-<ul>
-<li>Gilt ab 20. Januar 2027 und ersetzt die Maschinenrichtlinie</li>
-<li>Erfasst ausdrücklich autonome mobile Maschinen</li>
-<li>Anforderungen an selbstlernende Sicherheitsfunktionen</li>
-<li>Cybersicherheit wird Teil der Sicherheitsanforderungen</li>
-</ul>
-</div><div class="column" style="width:48%;">
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>🖼 Geplante Darstellung</strong></p>
-<p>Zeitachse Maschinenrichtlinie 2006/42/EG → Verordnung 2023/1230 (20.01.2027); Kästen mit den neuen Themen.</p>
-</div>
-</div>
-</div>
-</div></div>
-<div class="vertiefung">
-<p><strong>Kernaussage:</strong> Die neue Maschinenverordnung bringt verbindliche Anforderungen für autonome Maschinen und KI-basierte Sicherheitsfunktionen.</p>
-<p><em>Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.</em></p>
-</div>
-</section>
-<section id="betrieb-straße-und-haftung" class="slide level2">
-<h2>Betrieb, Straße und Haftung</h2>
-<div class="columns">
-<div class="column" style="width:52%;">
-<ul>
-<li>Unbeaufsichtigter Betrieb: wer haftet?</li>
-<li>Straßenfahrt zwischen Feldern: Straßenverkehrsrecht</li>
-<li>Aufsichtspflichten des Betreibers</li>
-<li>Versicherung</li>
-</ul>
-</div><div class="column" style="width:48%;">
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>🖼 Geplante Darstellung</strong></p>
-<p>Akteursgrafik Hersteller – Betreiber – Landwirt – Versicherer mit Verantwortungspfeilen.</p>
-</div>
-</div>
-</div>
-</div></div>
-<div class="vertiefung">
-<p><strong>Kernaussage:</strong> Rechtsfragen zu Haftung und Straßenfahrt sind noch nicht vollständig geklärt und bremsen den Einsatz.</p>
-<p><em>Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.</em></p>
+<p>Eine Maschine steht nicht sofort. In der <strong>Reaktionszeit</strong> fährt sie ungebremst weiter, danach folgt der <strong>Bremsweg</strong>: <span class="math inline">\(s = v \cdot t_r + \frac{v^2}{2a}\)</span>. Bei 6 km/h, 0,5 s und 2 m/s² sind das 0,8 m und 0,7 m, zusammen gut 1,5 m. Das Tempo geht im Bremsweg <strong>quadratisch</strong> ein. Doppelt so schnell heißt vierfacher Bremsweg.</p>
+<p>Daraus ergibt sich das <strong>Schutzfeld</strong>. Betritt es jemand, hält die Maschine an. Davor liegt ein <strong>Warnfeld</strong>, in dem sie langsamer wird. Der Trick dabei: Mit dem Tempo schrumpft auch das nötige Schutzfeld, und oft muss sie gar nicht ganz anhalten.</p>
+<p>Der Sensor muss weiter sehen, als das Schutzfeld reicht. Kann er im hohen Gras nur 3 m weit sicher erkennen, bestimmt das die Höchstgeschwindigkeit. Nasses Gras verlängert den Bremsweg zusätzlich.</p>
 </div>
 <aside class="notes">
-<p>Vor der Vorlesung aktuellen Stand zu Straßenverkehrsrecht und Haftung recherchieren.</p>
+<p>Mit 0,5 s, 2 m/s² und Schutzfeld 1,2-fach: 4 m reichen bis etwa 10 km/h (Anhalteweg 3,3 m).</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -356,21 +239,171 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Hochschule Osnabrück
           display:block!important;
       }</style></aside>
 </section>
+<section id="sec-normen" class="slide level2 unterkapitel">
+<h2>10.2 Normen</h2>
+<p>ISO 18497 und funktionale Sicherheit</p>
+</section>
+<section id="vier-teile-vier-fragen" class="slide level2">
+<h2>Vier Teile, vier Fragen</h2>
+
+<img data-src="kapitel10_files/figure-revealjs/cell-4-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<p>Gestalten, schützen, begrenzen, nachweisen.</p>
+</div>
+<div class="quelle">
+<p>Eigene Darstellung nach <span class="citation" data-cites="iso18497">ISO (<a href="#/quellen" role="doc-biblioref" onclick="">2024</a>)</span></p>
+</div>
+<div class="vertiefung">
+<p>Normen sammeln, worauf sich Fachleute geeinigt haben. Man muss sie nicht befolgen, aber wer sie einhält, kann leichter zeigen, dass seine Maschine sicher ist. Für teilautomatisierte bis autonome Landmaschinen ist <strong>ISO 18497</strong> zuständig. Die Ausgabe von 2024 hat <strong>vier Teile</strong> und ersetzt die Fassung von 2018.</p>
+<p><strong>Teil 1</strong> legt Gestaltungsgrundsätze und Begriffe fest. <strong>Teil 2</strong> behandelt Systeme, die vor Hindernissen schützen. <strong>Teil 3</strong> befasst sich damit, wie eine Maschine in ihrer autonomen Betriebszone bleibt. <strong>Teil 4</strong> beschreibt, wie man prüft und nachweist, dass die Schutzfunktionen wirken.</p>
+<p>Die Betriebszone kann körperlich begrenzt sein, etwa durch einen Zaun, oder nur als Linie in der Karte bestehen. Im zweiten Fall hängt alles an der Lokalisierung aus Kapitel 4.</p>
+<p><strong>Weiterlernen</strong></p>
+<ul>
+<li>🌐 <a href="https://www.iso.org/standard/82686.html">ISO 18497-2:2024</a> – Schutz vor Hindernissen, Kurzbeschreibung auf Englisch</li>
+<li>🌐 <a href="https://www.iso.org/contents/data/standard/08/26/82687.html">ISO 18497-3:2024</a> – autonome Betriebszonen, Kurzbeschreibung auf Englisch</li>
+<li>🌐 <a href="https://www.iso.org/standard/82688.html">ISO 18497-4:2024</a> – Verifikation und Validierung, Kurzbeschreibung auf Englisch</li>
+</ul>
+</div>
+</section>
+<section id="wie-beweist-man-dass-ki-sicher-ist" class="slide level2">
+<h2>Wie beweist man, dass KI sicher ist?</h2>
+
+<img data-src="kapitel10_files/figure-revealjs/cell-5-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<p>KI sieht voraus, einfache Technik sichert ab.</p>
+</div>
+<div class="quelle">
+<p>Eigene Darstellung</p>
+</div>
+<div class="vertiefung">
+<p><strong>Funktionale Sicherheit</strong> fragt nicht, ob etwas gefährlich ist, sondern ob die Schutzfunktion im entscheidenden Moment <strong>funktioniert</strong>. Für die Steuerungen von Landmaschinen beschreibt das die Norm ISO 25119. Je größer das Risiko, desto zuverlässiger muss die Funktion sein, und desto mehr Fehler muss sie selbst erkennen.</p>
+<p>Bei einer Schaltleiste lässt sich das zählen. Man drückt sie Millionen Mal und weiß, wie oft sie versagt. Bei einer Kamera mit gelerntem Modell geht das nicht. Es fällt nicht aus, es <strong>irrt</strong> sich, und zwar gerade bei Bildern, an die beim Training niemand gedacht hat: ein Kind im Regencape, ein Mensch, der liegt.</p>
+<p>Die Praxis hilft sich mit einer Arbeitsteilung. Die KI macht die Maschine vorausschauend und bequem. Den letzten Schutz übernimmt eine einfache, nachweisbare Funktion: ein Laserscanner, eine Schaltleiste, niedriges Tempo.</p>
+<p><strong>Weiterlernen</strong></p>
+<ul>
+<li>📖 <a href="https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX%3A02023R1230-20260727">Verordnung (EU) 2023/1230</a> – konsolidierter Gesetzestext, Stand Juli 2026</li>
+</ul>
+</div>
+</section>
+<section id="sec-recht" class="slide level2 unterkapitel">
+<h2>10.3 Recht</h2>
+<p>Stand Dezember 2026, keine Rechtsberatung</p>
+</section>
+<section id="was-ändert-sich-im-januar-2027" class="slide level2">
+<h2>Was ändert sich im Januar 2027?</h2>
+
+<img data-src="kapitel10_files/figure-revealjs/cell-6-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="quelle">
+<p>Vereinfacht nach <span class="citation" data-cites="eu2023">Europäische Union (<a href="#/quellen" role="doc-biblioref" onclick="">2023</a>)</span>; <span class="citation" data-cites="landtag2025">Niedersächsischer Landtag (<a href="#/quellen" role="doc-biblioref" onclick="">2025</a>)</span></p>
+</div>
+<div class="vertiefung">
+<p>Am 20. Januar 2027 löst die <strong>EU-Maschinenverordnung 2023/1230</strong> die Maschinenrichtlinie von 2006 ab. Als Verordnung gilt sie unmittelbar in allen Mitgliedstaaten. Für Maschinen, die vorher in Verkehr gebracht wurden, bleibt die Richtlinie der Maßstab.</p>
+<p>Erstmals nennt das Gesetz <strong>autonome mobile Maschinen</strong> ausdrücklich. Gemeint sind Maschinen mit einer autonomen Betriebsart, in der alle wesentlichen Sicherheitsfunktionen ohne ständiges Zutun eines Bedieners gewährleistet sind. Die Steuerung muss sie eigenständig erfüllen, auch wenn jemand aus der Ferne eingreift.</p>
+<p>Strenger wird es für <strong>selbstlernende Sicherheitsfunktionen</strong>. Sicherheitsbauteile, deren Verhalten sich durch maschinelles Lernen entwickelt, brauchen eine Prüfung durch eine unabhängige Stelle. Dazu kommen Vorgaben zum Schutz vor Manipulation. Ein Feldroboter braucht in Deutschland keine besondere Zulassung für das Feld; er ist rechtlich eine Maschine mit CE-Kennzeichnung.</p>
+<p><strong>Weiterlernen</strong></p>
+<ul>
+<li>📖 <a href="https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX%3A02023R1230-20260727">Verordnung (EU) 2023/1230</a> – konsolidierter Gesetzestext, Stand Juli 2026</li>
+<li>🌐 <a href="https://de.wikipedia.org/wiki/Verordnung_(EU)_2023/1230_(EU-Maschinenverordnung)">Wikipedia: EU-Maschinenverordnung</a> – Überblick zum Einstieg</li>
+</ul>
+</div>
+<aside class="notes">
+<p>Nach dem 20. Januar 2027 die Formulierung „ändert sich“ und die Zeitleiste anpassen.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="darf-der-roboter-über-die-straße" class="slide level2">
+<h2>Darf der Roboter über die Straße?</h2>
+
+<img data-src="kapitel10_files/figure-revealjs/cell-7-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="quelle">
+<p>Vereinfacht; <span class="citation" data-cites="agrarwelt2026"><span class="nocase">agrarwelt.com</span> (<a href="#/quellen" role="doc-biblioref" onclick="">2026</a>)</span></p>
+</div>
+<div class="vertiefung">
+<p>Auf dem Feld darf eine Maschine mit CE-Kennzeichnung autonom arbeiten. Zwischen zwei Feldern liegt aber oft eine öffentliche Straße, und dort gilt das <strong>Straßenverkehrsrecht</strong>. Deutschland erlaubt seit 2021 autonome Fahrzeuge in genehmigten Bereichen. Diese Regeln sind auf Pkw, Busse und Lieferfahrzeuge zugeschnitten, nicht auf Feldroboter.</p>
+<p>Praktisch heißt das heute: Der Roboter fährt auf einem Anhänger mit, oder jemand steuert eine Maschine, die für die Straße zugelassen ist. Das kostet Zeit und Personal und spricht dafür, Flächen zusammenzulegen oder große zusammenhängende Schläge zuerst zu automatisieren.</p>
+<p>Auch ein Feldweg kann rechtlich öffentlich sein, wenn ihn jeder benutzen darf. Klären Sie das vor dem ersten Einsatz. Die Rechtslage entwickelt sich weiter; prüfen Sie den Stand, bevor Sie sich darauf verlassen.</p>
+<p><strong>Weiterlernen</strong></p>
+<ul>
+<li>🌐 <a href="https://www.agrarwelt.com/wenn-der-traktor-selbst-faehrt-rechtliche-huerden-in-deutschland/">Wenn der Traktor selbst fährt</a> – rechtliche Hürden, verständlich erklärt</li>
+</ul>
+</div>
+<aside class="notes">
+<p>Vor jeder Vorlesung den Stand im Straßenverkehrsrecht prüfen.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="wer-haftet-wenn-etwas-passiert" class="slide level2">
+<h2>Wer haftet, wenn etwas passiert?</h2>
+
+<img data-src="kapitel10_files/figure-revealjs/cell-8-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<p>Dokumentation ist der beste Zeuge.</p>
+</div>
+<div class="quelle">
+<p>Vereinfacht; <span class="citation" data-cites="ihk2026">IHK Lippe zu Detmold (<a href="#/quellen" role="doc-biblioref" onclick="">2026</a>)</span>. Keine Rechtsberatung.</p>
+</div>
+<div class="vertiefung">
+<p>Ein autonomer Mulcher schleudert einen Stein gegen ein parkendes Auto. Wer zahlt? Es kommt darauf an. War das Schutztuch falsch konstruiert, trifft es den <strong>Hersteller</strong>. Hat der Betrieb es abmontiert, den <strong>Betreiber</strong>. Hat ein Update die Erkennung verschlechtert, wird es kompliziert.</p>
+<p>Hier hat sich 2026 etwas geändert. Seit dem 9. Dezember 2026 gilt in Deutschland ein neues <strong>Produkthaftungsgesetz</strong>. Es zählt Software ausdrücklich zu den Produkten, und zwar für Produkte, die ab diesem Tag auf den Markt kommen. Hersteller haften damit auch für fehlerhafte Software ohne eigenes Verschulden.</p>
+<p>Für den Betreiber bleibt genug zu tun: Anleitung beachten, warten, Aufsicht organisieren und den Einsatz <strong>dokumentieren</strong>. Aufgezeichnete Daten helfen später, den Hergang zu klären. Fragen Sie außerdem vor dem Kauf die Versicherung, ob und unter welchen Bedingungen sie den unbeaufsichtigten Betrieb abdeckt.</p>
+<p><strong>Weiterlernen</strong></p>
+<ul>
+<li>🌐 <a href="https://www.ihk.de/lippe-detmold/hauptnavigation/beraten-und-informieren/innovation-und-digitalisierung/aktuelles2/neue-produkthaftungsrichtlinie-6358044">IHK: Neues Produkthaftungsgesetz</a> – was seit Dezember 2026 gilt</li>
+</ul>
+</div>
+</section>
 <section id="kapitel-10-auf-einen-blick" class="slide level2">
 <h2>Kapitel 10 auf einen Blick</h2>
 <ul>
-<li>Werkzeuge und Fehlwahrnehmung sind neue Gefährdungen</li>
-<li>Gestaffelte Schutzfelder und Not-Halt sind zentral</li>
-<li>ISO 18497:2024 gliedert sich in drei Teile</li>
-<li>Ab 20.01.2027 gilt die EU-Maschinenverordnung 2023/1230</li>
+<li><strong>Risiko</strong> ist Schwere mal Wahrscheinlichkeit: vermeiden, schützen, warnen</li>
+<li><strong>Bremsweg</strong> wächst mit dem Quadrat des Tempos</li>
+<li><strong>ISO 18497:2024</strong> hat vier Teile: gestalten, schützen, begrenzen, nachweisen</li>
+<li><strong>KI</strong> irrt sich, statt auszufallen: einfache Technik sichert ab</li>
+<li><strong>Recht:</strong> Maschinenverordnung ab 20.01.2027, Straße bleibt gesperrt</li>
 </ul>
 <div class="vertiefung">
 <p><strong>Zur Selbstkontrolle</strong> – können Sie …</p>
 <ol type="1">
-<li>Welche drei Teile hat ISO 18497:2024?</li>
-<li>Was ändert sich durch die Maschinenverordnung für autonome Maschinen?</li>
-<li>Warum ist KI-basierte Wahrnehmung schwer sicherheitstechnisch nachzuweisen?</li>
+<li>eine Gefährdung am Mulcher nach Schwere und Wahrscheinlichkeit einschätzen?</li>
+<li>den Anhalteweg für 8 km/h, 0,5 s und 2 m/s² berechnen?</li>
+<li>die vier Teile der ISO 18497:2024 nennen?</li>
+<li>erklären, warum KI-Wahrnehmung schwer nachzuweisen ist?</li>
+<li>zwei Neuerungen der Maschinenverordnung für autonome Maschinen nennen?</li>
+<li>beschreiben, was sich durch das neue Produkthaftungsgesetz für Software ändert?</li>
 </ol>
+</div>
+</section>
+<section id="quellen" class="slide level2 quellen smaller scrollable">
+<h2>Quellen</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-agrarwelt2026" class="csl-entry" role="listitem">
+<span class="nocase">agrarwelt.com</span>. 2026. <em>Wenn der Traktor selbst fährt: Rechtliche Hürden in Deutschland</em>. <a href="https://www.agrarwelt.com/wenn-der-traktor-selbst-faehrt-rechtliche-huerden-in-deutschland/">https://www.agrarwelt.com/wenn-der-traktor-selbst-faehrt-rechtliche-huerden-in-deutschland/</a>.
+</div>
+<div id="ref-eu2023" class="csl-entry" role="listitem">
+Europäische Union. 2023. <em>Verordnung (EU) 2023/1230 über Maschinen, konsolidierte Fassung vom 27.07.2026</em>. <a href="https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX%3A02023R1230-20260727">https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX%3A02023R1230-20260727</a>.
+</div>
+<div id="ref-ihk2026" class="csl-entry" role="listitem">
+IHK Lippe zu Detmold. 2026. <em>Produkthaftung in der EU: Umsetzungsgesetz gilt ab 9. Dezember 2026</em>. <a href="https://www.ihk.de/lippe-detmold/hauptnavigation/beraten-und-informieren/innovation-und-digitalisierung/aktuelles2/neue-produkthaftungsrichtlinie-6358044">https://www.ihk.de/lippe-detmold/hauptnavigation/beraten-und-informieren/innovation-und-digitalisierung/aktuelles2/neue-produkthaftungsrichtlinie-6358044</a>.
+</div>
+<div id="ref-iso18497" class="csl-entry" role="listitem">
+ISO. 2024. <em><span>ISO</span> 18497-1 bis -4:2024, Agricultural machinery and tractors: Safety of partially automated, semi-autonomous and autonomous machinery</em>. <a href="https://www.iso.org/standard/82688.html">https://www.iso.org/standard/82688.html</a>.
+</div>
+<div id="ref-landtag2025" class="csl-entry" role="listitem">
+Niedersächsischer Landtag. 2025. <em>Niederschrift der 52. Sitzung des Ausschusses für Ernährung, Landwirtschaft und Verbraucherschutz, 5. Februar 2025</em>. <a href="https://www.landtag-niedersachsen.de/parlamentsdokumente/niederschriften_ausschuesse/19_wp/afelvul/052oe_AfELuV_05.02.2025.pdf">https://www.landtag-niedersachsen.de/parlamentsdokumente/niederschriften_ausschuesse/19_wp/afelvul/052oe_AfELuV_05.02.2025.pdf</a>.
+</div>
 </div>
 
 </section>
@@ -592,6 +625,8 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Hochschule Osnabrück
         ]
       });
     </script>
+    <script src="agrar.js"></script>
+    <script src="sicherheit.js"></script>
     <script src="../kurs.js"></script>
     <script src="widgets.js"></script>
     <script id="quarto-html-after-body" type="application/javascript">

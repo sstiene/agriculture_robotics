@@ -1,285 +1,1148 @@
 ## Lernziele
 
-<!-- ENTWURF (Stand 06.12.2026): Stichpunkte und geplante Darstellungen. Abbildungen, Erklärtexte (vertiefung) und englische Fassung folgen. -->
+```{python}
+#| include: false
+from maschinefig import *
+L = 'de'
+```
 
 ::: {.lernziele .zweispaltig}
 In diesem Kapitel lernen Sie:
 
-- [<span class="nr">2.1</span>Fahrwerk und Lenkung](#sec-fahrwerk)
-- [<span class="nr">2.2</span>Antrieb und Energie](#sec-energie)
-- [<span class="nr">2.3</span>Rechner und Bussysteme](#sec-rechner)
-- [<span class="nr">2.4</span>Einzelmaschine oder Schwarm](#sec-konzepte)
+- [<span class="nr">2.1</span>Vom Auftrag zur Maschine](#sec-auftrag)
+- [<span class="nr">2.2</span>Werkzeug und Energie](#sec-energie)
+- [<span class="nr">2.3</span>Sensorkonfiguration](#sec-sensoren)
+- [<span class="nr">2.4</span>Fahrwerk und Lenkung](#sec-fahrwerk)
+- [<span class="nr">2.5</span>Rechner und Sicherheit](#sec-rechner)
+- [<span class="nr">2.6</span>Anbaugerät](#sec-anbaugeraet)
+- [<span class="nr">2.7</span>Eine oder mehrere Maschinen](#sec-konzepte)
 :::
 
-## 2.1 Fahrwerk und Lenkung {#sec-fahrwerk .unterkapitel}
+## 2.1 Vom Auftrag zur Maschine {#sec-auftrag .unterkapitel}
 
-Wie sich die Maschine bewegt
+Ein Obstbaubetrieb braucht einen Mulcher
 
 ## Einordnung: Wo stehen wir im Kreislauf?
 
-:::: {.columns}
-::: {.column width="52%"}
-- Schwerpunkt dieses Kapitels: **Fahren und Arbeiten (Maschine)**
-- Kreislauf: Planen – Fahren – Arbeiten – Ergebnis erfassen – Anpassen
-- Laufendes Beispiel: der Mulcher
-:::
-::: {.column width="48%"}
-::: {.callout-note appearance="simple" icon=false}
-**🖼 Geplante Darstellung**
+```{python}
+#| fig-align: center
+kreislauf(L, aktiv=[1, 2])
+```
 
-Wiederkehrende Kreislaufgrafik aus Kapitel 1; die Phasen dieses Kapitels farbig hervorgehoben, die übrigen grau.
+::: {.kern}
+Wir bauen die Maschine, die fährt und arbeitet.
 :::
-:::
-::::
 
 ::: {.vertiefung}
-**Kernaussage:** Dieses Kapitel vertieft den Kreislauf im Bereich Fahren und Arbeiten (Maschine).
+Bevor eine Maschine autonom arbeiten kann, muss sie überhaupt fahren und ein Werkzeug antreiben. Dieses Kapitel behandelt deshalb die Hardware hinter den Phasen **Fahren** und **Arbeiten**. Wir gehen dabei vor wie ein Entwicklungsteam: Es gibt einen **Auftrag**, daraus folgen sechs Fragen, und jede Antwort füllt ein Stück des Bauplans. Am Ende steht der elektrische Mulcher aus [Kapitel 1](../kapitel01/kapitel01.html){target="_blank"}.
 
-*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+Achten Sie dabei auf eine wiederkehrende Frage: Welche Entscheidung beim Bau schränkt später die Software ein? Ein Fahrwerk mit großem Wenderadius braucht breite Vorgewende ([Kapitel 5](../kapitel05/kapitel05.html){target="_blank"}). Ein Antrieb ohne Strommessung kann eine Verstopfung nicht erkennen ([Kapitel 9](../kapitel09/kapitel09.html){target="_blank"}).
 :::
 
-## Fahrwerkskonzepte
+## Der Auftrag
 
-:::: {.columns}
-::: {.column width="52%"}
-- Differentialantrieb (Skid-Steer), z. B. Scout Mini im Praktikum
-- Ackermann-Lenkung wie beim Traktor
-- Allradlenkung, Knicklenkung
-- Raupenfahrwerk für geringe Bodenpressung
+::: {.nl-aufgabe}
+**Aufgabe:** Welche Forderungen widersprechen sich? Und warum steht das Werkzeug an erster Stelle?
 :::
-::: {.column width="48%"}
-::: {.callout-note appearance="simple" icon=false}
-**🖼 Geplante Darstellung**
 
-Vier Draufsicht-Skizzen nebeneinander mit eingezeichnetem Momentanpol und Wenderadius.
+```{python}
+#| fig-align: center
+auftrag(L)
+```
+
+::: {.quelle}
+Eigenes Beispiel [→ Im Detail: [Kapitel 12.1](../kapitel12/kapitel12.html#/sec-anforderung){target="_blank"}]{style="font-size: 1.25em; line-height: 1; font-weight: bold; margin-left: .8em;"}
 :::
-:::
-::::
 
 ::: {.vertiefung}
-**Kernaussage:** Das Fahrwerk bestimmt Wendigkeit, Bodenschonung und wie schwer die Bewegung zu modellieren ist.
+Ein Obstbaubetrieb möchte das Gras zwischen den Reihen kurz halten. Die Reihen stehen 3,5 m auseinander, davon sind 2,5 m frei befahrbar. Am Reihenende bleiben 6 m bis zum Zaun. Die Maße sind ein Beispiel.
 
-*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
-:::
+Zuerst klären die nächsten vier Folien, welche Wege es gibt, welcher sich für den Betrieb lohnt und welchen wir hier gehen. Dann werden aus den vier Wünschen **sechs Konstruktionsfragen**, und sie geben die Gliederung dieses Kapitels vor. Vier Fragen gehören direkt zu den Wünschen. Zwei kommen hinzu: Was muss die Maschine **sehen** (2.3)? Und welches **Mulchwerk** nehmen wir (2.6)? Die Reihenfolge ist nicht beliebig. Zuerst kommt das **Werkzeug**, denn wegen der Arbeit wird die Maschine gebaut. Am Anfang legen wir aber nur seine Arbeitsbreite und seinen Energiebedarf fest. Das Gerät selbst wählen wir erst, wenn Fahrzeug und Rechner stehen. Das Werkzeug bestimmt den Energiebedarf, Werkzeug und Akku bestimmen das Gewicht, und das Fahrwerk muss beides tragen. Erst dann lohnt die Frage, wer die Maschine steuert und wie viele man braucht.
 
-## Kinematik in einer Formel
+In der Praxis läuft das nicht so geradlinig. Passt das Ergebnis nicht, geht man zurück und ändert eine frühere Antwort. Genau das passiert auch hier: Bei der letzten Frage zeigt sich, dass nicht jede Forderung gleich wichtig ist und dass am Ende das Geld entscheidet.
 
-:::: {.columns}
-::: {.column width="52%"}
-- Differentialantrieb: $v = \frac{v_r + v_l}{2}$, $\omega = \frac{v_r - v_l}{b}$
-- Ackermann: Kurvenradius $R = \frac{L}{\tan \delta}$
-- Schlupf auf weichem Boden verfälscht beides
-:::
-::: {.column width="48%"}
-::: {.callout-note appearance="simple" icon=false}
-**🖼 Geplante Darstellung**
+**Im Detail:**
 
-Skizze Differentialantrieb mit Radgeschwindigkeiten und Spurbreite $b$; daneben Ackermann mit Radstand $L$ und Lenkwinkel $\delta$. Kleines Widget denkbar: Radgeschwindigkeiten per Schieberegler, Bahn wird gezeichnet.
-:::
-:::
-::::
-
-::: {.vertiefung}
-**Kernaussage:** Einfache kinematische Modelle reichen für die Bahnplanung, solange Schlupf berücksichtigt wird.
-
-*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
-:::
-
-## Wenden am Vorgewende
-
-:::: {.columns}
-::: {.column width="52%"}
-- Wenderadius bestimmt Breite des Vorgewendes
-- Skid-Steer: Wenden auf der Stelle, aber Bodenschäden
-- Ackermann: Schleifen- oder Kehrwende
-- Anbaugerät verlängert die Maschine
-:::
-::: {.column width="48%"}
-::: {.callout-note appearance="simple" icon=false}
-**🖼 Geplante Darstellung**
-
-Drei Wendemuster in Draufsicht (Schleife, Kehrwende, Wenden auf der Stelle), Flächenbedarf farbig.
-:::
-:::
-::::
-
-::: {.vertiefung}
-**Kernaussage:** Fahrwerk und Gerät legen fest, wie viel Fläche für das Wenden verloren geht – ein Thema für Kapitel 5.
-
-*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
-:::
-
-## 2.2 Antrieb und Energie {#sec-energie .unterkapitel}
-
-Diesel, Batterie, Sonne
-
-## Antriebskonzepte
-
-:::: {.columns}
-::: {.column width="52%"}
-- Diesel-mechanisch, diesel-elektrisch, batterieelektrisch
-- Solarunterstützung bei langsamen Kleinrobotern (z. B. FarmDroid)
-- Elektrische Antriebe: gut regelbar, Drehmoment messbar
-- Zapfwelle vs. elektrisch angetriebenes Gerät
-:::
-::: {.column width="48%"}
-::: {.callout-note appearance="simple" icon=false}
-**🖼 Geplante Darstellung**
-
-Energiefluss-Diagramm (Sankey-artig) von Energiequelle über Fahrantrieb und Arbeitsantrieb bis zu Verlusten.
-:::
-:::
-::::
-
-::: {.vertiefung}
-**Kernaussage:** Elektrische Antriebe erleichtern die Automatisierung, weil Drehzahl und Last direkt messbar und regelbar sind.
-
-*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
-:::
-
-## Energiebedarf und Laden
-
-:::: {.columns}
-::: {.column width="52%"}
-- Arbeitsantrieb oft größer als Fahrantrieb (Mulchen, Bodenbearbeitung)
-- Akkukapazität begrenzt die Einsatzdauer
-- Laden: Hofstelle, mobiler Speicher, Akkutausch
-- Missionsplanung muss Ladezyklen einplanen
-:::
-::: {.column width="48%"}
-::: {.callout-note appearance="simple" icon=false}
-**🖼 Geplante Darstellung**
-
-Beispielrechnung Mulcher: Leistung Arbeitsantrieb + Fahrantrieb × Zeit = Energie; Vergleich mit Akkukapazität (eigene Messwerte aus dem Mulcherprojekt einsetzen).
-:::
-:::
-::::
-
-::: {.vertiefung}
-**Kernaussage:** Energie ist bei elektrischen Arbeitsmaschinen eine harte Grenze, die bis in die Einsatzplanung wirkt.
-
-*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+- [Kapitel 12.1](../kapitel12/kapitel12.html#/sec-anforderung){target="_blank"}: wie aus Wünschen messbare Anforderungen werden
 :::
 
 ::: {.notes}
-Eigene Messwerte des Mulchers verwenden, wenn vorhanden.
+Die Forderungen an der Tafel stehen lassen und bei jedem Zwischenstand abhaken.
 :::
 
-## 2.3 Rechner und Bussysteme {#sec-rechner .unterkapitel}
+## Welche Wege gibt es zum autonomen Mulchen?
 
-Das Nervensystem der Maschine
+```{python}
+#| fig-align: center
+varianten(L)
+```
 
-## Rechnerarchitektur
-
-:::: {.columns}
-::: {.column width="52%"}
-- Steuergeräte (ECUs) für Antrieb und Gerät
-- Leistungsrechner für Wahrnehmung (z. B. NVIDIA Jetson Orin)
-- Sicherheitssteuerung getrennt von Navigation
-- Echtzeit vs. „best effort“
+::: {.kern}
+Drei autonome Wege treten gegen den Betrieb mit Fahrer an.
 :::
-::: {.column width="48%"}
-::: {.callout-note appearance="simple" icon=false}
-**🖼 Geplante Darstellung**
 
-Blockschaltbild: Sensoren → Perception-Rechner → Navigation → Fahrzeug-ECU → Aktoren; daneben Safety-Controller mit eigenem Pfad zum Not-Halt.
+::: {.quelle}
+Eigene Darstellung, Beispielpreise wie auf der nächsten Folie [→ Im Detail: [Kapitel 1.2](../kapitel01/kapitel01.html#/sec-systeme){target="_blank"}]{style="font-size: 1.25em; line-height: 1; font-weight: bold; margin-left: .8em;"}
 :::
-:::
-::::
 
 ::: {.vertiefung}
-**Kernaussage:** Autonome Maschinen trennen rechenintensive Wahrnehmung von sicherheitskritischer Steuerung.
+Unser Betrieb mulcht heute mit Schmalspurtraktor und Fahrer. Das ist der **Vergleichsmaßstab**: Jede neue Lösung muss günstiger sein als er. Drei Wege führen zum autonomen Mulchen.
 
-*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+**Autonomer Traktor:** Der vorhandene Traktor bekommt einen **Nachrüstsatz** aus Sensoren, Rechner und Stellantrieben. Entwickelt wird also nur das „Fahrerhirn“. Alle Anbaugeräte bleiben. Das geht aber nur, wenn sich der Traktor nachrüsten lässt.
+
+**Geräteträger:** Eine neue Maschine ohne Kabine, die von Anfang an für den Betrieb ohne Fahrer gebaut ist. Sie trägt die üblichen Anbaugeräte am Dreipunkt und kann den Traktor bei der Pflege ersetzen. Dafür ist sie die größte Anschaffung.
+
+**Spezialroboter:** Eine kleine, leichte Maschine, die nur mulcht. Fahrzeug und Werkzeug werden gemeinsam entwickelt. Für alle anderen Pflegearbeiten braucht der Betrieb weiter Traktor und Fahrer.
+
+**Achten Sie auf zwei Unterschiede**, denn sie entscheiden die Rechnung auf der nächsten Folie:
+
+- **Wie viel Arbeit übernimmt die Maschine?** Autonomer Traktor und Geräteträger erledigen in unserer Rechnung alle Pflegearbeiten. Der Spezialroboter schafft nur das Mulchen, hier ein Viertel.
+- **Was muss gekauft werden?** Ein Nachrüstsatz, eine große Maschine oder ein kleiner Roboter zusätzlich zum Traktor.
+
+**Warum fehlt das robotische Anbaugerät?** Es ist die vierte Klasse aus [Kapitel 1](../kapitel01/kapitel01.html){target="_blank"}: Das Gerät arbeitet selbstständig, aber ein Mensch fährt den Traktor. Es spart also keinen Fahrer und beantwortet eine andere Frage.
+
+Die Preise sind Beispiele und lassen sich auf der nächsten Folie verändern.
+
+**Im Detail:**
+
+- [Kapitel 1.2](../kapitel01/kapitel01.html#/sec-systeme){target="_blank"}: die vier Klassen mit Beispielen
 :::
 
-## Bussysteme
+## Welche Klasse lohnt sich für den Betrieb?
 
-:::: {.columns}
-::: {.column width="52%"}
-- CAN-Bus als Basis
-- ISOBUS (ISO 11783) zwischen Traktor und Gerät
-- Ethernet für Kameras und LiDAR
-- ROS 2 als Middleware auf dem Rechner (→ Praktikum)
+::: {.nl-aufgabe}
+**Aufgabe:** Der Traktor ist nicht nachrüstbar. Was darf der Spezialroboter kosten? Wie lässt sich diese Grenze anheben?
 :::
-::: {.column width="48%"}
-::: {.callout-note appearance="simple" icon=false}
-**🖼 Geplante Darstellung**
 
-Schichtenbild: physischer Bus (CAN, Ethernet) – Protokoll (ISOBUS, DDS) – Anwendung (ROS-2-Nodes); Pfeil zu Kapitel 6.
+::: {.nn-widget data-widget="betrieb"}
 :::
+
+::: {.quelle}
+Beispielrechnung; Preise nach @futurefarmingkit2024, @futurefarming2025 und @landwirt2026 [→ Im Detail: [Kapitel 1.2](../kapitel01/kapitel01.html#/sec-systeme){target="_blank"} · [Kapitel 11.2](../kapitel11/kapitel11.html#/sec-wirtschaft){target="_blank"}]{style="font-size: 1.25em; line-height: 1; font-weight: bold; margin-left: .8em;"}
 :::
-::::
 
 ::: {.vertiefung}
-**Kernaussage:** Verschiedene Bussysteme verbinden Steuergeräte, Sensoren und Rechner; ISOBUS ist die gemeinsame Sprache von Traktor und Gerät.
+Welche Klasse die beste ist, hängt vom **Betrieb** ab, nicht von der Technik allein. Das Bild zeigt die Kosten je Hektar und Jahr für vier Wege. Die gestrichelte Linie ist der Betrieb mit Fahrer. Wo eine Kurve sie schneidet, beginnt die Lösung sich zu lohnen. Zeigen Sie mit der Maus auf eine Kurve: Dann sehen Sie, woraus sich die Kosten an dieser Stelle zusammensetzen.
 
-*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+**Traktor nachrüsten:** Die meisten Betriebe haben ohnehin einen Schmalspurtraktor für die Pflege. Lässt er sich nachrüsten, ist das oft die günstigste Lösung, denn man kauft nur Sensoren, Rechner und Stellantriebe. Ein Überblick von 2024 nennt 25.000 bis 65.000 € je Nachrüstsatz. Nicht jeder Traktor eignet sich, und nicht jeder Satz ist für jeden Traktor zu haben.
+
+**Geräteträger:** Maschinen wie der **Innotrac Caesar** nutzen die vorhandenen Anbaugeräte und erledigen fast alle Pflegearbeiten. Er kostet nach Angaben des Entwicklers ab 150.000 € und soll sich ab etwa 35 ha lohnen (Stand November 2025). Mit den Startwerten kommt unsere Rechnung auf 74 ha. Ist aber ohnehin ein **neuer Traktor fällig**, den der Geräteträger ersetzt, sind es 35 ha. Es kommt also darauf an, womit man vergleicht. Die Rechnung nimmt dann an, dass der Betrieb ohne diesen Traktor auskommt.
+
+**Spezialroboter:** Er übernimmt nur das Mulchen, hier ein Viertel der Pflegearbeit. Den Rest fährt weiter jemand. Mit den Startwerten ist er deshalb nie die beste Lösung. Das ändert sich mit seinem **Preis** und mit dem Anteil der Arbeit, den er übernimmt. Der violette Kasten nennt den **Höchstpreis**, unter dem er alle anderen schlägt. Für die Entwicklung ist das die wichtigste Zahl. Ein **robotisches Anbaugerät** fehlt im Vergleich, weil der Fahrer bleibt.
+
+**Über wie viele Jahre rechnen wir?** Der Kaufpreis wird nicht einem einzelnen Jahr angelastet, sondern auf die **Nutzungsdauer** verteilt. Voreingestellt sind 8 Jahre, der Regler reicht von 3 bis 20. Wann sich eine Maschine bezahlt macht, zeigt die nächste Folie.
+
+**So rechnen wir:** Für jede Variante zählen nur Kosten, in denen sich die Varianten unterscheiden:
+
+$$\text{Kosten je ha} = \frac{\text{Kaufpreis} \cdot 0{,}195}{\text{Betriebsgröße}} + \text{Arbeit je ha}$$
+
+$$\text{Arbeit je ha} = \text{Stunden} \cdot \text{Lohn} \cdot \text{Anteil Handarbeit}$$
+
+- **Kaufpreis mal 0,195** sind die festen Kosten im Jahr: 12,5 % Abschreibung (8 Jahre, kein Restwert), 2 % Zinsen (4 % auf den halben Kaufpreis) und 5 % Wartung. Bei anderer Nutzungsdauer ändert sich nur die Abschreibung: bei 5 Jahren 20 % (zusammen 0,27), bei 10 Jahren 10 % (zusammen 0,17).
+- **Anteil Handarbeit** ist beim Fahrer 100 %. Autonomer Traktor und Geräteträger erledigen alle Pflegearbeiten, es bleibt nur die Aufsicht, hier 20 %. Der Spezialroboter übernimmt nur das Mulchen, ein Viertel der Arbeit. Es bleiben 75 % Fahren plus 20 % Aufsicht auf das Viertel, zusammen 80 %.
+
+**Was gekauft wird**, steht unter jedem Namen im Bild (T€ = 1.000 €, Beispielpreise). Ein vorhandener Traktor ist schon bezahlt und zählt mit null.
+
+| Variante | Traktor vorhanden | neuer Traktor fällig |
+|---|---|---|
+| Fahrer | nichts | Traktor 80 |
+| Autonomer Traktor | Nachrüstsatz 45 (falls nachrüstbar) | Traktor 80 + Satz 45 |
+| Geräteträger | Maschine 150 | Maschine 150 |
+| Spezialroboter | Roboter 40 | Traktor 80 + Roboter 40 |
+
+**Ein Beispiel** mit 30 ha, 20 h/ha, 25 €/h und vorhandenem Traktor:
+
+- Fahrer: 20 · 25 = **500 €/ha**
+- Autonomer Traktor: 45.000 · 0,195 / 30 = 293, dazu 500 · 20 % = 100, zusammen **393 €/ha**
+- Geräteträger: 150.000 · 0,195 / 30 = 975, dazu 100, zusammen **1.075 €/ha**
+- Spezialroboter: 40.000 · 0,195 / 30 = 260, dazu 500 · 80 % = 400, zusammen **660 €/ha**
+
+**Warum ändert sich der Spezialroboter, wenn ein neuer Traktor fällig ist?** Er mulcht nur. Für die übrigen drei Viertel der Pflege braucht der Betrieb weiter einen Traktor und muss den neuen kaufen. Deshalb steigt die Kurve, genau wie beim Fahrer. Der Roboter selbst wird nicht teurer, und seine Schwelle bleibt bei 78 ha, weil beide Seiten den Traktor gleich bezahlen.
+
+**Warum ändert sich der Geräteträger nicht?** Er ersetzt den Traktor. Seine Kurve ist in allen drei Fällen dieselbe. Seine Schwelle sinkt trotzdem von 74 auf 35 ha, weil der **Vergleich** teurer wird: Der Betrieb mit Fahrer müsste jetzt den neuen Traktor bezahlen.
+
+**Die Schwelle** ist der Unterschied der festen Kosten, geteilt durch die Ersparnis je Hektar. Für den Geräteträger mit vorhandenem Traktor: 29.250 € / (500 − 100) €/ha = 73,1, also ab 74 ha.
+
+**Der Höchstpreis des Spezialroboters** ergibt sich, wenn man die Rechnung umdreht:
+
+$$\text{Höchstpreis} = \frac{(\text{beste andere Lösung} - \text{eigene Arbeit}) \cdot \text{Betriebsgröße}}{0{,}195}$$
+
+- **Traktor nicht nachrüstbar, 30 ha:** Die beste andere Lösung ist der Fahrer mit 500 €/ha. Beim Spezialroboter fallen 400 €/ha für Arbeit an. (500 − 400) · 30 / 0,195 = rund **15.400 €**.
+- **Traktor nachrüstbar, 30 ha:** Der autonome Traktor kostet 393 €/ha und damit weniger als allein die verbleibende Arbeit beim Spezialroboter. Er wäre selbst geschenkt nicht die beste Lösung. Das überrascht zunächst, liegt aber am Arbeitsanteil: Auch neben einem geschenkten Roboter fährt jemand 15 von 20 Stunden je Hektar selbst (375 €), dazu kommt 1 Stunde Aufsicht (25 €). Beim autonomen Traktor fallen nur 4 Stunden Aufsicht an (100 €), und der Nachrüstsatz kostet 293 €/ha. Der Unterschied ist mit 7 €/ha klein: Unter etwa 29 ha dreht sich das Bild.
+- **Der stärkste Hebel ist der Arbeitsanteil.** Übernimmt er 50 statt 25 % der Pflege, bleiben nur 300 €/ha Arbeit. Dann darf er bei 30 ha auch neben einem nachrüstbaren Traktor rund 14.200 € kosten, ohne nachrüstbaren Traktor sogar rund 30.800 €.
+
+Ist ein neuer Traktor fällig, wird dessen Preis noch abgezogen, weil der Betrieb ihn neben dem Spezialroboter braucht.
+
+**Nicht berücksichtigt:** Kraftstoff (bei allen als gleich angenommen), Restwert und die Frage, ob eine Maschine die Fläche rechtzeitig schafft. [Kapitel 11](../kapitel11/kapitel11.html){target="_blank"} betrachtet die Wirtschaftlichkeit noch einmal gesondert.
+
+**Im Detail:**
+
+- [Kapitel 1.2](../kapitel01/kapitel01.html#/sec-systeme){target="_blank"}: die vier Klassen mit Beispielen
+- [Kapitel 11.2](../kapitel11/kapitel11.html#/sec-wirtschaft){target="_blank"}: Kosten, Auslastung und Lohnunternehmer
+
+**Weiterlernen**
+
+- 🌐 [Future Farming: Innotrac Caesar](https://www.futurefarming.com/smart-farming/innotrac-caesar-autonomous-implement-carrier-for-vegetable-and-fruit-cultivation/) – Preis und Technik des Geräteträgers, Englisch
+- 🌐 [Future Farming: Autonomous tractors or field robots?](https://www.futurefarming.com/tech-in-focus/part-2-what-technology-will-lead-the-way-autonomous-tractors-or-field-robots/) – Überblick zu Nachrüstsätzen, Englisch
 :::
 
-## 2.4 Einzelmaschine oder Schwarm {#sec-konzepte .unterkapitel}
-
-Konzepte im Vergleich
-
-## Schwarm vs. Einzelmaschine
-
-:::: {.columns}
-::: {.column width="52%"}
-- Schwarm: Redundanz, Skalierung, Bodenschonung
-- Aber: Koordination, Logistik, Aufsicht mehrerer Einheiten
-- Einzelmaschine: einfache Organisation, hohe Schlagkraft
-- Mischformen: Leader-Follower, Flotte mit Leitstand
+::: {.notes}
+Lösung: rund 15.400 € bei 30 ha. Anheben: mehr Arbeiten übernehmen, weniger Aufsicht, größerer Betrieb (bis etwa 74 ha, danach gewinnt der Geräteträger). Zusatzfrage: Wann lohnt sich ein Geräteträger ab 35 ha? Startwerte: Autonomer Traktor ab 22 ha, Geräteträger ab 74 ha, Spezialroboter ab 78 ha. 35 ha für den Geräteträger ergeben sich, wenn ein neuer Traktor fällig ist, oder mit 35 h/ha und 30 €/h. Ist der Traktor nicht nachrüstbar, entfällt die blaue Linie. Wer dann eigens einen neuen Traktor samt Nachrüstsatz kauft, spart erst ab 61 ha.
 :::
-::: {.column width="48%"}
-::: {.callout-note appearance="simple" icon=false}
-**🖼 Geplante Darstellung**
 
-Gegenüberstellung: ein großer Traktor vs. acht kleine Roboter auf dem gleichen Feld; Tabelle mit Kriterien Flächenleistung, Ausfallsicherheit, Aufsichtsaufwand.
+## Nach wie vielen Jahren lohnt sich der Roboter?
+
+::: {.nl-aufgabe}
+**Aufgabe:** Hilft es dem Spezialroboter, wenn er 15 statt 8 Jahre hält? Was müsste sich noch ändern, damit er sich bezahlt macht?
 :::
+
+::: {.nn-widget data-widget="amortisation"}
 :::
-::::
+
+::: {.quelle}
+Gleiches Modell und gleiche Beispielwerte wie auf der vorigen Folie, vorhandener Traktor nachrüstbar [→ Im Detail: [Kapitel 11.2](../kapitel11/kapitel11.html#/sec-wirtschaft){target="_blank"}]{style="font-size: 1.25em; line-height: 1; font-weight: bold; margin-left: .8em;"}
+:::
 
 ::: {.vertiefung}
-**Kernaussage:** Ob Schwarm oder Einzelmaschine – die Entscheidung hängt an Logistik und Aufsicht, nicht nur an der Technik.
+Ein Roboter wird einmal gekauft und arbeitet viele Jahre. Lohn fällt dagegen jedes Jahr neu an. Wäre es dann nicht unfair, beides in einem Jahr zu vergleichen? Ja, und deshalb hat die vorige Folie den Kaufpreis schon auf **8 Jahre** verteilt. Hier sehen Sie dasselbe anders dargestellt: alle Ausgaben **aufsummiert** über die Jahre.
 
-*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+**So lesen Sie das Bild:** Der Betrieb mit Fahrer startet bei null, zahlt aber jedes Jahr 15.000 € Lohn. Die Maschinen starten mit ihrem Kaufpreis und steigen danach langsamer. Wo eine Kurve die gestrichelte Linie schneidet, ist die Maschine **bezahlt**. Dieser Zeitpunkt heißt **Amortisation**. Danach spart sie Geld, aber nur, wenn sie so lange hält.
+
+$$\text{Amortisationszeit} = \frac{\text{Kaufpreis}}{\text{gesparter Lohn im Jahr} - \text{Zinsen und Wartung im Jahr}}$$
+
+**Drei Beispiele** bei 30 ha. Zinsen und Wartung kosten zusammen 7 % des Kaufpreises im Jahr:
+
+- **Autonomer Traktor:** Er spart 12.000 € Lohn und kostet 3.150 €. 45.000 / 8.850 = rund **5 Jahre**.
+- **Geräteträger:** Er spart ebenfalls 12.000 €, kostet aber 10.500 €. 150.000 / 1.500 = **100 Jahre**. Er braucht einen größeren Betrieb.
+- **Spezialroboter:** Er spart 3.000 € und kostet 2.800 €. 40.000 / 200 = **200 Jahre**.
+
+**Hilft eine längere Nutzung?** Ja, aber begrenzt. Der Höchstpreis des Spezialroboters im Vergleich mit dem Fahrer steigt so:
+
+| Nutzungsdauer | 5 Jahre | 8 Jahre | 10 Jahre | 15 Jahre |
+|---|---|---|---|---|
+| Höchstpreis bei 30 ha | 11.100 € | 15.400 € | 17.600 € | 22.000 € |
+
+Selbst wenn er ewig hielte, dürfte er nur knapp 43.000 € kosten, weil Zinsen und Wartung jedes Jahr weiterlaufen. Die lange Nutzung allein rettet den Spezialroboter also nicht. Sein Problem ist, dass er **zu wenig Arbeit spart**.
+
+**Was wirklich hilft:**
+
+- **Mehr Arbeit übernehmen:** Bei 50 % der Pflege ist er nach 12,5 Jahren bezahlt, bei 65 % nach 8 Jahren.
+- **Günstiger werden:** Für 15.000 € ist er nach knapp 8 Jahren bezahlt.
+- **Steigende Löhne:** Wächst der Lohn jedes Jahr, spart der Roboter jedes Jahr mehr. Bei 3 % im Jahr sinkt die Amortisationszeit von 200 auf rund 25 Jahre. Auch das ist noch zu lang.
+
+**Vorsicht bei langen Laufzeiten:** Akkus altern, Reparaturen werden häufiger, Ersatzteile und Software-Updates gibt es irgendwann nicht mehr. Ein Traktor hält oft 20 Jahre, bei Robotern fehlt diese Erfahrung noch. Deshalb rechnen wir vorsichtig mit 8 Jahren.
+
+**Im Detail:**
+
+- [Kapitel 11.2](../kapitel11/kapitel11.html#/sec-wirtschaft){target="_blank"}: Kosten, Auslastung und Lohnunternehmer
 :::
 
-## Beispiel Mulcher: Aufbau
+::: {.notes}
+Lösung: 15 statt 8 Jahre helfen bei den Startwerten nicht, der Schnittpunkt liegt bei 200 Jahren. Wirksam sind Arbeitsanteil (65 %: 8 Jahre) und Preis (15.000 €: knapp 8 Jahre). Kombination zeigen: 25.000 €, 40 %, 2 % Lohnanstieg.
+:::
 
-:::: {.columns}
-::: {.column width="52%"}
-- Elektrisches Fahrgestell + elektrischer Mulchantrieb
-- Sensorik: GNSS, LiDAR, Kamera, Drehzahl/Strom
-- Rechner mit ROS 2
-- Not-Halt und Sicherheitskette
-:::
-::: {.column width="48%"}
-::: {.callout-note appearance="simple" icon=false}
-**🖼 Geplante Darstellung**
+## Warum bauen wir trotzdem den Spezialroboter?
 
-Explosionsskizze des Mulchers mit beschrifteten Komponenten (eigene Zeichnung oder eigenes Foto mit Beschriftung).
+```{python}
+#| fig-align: center
+klassenwahl(L)
+```
+
+::: {.kern}
+Unser Kostenziel bei 30 ha: höchstens rund 15.000 €.
 :::
+
+::: {.quelle}
+Kostenziel aus der Beispielrechnung, Traktor nicht nachrüstbar; Geräteträger nach @agxeed2026 [→ Im Detail: [Kapitel 1.2](../kapitel01/kapitel01.html#/sec-systeme){target="_blank"}]{style="font-size: 1.25em; line-height: 1; font-weight: bold; margin-left: .8em;"}
 :::
-::::
 
 ::: {.vertiefung}
-**Kernaussage:** Am Mulcher sieht man alle Bausteine dieses Kapitels in einer realen Maschine.
+Lässt sich der Traktor nachrüsten, ist das meist der bessere Weg. Wir nehmen deshalb an, dass unser Betrieb **30 ha** hat und sein Traktor **nicht nachrüstbar** ist. Dann hat der Spezialroboter eine Chance, wenn er höchstens rund **15.000 €** kostet. Das ist unser **Kostenziel**, und es ist ehrgeizig: Sensoren, Rechner, Akku, Antriebe und Mulchwerk müssen zusammen hineinpassen. Prüfen Sie bei jeder Entscheidung, was sie zum Preis beiträgt.
 
-*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+Dazu kommt ein didaktischer Grund: Nur hier muss man alle Fragen selbst beantworten, vom Werkzeug bis zum Rechner.
+
+„Selbst“ heißt in der Tabelle: Das muss man entwerfen. „Gegeben“ heißt: Das bringt der Traktor oder das vorhandene Gerät mit. Beim **autonomen Traktor** kommen nur Sensoren und Rechner dazu. Beim **Geräteträger** wird das Fahrzeug neu entworfen, das Gerät kauft man. Beim **robotischen Anbaugerät** ist es umgekehrt.
+
+Behalten Sie die Tabelle im Hinterkopf. Bei jeder der folgenden Entscheidungen können Sie sich fragen: Hätte ich in einer anderen Klasse überhaupt die Wahl? Wer den Spezialroboter versteht, versteht auch die Teile der anderen drei Klassen.
+
+**Im Detail:**
+
+- [Kapitel 1.2](../kapitel01/kapitel01.html#/sec-systeme){target="_blank"}: die vier Klassen mit Beispielen
+
+**Weiterlernen**
+
+- 🌐 [AgXeed: AgBot W3](https://www.agxeed.com/solutions/agbots/agbot-w3-series/) – ein Geräteträger für Obst- und Weinbau, Englisch
+:::
+
+## Zwischenstand: Auftrag und Klasse
+
+```{python}
+#| fig-align: center
+bauplan(L, 0)
+```
+
+::: {.kern}
+Neu: Auftrag und Klasse. Bis zum fertigen Mulcher sind sechs Fragen offen.
+:::
+
+::: {.quelle}
+Eigene Darstellung, Beispielwerte
+:::
+
+::: {.vertiefung}
+**Neu dazugekommen:** Der Auftrag ist klar, und die Klasse ist gewählt: ein **Spezialroboter** für 30 ha mit einem Kostenziel von rund 15.000 €.
+
+Der **Bauplan** begleitet uns durch das Kapitel. Gestrichelte Teile sind noch offen, ausgefüllte sind entschieden. Was gerade neu dazugekommen ist, hat einen dicken Rand und die Marke „neu“. Unten steht, was der Roboter schon kann. Nach jedem Unterkapitel kommt ein solcher Zwischenstand.
+
+Wir denken vom Werkzeug her, denn die Maschine dient der Arbeit.
+
+Achten Sie bei jeder Antwort auf zwei Dinge: Welche Forderung aus dem Auftrag erfüllt sie? Und welche Möglichkeiten nimmt sie uns später? Die Folgen sammeln wir am Ende des Kapitels.
+:::
+
+## 2.2 Werkzeug und Energie {#sec-energie .unterkapitel}
+
+Frage 1: Wie breit, wie viel Energie?
+
+## Diesel, Strom oder beides?
+
+::: {.nl-aufgabe}
+**Aufgabe:** Bis zu welcher Leistung würden Sie bei 8 Stunden Arbeit einen Akku einbauen? Was ändert ein Wechselakku?
+:::
+
+::: {.nn-widget data-widget="traeger"}
+:::
+
+::: {.quelle}
+Richtwerte, siehe „Mehr dazu“; @topagrar2021; @futurefarming2025; @mocera2023
+:::
+
+::: {.vertiefung}
+Bevor wir den Akku auslegen, lohnt ein Schritt zurück: Muss es überhaupt ein Akku sein? Entscheidend ist, wie viel **Leistung** die Arbeit braucht und wie lange die Maschine **am Stück** arbeiten soll. Beides zusammen ergibt die Energie, die an Bord sein muss.
+
+**Dieselelektrisch** ist bei größeren Feldrobotern verbreitet, etwa beim AgBot von AgXeed. Ein Dieselmotor treibt einen Generator an, Elektromotoren bewegen Räder und Zapfwelle. Der Hersteller begründet das mit deutlich längeren Einsatzzeiten als mit einem Akku. Zugleich behält man den Vorteil elektrischer Antriebe: Drehzahl und Drehmoment lassen sich genau regeln, und der Motorstrom verrät die Last. Der **Innotrac Caesar** nutzt dagegen einen Dieselmotor mit hydrostatischem Antrieb.
+
+**Rein elektrisch** passt bei kleiner Leistung und dort, wo Laden oder Akkuwechsel leicht möglich ist. Bei schwerer Arbeit wird der Akku zu schwer; sein Gewicht kostet selbst Energie und belastet den Boden. **Solar** reicht nur für sehr leichte, langsame Maschinen wie den FarmDroid FD20.
+
+**Warum bleiben wir beim Akku?** Unser Mulcher braucht im Mittel rund 5 kW, und der Hof ist nah. Für einen Roboter, der grubbert, wäre die Antwort eine andere.
+
+**Richtwerte der Rechnung:** Dieselmotor 0,3 l je kWh Arbeit, 0,84 kg je Liter; Akku 0,15 kWh je kg nutzbar; Solar 1 kWh je m² an einem guten Tag. Für die beiden Dieselvarianten rechnen wir mit demselben Verbrauch, obwohl er sich in der Praxis unterscheidet. Motor, Generator und Tank sind nicht mitgewogen. Die Grenzen von 300 kg, 1.000 kg und 10 m² sind grobe Einschätzungen und hängen von der Maschinengröße ab.
+
+**Weiterlernen**
+
+- 🌐 [top agrar: AgXeed setzt Agrarroboter in der Praxis ein](https://www.topagrar.com/technik/news/agxeed-setzt-agrarroboter-in-der-praxis-ein-12421291.html) – warum der Hersteller auf Diesel und Strom setzt
+- 📖 [Trends and Future Perspective of Electrification in Agricultural Tractor-Implement Applications](https://doi.org/10.3390/en16186601) – Überblick zu Hybrid und Elektro, Englisch
+:::
+
+::: {.notes}
+300 kg Akku sind 45 kWh, bei 8 Stunden also gut 5 kW. Mit dreimal Wechseln wären es gut 20 kW.
+:::
+
+## Wohin fließt die Energie?
+
+```{python}
+#| fig-align: center
+energiefluss(L)
+```
+
+::: {.kern}
+Das Werkzeug bestimmt den Bedarf, nicht das Fahren.
+:::
+
+::: {.quelle}
+Eigene Darstellung, Beispielwerte; @farmdroid2023; @agriexpo2024 [→ Im Detail: [Kapitel 3.3](../kapitel03/kapitel03.html#/sec-pflanze){target="_blank"}]{style="font-size: 1.25em; line-height: 1; font-weight: bold; margin-left: .8em;"}
+:::
+
+::: {.vertiefung}
+Wir fangen beim **Werkzeug** an, nicht beim Fahrwerk. Der Auftrag lautet ja Mulchen, nicht Fahren. Das Werkzeug braucht bei vielen Arbeiten auch mehr Energie als das Fahren. Beim Mulchen in dichtem Gras kann das Mulchwerk den größten Teil verbrauchen; die Zahlen im Bild sind Beispielwerte. Wer Reichweite gewinnen will, sollte deshalb zuerst beim Arbeitsprozess suchen, etwa bei Schnitthöhe, Drehzahl und scharfen Messern.
+
+Wir haben uns für den Akku entschieden. Umso wichtiger ist, wohin seine Energie fließt.
+
+Für die Automatisierung haben elektrische Antriebe einen besonderen Vorteil: Drehzahl und Drehmoment lassen sich genau regeln, und der Motorstrom verrät die Last. Der Antrieb wird dadurch zugleich zum Sensor. Bei einer mechanischen Zapfwelle fehlt diese Information.
+
+**Im Detail:**
+
+- [Kapitel 3.3](../kapitel03/kapitel03.html#/sec-pflanze){target="_blank"}: was der Motorstrom verrät
+
+**Weiterlernen**
+
+- 🌐 [FarmDroid FD20, Datenblatt](https://farmdroid.com/wp-content/uploads/Factsheet-FD20-Metricimperial-2023.pdf) – Solarleistung und Geschwindigkeit
+- 🌐 [AgBot 5.115T2](https://www.agriexpo.online/prod/agxeed-bv/product-190577-173008.html) – zum Vergleich: 115 kW bei einer großen Maschine
+:::
+
+## Reicht der Akku?
+
+::: {.nl-aufgabe}
+**Aufgabe:** Wie viele Ladungen brauchen Sie für die 5 ha? Hilft ein doppelt so breites Mulchwerk?
+:::
+
+::: {.nn-widget data-widget="energie"}
+:::
+
+::: {.quelle}
+Beispielwerte, vereinfachtes Modell (siehe „Mehr dazu“) [→ Im Detail: [Kapitel 5.3](../kapitel05/kapitel05.html#/sec-mission){target="_blank"} · [Kapitel 8.2](../kapitel08/kapitel08.html#/sec-regelung){target="_blank"}]{style="font-size: 1.25em; line-height: 1; font-weight: bold; margin-left: .8em;"}
+:::
+
+::: {.vertiefung}
+**Wie breit darf der Mulcher sein?** Die freie Gasse ist 2,5 m breit. Mit 1,5 m passt er sicher hindurch und fährt jede Gasse zweimal, hin und zurück. Reicht dafür der Akku?
+
+Die Einsatzdauer ist Akkuinhalt geteilt durch Leistung. Die Leistung hat drei Teile:
+
+- **Messer drehen:** Schon ohne Gras brauchen die Messer Energie, hier 1,5 kW je Meter Arbeitsbreite.
+- **Schneiden:** Je mehr Gras pro Stunde anfällt, desto höher die Last. Sie wächst mit Breite, Tempo und Bewuchs.
+- **Fahren:** wächst mit dem Tempo.
+
+Ein Beispiel mit den Startwerten: 1,5 m Breite bei 4 km/h ergeben 0,6 ha pro Stunde. Messer drehen kostet 2,3 kW, Schneiden 0,6 · 3 = 1,8 kW, Fahren 1 kW, zusammen rund 5 kW. Damit halten 10 kWh etwa 2 Stunden und reichen für 1,2 ha.
+
+**Was bringt ein breiterer Mulcher?** Bei doppelter Breite verdoppelt sich die Leistung des Mulchwerks, und der Akku ist nach 1,1 statt 2 Stunden leer. Die Fläche je Ladung steigt trotzdem leicht, von 1,2 auf 1,3 ha, weil sich das Fahren auf mehr Fläche verteilt. Man ist also schneller fertig, muss aber öfter laden. Schneller fahren wirkt ähnlich, verschlechtert aber irgendwann das Mulchbild ([Kapitel 8](../kapitel08/kapitel08.html){target="_blank"}).
+
+Alle Werte sind Beispiele. Ein breiteres Gerät ist auch schwerer und braucht mehr Kraft beim Fahren, das ist hier weggelassen. Messwerte eines echten Mulchers schwanken stark mit dem Bewuchs.
+
+**Zurück zum Auftrag:** 5 ha brauchen bei 0,6 ha pro Stunde gut 8 Stunden und 42 kWh, also mehr als vier Ladungen mit 10 kWh. Überlappung und Wenden sind dabei noch nicht eingerechnet.
+
+Drei Wege führen zu mehr Einsatzzeit: ein größerer Akku, der wiederum Gewicht und Bodendruck bringt, ein **Wechselakku** oder **Laden** am Feldrand. Jede Lösung beeinflusst die Planung. Die Maschine muss wissen, wann sie umkehren muss, damit sie die Ladestation noch erreicht.
+
+**Im Detail:**
+
+- [Kapitel 5.3](../kapitel05/kapitel05.html#/sec-mission){target="_blank"}: wann der Mulcher laden muss
+- [Kapitel 8.2](../kapitel08/kapitel08.html#/sec-regelung){target="_blank"}: welches Tempo ein gutes Mulchbild erlaubt
+:::
+
+::: {.notes}
+Mit den Startwerten 1,19 ha je Ladung, also gut vier Ladungen. Bei 3 m Breite 1,32 ha, immer noch knapp vier, und die Maschine passt nicht mehr in die Gasse. Eigene Messwerte des Mulchers einsetzen, sobald vorhanden.
+:::
+
+## Zwischenstand: Arbeitsbreite und Akku
+
+```{python}
+#| fig-align: center
+bauplan(L, 1)
+```
+
+::: {.kern}
+Neu: Arbeitsbreite und Akku. Aber der Roboter sieht noch nichts.
+:::
+
+::: {.quelle}
+Eigene Darstellung, Beispielwerte
+:::
+
+::: {.vertiefung}
+**Neu dazugekommen:** Die Arbeitsbreite beträgt 1,5 m, denn die freie Gasse misst 2,5 m, und zu den Stämmen muss Abstand bleiben. Der Akku fasst 10 kWh und lässt sich **tauschen**. Ein Akku für die ganze Fläche müsste gut viermal so groß sein. Das zusätzliche Gewicht würde den Boden belasten und selbst Energie kosten.
+
+**Der Preis:** Jemand muss die Akkus wechseln, oder der Mulcher muss regelmäßig zu einer Station fahren. Das gehört später in den Einsatzplan ([Kapitel 5](../kapitel05/kapitel05.html){target="_blank"}).
+
+**Noch offen:** Vom Mulchwerk kennen wir bisher nur Breite, Energiebedarf und Platz: Es soll hinten sitzen. Welches Gerät es wird, entscheiden wir in 2.6. Als Nächstes klären wir, was der Roboter sehen muss.
+:::
+
+## 2.3 Sensorkonfiguration {#sec-sensoren .unterkapitel}
+
+Frage 2: Was muss er sehen, und von wo aus?
+
+## Wo sitzt welcher Sensor?
+
+```{python}
+#| fig-align: center
+sensorplatz(L)
+```
+
+::: {.kern}
+Der beste Sensor nützt nichts am falschen Platz.
+:::
+
+::: {.quelle}
+Eigene schematische Darstellung, nicht maßstäblich [→ Im Detail: [Kapitel 3.4](../kapitel03/kapitel03.html#/sec-stoerung){target="_blank"}]{style="font-size: 1.25em; line-height: 1; font-weight: bold; margin-left: .8em;"}
+:::
+
+::: {.vertiefung}
+Arbeitsbreite und Akku stehen fest. Bevor wir Räder darunter bauen, klären wir, was die Maschine wahrnehmen muss. Denn die Sensoren brauchen gute Plätze, und die sind knapp. Zur **Sensorkonfiguration** gehören drei Fragen: Welche Sensoren? Wo sitzen sie? Wohin schauen sie? Die erste Frage beantwortet [Kapitel 3](../kapitel03/kapitel03.html){target="_blank"} ausführlich. Hier geht es um die beiden anderen.
+
+- **GNSS-Antenne:** ganz oben, mit freier Sicht zum Himmel. Metall und Aufbauten daneben stören den Empfang.
+- **LiDAR:** vorn und über dem Gras, auf Höhe der Stämme. Sitzt er zu tief, misst er Halme. Sitzt er zu hoch, misst er Zweige und Blätter.
+- **Frontkamera:** vorn, erhöht und leicht nach unten geneigt. Wie hoch und wie stark, untersuchen Sie auf der nächsten Folie.
+- **IMU** (Inertialsensor, misst Drehung und Beschleunigung): fest am Rahmen, nahe der Fahrzeugmitte und weit weg vom Mulchwerk, denn dessen Vibrationen verfälschen die Messung.
+- **Rückkamera:** hinten, mit Blick auf die gemulchte Fläche. Staub und Halme fliegen dort am stärksten, sie braucht also Schutz und muss leicht zu reinigen sein.
+- **Schaltleiste:** ganz vorn. Sie löst bei Berührung den Not-Halt aus und deckt den Bereich ab, den die Kamera nicht sieht.
+- **Strom und Drehzahl** misst der Antrieb selbst. Dafür braucht es keinen eigenen Platz.
+
+**Einmessen:** Jeder Sensor misst von seinem eigenen Platz aus. Damit die Messungen zusammenpassen, muss die Maschine Ort und Blickrichtung jedes Sensors genau kennen. Ein Beispiel: Ist die Kamera nur um 2° verdreht, liegt ein Baumstamm in 5 m Entfernung schon um rund 17 cm falsch ($5 \cdot \tan 2°$). Deshalb sind stabile Halterungen wichtig. Nach jedem Umbau wird neu eingemessen.
+
+**Im Detail:**
+
+- [Kapitel 3.4](../kapitel03/kapitel03.html#/sec-stoerung){target="_blank"}: welche Sensoren der Mulcher braucht und was sie im Feld stört
+- [Kapitel 12.3](../kapitel12/kapitel12.html#/sec-schnittstellen){target="_blank"}: Schnittstellen in ROS 2
+:::
+
+## Wie hoch, wie schräg?
+
+::: {.nl-aufgabe}
+**Aufgabe:** Der Mulcher fährt 8 km/h. Stellen Sie die Kamera so ein, dass beide Bedingungen erfüllt sind. Was ändert sich, wenn sie höher sitzt?
+:::
+
+::: {.nn-widget data-widget="blickfeld"}
+:::
+
+::: {.quelle}
+Vereinfachtes Modell, Beispielwerte (siehe „Mehr dazu“) [→ Im Detail: [Kapitel 10.2](../kapitel10/kapitel10.html#/sec-normen){target="_blank"}]{style="font-size: 1.25em; line-height: 1; font-weight: bold; margin-left: .8em;"}
+:::
+
+::: {.vertiefung}
+Eine Kamera sieht nur einen Ausschnitt. Zwei Grenzen sind wichtig:
+
+- **Toter Winkel:** der Boden direkt vor der Maschine, den die Kamera nicht sieht. Wer dort beim Anfahren steht, bleibt unbemerkt.
+- **Sichtweite am Boden:** Sie muss weiter reichen, als die Maschine zum Anhalten braucht.
+
+Beide hängen von der Einbauhöhe $h$ und der Neigung $\alpha$ ab. Der Öffnungswinkel der Kamera beträgt hier 40° in der Höhe, also 20° nach oben und nach unten:
+
+$$\text{toter Winkel} = \frac{h}{\tan(\alpha + 20°)} \qquad \text{Sichtweite} = \frac{h}{\tan(\alpha - 20°)}$$
+
+**Beispiel** mit $h = 1{,}2$ m und $\alpha = 35°$: Der tote Winkel ist 1,2 / tan 55° = 0,8 m lang, die Sicht reicht bis 1,2 / tan 15° = 4,5 m. Bei einer Neigung bis 20° schaut der obere Rand waagerecht oder nach oben. Dann begrenzt nicht mehr die Geometrie die Sicht, sondern die Erkennung. Wir nehmen dafür 8 m an.
+
+**Der Zielkonflikt:** Eine stärkere Neigung verkleinert den toten Winkel, verkürzt aber die Sicht nach vorn. Eine höhere Kamera sieht weiter, hat aber auch einen größeren toten Winkel und muss stärker geneigt werden. Außerdem stößt sie eher an Äste.
+
+**Welche Sichtweite ist nötig?** Wir rechnen wie in [Kapitel 10](../kapitel10/kapitel10.html){target="_blank"} mit 0,5 s Reaktionszeit, 2 m/s² Bremsung und 20 % Zuschlag. Bei 8 km/h sind das 2,8 m. Schneller fahren heißt weiter sehen müssen. Für den toten Winkel haben wir als Beispiel höchstens 1 m festgelegt.
+
+**Ganz verschwindet der tote Winkel nie**, solange die Kamera schräg nach vorn schaut. Den Rest müssen andere Sensoren abdecken, zum Beispiel Ultraschall oder die Schaltleiste. Eine einfache Kamera ersetzt außerdem keine geprüfte Schutzeinrichtung.
+
+Die Rechnung gilt für Punkte am Boden auf ebener Fläche. Ein stehender Mensch ragt früher ins Bild. Hohes Gras und Kuppen verkürzen die Sicht.
+
+**Im Detail:**
+
+- [Kapitel 10.2](../kapitel10/kapitel10.html#/sec-normen){target="_blank"}: Normen für Sicherheitsfunktionen
+:::
+
+::: {.notes}
+Lösung bei 1,2 m Höhe und 8 km/h: Neigung etwa 31 bis 43°. Bei 1,8 m Höhe etwa 41 bis 52°. Mit den Startwerten (10°) ist der tote Winkel 2,1 m lang.
+:::
+
+## Zwischenstand: Sensoren
+
+```{python}
+#| fig-align: center
+bauplan(L, 2)
+```
+
+::: {.kern}
+Neu: Sensoren. Der Roboter kann sehen, aber noch nicht fahren.
+:::
+
+::: {.quelle}
+Eigene Darstellung, Beispielwerte
+:::
+
+::: {.vertiefung}
+**Neu dazugekommen:** Vorn sitzen LiDAR und Kamera, oben die GNSS-Antenne, in der Mitte die IMU und hinten eine zweite Kamera. Die Frontkamera ist so hoch und so weit geneigt, dass sie den Anhalteweg überblickt.
+
+**Der Preis:** Jeder Sensor kostet Geld, Platz und Pflege. Er muss fest montiert, eingemessen und sauber gehalten werden. Vor der Maschine bleibt ein toter Winkel, den die Schaltleiste abdeckt.
+
+**Noch offen:** Die Sensoren sehen etwas, aber der Roboter hat noch keine Räder. Das Fahrwerk muss Akku, Sensoren und später das Mulchwerk tragen. Den Sensoren darf es dabei nicht die Sicht nehmen.
+:::
+
+## 2.4 Fahrwerk und Lenkung {#sec-fahrwerk .unterkapitel}
+
+Frage 3: Wie kommt er um die Bäume, ohne das Gras zu zerstören?
+
+## Vier Fahrwerke im Vergleich
+
+```{python}
+#| fig-align: center
+fahrwerke(L)
+```
+
+::: {.kern}
+Das Fahrwerk entscheidet zwischen Wendigkeit und Bodenschonung.
+:::
+
+::: {.quelle}
+Eigene schematische Darstellung [→ Im Detail: [Kapitel 5.1](../kapitel05/kapitel05.html#/sec-abdeckung){target="_blank"}]{style="font-size: 1.25em; line-height: 1; font-weight: bold; margin-left: .8em;"}
+:::
+
+::: {.vertiefung}
+Arbeitsbreite, Akku und Sensoren stehen fest, jetzt braucht der Roboter Räder. Der Auftrag verlangt zweierlei, das sich widerspricht: eng um die Bäume kommen und die Grasnarbe schonen.
+
+Jede Maschine dreht sich beim Kurvenfahren um einen Punkt, den **Momentanpol**. Wo er liegt, bestimmt das Fahrwerk. Beim **Differentialantrieb** laufen linke und rechte Räder verschieden schnell; drehen sie gegenläufig, liegt der Pol unter der Maschine, und sie wendet auf der Stelle. Der Scout Mini im Praktikum fährt so. Die Räder rutschen dabei seitlich und radieren den Boden.
+
+Bei der **Ackermann-Lenkung** liegt der Pol auf der Verlängerung der Hinterachse. Der Wenderadius ist groß, dafür rollen alle Räder sauber ab. Die **Allradlenkung** lenkt vorn und hinten gegensinnig und halbiert den Radius etwa. **Raupen** verteilen das Gewicht auf eine große Fläche, wenden aber wie ein Differentialantrieb mit seitlichem Rutschen. In Dauerkulturen mit Grasnarbe ist das ein echtes Argument gegen Wenden auf der Stelle.
+
+**Im Detail:**
+
+- [Kapitel 5.1](../kapitel05/kapitel05.html#/sec-abdeckung){target="_blank"}: wie sich das Fahrwerk auf das Wenden auswirkt
+
+**Weiterlernen**
+
+- 🌐 [AgBot 5.115T2](https://www.agriexpo.online/prod/agxeed-bv/product-190577-173008.html) – eine Serienmaschine mit Raupenfahrwerk
+- 📖 [Keller & Or (2022)](https://pmc.ncbi.nlm.nih.gov/articles/PMC9173810) – wie Gewicht und Aufstandsfläche den Boden belasten
+:::
+
+## Wohin fährt der Roboter?
+
+::: {.nl-aufgabe}
+**Aufgabe:** Testen Sie alle vier Fahrwerke: Welche wenden auf der Stelle? Welche schonen dabei den Boden?
+:::
+
+::: {.nn-widget data-widget="kinematik"}
+:::
+
+::: {.quelle}
+Vereinfacht: Spurbreite und Radstand 0,6 m [→ Im Detail: [Kapitel 4.1](../kapitel04/kapitel04.html#/sec-koppel){target="_blank"} · [Kapitel 5.2](../kapitel05/kapitel05.html#/sec-bahn){target="_blank"}]{style="font-size: 1.25em; line-height: 1; font-weight: bold; margin-left: .8em;"}
+:::
+
+::: {.vertiefung}
+Alle vier Fahrwerke lassen sich mit zwei Zahlen steuern. Welche zwei das sind, hängt vom Fahrwerk ab. Heraus kommen immer die Fahrgeschwindigkeit $v$ und die Drehrate $\omega$, und daraus der Kurvenradius $R = v/\omega$. Der rote Punkt ist der **Momentanpol**, um den sich die Maschine gerade dreht.
+
+**Differentialantrieb:** Man stellt die Geschwindigkeiten der Räder links $v_l$ und rechts $v_r$ ein. Mit der Spurbreite $b$ gilt $v = \frac{v_r + v_l}{2}$ und $\omega = \frac{v_r - v_l}{b}$. Beispiel mit $b = 0{,}6$ m: Bei 0,8 und 0,5 m/s ist $v = 0{,}65$ m/s, $\omega = -0{,}5$ rad/s und der Radius 1,3 m. Ein negatives $\omega$ heißt Rechtskurve.
+
+**Raupe:** Es gelten dieselben Formeln. Die Kette liegt aber auf ganzer Länge auf, deshalb rutschen ihre Enden stärker quer als die Räder. Dafür verteilt sie das Gewicht besser.
+
+**Ackermann-Lenkung:** Man stellt Tempo und Lenkwinkel $\delta$ ein. Mit dem Radstand $l$ gilt $R = \frac{l}{\tan \delta}$, gemessen an der Hinterachse. Im Widget sind das bei 0,6 m Radstand und 20° rund 1,65 m. Ein Traktor mit 2,5 m Radstand und 30° Einschlag braucht 4,3 m.
+
+**Allradlenkung:** Vorder- und Hinterräder lenken gegensinnig. Der Radius halbiert sich: $R = \frac{l}{2 \tan \delta}$.
+
+**Was bedeutet das Querrutschen?** Beim Differentialantrieb stehen die Räder immer geradeaus, auch in der Kurve. Vorn und hinten müssen sie deshalb seitlich über den Boden radieren, umso schneller, je größer die Drehrate ist. Gelenkte Räder stellen sich dagegen in Fahrtrichtung und rollen ab. Bei Ackermann und Allradlenkung lässt sich zwar der Lenkwinkel im Stand einstellen, drehen kann sich die Maschine aber nur, wenn sie fährt.
+
+Die Formeln gelten nur, wenn die Räder in Fahrtrichtung nicht rutschen. Auf nassem Gras oder am Hang dreht ein Rad durch, und die Maschine fährt weniger weit, als die Radumdrehungen sagen. Dieser **Schlupf** ist der Grund, warum [Kapitel 4](../kapitel04/kapitel04.html){target="_blank"} weitere Sensoren braucht. Beim Differentialantrieb verschiebt das Querrutschen außerdem den Momentanpol etwas; das ist hier weggelassen.
+
+**Im Detail:**
+
+- [Kapitel 4.1](../kapitel04/kapitel04.html#/sec-koppel){target="_blank"}: warum Raddrehungen allein nicht genügen
+- [Kapitel 5.2](../kapitel05/kapitel05.html#/sec-bahn){target="_blank"}: wie der Roboter einer Bahn folgt
+:::
+
+::: {.notes}
+Auf der Stelle: Differentialantrieb und Raupe mit gegenläufigen Seiten, aber mit starkem Querrutschen. Ackermann und Allrad rollen sauber, brauchen aber Platz. Übergang zur nächsten Folie: Wie viel Platz kostet das am Reihenende?
+:::
+
+## Welches Fahrwerk passt ins Vorgewende?
+
+::: {.nl-aufgabe}
+**Aufgabe:** Machen Sie das Vorgewende schmaler. Welches Fahrwerk scheitert zuerst? Was ändert sich, wenn das Gras geschont wird?
+:::
+
+::: {.nn-widget data-widget="vorgewende"}
+:::
+
+::: {.quelle}
+Eigene Rechnung mit vier gleich großen Fahrzeugen, Beispielwerte [→ Im Detail: [Kapitel 5.1](../kapitel05/kapitel05.html#/sec-abdeckung){target="_blank"}]{style="font-size: 1.25em; line-height: 1; font-weight: bold; margin-left: .8em;"}
+:::
+
+::: {.vertiefung}
+Am Ende jeder Reihe muss die Maschine in die nächste Gasse. Der Streifen dafür heißt **Vorgewende**. In Obstanlagen begrenzt ihn ein Zaun oder ein Weg. Wie viel Platz nötig ist, folgt direkt aus dem Fahrwerk der letzten beiden Folien. Entscheidend ist sein kleinster Radius im Vergleich zum halben Reihenabstand.
+
+- **Radius klein genug:** Die Maschine fährt einen einfachen **Bogen** in die nächste Gasse.
+- **Radius zu groß, viel Platz:** Sie holt in einer **Schleife** aus und fährt nur vorwärts.
+- **Radius zu groß, wenig Platz:** Sie setzt in einer **Kehrwende** zurück. Das kostet Zeit und geht nicht mit jedem gezogenen Gerät.
+- **Radius null:** Sie dreht **auf der Stelle** und braucht am wenigsten Platz, radiert aber die Grasnarbe.
+
+| Vorgewende | Ackermann | Allradlenkung | Differentialantrieb, Raupe |
+|---|---|---|---|
+| **breit** (ab 5,3 m) | Schleife, ohne Halt | Bogen, ohne Halt | auf der Stelle oder mit schonendem Bogen |
+| **mittel** (3,5 bis 5,2 m) | nur mit Rückwärtsfahrt | Bogen, ohne Halt | auf der Stelle; schonend ab 3,8 m, mit Rückwärtsfahrt |
+| **schmal** (3 m) | passt nicht | passt gerade noch | passt, aber nur auf der Stelle |
+
+**Was heißt das für unseren Auftrag?** Bei 6 m passen alle vier. Der Differentialantrieb verliert aber seinen Vorteil, sobald wir das Gras schonen wollen: Mit Bögen ab 2 m Radius wendet er wie ein Ackermann-Fahrzeug. Die Allradlenkung ist hier die eleganteste Lösung.
+
+**So wird gerechnet:** Alle vier Fahrzeuge sind gleich groß, 2,2 m lang und 1,5 m breit mit 1,5 m Radstand. Bei höchstens 35° Lenkwinkel ergibt das 2,1 m Radius für Ackermann und 1,1 m für die Allradlenkung. Der Umriss wird entlang der Bahn mitgeführt, sein äußerster Punkt ergibt den Platzbedarf. Ein Sicherheitsabstand zum Zaun, ein überstehendes Gerät und die Zeit zum Einlenken fehlen; in der Praxis braucht man also mehr. Unser Mulcher aus [Kapitel 5](../kapitel05/kapitel05.html){target="_blank"} hat andere Maße, dort sucht ein Planer die Bahn selbst.
+
+**Im Detail:**
+
+- [Kapitel 5.1](../kapitel05/kapitel05.html#/sec-abdeckung){target="_blank"}: Bahnen, Vorgewende und der Weg in die nächste Gasse
+
+**Weiterlernen**
+
+- 📖 [Fields2Cover](https://arxiv.org/abs/2210.07838) – offene Bibliothek, die auch Wendemanöver plant
+:::
+
+::: {.notes}
+Lösung bei 3,5 m Reihenabstand: Ackermann scheitert zuerst (unter 3,5 m), vorher muss er schon ab 5,2 m rückwärts fahren. Allrad braucht 2,9 m, Differentialantrieb und Raupe 2,7 m. Mit Grasschonung brauchen beide 3,8 m und eine Rückwärtsfahrt. Bei größerem Reihenabstand (ab 4,3 m) genügt auch Ackermann ein Bogen.
+:::
+
+## Was kann welches Fahrwerk gut, was nicht?
+
+```{python}
+#| fig-align: center
+staerken(L)
+```
+
+::: {.kern}
+Kein Fahrwerk gewinnt überall. Der Auftrag entscheidet.
+:::
+
+::: {.quelle}
+Eigene Einschätzung; zum Bodendruck @keller2022 [→ Im Detail: [Kapitel 4.1](../kapitel04/kapitel04.html#/sec-koppel){target="_blank"}]{style="font-size: 1.25em; line-height: 1; font-weight: bold; margin-left: .8em;"}
+:::
+
+::: {.vertiefung}
+Die Tabelle fasst die letzten drei Folien zusammen und ergänzt Eigenschaften, die über das Wenden hinausgehen. Grün heißt gut, gelb mittel, rot schwach. Es ist eine **eigene Einschätzung** für den Vergleich ähnlich großer Fahrzeuge, keine Messung.
+
+**Differentialantrieb.** *Vorteile:* wenige Teile, keine Lenkung, wendet auf engstem Raum. *Nachteile:* Die Räder radieren in jeder Kurve. Dadurch wird auch die Position aus der Radumdrehung ungenau. Am Hang rutscht er leichter seitlich weg.
+
+**Ackermann-Lenkung.** *Vorteile:* seit Langem bewährt, rollt sauber ab, fährt auch schnell ruhig geradeaus. *Nachteile:* großer Radius, also viel Vorgewende oder Rückwärtsfahrt.
+
+**Allradlenkung.** *Vorteile:* wendet eng und schont den Boden. Lenken alle Räder in dieselbe Richtung, kann sie sogar schräg fahren und so am Hang gegenhalten. *Nachteile:* mehr Lenkantriebe, Sensoren und Verschleißteile, aufwendigere Regelung.
+
+**Raupe.** *Vorteile:* große Aufstandsfläche, viel Zugkraft, wendig. *Nachteile:* radiert beim Wenden am stärksten, ist schwer, teuer und verschleißt auf festen Wegen. Der geringere Druck entlastet vor allem den Oberboden; in der Tiefe zählt weiter das Gesamtgewicht.
+
+Lesen Sie die Tabelle vom **Auftrag** her: Streichen Sie zuerst die Spalten, die für Ihre Aufgabe unwichtig sind. Beim Mulchen in Gras zählen die ersten beiden am meisten, bei einem engen Kostenziel die vierte.
+
+**Im Detail:**
+
+- [Kapitel 4.1](../kapitel04/kapitel04.html#/sec-koppel){target="_blank"}: warum die Position aus der Radumdrehung driftet
+
+**Weiterlernen**
+
+- 📖 [Keller & Or (2022)](https://pmc.ncbi.nlm.nih.gov/articles/PMC9173810) – warum in der Tiefe das Gewicht zählt, Englisch
+- 🌐 [AgBot 5.115T2](https://www.agriexpo.online/prod/agxeed-bv/product-190577-173008.html) – Beispiel für ein Raupenfahrwerk
+:::
+
+::: {.notes}
+Übung ohne Folie: Welche Spalten sind für unseren Mulcher wichtig? Welches Fahrwerk gewinnt dann? Die nächste Folie entscheidet sich wegen des Kostenziels gegen die Allradlenkung.
+:::
+
+## Zwischenstand: Fahrwerk
+
+```{python}
+#| fig-align: center
+bauplan(L, 3)
+```
+
+::: {.kern}
+Neu: Fahrwerk. Der Roboter kann fahren, aber noch nicht selbst entscheiden.
+:::
+
+::: {.quelle}
+Eigene Darstellung, Beispielwerte
+:::
+
+::: {.vertiefung}
+**Neu dazugekommen:** Wir nehmen den **Differentialantrieb** mit vier Radmotoren. Den Ausschlag gibt das **Kostenziel** von rund 15.000 €: Er ist einfach gebaut und braucht keine Lenkung.
+
+**Der Preis:** Beim Wenden auf der Stelle würden die Räder die Grasnarbe zerreiben. Deshalb verbieten wir das in der Software und lassen nur Bögen mit gut 2 m Radius zu. Der Mulcher könnte enger wenden, **darf** aber nicht. Seinen größten Vorteil, das Wenden auf der Stelle, geben wir damit auf. So wird aus einer Forderung an den Boden eine Regel für die Planung. Wie er mit diesen Bögen in die nächste Gasse kommt, klärt [Kapitel 5](../kapitel05/kapitel05.html){target="_blank"}.
+
+**Eine echte Alternative** wäre die Allradlenkung: Sie schont den Boden und wendet eng, braucht aber mehr Mechanik. Ohne das enge Kostenziel wäre sie die bessere Wahl.
+
+**Noch offen:** Der Roboter sieht und kann rollen. Aber niemand wertet die Sensordaten aus, und niemand hält ihn im Notfall an.
+:::
+
+## 2.5 Rechner und Sicherheit {#sec-rechner .unterkapitel}
+
+Frage 4: Wer denkt, und wer hält an?
+
+## Warum mehrere Rechner?
+
+```{python}
+#| fig-align: center
+rechner(L)
+```
+
+::: {.kern}
+Wahrnehmung darf ausfallen, der Not-Halt nicht.
+:::
+
+::: {.quelle}
+Eigene vereinfachte Darstellung [→ Im Detail: [Kapitel 10.2](../kapitel10/kapitel10.html#/sec-normen){target="_blank"} · [Kapitel 12.2](../kapitel12/kapitel12.html#/sec-bausteine){target="_blank"}]{style="font-size: 1.25em; line-height: 1; font-weight: bold; margin-left: .8em;"}
+:::
+
+::: {.vertiefung}
+Fahren könnte die Maschine jetzt, aber niemand sitzt mehr am Steuer. Wer entscheidet, und wer hält sie im Notfall an?
+
+Eine autonome Maschine verteilt ihre Aufgaben auf mehrere Rechner. Der **Leistungsrechner**, oft mit Grafikprozessor, erkennt Pflanzen und Hindernisse und plant den Weg. Er ist schnell, garantiert aber keine festen Antwortzeiten; mal dauert ein Bild 30, mal 80 Millisekunden. **Steuergeräte** regeln Motoren und Lenkung in festen Zeitschritten. Sie rechnen wenig, dafür verlässlich.
+
+Davon getrennt ist die **Sicherheitssteuerung**. Drückt jemand den Not-Halt, darf die Reaktion nicht davon abhängen, ob der Leistungsrechner gerade abgestürzt ist. Deshalb führt ein eigener, einfacher Weg direkt zur Abschaltung der Antriebe. Dieses Prinzip der Trennung kehrt in [Kapitel 10](../kapitel10/kapitel10.html){target="_blank"} bei den Normen wieder.
+
+Als Faustregel gilt: Je größer der mögliche Schaden, desto einfacher und unabhängiger sollte die Funktion gebaut sein.
+
+**Im Detail:**
+
+- [Kapitel 10.2](../kapitel10/kapitel10.html#/sec-normen){target="_blank"}: Normen für Sicherheitsfunktionen
+- [Kapitel 12.2](../kapitel12/kapitel12.html#/sec-bausteine){target="_blank"}: welche Software auf den Rechnern läuft
+:::
+
+## Zwischenstand: Rechner
+
+```{python}
+#| fig-align: center
+bauplan(L, 4)
+```
+
+::: {.kern}
+Neu: Rechner und Not-Halt. Der Roboter fährt selbstständig, mulcht aber noch nicht.
+:::
+
+::: {.quelle}
+Eigene Darstellung, Beispielwerte
+:::
+
+::: {.vertiefung}
+**Neu dazugekommen:** Ein **Leistungsrechner** wertet die Sensoren aus und plant den Weg. **Steuergeräte** regeln die Radmotoren. Der **Not-Halt** hat einen eigenen Weg und trennt die Antriebe auch dann, wenn der Leistungsrechner abstürzt.
+
+**Der Preis:** Mehrere Rechner bedeuten mehr Kabel, mehr Software und mehr mögliche Fehler. Dafür lässt sich die Sicherheit getrennt prüfen. „Selbstständig“ heißt hier: Die nötige Hardware ist an Bord. Die Software dazu kommt in den nächsten Kapiteln.
+
+**Noch offen:** Der Roboter kann sehen, fahren und entscheiden. Seine eigentliche Arbeit kann er noch nicht. Es fehlt das Mulchwerk, für das wir bisher nur Breite, Energie und Platz eingeplant haben.
+:::
+
+## 2.6 Anbaugerät {#sec-anbaugeraet .unterkapitel}
+
+Frage 5: Von der Stange oder selbst entwickelt?
+
+## Wo endet das Fahrzeug, wo beginnt das Werkzeug?
+
+```{python}
+#| fig-align: center
+schnittstellen(L)
+```
+
+::: {.kern}
+Genormt heißt austauschbar, aus einem Guss heißt genau abgestimmt.
+:::
+
+::: {.quelle}
+Eigene vereinfachte Darstellung [→ Im Detail: [Kapitel 6.1](../kapitel06/kapitel06.html#/sec-isobus){target="_blank"} · [Kapitel 12.3](../kapitel12/kapitel12.html#/sec-schnittstellen){target="_blank"}]{style="font-size: 1.25em; line-height: 1; font-weight: bold; margin-left: .8em;"}
+:::
+
+::: {.vertiefung}
+Die Rechner müssen auch mit dem Werkzeug sprechen. Wie, das hängt von der **Klasse** ab.
+
+**Traktor, Geräteträger und robotisches Anbaugerät** haben eine Grenze zwischen Fahrzeug und Gerät. Dort sitzt eine **genormte Schnittstelle**: mechanisch der Dreipunkt, als Antrieb die Zapfwelle, für Daten der ISOBUS. Dadurch passen Maschinen verschiedener Hersteller zusammen. Der Preis: Das Fahrzeug weiß über das Gerät nur, was über diese Leitung kommt.
+
+**Beim Spezialroboter** gibt es diese Grenze nicht. Unser Mulcher regelt Räder und Messer mit denselben Rechnern. Er kann sofort langsamer fahren, wenn der Strom am Mulchwerk steigt. Dafür passt kein anderes Gerät an ihn, und wir müssen alles selbst entwickeln. Die Programme tauschen ihre Daten in der Robotik häufig über **ROS 2** aus; damit arbeiten Sie im Praktikum.
+
+Wie ISOBUS funktioniert und wie ein Gerät sogar das Fahrzeug steuern kann, ist Thema von **[Kapitel 6](../kapitel06/kapitel06.html){target="_blank"}**.
+
+**Im Detail:**
+
+- [Kapitel 6.1](../kapitel06/kapitel06.html#/sec-isobus){target="_blank"}: wie ISOBUS funktioniert
+- [Kapitel 12.3](../kapitel12/kapitel12.html#/sec-schnittstellen){target="_blank"}: Schnittstellen in ROS 2
+:::
+
+## Warum nicht einfach ein Standardmulcher?
+
+```{python}
+#| fig-align: center
+standardgeraet(L)
+```
+
+::: {.kern}
+Das Standardgerät kostet Gewicht, das Spezialgerät kostet Geld.
+:::
+
+::: {.quelle}
+Eigene Darstellung; Gewicht und Preis nach @landwirtmulcher2025 [→ Im Detail: [Kapitel 11.2](../kapitel11/kapitel11.html#/sec-wirtschaft){target="_blank"}]{style="font-size: 1.25em; line-height: 1; font-weight: bold; margin-left: .8em;"}
+:::
+
+::: {.vertiefung}
+Mulcher gibt es fertig zu kaufen. Warum hängen wir nicht einfach einen an unseren Roboter? Beide Wege haben ihren Preis.
+
+**Weg 1: Standardmulcher.** Er ist erprobt, sofort lieferbar und günstig. Ein Beispiel mit 1,55 m Arbeitsbreite wiegt 341 kg und kostet rund 2.450 € mit Mehrwertsteuer. Er erwartet aber einen Traktor: einen **Dreipunkt** zum Anheben und eine **Zapfwelle** mit 540 Umdrehungen pro Minute. Beides muss der Roboter dann mitbringen, dazu einen stabileren Rahmen. Der Hersteller nennt außerdem mindestens 25 PS, also rund 18 kW. Unser Mulcher kommt im Mittel mit rund 5 kW aus.
+
+**Warum kommt noch mehr Gewicht dazu?** Das angehobene Gerät hängt hinter der Hinterachse und wirkt wie ein Hebel. Ein Beispiel: Der Schwerpunkt der 341 kg liegt 1 m hinter der Hinterachse, der Radstand beträgt 1,5 m. Dann wird die Vorderachse um 341 · 1 / 1,5 = rund 227 kg entlastet. Ein leichter Roboter würde vorn abheben. Er braucht also ein **Gegengewicht** oder muss von vornherein schwerer sein. Damit geht ein wichtiger Vorteil des Spezialroboters verloren: Er wollte leicht sein und den Boden schonen. Mehr Gewicht braucht auch mehr Energie beim Fahren.
+
+**Weg 2: eigenes Mulchwerk.** Es sitzt direkt im Fahrzeug, braucht keinen Dreipunkt und ist genau auf den Akku abgestimmt. Dafür wird es nur für diesen einen Roboter entwickelt, und die **Entwicklungskosten** verteilen sich auf wenige Stück. Ein Rechenbeispiel mit angenommenen 60.000 € Entwicklung: Bei 20 Robotern sind das 3.000 € je Stück, bei nur zwei Robotern 30.000 €. Material und Fertigung kommen noch hinzu. Der Standardmulcher wird dagegen in großer Zahl für viele Traktoren gebaut.
+
+**Unser Mulcher geht den zweiten Weg**, weil er leicht bleiben soll. Das macht das Kostenziel von 15.000 € noch schwerer erreichbar. Etwas günstiger wird es, wenn man übliche Teile wie Messer, Lager und Motoren zukauft und nur Gehäuse und Aufhängung selbst entwirft.
+
+Wer viele verschiedene Geräte nutzen will, entscheidet sich eher für den ersten Weg. Dann baut man aber im Grunde einen **Geräteträger**, und der ist aus gutem Grund größer und schwerer.
+
+**Im Detail:**
+
+- [Kapitel 11.2](../kapitel11/kapitel11.html#/sec-wirtschaft){target="_blank"}: Kosten und Auslastung
+:::
+
+## Der fertige Mulcher
+
+```{python}
+#| fig-align: center
+aufbau_mulcher(L)
+```
+
+::: {.kern}
+Vorn sehen, wohin es geht. Hinten sehen, was geschafft ist.
+:::
+
+::: {.quelle}
+Eigene schematische Darstellung [→ Im Detail: [Kapitel 3.4](../kapitel03/kapitel03.html#/sec-stoerung){target="_blank"} · [Kapitel 12.2](../kapitel12/kapitel12.html#/sec-bausteine){target="_blank"}]{style="font-size: 1.25em; line-height: 1; font-weight: bold; margin-left: .8em;"}
+:::
+
+::: {.vertiefung}
+Fünf der sechs Fragen sind beantwortet, und alle Teile sind beisammen. Der Mulcher fährt mit vier Radmotoren als **Differentialantrieb**. Das Mulchwerk hat einen **eigenen Motor**, dessen Strom die Last anzeigt. Ein **Rechner mit ROS 2** verarbeitet die Sensordaten. Der **Not-Halt** wirkt unabhängig davon direkt auf die Antriebe.
+
+Die Sensoren sind nach Aufgaben verteilt. Vorn schauen LiDAR und Kamera, wohin die Maschine fährt. Oben empfängt die Antenne Satellitensignale. Hinten prüft eine zweite Kamera das Ergebnis. Genau dieser hintere Sensor fehlt vielen Maschinen, die nur fahren können.
+
+Überlegen Sie, welche Teile Sie weglassen könnten, wenn der Mulcher nur auf freien Wiesen ohne Bäume arbeitet, und welche unter keinen Umständen. [Kapitel 3](../kapitel03/kapitel03.html){target="_blank"} behandelt die Sensoren im Einzelnen.
+
+**Im Detail:**
+
+- [Kapitel 3.4](../kapitel03/kapitel03.html#/sec-stoerung){target="_blank"}: welche Sensoren der Mulcher braucht
+- [Kapitel 12.2](../kapitel12/kapitel12.html#/sec-bausteine){target="_blank"}: der Bauplan der Software
+:::
+
+## Zwischenstand: Anbaugerät
+
+```{python}
+#| fig-align: center
+bauplan(L, 5)
+```
+
+::: {.kern}
+Neu: Mulchwerk. Der Roboter kann jetzt auch mulchen. Aber reicht einer?
+:::
+
+::: {.quelle}
+Eigene Darstellung, Beispielwerte
+:::
+
+::: {.vertiefung}
+**Neu dazugekommen:** ein **eigenes Mulchwerk**, 1,5 m breit, mit eigenem Motor. Fahren und Werkzeug teilen sich die Rechner. Steigt die Last am Mulchwerk, kann der Roboter sofort langsamer fahren.
+
+**Der Preis:** Das Mulchwerk passt nur an diesen Roboter, und seine Entwicklung ist teuer. Ein anderes Gerät lässt sich nicht einfach anbauen. Dafür bleibt der Roboter leicht, denn er braucht weder Dreipunkt noch Gegengewicht.
+
+**Noch offen:** Aus dem Roboter ist ein Mulcher geworden. Er braucht für die 5 ha aber gut 8 Stunden, und wenn er ausfällt, steht die Arbeit.
+:::
+
+## 2.7 Eine oder mehrere Maschinen {#sec-konzepte .unterkapitel}
+
+Frage 6: Reicht einer, und rechnet er sich?
+
+## Eine große oder mehrere kleine?
+
+```{python}
+#| fig-align: center
+ausfall(L)
+```
+
+::: {.kern}
+Viele kleine Maschinen fallen öfter aus, aber selten alle zugleich.
+:::
+
+::: {.quelle}
+Eigene Darstellung, gleiche Gesamtleistung angenommen [→ Im Detail: [Kapitel 9.3](../kapitel09/kapitel09.html#/sec-leitstand){target="_blank"} · [Kapitel 11.2](../kapitel11/kapitel11.html#/sec-wirtschaft){target="_blank"}]{style="font-size: 1.25em; line-height: 1; font-weight: bold; margin-left: .8em;"}
+:::
+
+::: {.vertiefung}
+Ein Mulcher braucht für die 5 ha gut 8 Stunden, dazu kommen Akkuwechsel und Wenden. Das ist an einem langen Arbeitstag zu schaffen. Breiter bauen geht nicht, denn die Gasse gibt die Breite vor. Mehr Leistung gäbe es also nur mit **mehr Maschinen**. Brauchen wir die? Dafür spricht zunächst die Sicherheit bei Ausfällen.
+
+[Kapitel 1](../kapitel01/kapitel01.html){target="_blank"} hat große und kleine Maschinen nach Fläche und Gewicht verglichen. Hier kommt die **Ausfallsicherheit** hinzu. Das Bild zeigt den allgemeinen Fall. Steht die einzige große Maschine, steht die Arbeit. Fällt einer von acht Robotern aus, bleiben sieben Achtel der Leistung, rund 88 %.
+
+Der Vergleich ist aber nur die halbe Wahrheit. Acht Maschinen haben auch achtmal so viele Teile, die kaputtgehen können. Fällt jede an 2 % der Tage aus, ist an rund 15 % der Tage mindestens eine betroffen ($1 - 0{,}98^8$). Der Betrieb hat also häufiger kleine statt selten große Probleme und braucht jemanden, der sich darum kümmert.
+
+Dazu kommen Koordination, Laden und Transport zum nächsten Feld. Zwischenformen verbinden beide Seiten: Beim **Leader-Follower**-Prinzip folgt eine unbemannte Maschine einem gefahrenen Traktor. Ein **Leitstand** überwacht mehrere Roboter gleichzeitig ([Kapitel 9](../kapitel09/kapitel09.html){target="_blank"}).
+
+**Im Detail:**
+
+- [Kapitel 9.3](../kapitel09/kapitel09.html#/sec-leitstand){target="_blank"}: wie viele Roboter eine Person überwacht
+- [Kapitel 11.2](../kapitel11/kapitel11.html#/sec-wirtschaft){target="_blank"}: wie viele Maschinen ein Betrieb braucht
+:::
+
+## Wie eilig ist das Mulchen?
+
+```{python}
+#| fig-align: center
+zeitfenster(L)
+```
+
+::: {.kern}
+Mulchen darf ein paar Tage warten. Deshalb genügt ein Mulcher.
+:::
+
+::: {.quelle}
+Eigene Rechnung, Beispielwerte; Mulchabstand nach @oeser2022 [→ Im Detail: [Kapitel 11.2](../kapitel11/kapitel11.html#/sec-wirtschaft){target="_blank"}]{style="font-size: 1.25em; line-height: 1; font-weight: bold; margin-left: .8em;"}
+:::
+
+::: {.vertiefung}
+Mehr Maschinen lohnen sich vor allem, wenn die Arbeit in ein kurzes **Zeitfenster** passen muss. Wie ist das beim Mulchen?
+
+**Der Bedarf:** Ein Mulcher schafft 5 ha an einem langen Arbeitstag. Für alle 30 ha braucht er also **6 Tage**.
+
+**Das Zeitfenster:** Eine Empfehlung aus dem ökologischen Obstbau nennt für die Fahrgassen einen Abstand von 4 bis 6 Wochen und rät, dabei jede zweite Gasse zunächst stehen zu lassen. Wir rechnen vorsichtig mit 4 Wochen, also 20 Arbeitstagen, und mähen alle Gassen. Bleiben 14 Tage Reserve. Selbst wenn der Mulcher 4 Tage in der Werkstatt steht, wird er rechtzeitig fertig.
+
+**Der Vergleich:** Beim Hacken zählt jeder Tag, weil das Unkraut schnell zu groß wird. Hätte dieselbe Maschine dafür nur 4 Tage Zeit, würde sie nicht fertig. Dann braucht man eine zweite oder eine größere Maschine. Auch Pflanzenschutz und Ernte sind solche **zeitkritischen** Arbeiten.
+
+**Was wird aus der vierten Forderung?** Der Betrieb wollte, dass die Arbeit nicht stillsteht, wenn etwas ausfällt. Beim Nachfragen zeigt sich: Beim Mulchen ist ein Stillstand von einigen Tagen verkraftbar. Die Forderung wird also abgeschwächt. Das ist kein Schummeln, sondern gute Entwicklungsarbeit: Eine Forderung, die viel kostet und wenig bringt, sollte man hinterfragen.
+
+Die Ruhe hat Grenzen. Ist das Gras sehr hoch, steigt der Energiebedarf, und das Mulchbild wird schlechter.
+
+**Im Detail:**
+
+- [Kapitel 11.2](../kapitel11/kapitel11.html#/sec-wirtschaft){target="_blank"}: wie viele Maschinen ein Betrieb für ein Zeitfenster braucht
+
+**Weiterlernen**
+
+- 📖 [Alternierendes Mähen fördert die Artenvielfalt](https://orgprints.org/id/eprint/44994/4/34.PA_Alternate_mowing_Final_DE_revised_NO.pdf) – Praxistipp zum Mulchen im Obstbau, 2022
+:::
+
+## Endstand: Ein Mulcher
+
+```{python}
+#| fig-align: center
+bauplan(L, 6)
+```
+
+::: {.kern}
+Neu: Es bleibt bei einem Mulcher. Damit sind alle sechs Fragen beantwortet.
+:::
+
+::: {.quelle}
+Eigene Darstellung, Beispielwerte
+:::
+
+::: {.vertiefung}
+**Neu dazugekommen:** keine weitere Maschine, sondern eine Entscheidung. Es bleibt bei **einem Mulcher**, denn Mulchen ist nicht zeitkritisch.
+
+**Der Preis:** Fällt er aus, ruht das Mulchen, bis er repariert ist. Der Betrieb muss den Ausfall schnell bemerken und Ersatzteile oder einen Service haben. Notfalls springt der vorhandene Traktor ein.
+
+**Noch offen:** Technisch ist der Bauplan komplett. Ob sich der Mulcher auch rechnet, klären die letzten Folien dieses Unterkapitels.
+:::
+
+## Jede Entscheidung hat Folgen
+
+```{python}
+#| fig-align: center
+folgen(L)
+```
+
+::: {.kern}
+Die Konstruktion stellt die Aufgaben, die Software muss sie lösen.
+:::
+
+::: {.quelle}
+Eigene Darstellung
+:::
+
+::: {.vertiefung}
+Der Bauplan ist komplett. Aber keine Antwort war umsonst. Jede hat eine Aufgabe erzeugt, die nun die Software lösen muss. Weil die Räder rutschen, reicht es nicht, Umdrehungen zu zählen. Weil der Akku klein ist, gehört das Laden in den Plan. Weil nur eine Maschine fährt, muss ein Ausfall schnell auffallen.
+
+Lesen Sie das Bild als **Landkarte** für die nächsten Kapitel. Und probieren Sie es selbst: Was ändert sich in der rechten Spalte, wenn Sie sich für die Allradlenkung oder für einen großen Akku entscheiden?
+:::
+
+## Was kostet unser Mulcher?
+
+```{python}
+#| fig-align: center
+kostenschaetzung(L)
+```
+
+::: {.kern}
+Geschätzt: rund 40.000 €. Wirtschaftlich wären höchstens rund 15.000 €.
+:::
+
+::: {.quelle}
+Eigene Überschlagsrechnung mit angenommenen Werten, netto; Vergleichspreis @futurefarmingoz2026 [→ Grenze aus 2.1: [Welche Klasse lohnt sich?](#/welche-klasse-lohnt-sich-für-den-betrieb)]{style="font-size: 1.25em; line-height: 1; font-weight: bold; margin-left: .8em;"}
+:::
+
+::: {.vertiefung}
+Am Anfang des Kapitels haben wir gerechnet: Bei 30 ha darf der Spezialroboter höchstens rund **15.400 €** kosten, sonst ist der Fahrer mit dem vorhandenen Traktor günstiger. Jetzt kennen wir den Bauplan und können schätzen, was der Mulcher wirklich kostet.
+
+| Posten | Annahme | € |
+|---|---|---|
+| Akku | zwei Wechselakkus mit je 10 kWh, Ladegerät | 5.000 |
+| Antrieb | vier Radmotoren mit Getriebe und Reglern | 4.000 |
+| Rahmen, Räder, Gehäuse | Kleinserie, geschweißt | 3.000 |
+| Mulchwerk | 1,5 m, eigener Motor | 3.000 |
+| Sensoren | LiDAR, zwei Kameras, RTK-GNSS, IMU | 3.000 |
+| Rechner | Leistungsrechner und Steuergeräte | 3.000 |
+| Sicherheit | Sicherheitssteuerung, Schaltleiste, Not-Halt | 3.000 |
+| Kabel, Kleinteile | | 2.000 |
+| **Material** | | **26.000** |
+| Montage und Test | 80 Stunden zu 50 € | 4.000 |
+| Entwicklung | 500.000 €, verteilt auf 100 Stück | 5.000 |
+| Vertrieb, Service, Gewährleistung | | 5.000 |
+| **Verkaufspreis** | | **40.000** |
+
+**Wie genau ist das?** Es ist ein **Überschlag**, einzelne Posten können leicht um die Hälfte danebenliegen. Die Größenordnung ist aber plausibel: Der kleine Hackroboter Oz von Naïo steht mit 30.000 € ohne Werkzeuge in einer Marktübersicht (Stand Februar 2026). Und 40.000 € waren auch der Startwert für den Spezialroboter am Anfang des Kapitels.
+
+**Was zeigt das Bild?** Akku, Antrieb, Rahmen und Mulchwerk kosten zusammen schon 15.000 €. Das Geld ist also aufgebraucht, **bevor der Mulcher etwas sieht oder entscheidet**. Selbst wenn Montage, Entwicklung und Vertrieb nichts kosten würden, läge allein das Material mit 26.000 € weit über der Grenze.
+
+**Es kann auch teurer werden.** Ein geprüfter Sicherheits-Laserscanner für draußen kostet allein über 6.000 €. Und die Entwicklung ist nur deshalb so günstig, weil wir 100 verkaufte Mulcher annehmen. Bei 10 Stück wären es 50.000 € je Mulcher.
+:::
+
+## Rechnet sich das?
+
+::: {.nl-aufgabe}
+**Aufgabe:** Wie viel Pflegearbeit müsste der Mulcher übernehmen, damit er sich bei 30 ha rechnet? Was ändert ein zweiter?
+:::
+
+::: {.nn-widget data-widget="kostennutzen"}
+:::
+
+::: {.kern}
+Kosten und Nutzen passen hier nicht zusammen, bei Flotten oft erst recht nicht.
+:::
+
+::: {.quelle}
+Beispielrechnung wie in 2.1; Flotte nach @futurefarmingviti2024 [→ Im Detail: [Kapitel 11.2](../kapitel11/kapitel11.html#/sec-wirtschaft){target="_blank"}]{style="font-size: 1.25em; line-height: 1; font-weight: bold; margin-left: .8em;"}
+:::
+
+::: {.vertiefung}
+Hier schließt sich der Kreis zur Rechnung am Anfang des Kapitels. Wir vergleichen, was der Mulcher im Jahr **kostet** und was er im Jahr **spart**:
+
+- **Kosten:** 40.000 € · 0,195 = **7.800 € im Jahr** (Abschreibung, Zinsen, Wartung)
+- **Nutzen:** 30 ha · 20 h/ha · 25 €/h = 15.000 € Pflegearbeit. Davon übernimmt er ein Viertel, abzüglich 20 % Aufsicht: 15.000 · 0,25 · 0,8 = **3.000 € im Jahr**
+
+Der Betrieb zahlt also jedes Jahr rund 4.800 € drauf. Teilt man den Nutzen durch 0,195, erhält man wieder den Höchstpreis von rund **15.400 €**.
+
+**Warum trifft es Flotten besonders?** Mit jedem Roboter steigen die Kosten, die eingesparte Arbeit bleibt aber gleich: Das Gras wird nur einmal gemulcht. Zwei Mulcher kosten 15.600 € im Jahr und sparen weiterhin 3.000 €. Jeder dürfte dann nur noch rund 7.700 € kosten.
+
+**Auch kleine, billige Roboter lösen das nicht automatisch.** Ein Mähroboter für Obst- und Weinbau steht mit 12.540 € in einer Marktübersicht (Stand November 2024) und liegt damit unter unserer Grenze. Er braucht für 1 ha aber rund 10 Tage. Bei einem Durchgang alle 4 Wochen schafft einer knapp 3 ha, für 30 ha braucht man also etwa **11 Stück**. Das sind rund 138.000 €.
+
+**Wann kann es sich trotzdem rechnen?**
+
+- **Mehr Arbeit je Maschine:** Ab 65 % der Pflegearbeit geht die Rechnung für 40.000 € auch bei 30 ha auf. Deshalb sind Geräteträger mit vielen Geräten so interessant.
+- **Längere Nutzung hilft allein nicht:** Auch bei 20 Jahren kostet er noch 4.800 € im Jahr und damit mehr, als er spart.
+- **Größerer Betrieb oder Lohnunternehmer:** Bei einem Viertel der Arbeit braucht er 78 ha.
+- **Zeitkritische Arbeit:** Eine Flotte bringt dann einen Nutzen, der hier fehlt, zum Beispiel eine gerettete Ernte.
+- **Niemand da, der fahren könnte:** Dann ist der Stundenlohn der falsche Maßstab.
+
+Eine britische Studie zum Ackerbau kommt zu einem günstigeren Ergebnis: Dort erledigen mehrere kleine autonome Maschinen fast alle Feldarbeiten, laufen bis zu 22 Stunden am Tag und **ersetzen** teure große Traktoren. Beides fehlt bei uns: Unser Mulcher macht nur eine Arbeit, und der Traktor bleibt auf dem Hof.
+
+**Fazit des Kapitels:** Der Mulcher ist technisch machbar, wirtschaftlich unter unseren Annahmen aber nicht. Das Kosten-Nutzen-Verhältnis ist bei Spezialrobotern schwierig und bei Flotten oft gar nicht darstellbar. Rechnen Sie deshalb **vor** dem Bauen, und prüfen Sie zuerst, ob ein Nachrüstsatz oder ein Geräteträger besser passt.
+
+**Nicht berücksichtigt:** Strom, Restwert, Förderung, geschonter Boden und die gewonnene Zeit des Betriebsleiters. Der Vergleich gilt nur gegen den Fahrer. Ab etwa 74 ha ist in unserer Rechnung der Geräteträger besser.
+
+**Im Detail:**
+
+- [Kapitel 11.2](../kapitel11/kapitel11.html#/sec-wirtschaft){target="_blank"}: Kosten, Auslastung und Lohnunternehmer
+
+**Weiterlernen**
+
+- 📖 [Economics of autonomous equipment for arable farms](https://doi.org/10.1007/s11119-021-09822-x) – die britische Studie zum Ackerbau, Englisch
+:::
+
+::: {.notes}
+Lösung: ab 65 % der Pflegearbeit (7.800 € / 12.000 €). Ein zweiter Mulcher verdoppelt nur die Kosten, der Nutzen bleibt bei 3.000 €. Diskussion: Welchen Nutzen hat die Rechnung vergessen?
 :::
 
 ## Kapitel 2 auf einen Blick
 
-- Fahrwerk und Lenkung bestimmen Wendigkeit, Bodendruck und Modell
-- Elektrische Antriebe sind gut regelbar, aber Energie begrenzt den Einsatz
-- Wahrnehmung, Navigation und Sicherheit laufen auf getrennten Rechnern
-- Schwarm und Einzelmaschine haben je eigene Vor- und Nachteile
+- **Klasse:** Betriebsgröße und vorhandener Traktor entscheiden mit
+- **Energie:** Leistung und Arbeitszeit entscheiden zwischen Diesel, Strom und beidem
+- **Sensoren:** Einbauort und Blickrichtung entscheiden, was die Maschine sieht
+- **Fahrwerk:** Wendigkeit gegen Bodenschonung
+- **Rechner:** Wahrnehmung und Sicherheit sind getrennt
+- **Anbaugerät:** Standard kostet Gewicht, Eigenentwicklung kostet Geld
+- **Mehrere Maschinen:** sinnvoll bei zeitkritischer Arbeit, Mulchen gehört nicht dazu
+- **Kosten und Nutzen:** 40.000 € geschätzt, 15.000 € erlaubt; Flotten oft unrentabel
 
 ::: {.vertiefung}
 **Zur Selbstkontrolle** – können Sie …
 
-1. Wie berechnet man Bahngeschwindigkeit und Drehrate eines Differentialantriebs?
-2. Warum wird die Sicherheitssteuerung vom Navigationsrechner getrennt?
-3. Nennen Sie je zwei Vor- und Nachteile eines Roboterschwarms.
+1. aus der Betriebsgröße einen Höchstpreis für den Spezialroboter ableiten?
+2. für einen Betrieb begründen, ob Nachrüsten, Geräteträger oder Spezialroboter passt?
+3. erklären, warum viele größere Feldroboter dieselelektrisch fahren?
+4. begründen, warum die Konstruktion beim Werkzeug beginnt?
+5. die Einsatzdauer aus Akkuinhalt und Leistung berechnen?
+6. erklären, warum eine stärker geneigte Kamera den toten Winkel verkleinert und die Sicht verkürzt?
+7. Fahrgeschwindigkeit und Drehrate eines Differentialantriebs berechnen?
+8. für ein schmales und ein breites Vorgewende das passende Fahrwerk begründen?
+9. erklären, warum unser Mulcher nicht auf der Stelle wenden darf?
+10. begründen, warum der Not-Halt nicht über den Leistungsrechner läuft?
+11. zu jeder der vier Klassen sagen, was man selbst konstruieren muss?
+12. erklären, was eine genormte Schnittstelle zum Gerät bringt und was sie kostet?
+13. begründen, warum ein Standardmulcher den Roboter schwerer macht?
+14. begründen, warum beim Mulchen eine Maschine genügt, beim Hacken aber vielleicht nicht?
+15. die Kosten eines Roboters überschlagen und mit dem Höchstpreis vergleichen?
+16. erklären, warum eine Flotte die Kosten erhöht, aber nicht automatisch den Nutzen?
+17. zu drei Entscheidungen die Folgen für die Software nennen?
+:::
+
+## Quellen {.quellen}
+
+::: {#refs}
 :::

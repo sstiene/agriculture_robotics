@@ -34,7 +34,26 @@
       margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
       vertical-align: middle;
     }
-  </style>
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }  </style>
   <link rel="stylesheet" href="kapitel03.en_files/libs/revealjs/dist/theme/quarto-6cea7cacd6d1f5f3b36ead3e09593da4.css">
   <link href="kapitel03.en_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="kapitel03.en_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
@@ -149,7 +168,6 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 </section>
 <section id="learning-objectives" class="slide level2">
 <h2>Learning objectives</h2>
-<!-- DRAFT (06 Dec 2026): slide titles only; content follows once the German draft is final. -->
 <div class="lernziele zweispaltig">
 <p>In this chapter you will learn:</p>
 <ul>
@@ -162,144 +180,229 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 </section>
 <section id="sec-position" class="slide level2 unterkapitel">
 <h2>3.1 Position and motion</h2>
+<p>GNSS, IMU and odometry</p>
 </section>
 <section id="where-are-we-in-the-cycle" class="slide level2">
 <h2>Where are we in the cycle?</h2>
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>Draft</strong> – the English text will be added once the German version of this slide is final.</p>
-</div>
-</div>
+
+<img data-src="kapitel03.en_files/figure-revealjs/cell-3-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<p>Sensors help with driving and show how well the work was done.</p>
 </div>
 <div class="vertiefung">
-<p><em>Draft – explanation and further-learning links will follow.</em></p>
+<p>Sensors appear at two points in the cycle. When <strong>driving</strong> they answer the questions “Where am I?” and “What is around me?”. When <strong>assessing the result</strong> they show whether the work succeeded. Many projects equip only the first half and are later surprised by mulcher B from chapter 1.</p>
+<p>This chapter sorts sensors by task: first position and motion, then the environment, then plants and process. It ends with the question of what dust, light and vegetation do to the readings.</p>
 </div>
 </section>
-<section id="gnss-and-rtk" class="slide level2">
-<h2>GNSS and RTK</h2>
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>Draft</strong> – the English text will be added once the German version of this slide is final.</p>
+<section id="metres-or-centimetres" class="slide level2">
+<h2>Metres or centimetres?</h2>
+
+<img data-src="kapitel03.en_files/figure-revealjs/cell-4-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<p>RTK is accurate to 1 to 2 cm, but only with a clear view of the sky.</p>
 </div>
-</div>
+<div class="quelle">
+<p>Simulated points; accuracies after <span class="citation" data-cites="sapos2025">Zentrale Stelle SAPOS (<a href="#/references" role="doc-biblioref" onclick="">2025</a>)</span></p>
 </div>
 <div class="vertiefung">
-<p><em>Draft – explanation and further-learning links will follow.</em></p>
+<p>Satellite positioning measures the travel time of signals from several satellites. The atmosphere delays these signals, so simple receivers are off by several decimetres to metres. That is fine for car navigation but not for a row of plants.</p>
+<p>With <strong>RTK</strong> (real-time kinematic) a second antenna stands at a precisely known location. This base station sees the same disturbances as the machine and continuously sends <strong>correction data</strong>. With these and the carrier wave of the signal, the receiver reaches 1 to 2 cm. In Germany the <strong>SAPOS</strong> service provides such data via mobile internet; in Lower Saxony it is free of charge. The simpler SAPOS service without carrier phase achieves 0.3 to 0.8 m.</p>
+<p>RTK needs a clear view of the sky, a data connection and some time after start-up. Under tree canopies and next to buildings satellites are missing or signals arrive by detours (<strong>multipath</strong>). The receiver then reports a poorer status. The machine must evaluate this status, otherwise it trusts a wrong position.</p>
+<p><strong>Further learning</strong></p>
+<ul>
+<li>🌐 <a href="https://zentrale-stelle-sapos.de/wp-content/uploads/2025/09/20250918_SAPOS-Broschuere_2025_de_web.pdf">SAPOS brochure 2025</a> – services and accuracies at a glance (in German)</li>
+<li>🌐 <a href="https://www.topagrar.com/technik/news/sapos-bleibt-in-niedersachsen-dauerhaft-gebuehrenfrei-13428853.html">SAPOS in Lower Saxony</a> – permanently free of charge, also for farmers (in German)</li>
+</ul>
 </div>
 </section>
-<section id="imu-and-odometry" class="slide level2">
-<h2>IMU and odometry</h2>
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>Draft</strong> – the English text will be added once the German version of this slide is final.</p>
+<section id="why-does-odometry-lose-its-way" class="slide level2">
+<h2>Why does odometry lose its way?</h2>
+
+<img data-src="kapitel03.en_files/figure-revealjs/cell-5-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<p>Accurate over a short distance, wrong over a long one.</p>
 </div>
-</div>
+<div class="quelle">
+<p>Simulated: 3% distance error and slow angular drift</p>
 </div>
 <div class="vertiefung">
-<p><em>Draft – explanation and further-learning links will follow.</em></p>
+<p><strong>Odometry</strong> counts wheel revolutions and converts them into distance. An <strong>IMU</strong> (inertial measurement unit) measures accelerations and turning rates, often a hundred times per second. Neither needs a view of the outside, and both deliver smooth, fast data.</p>
+<p>Their drawback: small errors add up. In the picture odometry overestimates the distance by 3% and rotates imperceptibly. After the first row this is hardly noticeable; at the end it is more than five metres off. The error fluctuates with the direction of travel but grows overall. An error in angle is especially treacherous because it affects every further metre. Slip on wet grass increases the error.</p>
+<p>GNSS behaves the other way round: individual readings scatter or drop out, but the error does not grow with distance. Together they are therefore better than either sensor alone. Chapter 4 shows how to combine them.</p>
 </div>
 </section>
 <section id="sec-umgebung" class="slide level2 unterkapitel">
 <h2>3.2 Environment sensors</h2>
+<p>Lidar, camera, radar, ultrasound</p>
 </section>
-<section id="sensors-compared" class="slide level2">
-<h2>Sensors compared</h2>
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>Draft</strong> – the English text will be added once the German version of this slide is final.</p>
+<section id="how-do-you-measure-distances" class="slide level2">
+<h2>How do you measure distances?</h2>
+
+<img data-src="kapitel03.en_files/figure-revealjs/cell-6-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<p>Two tricks are enough: measure travel time or compare images.</p>
 </div>
-</div>
+<div class="quelle">
+<p>Own schematic illustration</p>
 </div>
 <div class="vertiefung">
-<p><em>Draft – explanation and further-learning links will follow.</em></p>
+<p>Almost all distance sensors use one of two tricks. The first is <strong>travel time</strong>: a signal goes to the object and back, giving <span class="math inline">\(d = \frac{c \cdot t}{2}\)</span>. <strong>Lidar</strong> uses laser light. For 10 m, light needs only 67 billionths of a second there and back. <strong>Radar</strong> works with radio waves and uses the frequency shift to detect how fast an object is approaching. <strong>Ultrasound</strong> uses sound, is cheap and reaches only a few metres.</p>
+<p>The second trick is <strong>image shift</strong>. A stereo camera looks at the same spot from two viewpoints. Near objects shift a lot between the images, distant ones hardly at all. You know this from looking at your thumb with your left and right eye in turn.</p>
+<p>The weaknesses follow from the principle. Laser pulses also hit dust particles and blades of grass. Stereo cameras need light and texture. Radar penetrates dust but delivers only a coarse picture.</p>
+<p><strong>Further learning</strong></p>
+<ul>
+<li>📖 <a href="https://www.mdpi.com/2673-7590/1/3/36/htm">Sensing Technology Survey for Obstacle Detection in Vegetation</a> – review article with field trials, open access</li>
+</ul>
 </div>
 </section>
-<section id="measuring-principles-in-brief" class="slide level2">
-<h2>Measuring principles in brief</h2>
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>Draft</strong> – the English text will be added once the German version of this slide is final.</p>
+<section id="which-sensor-can-still-see" class="slide level2">
+<h2>Which sensor can still see?</h2>
+<div class="nl-aufgabe">
+<p><strong>Task:</strong> Switch on the conditions of a night drive under trees. Which two sensors do you take?</p>
 </div>
+<div class="nn-widget" data-widget="sensorwahl">
+
 </div>
+<div class="quelle">
+<p>Own teaching assessment based on <span class="citation" data-cites="lohar2021">Lohar et al. (<a href="#/references" role="doc-biblioref" onclick="">2021</a>)</span></p>
 </div>
 <div class="vertiefung">
-<p><em>Draft – explanation and further-learning links will follow.</em></p>
+<p>No sensor can do everything. A camera sees colours and therefore also what an object is, but it needs light. Lidar measures at night just as well as by day but loses range in dust and tall grass. Radar remains usable in dust but has low resolution. Thermal cameras find people and animals well, especially against a cool background.</p>
+<p>A review of obstacles in vegetation reaches the same conclusion: thermal imaging and, in one trial, lidar found hidden objects, ordinary cameras much less so. Radar detects hidden things easily but with coarse resolution. The levels in the exercise are a teaching assessment and depend on the model in practice.</p>
+<p>Two sensors with <strong>different</strong> weaknesses are therefore worth more than two identical ones. This is called <strong>diverse redundancy</strong>. The same sun blinds two cameras.</p>
+<p><strong>Further learning</strong></p>
+<ul>
+<li>📖 <a href="https://www.mdpi.com/2673-7590/1/3/36/htm">Sensing Technology Survey for Obstacle Detection in Vegetation</a> – review article with field trials, open access</li>
+<li>📖 <a href="https://arxiv.org/abs/2104.05270">Ambient awareness for agricultural robotic vehicles</a> – stereo, lidar, radar and thermal imaging in the field, open access</li>
+</ul>
 </div>
 </section>
 <section id="sec-pflanze" class="slide level2 unterkapitel">
 <h2>3.3 Plant and process sensors</h2>
+<p>What the machine knows about its work</p>
 </section>
-<section id="plant-sensors" class="slide level2">
-<h2>Plant sensors</h2>
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>Draft</strong> – the English text will be added once the German version of this slide is final.</p>
+<section id="is-the-plant-healthy" class="slide level2">
+<h2>Is the plant healthy?</h2>
+<div class="nl-aufgabe">
+<p><strong>Task:</strong> Move the slider from healthy to stressed. Which of the two bands changes more?</p>
 </div>
+<div class="nn-widget" data-widget="ndvi">
+
 </div>
+<div class="quelle">
+<p>Simplified, simulated spectral curve</p>
 </div>
 <div class="vertiefung">
-<p><em>Draft – explanation and further-learning links will follow.</em></p>
+<p>Healthy leaves absorb red light for photosynthesis and strongly reflect near infrared (NIR). Our eye sees only the green remainder; a <strong>multispectral camera</strong> measures both ranges. When the plant comes under stress, reflectance in the red rises and in the NIR it falls.</p>
+<p>The <strong>NDVI</strong> (normalised difference vegetation index) sums this up in one number: <span class="math inline">\(NDVI = \frac{NIR - Red}{NIR + Red}\)</span>. Bare soil is close to zero; dense healthy stands often reach 0.8 and more. The curves here are simplified and simulated.</p>
+<p>The NDVI tells you <strong>that</strong> something is wrong but not <strong>what</strong>. Nitrogen deficiency, drought and disease can look alike. In dense stands it hardly changes any more. It is good for comparing zones in a field and poor as the sole diagnosis. Such sensors sit on the vehicle, on a drone or in a satellite.</p>
 </div>
 </section>
-<section id="process-sensors" class="slide level2">
-<h2>Process sensors</h2>
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>Draft</strong> – the English text will be added once the German version of this slide is final.</p>
+<section id="the-motor-as-a-sensor" class="slide level2">
+<h2>The motor as a sensor</h2>
+
+<img data-src="kapitel03.en_files/figure-revealjs/cell-7-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<p>Motor current reveals how hard the blades are working.</p>
 </div>
-</div>
+<div class="quelle">
+<p>Simulated example values</p>
 </div>
 <div class="vertiefung">
-<p><em>Draft – explanation and further-learning links will follow.</em></p>
+<p>To work, the machine needs <strong>process sensors</strong>. They do not measure the environment but what is happening in the implement: force, torque, rotational speed, pressure, flow or fill level. With electric drives the motor itself delivers the most important signal, because the current rises with the load.</p>
+<p>The picture shows simulated data. Where the grass is dense the current rises. If it exceeds the limit, the blades may stall. The machine could respond by driving more slowly. This idea returns in chapter 6 as load control, in chapter 8 as a control loop and in chapter 9 as fault detection.</p>
+<p>A single value is ambiguous. High current can mean dense grass, a blunt blade or a branch. Only together with rotor speed, driving speed and the camera image does it become a clear statement.</p>
 </div>
+<aside class="notes">
+<p>Replace with own measurement of the mulcher as soon as available.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="sec-stoerung" class="slide level2 unterkapitel">
 <h2>3.4 Sensors under field conditions</h2>
+<p>Dust, light and vegetation</p>
 </section>
-<section id="what-goes-wrong-in-the-field" class="slide level2">
-<h2>What goes wrong in the field</h2>
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>Draft</strong> – the English text will be added once the German version of this slide is final.</p>
+<section id="the-same-row-four-images" class="slide level2">
+<h2>The same row, four images</h2>
+
+<img data-src="kapitel03.en_files/figure-revealjs/cell-8-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<p>Avoid, complement, detect: only all three make a system robust.</p>
 </div>
-</div>
+<div class="quelle">
+<p>Computer-generated images</p>
 </div>
 <div class="vertiefung">
-<p><em>Draft – explanation and further-learning links will follow.</em></p>
+<p>A data sheet describes the sensor in the laboratory. The field adds conditions that are not listed there. <strong>Backlight</strong> overexposes part of the image and lets the rest disappear in shadow. <strong>Dust</strong> lays a veil over the scene; lidar then measures points in the air. <strong>Dirt on the lens</strong> always covers the same spots, and that makes it detectable: if an area of the image does not change while driving, something is wrong.</p>
+<p>Three strategies help. <strong>Avoid:</strong> mount the sensor high, shield it, use a wiper or compressed air. <strong>Complement:</strong> use a second sensor with different weaknesses. <strong>Detect:</strong> monitor your own data quality and drive more slowly or stop when in doubt.</p>
+<p>The images are computer-generated. To assess a real system you need recordings from your own area of use, especially the bad ones.</p>
+<p><strong>Further learning</strong></p>
+<ul>
+<li>📖 <a href="https://arxiv.org/abs/2104.05270">Ambient awareness for agricultural robotic vehicles</a> – stereo, lidar, radar and thermal imaging in the field, open access</li>
+</ul>
 </div>
+<aside class="notes">
+<p>Use own recordings from the test field once released.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
-<section id="example-mulcher-sensor-concept" class="slide level2">
-<h2>Example mulcher: sensor concept</h2>
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>Draft</strong> – the English text will be added once the German version of this slide is final.</p>
+<section id="which-sensors-does-the-mulcher-need" class="slide level2">
+<h2>Which sensors does the mulcher need?</h2>
+
+<img data-src="kapitel03.en_files/figure-revealjs/cell-9-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<p>First the task, then the sensor.</p>
 </div>
-</div>
+<div class="quelle">
+<p>Own schematic illustration, not to scale</p>
 </div>
 <div class="vertiefung">
-<p><em>Draft – explanation and further-learning links will follow.</em></p>
+<p>A sensor concept starts not with a catalogue but with the tasks. The mulcher must know its <strong>position</strong>, detect <strong>obstacles</strong>, monitor its <strong>load</strong> and check the <strong>result</strong>. Every task needs at least one sensor.</p>
+<p>In the open, RTK GNSS leads. Between the trees the lidar takes over, seeing the trunks on the left and right. The IMU bridges short gaps. The front camera looks for obstacles, the rear one checks the mown strip. Current and rotor speed come from the drive and cost almost nothing.</p>
+<p>For each sensor ask: what happens if it fails? Without lidar the machine loses its bearings between the trees and has to stop. If the rear camera fails it can keep working but no longer knows how well. Answers like these lead to the fault concept in chapter 9.</p>
 </div>
 </section>
 <section id="chapter-3-at-a-glance" class="slide level2">
 <h2>Chapter 3 at a glance</h2>
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>Draft</strong> – summary follows.</p>
-</div>
-</div>
-</div>
+<ul>
+<li><strong>RTK GNSS</strong> measures to 1 to 2 cm but needs a clear view</li>
+<li><strong>Odometry and IMU</strong> are accurate briefly and drift over time</li>
+<li><strong>No sensor can do everything:</strong> combine different weaknesses</li>
+<li><strong>Process sensors</strong> make the work measurable</li>
+<li><strong>Sensor concept:</strong> first the task, then the sensor</li>
+</ul>
 <div class="vertiefung">
-<p><em>Draft.</em></p>
+<p><strong>Self-check</strong> – can you …</p>
+<ol type="1">
+<li>explain how RTK reaches centimetres and why it fails under trees?</li>
+<li>describe why an angular error in odometry is especially harmful?</li>
+<li>calculate the travel time of a laser pulse for 15 m?</li>
+<li>choose two sensors with different weaknesses for a night drive?</li>
+<li>calculate the NDVI and name its limits?</li>
+<li>explain which process variables you would measure on the mulcher?</li>
+</ol>
+</div>
+</section>
+<section id="references" class="slide level2 quellen smaller scrollable">
+<h2>References</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-lohar2021" class="csl-entry" role="listitem">
+Lohar, Shreya, Lei Zhu, Stanley Young, Peter Graf, and Michael Blanton. 2021. <span>“Sensing Technology Survey for Obstacle Detection in Vegetation.”</span> <em>Future Transportation</em> 1 (3). <a href="https://www.mdpi.com/2673-7590/1/3/36">https://www.mdpi.com/2673-7590/1/3/36</a>.
+</div>
+<div id="ref-sapos2025" class="csl-entry" role="listitem">
+Zentrale Stelle SAPOS. 2025. <em>SAPOS-Broschüre</em>. <a href="https://zentrale-stelle-sapos.de/wp-content/uploads/2025/09/20250918_SAPOS-Broschuere_2025_de_web.pdf">https://zentrale-stelle-sapos.de/wp-content/uploads/2025/09/20250918_SAPOS-Broschuere_2025_de_web.pdf</a>.
+</div>
 </div>
 
 </section>
@@ -521,6 +624,8 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
         ]
       });
     </script>
+    <script src="agrar.js"></script>
+    <script src="sensorik.js"></script>
     <script src="../kurs.js"></script>
     <script src="widgets.js"></script>
     <script id="quarto-html-after-body" type="application/javascript">

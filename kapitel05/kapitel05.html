@@ -34,7 +34,26 @@
       margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
       vertical-align: middle;
     }
-  </style>
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }  </style>
   <link rel="stylesheet" href="kapitel05_files/libs/revealjs/dist/theme/quarto-6cea7cacd6d1f5f3b36ead3e09593da4.css">
   <link href="kapitel05_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="kapitel05_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
@@ -149,7 +168,6 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Hochschule Osnabrück
 </section>
 <section id="lernziele" class="slide level2">
 <h2>Lernziele</h2>
-<!-- ENTWURF (Stand 06.12.2026): Stichpunkte und geplante Darstellungen. Abbildungen, Erklärtexte (vertiefung) und englische Fassung folgen. -->
 <div class="lernziele zweispaltig">
 <p>In diesem Kapitel lernen Sie:</p>
 <ul>
@@ -161,226 +179,243 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Hochschule Osnabrück
 </section>
 <section id="sec-abdeckung" class="slide level2 unterkapitel">
 <h2>5.1 Flächen abdecken</h2>
-<p>Coverage Path Planning</p>
+<p>Von der Feldgrenze zu den Bahnen</p>
 </section>
 <section id="einordnung-wo-stehen-wir-im-kreislauf" class="slide level2">
 <h2>Einordnung: Wo stehen wir im Kreislauf?</h2>
-<div class="columns">
-<div class="column" style="width:52%;">
-<ul>
-<li>Schwerpunkt dieses Kapitels: <strong>Planen und Fahren</strong></li>
-<li>Kreislauf: Planen – Fahren – Arbeiten – Ergebnis erfassen – Anpassen</li>
-<li>Laufendes Beispiel: der Mulcher</li>
-</ul>
-</div><div class="column" style="width:48%;">
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>🖼 Geplante Darstellung</strong></p>
-<p>Wiederkehrende Kreislaufgrafik aus Kapitel 1; die Phasen dieses Kapitels farbig hervorgehoben, die übrigen grau.</p>
+
+<img data-src="kapitel05_files/figure-revealjs/cell-3-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<p>Aus einem Auftrag wird eine Bahn, aus der Bahn eine Lenkbewegung.</p>
 </div>
-</div>
-</div>
-</div></div>
 <div class="vertiefung">
-<p><strong>Kernaussage:</strong> Dieses Kapitel vertieft den Kreislauf im Bereich Planen und Fahren.</p>
-<p><em>Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.</em></p>
+<p>Dieses Kapitel verbindet zwei Phasen. Beim <strong>Planen</strong> entsteht aus dem Auftrag „Mulche die Anlage Nord“ eine Folge von Bahnen, Wendungen und Ladestopps. Beim <strong>Fahren</strong> hält ein Regler die Maschine auf dieser Bahn.</p>
+<p>Beides hängt zusammen. Ein Plan mit engen Kurven nützt nichts, wenn die Maschine sie nicht fahren kann (Kapitel 2). Und eine genaue Regelung hilft wenig, wenn die Position unsicher ist (Kapitel 4). Am Ende geht es um die größere Frage, was passiert, wenn der Plan nicht aufgeht.</p>
 </div>
 </section>
-<section id="coverage-planung" class="slide level2">
-<h2>Coverage-Planung</h2>
-<div class="columns">
-<div class="column" style="width:52%;">
-<ul>
-<li>Ziel: Fläche vollständig und überlappungsarm bearbeiten</li>
-<li>Bahnen parallel zur längsten Kante oder zu Reihen</li>
-<li>Arbeitsbreite bestimmt Bahnabstand</li>
-<li>Hindernisse und unregelmäßige Ränder</li>
-</ul>
-</div><div class="column" style="width:48%;">
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>🖼 Geplante Darstellung</strong></p>
-<p>Feldpolygon mit eingezeichneten Bahnen in zwei Richtungen; Vergleich der Anzahl Wendungen (Python-Grafik).</p>
+<section id="in-welche-richtung-fahren" class="slide level2">
+<h2>In welche Richtung fahren?</h2>
+<div class="nl-aufgabe">
+<p><strong>Aufgabe:</strong> Finden Sie die schnellste Richtung. Bleibt sie gleich, wenn Sie die Arbeitsbreite ändern?</p>
 </div>
+<div class="nn-widget" data-widget="bahnen">
+
 </div>
+<div class="quelle">
+<p>6 km/h, 24 s je Wendung, Vorgewende vernachlässigt; vgl. <span class="citation" data-cites="mier2023">Mier u.&nbsp;a. (<a href="#/quellen" role="doc-biblioref" onclick="">2023</a>)</span></p>
 </div>
-</div></div>
 <div class="vertiefung">
-<p><strong>Kernaussage:</strong> Die Bahnrichtung bestimmt Anzahl der Wendungen und damit Zeit, Energie und Bodenbelastung.</p>
-<p><em>Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.</em></p>
+<p><strong>Coverage-Planung</strong> sucht Bahnen, die eine Fläche vollständig und mit wenig Überlappung abdecken. Der Bahnabstand folgt aus der Arbeitsbreite. Frei wählbar ist vor allem die <strong>Richtung</strong>, und sie entscheidet über die Zahl der Wendungen.</p>
+<p>Die gefahrene Strecke auf dem Feld bleibt fast gleich, egal in welche Richtung man fährt. Die Wendungen aber kosten Zeit, Energie und Bodenschonung. Das Widget rechnet mit 6 km/h und 24 Sekunden je Wendung. Meist gewinnt die Richtung entlang der längsten Kante, weil sie wenige lange Bahnen ergibt.</p>
+<p>In der Praxis kommen weitere Gründe hinzu: Am Hang fährt man quer zum Gefälle, um Erosion zu bremsen, oder längs dazu, damit die Maschine nicht abrutscht. In Baum- und Weinanlagen ist die Richtung durch die Reihen vorgegeben. Hindernisse teilen das Feld in Teilflächen, die einzeln geplant werden.</p>
+<p><strong>Weiterlernen</strong></p>
+<ul>
+<li>📖 <a href="https://arxiv.org/abs/2210.07838">Fields2Cover</a> – offene Bibliothek für Vorgewende, Bahnen, Route und Wenden</li>
+</ul>
 </div>
 </section>
-<section id="vorgewende" class="slide level2">
-<h2>Vorgewende</h2>
-<div class="columns">
-<div class="column" style="width:52%;">
-<ul>
-<li>Vorgewende für das Wenden reservieren</li>
-<li>Breite hängt von Wenderadius und Gerät ab</li>
-<li>Vorgewende wird am Ende extra bearbeitet</li>
-<li>Fahrmuster: Beet, Schleife, Bahnüberspringen</li>
-</ul>
-</div><div class="column" style="width:48%;">
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>🖼 Geplante Darstellung</strong></p>
-<p>Draufsicht Feld mit Vorgewende und drei Wendemustern; Kennzahl „Anteil Vorgewende an Gesamtfläche“.</p>
+<section id="warum-kleine-felder-teuer-sind" class="slide level2">
+<h2>Warum kleine Felder teuer sind</h2>
+
+<img data-src="kapitel05_files/figure-revealjs/cell-4-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<p>Halbe Wendebreite hilft kleinen Feldern am meisten.</p>
 </div>
+<div class="quelle">
+<p>Eigene Rechnung, rechteckige Felder, maßstäblich gezeichnet</p>
 </div>
-</div>
-</div></div>
 <div class="vertiefung">
-<p><strong>Kernaussage:</strong> Das Vorgewende ist ein Kompromiss zwischen Wendefläche und Bearbeitung – bei kleinen Feldern wird es teuer.</p>
-<p><em>Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.</em></p>
+<p>Das Vorgewende geht nicht verloren, es wird am Schluss gesondert bearbeitet. Aber dort wird gewendet, rangiert und mehrfach gefahren, der Boden leidet und die Leistung sinkt. Bei 12 m Breite rund um das Feld macht es auf 8 ha gut 17 % der Fläche aus, auf 2 ha 33 % und auf einem halben Hektar 60 %.</p>
+<p>Die Rechnung: Ein Feld von 100 m × 50 m hat 5 000 m². Zieht man ringsum 12 m ab, bleiben 76 m × 26 m, also 1 976 m². Der Rest ist Vorgewende.</p>
+<p>Daraus folgt ein Vorteil für wendige, kurze Maschinen. Halbiert sich die Vorgewendebreite, gewinnen gerade kleine und unregelmäßige Flächen, auf denen große Technik unwirtschaftlich ist. In Obstanlagen genügt meist ein Vorgewende an beiden Reihenenden.</p>
+<p><strong>Weiterlernen</strong></p>
+<ul>
+<li>📖 <a href="https://arxiv.org/abs/2210.07838">Fields2Cover</a> – offene Bibliothek für Vorgewende, Bahnen, Route und Wenden</li>
+</ul>
+</div>
+</section>
+<section id="wie-kommt-er-in-die-nächste-gasse" class="slide level2">
+<h2>Wie kommt er in die nächste Gasse?</h2>
+<div class="nl-aufgabe">
+<p><strong>Aufgabe:</strong> Wie schmal darf das Vorgewende sein? Vergleichen Sie beide Wege und beide Hecklängen.</p>
+</div>
+<div class="nn-widget" data-widget="wende">
+
+</div>
+<div class="quelle">
+<p>Hybrid A* nach <span class="citation" data-cites="dolgov2010">Dolgov u.&nbsp;a. (<a href="#/quellen" role="doc-biblioref" onclick="">2010</a>)</span>, berechnet mit <span class="citation" data-cites="sakai2018">Sakai u.&nbsp;a. (<a href="#/quellen" role="doc-biblioref" onclick="">2018</a>)</span> (MIT-Lizenz); Beispielmaße</p>
+</div>
+<div class="vertiefung">
+<p>Am Reihenende muss der Mulcher um den letzten Baum herum. Um die Grasnarbe zu schonen, fährt er keine engeren Bögen als gut 2 m Radius (Kapitel 2), die nächste Gasse ist aber nur 3,5 m entfernt. Ein einfacher Bogen bräuchte über 4,5 m. Also muss er rangieren. Überspringt er eine Gasse, passt der Bogen, und er kommt ohne Rückwärtsfahren aus. Die ausgelassenen Gassen sind dann auf dem Rückweg dran.</p>
+<p>Den Weg sucht <strong>Hybrid A*</strong>. Der bekannte Suchalgorithmus A* hüpft von Kästchen zu Kästchen. Hybrid A* probiert stattdessen Bogenstücke aus, die das Fahrzeug wirklich fahren kann, vorwärts und rückwärts. Jedes Zurücksetzen kostet Strafpunkte. Am Ende gewinnt der günstigste gefundene Weg, nicht unbedingt der bestmögliche.</p>
+<p>Beachten Sie das <strong>Heck</strong>. Mit 1,3 m Überstand findet der Planer erst ab 5 m Vorgewende einen Weg, mit 0,6 m schon ab 3,5 m. Die Maße sind Beispielwerte. Für die Zeit rechnen wir mit 3 km/h und 4 Sekunden je Richtungswechsel.</p>
+<p><strong>Weiterlernen</strong></p>
+<ul>
+<li>💻 <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/PathPlanning/HybridAStar">PythonRobotics: Hybrid A*</a> – Python-Skript zum Ausprobieren, Englisch</li>
+</ul>
 </div>
 </section>
 <section id="sec-bahn" class="slide level2 unterkapitel">
 <h2>5.2 Bahnfolge</h2>
 <p>Vom Plan zur Lenkbewegung</p>
 </section>
-<section id="der-reihe-folgen" class="slide level2">
-<h2>Der Reihe folgen</h2>
-<div class="columns">
-<div class="column" style="width:52%;">
-<ul>
-<li>Sollbahn aus Karte oder aus Reihenerkennung</li>
-<li>Querabweichung und Winkelfehler als Regelgrößen</li>
-<li>Beispiel Mulcher: Mitte der Fahrgasse halten</li>
-</ul>
-</div><div class="column" style="width:48%;">
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>🖼 Geplante Darstellung</strong></p>
-<p>Skizze Fahrgasse mit Sollbahn, Querabweichung <span class="math inline">\(e\)</span> und Winkelfehler <span class="math inline">\(\psi\)</span>.</p>
+<section id="zwei-zahlen-zum-lenken" class="slide level2">
+<h2>Zwei Zahlen zum Lenken</h2>
+
+<img data-src="kapitel05_files/figure-revealjs/cell-5-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<p>Wie weit daneben, und wie schief? Mehr muss der Regler nicht wissen.</p>
 </div>
+<div class="quelle">
+<p>Eigene schematische Darstellung</p>
 </div>
-</div>
-</div></div>
 <div class="vertiefung">
-<p><strong>Kernaussage:</strong> Bahnfolge regelt Querabweichung und Kurswinkel – egal ob die Sollbahn aus GNSS-Karte oder Reihenerkennung stammt.</p>
-<p><em>Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.</em></p>
+<p>Um einer Bahn zu folgen, genügen zwei Größen. Die <strong>Querabweichung</strong> <span class="math inline">\(e\)</span> sagt, wie weit die Maschine seitlich neben der Bahn ist. Der <strong>Winkelfehler</strong> <span class="math inline">\(\psi\)</span> sagt, wie schief sie dazu steht. Ein Regler, der nur auf <span class="math inline">\(e\)</span> achtet, lenkt zu lange und schießt über die Bahn hinaus. Erst mit dem Winkel weiß er, dass er schon auf dem richtigen Weg zurück ist.</p>
+<p>Woher die Bahn stammt, spielt für den Regler keine Rolle. Auf dem Acker kommt sie aus der Karte und wird mit RTK-GNSS verglichen. In der Obstanlage liefert die Reihenerkennung aus Kapitel 4 Abstand und Winkel direkt; die Sollbahn ist dann die Mitte der Gasse.</p>
+<p>Wie genau muss es sein? Beim Mulchen genügen einige Zentimeter, beim Hacken dicht an der Pflanze zählt jeder. Prüfen Sie außerdem, <strong>welcher Punkt</strong> der Maschine auf der Bahn bleiben soll. Beim Hackgerät ist es das Werkzeug und nicht die Mitte des Fahrzeugs.</p>
 </div>
 </section>
-<section id="pure-pursuit" class="slide level2">
-<h2>Pure Pursuit</h2>
-<div class="columns">
-<div class="column" style="width:52%;">
-<ul>
-<li>Zielpunkt in Vorausschaudistanz <span class="math inline">\(L_d\)</span> auf der Bahn</li>
-<li>Krümmung <span class="math inline">\(\kappa = \frac{2 \sin\alpha}{L_d}\)</span></li>
-<li>Kleines <span class="math inline">\(L_d\)</span>: genau, aber unruhig; großes <span class="math inline">\(L_d\)</span>: ruhig, schneidet Kurven</li>
-</ul>
-</div><div class="column" style="width:48%;">
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>🖼 Geplante Darstellung</strong></p>
-<p>Interaktives Widget: Bahn, Fahrzeug, Schieberegler für <span class="math inline">\(L_d\)</span>, gefahrene Bahn wird gezeichnet.</p>
+<section id="wie-weit-voraus-schauen" class="slide level2">
+<h2>Wie weit voraus schauen?</h2>
+<div class="nl-aufgabe">
+<p><strong>Aufgabe:</strong> Suchen Sie eine gute Vorausschau für 3 km/h. Funktioniert sie auch bei 10 km/h?</p>
 </div>
+<div class="nn-widget" data-widget="purepursuit">
+
 </div>
+<div class="quelle">
+<p>Simulation mit träger Lenkung (0,35 s); Verfahren nach <span class="citation" data-cites="coulter1992">Coulter (<a href="#/quellen" role="doc-biblioref" onclick="">1992</a>)</span></p>
 </div>
-</div></div>
 <div class="vertiefung">
-<p><strong>Kernaussage:</strong> Pure Pursuit ist einfach und robust; die Vorausschaudistanz ist der wichtigste Einstellparameter.</p>
-<p><em>Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.</em></p>
+<p><strong>Pure Pursuit</strong> ahmt nach, wie Menschen lenken: Man schaut auf einen Punkt voraus und fährt im Bogen dorthin. Liegt der Zielpunkt im Abstand <span class="math inline">\(L_d\)</span> unter dem Winkel <span class="math inline">\(\alpha\)</span>, hat der Bogen die Krümmung <span class="math inline">\(\kappa = \frac{2 \sin\alpha}{L_d}\)</span>. Das wiederholt der Regler viele Male pro Sekunde.</p>
+<p>Der wichtigste Parameter ist die <strong>Vorausschaudistanz</strong> <span class="math inline">\(L_d\)</span>. Ist sie klein, folgt die Maschine genau, wird bei höherem Tempo aber unruhig, weil die Lenkung nicht nachkommt. Ist sie groß, fährt sie ruhig und schneidet die Kurven. Viele Umsetzungen vergrößern <span class="math inline">\(L_d\)</span> deshalb mit der Geschwindigkeit.</p>
+<p>Das Verfahren stammt aus der mobilen Robotik der 1980er-Jahre und wird bis heute genutzt, auch als Variante in Nav2. Es rechnet nicht mit Schlupf: Am Hang fährt die Maschine dauerhaft ein Stück unterhalb der Bahn. Dagegen hilft ein zusätzlicher Regelanteil.</p>
+<p><strong>Weiterlernen</strong></p>
+<ul>
+<li>📖 <a href="https://www.ri.cmu.edu/publications/implementation-of-the-pure-pursuit-path-tracking-algorithm/">Implementation of the Pure Pursuit Path Tracking Algorithm</a> – Coulter (1992), kurz und gut lesbar, Englisch</li>
+</ul>
 </div>
 </section>
-<section id="nav2-im-praktikum" class="slide level2">
-<h2>Nav2 im Praktikum</h2>
-<div class="columns">
-<div class="column" style="width:52%;">
-<ul>
-<li>Globaler Planer, lokaler Regler, Kostenkarten</li>
-<li>Behavior Trees steuern den Ablauf</li>
-<li>Praktikumstermin: Wegpunkte mit Nav2 auf dem Scout Mini</li>
-</ul>
-</div><div class="column" style="width:48%;">
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>🖼 Geplante Darstellung</strong></p>
-<p>Architekturbild Nav2 (eigene vereinfachte Zeichnung): BT Navigator, Planner, Controller, Costmaps.</p>
+<section id="geht-es-auch-ohne-vorausschau" class="slide level2">
+<h2>Geht es auch ohne Vorausschau?</h2>
+<div class="nl-aufgabe">
+<p><strong>Aufgabe:</strong> Bringen Sie Pure Pursuit bei 12 km/h zum Schaukeln. Was macht Stanley bei demselben Tempo?</p>
 </div>
+<div class="nn-widget" data-widget="stanley">
+
 </div>
+<div class="quelle">
+<p>Simulation mit träger Lenkung (0,35 s); Stanley nach <span class="citation" data-cites="thrun2006"><span class="nocase">Thrun u.&nbsp;a.</span> (<a href="#/quellen" role="doc-biblioref" onclick="">2006</a>)</span>, Umsetzung angelehnt an <span class="citation" data-cites="sakai2018">Sakai u.&nbsp;a. (<a href="#/quellen" role="doc-biblioref" onclick="">2018</a>)</span></p>
 </div>
-</div></div>
 <div class="vertiefung">
-<p><strong>Kernaussage:</strong> Nav2 setzt die Konzepte dieses Kapitels als ROS-2-Framework um.</p>
-<p><em>Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.</em></p>
+<p>Der <strong>Stanley-Regler</strong> ist nach dem Roboterauto benannt, das 2005 die DARPA Grand Challenge gewann. Er schaut nicht voraus, sondern verrechnet genau die beiden Zahlen von vorhin: <span class="math inline">\(\delta = \psi + \arctan\frac{k \cdot e}{v}\)</span>. Der erste Teil richtet die Maschine parallel zur Bahn aus, der zweite zieht sie seitlich heran. Durch die Teilung durch das Tempo <span class="math inline">\(v\)</span> lenkt sie bei schneller Fahrt sanfter.</p>
+<p>Entscheidend ist, <strong>welcher Punkt</strong> geregelt wird. Stanley hält die <strong>Vorderachse</strong> auf der Bahn. In der Kurve läuft die Hinterachse dann innen, hier um gut 20 cm. Pure Pursuit führt die Hinterachse und ist bei langsamer Fahrt mit kurzer Vorausschau genauer. Bei 12 km/h und kurzer Vorausschau schaukelt er sich dagegen auf, während Stanley ruhig bleibt.</p>
+<p>Keiner der beiden ist also immer besser. Hängt das Werkzeug am Heck, zählt die Hinterachse. Und jeder Regler braucht seine Einstellung für das Tempo, mit dem gearbeitet wird.</p>
+<p><strong>Weiterlernen</strong></p>
+<ul>
+<li>💻 <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/PathTracking/stanley_control">PythonRobotics: Stanley Control</a> – Python-Skript zum Ausprobieren, Englisch</li>
+<li>💻 <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/PathTracking/pure_pursuit">PythonRobotics: Pure Pursuit</a> – Python-Skript zum Ausprobieren, Englisch</li>
+</ul>
+</div>
+</section>
+<section id="wer-macht-was-in-nav2" class="slide level2">
+<h2>Wer macht was in Nav2?</h2>
+
+<img data-src="kapitel05_files/figure-revealjs/cell-6-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<p>Planner sucht den Weg, Controller fährt ihn, Behaviors helfen aus der Klemme.</p>
+</div>
+<div class="quelle">
+<p>Vereinfacht nach <span class="citation" data-cites="nav2">Open Navigation (<a href="#/quellen" role="doc-biblioref" onclick="">o.&nbsp;J.</a>)</span></p>
+</div>
+<div class="vertiefung">
+<p><strong>Nav2</strong> ist das Navigationspaket von ROS 2, mit dem Sie im Praktikum arbeiten. Es trennt die Aufgaben sauber. Der <strong>Planner</strong> sucht einen Weg zum Ziel und benutzt dafür die globale <strong>Kostenkarte</strong>. Der <strong>Controller</strong> folgt diesem Weg und weicht dabei aus; er schaut nur auf die nähere Umgebung. Pure Pursuit ist einer der möglichen Controller. Die <strong>Behaviors</strong> greifen ein, wenn die Maschine feststeckt.</p>
+<p>Den Ablauf steuert ein <strong>Behavior Tree</strong>. Das ist eine Art Ablaufplan aus Bausteinen wie „plane einen Weg“, „fahre ihn ab“ und „setze zurück, falls das misslingt“. Man kann ihn ändern, ohne den Rest neu zu programmieren.</p>
+<p>Nav2 ist für das Fahren von A nach B gedacht. Flächen abzudecken gehört nicht zum Kern; dafür gibt es Erweiterungen auf Basis von Fields2Cover. Vom Mulchwerk weiß Nav2 nichts. Die Arbeit zu steuern bleibt unsere Aufgabe.</p>
+<p><strong>Weiterlernen</strong></p>
+<ul>
+<li>🌐 <a href="https://docs.nav2.org/concepts/index.html">Nav2: Navigationskonzepte</a> – Begriffe und Aufbau, Englisch</li>
+<li>🌐 <a href="https://index.ros.org/p/fields2cover">Fields2Cover (ROS)</a> – Paket und Verweis auf die Nav2-Erweiterung, Englisch</li>
+</ul>
 </div>
 </section>
 <section id="sec-mission" class="slide level2 unterkapitel">
 <h2>5.3 Einsatzplanung</h2>
 <p>Mehr als eine Route</p>
 </section>
-<section id="was-zur-mission-gehört" class="slide level2">
-<h2>Was zur Mission gehört</h2>
-<div class="columns">
-<div class="column" style="width:52%;">
-<ul>
-<li>Reihenfolge der Flächen und Feldzufahrten</li>
-<li>Nachfüllen, Laden, Entleeren</li>
-<li>Arbeitsfenster: Wetter, Bodenzustand, Wachstumsstadium</li>
-<li>Straßenfahrt zwischen Feldern (rechtlich, Kapitel 10)</li>
-</ul>
-</div><div class="column" style="width:48%;">
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>🖼 Geplante Darstellung</strong></p>
-<p>Hofkarte mit mehreren Schlägen, Ladestation und Route; Zeitleiste mit Arbeit, Fahrt, Laden.</p>
+<section id="ein-arbeitstag-für-den-mulcher" class="slide level2">
+<h2>Ein Arbeitstag für den Mulcher</h2>
+
+<img data-src="kapitel05_files/figure-revealjs/cell-7-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<p>Der Plan endet nicht am Feldrand.</p>
 </div>
+<div class="quelle">
+<p>Eigenes Beispiel; zur Straßenfahrt: <span class="citation" data-cites="agrarwelt2026"><span class="nocase">agrarwelt.com</span> (<a href="#/quellen" role="doc-biblioref" onclick="">2026</a>)</span></p>
 </div>
-</div>
-</div></div>
 <div class="vertiefung">
-<p><strong>Kernaussage:</strong> Einsatzplanung umfasst Logistik und Zeitfenster – nicht nur die Bahn auf dem Feld.</p>
-<p><em>Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.</em></p>
+<p>Eine <strong>Mission</strong> umfasst mehr als die Bahnen auf einem Feld. Welche Fläche kommt zuerst? Wann wird geladen? Wie kommt die Maschine von A nach B? Im Bild arbeitet der Mulcher auf Feld A und B, fährt dann zum Hof zurück, lädt und bearbeitet zuletzt Feld C.</p>
+<p>Grenzen setzen vor allem drei Dinge. <strong>Energie:</strong> Der Rest im Akku muss immer für den Rückweg reichen. <strong>Zeitfenster:</strong> Nach Regen ist der Boden zu weich, in der Blüte darf man manche Arbeiten nur nachts erledigen. <strong>Wege:</strong> Autonome Feldroboter fahren in Deutschland nach heutigem Stand nicht selbstständig auf öffentlichen Straßen. Oft muss sie jemand umsetzen (Kapitel 10).</p>
+<p>Die beste Reihenfolge zu finden ist schon bei wenigen Feldern knifflig: Drei Felder ergeben 6 Reihenfolgen, zehn Felder über 3,6 Millionen. Programme suchen deshalb gute statt perfekte Lösungen.</p>
 </div>
 </section>
-<section id="neu-planen" class="slide level2">
-<h2>Neu planen</h2>
-<div class="columns">
-<div class="column" style="width:52%;">
-<ul>
-<li>Hindernis, gesperrte Bahn, Akku schneller leer</li>
-<li>Auftrag geändert, Wetter umgeschlagen</li>
-<li>Lokal ausweichen vs.&nbsp;Mission neu planen</li>
-<li>Wer entscheidet: Maschine oder Mensch?</li>
-</ul>
-</div><div class="column" style="width:48%;">
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>🖼 Geplante Darstellung</strong></p>
-<p>Entscheidungsbaum: Ereignis → lokale Reaktion / Neuplanung / Mensch fragen.</p>
+<section id="der-plan-geht-nicht-auf.-und-nun" class="slide level2">
+<h2>Der Plan geht nicht auf. Und nun?</h2>
+<div class="nl-aufgabe">
+<p><strong>Aufgabe:</strong> Wer entscheidet in diesen fünf Situationen? Begründen Sie, bevor Sie auflösen.</p>
 </div>
+<div class="nn-widget" data-widget="entscheiden">
+
 </div>
-</div>
-</div></div>
 <div class="vertiefung">
-<p><strong>Kernaussage:</strong> Gute Systeme unterscheiden, was sie selbst lösen und wann sie den Menschen einbeziehen.</p>
-<p><em>Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.</em></p>
+<p>Kein Plan übersteht den Feldtag unverändert. Hilfreich ist eine Einteilung in drei Stufen. Kleinigkeiten löst die Maschine <strong>selbst</strong>, sie weicht aus und kehrt zurück. Ändern sich die Voraussetzungen, <strong>plant sie neu</strong>: andere Reihenfolge, früherer Ladestopp, eine Reihe auslassen. Bei unklaren oder folgenreichen Lagen <strong>fragt sie einen Menschen</strong>.</p>
+<p>Wo die Grenze liegt, ist keine rein technische Frage. Drei Überlegungen helfen: Wie sicher ist sich die Maschine? Wie schlimm wäre ein Irrtum? Und lässt sich die Entscheidung zurücknehmen? Eine ausgelassene Reihe kann man nachholen, ein überfahrenes Tier nicht.</p>
+<p>Fragt die Maschine zu oft, spart sie keine Arbeit. Fragt sie zu selten, wird sie gefährlich. Kapitel 9 führt den Gedanken mit Eskalationsstufen und Leitstand weiter.</p>
 </div>
 </section>
 <section id="kapitel-5-auf-einen-blick" class="slide level2">
 <h2>Kapitel 5 auf einen Blick</h2>
 <ul>
-<li>Coverage-Planung optimiert Bahnen, Wendungen und Vorgewende</li>
-<li>Bahnfolge regelt Querabweichung und Kurswinkel; Pure Pursuit ist ein einfacher Regler</li>
-<li>Einsatzplanung umfasst Logistik, Energie und Zeitfenster</li>
+<li><strong>Bahnrichtung</strong> bestimmt die Zahl der Wendungen</li>
+<li><strong>Vorgewende</strong> kostet auf kleinen Feldern am meisten</li>
+<li><strong>Wenden:</strong> Eine Gasse zu überspringen erspart das Rangieren</li>
+<li><strong>Bahnfolge</strong> braucht Querabweichung und Winkelfehler</li>
+<li><strong>Pure Pursuit</strong> führt die Hinterachse, <strong>Stanley</strong> die Vorderachse</li>
+<li><strong>Mission:</strong> Energie, Zeitfenster und Wege mitplanen</li>
 </ul>
 <div class="vertiefung">
 <p><strong>Zur Selbstkontrolle</strong> – können Sie …</p>
 <ol type="1">
-<li>Wie beeinflusst die Bahnrichtung die Effizienz?</li>
-<li>Was bewirkt eine größere Vorausschaudistanz bei Pure Pursuit?</li>
-<li>Welche Ereignisse erfordern eine Neuplanung der Mission?</li>
+<li>begründen, welche Bahnrichtung für ein langes, schmales Feld sinnvoll ist?</li>
+<li>den Anteil des Vorgewendes für ein rechteckiges Feld berechnen?</li>
+<li>Querabweichung und Winkelfehler an einer Skizze zeigen?</li>
+<li>erklären, was eine zu kleine Vorausschaudistanz bewirkt?</li>
+<li>begründen, warum der Mulcher beim Wenden eine Gasse überspringt?</li>
+<li>Pure Pursuit und Stanley-Regler vergleichen?</li>
+<li>Planner, Controller und Behavior Tree in Nav2 unterscheiden?</li>
+<li>je ein Beispiel für selbst lösen, neu planen und Mensch fragen nennen?</li>
 </ol>
+</div>
+</section>
+<section id="quellen" class="slide level2 quellen smaller scrollable">
+<h2>Quellen</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-agrarwelt2026" class="csl-entry" role="listitem">
+<span class="nocase">agrarwelt.com</span>. 2026. <em>Wenn der Traktor selbst fährt: Rechtliche Hürden in Deutschland</em>. <a href="https://www.agrarwelt.com/wenn-der-traktor-selbst-faehrt-rechtliche-huerden-in-deutschland/">https://www.agrarwelt.com/wenn-der-traktor-selbst-faehrt-rechtliche-huerden-in-deutschland/</a>.
+</div>
+<div id="ref-coulter1992" class="csl-entry" role="listitem">
+Coulter, R. Craig. 1992. <em>Implementation of the Pure Pursuit Path Tracking Algorithm</em>. CMU-RI-TR-92-01. Robotics Institute, Carnegie Mellon University. <a href="https://www.ri.cmu.edu/publications/implementation-of-the-pure-pursuit-path-tracking-algorithm/">https://www.ri.cmu.edu/publications/implementation-of-the-pure-pursuit-path-tracking-algorithm/</a>.
+</div>
+<div id="ref-dolgov2010" class="csl-entry" role="listitem">
+Dolgov, Dmitri, Sebastian Thrun, Michael Montemerlo, und James Diebel. 2010. <span>„Path Planning for Autonomous Vehicles in Unknown Semi-structured Environments“</span>. <em>The International Journal of Robotics Research</em> 29 (5): 485–501. <a href="https://doi.org/10.1177/0278364909359210">https://doi.org/10.1177/0278364909359210</a>.
+</div>
+<div id="ref-mier2023" class="csl-entry" role="listitem">
+Mier, Gonzalo, João Valente, und Sytze de Bruin. 2023. <em>Fields2Cover: An open-source coverage path planning library for unmanned agricultural vehicles</em>. <a href="https://arxiv.org/abs/2210.07838">https://arxiv.org/abs/2210.07838</a>.
+</div>
+<div id="ref-nav2" class="csl-entry" role="listitem">
+Open Navigation. o.&nbsp;J. <em>Nav2 Documentation: Navigation Concepts</em>. <a href="https://docs.nav2.org/concepts/index.html">https://docs.nav2.org/concepts/index.html</a>.
+</div>
+<div id="ref-sakai2018" class="csl-entry" role="listitem">
+Sakai, Atsushi, Daniel Ingram, Joseph Dinius, Karan Chawla, Antonin Raffin, und Alexis Paques. 2018. <em>PythonRobotics: a Python code collection of robotics algorithms</em>. <a href="https://arxiv.org/abs/1808.10703">https://arxiv.org/abs/1808.10703</a>.
+</div>
+<div id="ref-thrun2006" class="csl-entry" role="listitem">
+<span class="nocase">Thrun, Sebastian, Mike Montemerlo, Hendrik Dahlkamp, David Stavens, u.&nbsp;a.</span> 2006. <span>„Stanley: The Robot that Won the DARPA Grand Challenge“</span>. <em>Journal of Field Robotics</em> 23 (9): 661–92. <a href="https://doi.org/10.1002/rob.20147">https://doi.org/10.1002/rob.20147</a>.
+</div>
 </div>
 
 </section>
@@ -602,6 +637,9 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Hochschule Osnabrück
         ]
       });
     </script>
+    <script src="agrar.js"></script>
+    <script src="wende-daten.js"></script>
+    <script src="planung.js"></script>
     <script src="../kurs.js"></script>
     <script src="widgets.js"></script>
     <script id="quarto-html-after-body" type="application/javascript">

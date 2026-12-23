@@ -23,4 +23,7 @@ Exceptions – not covered by this license:
   - Bundled software libraries under their own licenses, including
     reveal.js and Quarto extensions (MIT) in kapitel*_files/ and
     MathJax (Apache 2.0) in kapitel*/libs/mathjax/.
+  - Code from PythonRobotics by Atsushi Sakai and contributors (MIT), in
+    kapitel05/pythonrobotics/ and, adapted to JavaScript, in the widgets
+    "stanley", "partikel" and "pfschritte"; see kapitel05/pythonrobotics/LICENSE.
   - The logo of Hochschule Osnabrück (kapitel*/bilder/hs-logo.png).

@@ -1,6 +1,10 @@
 ## Learning objectives
 
-<!-- DRAFT (06 Dec 2026): slide titles only; content follows once the German draft is final. -->
+```{python}
+#| include: false
+from sicherheitfig import *
+L = 'en'
+```
 
 ::: {.lernziele .zweispaltig}
 In this chapter you will learn:
@@ -12,92 +16,237 @@ In this chapter you will learn:
 
 ## 10.1 Hazards {#sec-gefahren .unterkapitel}
 
-
+What can go wrong
 
 ## Where are we in the cycle?
 
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
+```{python}
+#| fig-align: center
+kreislauf(L, aktiv=[0, 1, 2, 3, 4])
+```
+
+::: {.kern}
+Safety belongs in every phase, not at the end.
 :::
 
 ::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
+In this picture everything is coloured, and that is intentional. Safety cannot be tacked on as a sixth phase. When **planning** you already define which area the machine must not leave. When **driving** it must recognise people, when **working** blades rotate, and when **adapting** it must not relax any protective function.
+
+The chapter goes from the concrete to the general: first the hazards of the mulcher, then the standards that turn them into rules, finally the law. It gives an overview and does not replace legal advice. Status: December 2026.
 :::
 
-## Hazards of autonomous machines
+## What can happen with the mulcher?
 
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
+::: {.nl-aufgabe}
+**Task:** Which hazard is missing from the list? Then switch on the measures and compare.
+:::
+
+::: {.nn-widget data-widget="risiko"}
+:::
+
+::: {.quelle}
+Teaching example, not a verified risk assessment
 :::
 
 ::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
+A **risk assessment** stands at the beginning of every machine. Hazards are listed, and for each one you estimate how **severe** the harm would be and how **likely** it is. Red means: not like this. Yellow means: reduce as far as possible. Green means acceptable and never “impossible”.
+
+Look at what measures achieve. A collision with a person remains fatal even with a camera; it only becomes rarer. A locked main switch, by contrast, also takes the severity out of the hazard during cleaning. The usual order is: **avoid** the hazard by design, then **protect** by technical means, and only last **warn**.
+
+What is new with autonomous machines is **misperception**. Nothing is broken, and still the wrong thing happens. The numbers in the matrix are a teaching example, not a verified assessment.
 :::
 
-## Protective measures
+## Will it stop in time?
 
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
+::: {.nl-aufgabe}
+**Task:** In tall grass the sensor reliably detects people only up to 4 m. How fast may the machine drive?
+:::
+
+::: {.nn-widget data-widget="schutzfeld"}
+:::
+
+::: {.quelle}
+Own calculation, example values
 :::
 
 ::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
+A machine does not stop immediately. During the **reaction time** it continues unbraked, then comes the **braking distance**: $s = v \cdot t_r + \frac{v^2}{2a}$. At 6 km/h, 0.5 s and 2 m/s² this is 0.8 m and 0.7 m, a good 1.5 m in total. Speed enters the braking distance **squared**. Twice as fast means four times the braking distance.
+
+This gives the **protective field**. If someone enters it the machine stops. In front of it lies a **warning field** in which it slows down. The trick: the required protective field shrinks with speed, and often the machine does not have to stop completely.
+
+The sensor must see further than the protective field reaches. If it can only detect reliably up to 3 m in tall grass, that determines the maximum speed. Wet grass lengthens the braking distance further.
+:::
+
+::: {.notes}
+With 0.5 s, 2 m/s² and a protective field of 1.2 times: 4 m is enough up to about 10 km/h (stopping distance 3.3 m).
 :::
 
 ## 10.2 Standards {#sec-normen .unterkapitel}
 
+ISO 18497 and functional safety
 
+## Four parts, four questions
 
-## ISO 18497:2024
+```{python}
+#| fig-align: center
+iso18497(L)
+```
 
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
+::: {.kern}
+Design, protect, confine, prove.
+:::
+
+::: {.quelle}
+Own illustration after @iso18497
 :::
 
 ::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
+Standards collect what experts have agreed on. You do not have to follow them, but if you do, it is easier to show that your machine is safe. For partially automated to autonomous agricultural machinery, **ISO 18497** is the relevant standard. The 2024 edition has **four parts** and replaces the 2018 version.
+
+**Part 1** sets out design principles and terms. **Part 2** covers systems that protect against obstacles. **Part 3** deals with how a machine stays within its autonomous operating zone. **Part 4** describes how to verify and validate that the protective functions work.
+
+The operating zone may be physically bounded, for example by a fence, or exist only as a line on the map. In the second case everything depends on the localisation from chapter 4.
+
+**Further learning**
+
+- 🌐 [ISO 18497-2:2024](https://www.iso.org/standard/82686.html) – obstacle protection, abstract
+- 🌐 [ISO 18497-3:2024](https://www.iso.org/contents/data/standard/08/26/82687.html) – autonomous operating zones, abstract
+- 🌐 [ISO 18497-4:2024](https://www.iso.org/standard/82688.html) – verification and validation, abstract
 :::
 
-## Functional safety
+## How do you prove that AI is safe?
 
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
+```{python}
+#| fig-align: center
+nachweis(L)
+```
+
+::: {.kern}
+AI looks ahead, simple technology provides the safeguard.
+:::
+
+::: {.quelle}
+Own illustration
 :::
 
 ::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
+**Functional safety** does not ask whether something is dangerous but whether the protective function **works** at the decisive moment. For the control systems of agricultural machinery this is described by the standard ISO 25119. The greater the risk, the more reliable the function must be, and the more faults it must detect itself.
+
+With a bumper switch you can count. You press it millions of times and know how often it fails. With a camera and a trained model this is not possible. It does not break, it **errs**, and precisely with images nobody thought of during training: a child in a rain cape, a person lying down.
+
+In practice the work is divided. AI makes the machine far-sighted and convenient. The last line of protection is a simple, provable function: a laser scanner, a bumper, low speed.
+
+**Further learning**
+
+- 📖 [Regulation (EU) 2023/1230](https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX%3A02023R1230-20260727) – consolidated legal text, as of July 2026 (in German)
 :::
 
 ## 10.3 Law {#sec-recht .unterkapitel}
 
+Status December 2026, not legal advice
 
+## What changes in January 2027?
 
-## EU Machinery Regulation 2023/1230
+```{python}
+#| fig-align: center
+verordnung(L)
+```
 
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
+::: {.quelle}
+Simplified after @eu2023; @landtag2025
 :::
 
 ::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
+On 20 January 2027 the **EU Machinery Regulation 2023/1230** replaces the Machinery Directive of 2006. As a regulation it applies directly in all member states. For machines placed on the market before that date the directive remains the benchmark.
+
+For the first time the law explicitly names **autonomous mobile machinery**. This means machines with an autonomous mode in which all essential safety functions are ensured without permanent interaction by an operator. The control system must fulfil them independently, even if someone intervenes remotely.
+
+It becomes stricter for **self-evolving safety functions**. Safety components whose behaviour develops through machine learning need assessment by an independent body. There are also requirements for protection against tampering. In Germany a field robot needs no special approval for the field; legally it is a machine with CE marking.
+
+**Further learning**
+
+- 📖 [Regulation (EU) 2023/1230](https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX%3A02023R1230-20260727) – consolidated legal text, as of July 2026 (in German)
+- 🌐 [Wikipedia: EU Machinery Regulation](https://de.wikipedia.org/wiki/Verordnung_(EU)_2023/1230_(EU-Maschinenverordnung)) – introductory overview (in German)
 :::
 
-## Operation, road and liability
+::: {.notes}
+After 20 January 2027 adapt the wording “changes” and the timeline.
+:::
 
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
+## May the robot cross the road?
+
+```{python}
+#| fig-align: center
+strasse(L)
+```
+
+::: {.quelle}
+Simplified; @agrarwelt2026
 :::
 
 ::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
+In the field a machine with CE marking may work autonomously. But between two fields there is often a public road, and there **road traffic law** applies. Since 2021 Germany has allowed autonomous vehicles in approved areas. These rules are tailored to cars, buses and delivery vehicles, not to field robots.
+
+In practice this means today: the robot travels on a trailer, or someone drives a machine that is approved for the road. This costs time and staff and is a reason to consolidate land or to automate large contiguous fields first.
+
+A farm track may also be legally public if anyone is allowed to use it. Clarify this before the first use. The legal situation continues to develop; check the current status before relying on it.
+
+**Further learning**
+
+- 🌐 [When the tractor drives itself](https://www.agrarwelt.com/wenn-der-traktor-selbst-faehrt-rechtliche-huerden-in-deutschland/) – legal hurdles clearly explained (in German)
+:::
+
+::: {.notes}
+Check the status of road traffic law before every lecture.
+:::
+
+## Who is liable if something happens?
+
+```{python}
+#| fig-align: center
+haftung(L)
+```
+
+::: {.kern}
+Documentation is the best witness.
+:::
+
+::: {.quelle}
+Simplified; @ihk2026. Not legal advice.
+:::
+
+::: {.vertiefung}
+An autonomous mulcher throws a stone against a parked car. Who pays? It depends. If the guard was badly designed, the **manufacturer** is responsible. If the farm removed it, the **operator**. If an update made detection worse, it gets complicated.
+
+Something changed here in 2026. Since 9 December 2026 a new **Product Liability Act** has applied in Germany. It explicitly counts software as a product, for products placed on the market from that day on. Manufacturers are thus liable for defective software too, regardless of fault.
+
+The operator still has plenty to do: follow the instructions, maintain, organise supervision and **document** the operation. Recorded data later help to establish what happened. Before buying, also ask your insurer whether and under what conditions it covers unattended operation.
+
+**Further learning**
+
+- 🌐 [Chamber of Commerce: new Product Liability Act](https://www.ihk.de/lippe-detmold/hauptnavigation/beraten-und-informieren/innovation-und-digitalisierung/aktuelles2/neue-produkthaftungsrichtlinie-6358044) – what has applied since December 2026 (in German)
 :::
 
 ## Chapter 10 at a glance
 
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – summary follows.
-:::
+- **Risk** is severity times likelihood: avoid, protect, warn
+- **Braking distance** grows with the square of speed
+- **ISO 18497:2024** has four parts: design, protect, confine, prove
+- **AI** errs instead of failing: simple technology provides the safeguard
+- **Law:** Machinery Regulation from 20 January 2027, roads remain off limits
 
 ::: {.vertiefung}
-*Draft.*
+**Self-check** – can you …
+
+1. assess a hazard of the mulcher by severity and likelihood?
+2. calculate the stopping distance for 8 km/h, 0.5 s and 2 m/s²?
+3. name the four parts of ISO 18497:2024?
+4. explain why AI perception is hard to prove safe?
+5. name two innovations of the Machinery Regulation for autonomous machines?
+6. describe what the new Product Liability Act changes for software?
+:::
+
+## References {.quellen}
+
+::: {#refs}
 :::

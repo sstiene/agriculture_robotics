@@ -34,7 +34,26 @@
       margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
       vertical-align: middle;
     }
-  </style>
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }  </style>
   <link rel="stylesheet" href="kapitel09.en_files/libs/revealjs/dist/theme/quarto-6cea7cacd6d1f5f3b36ead3e09593da4.css">
   <link href="kapitel09.en_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="kapitel09.en_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
@@ -149,127 +168,197 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 </section>
 <section id="learning-objectives" class="slide level2">
 <h2>Learning objectives</h2>
-<!-- DRAFT (06 Dec 2026): slide titles only; content follows once the German draft is final. -->
 <div class="lernziele zweispaltig">
 <p>In this chapter you will learn:</p>
 <ul>
 <li><a href="#/sec-stoerungen"><span class="nr">9.1</span>Detecting faults</a></li>
-<li><a href="#/sec-reaktion"><span class="nr">9.2</span>Reacting and escalating</a></li>
+<li><a href="#/sec-reaktion"><span class="nr">9.2</span>Responding and escalating</a></li>
 <li><a href="#/sec-leitstand"><span class="nr">9.3</span>Control centre and remote supervision</a></li>
 </ul>
 </div>
 </section>
 <section id="sec-stoerungen" class="slide level2 unterkapitel">
 <h2>9.1 Detecting faults</h2>
+<p>What happens in operation</p>
 </section>
 <section id="where-are-we-in-the-cycle" class="slide level2">
 <h2>Where are we in the cycle?</h2>
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>Draft</strong> – the English text will be added once the German version of this slide is final.</p>
-</div>
-</div>
+
+<img data-src="kapitel09.en_files/figure-revealjs/cell-3-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<p>Everyday work consists of faults. Good machines deal with them.</p>
 </div>
 <div class="vertiefung">
-<p><em>Draft – explanation and further-learning links will follow.</em></p>
+<p>So far everything mostly went to plan. This chapter is about the rest. In the field wire wraps around a shaft, a lens mists up, a wheel digs itself in. The driver notices at once, a machine only if we teach it to.</p>
+<p>In the cycle this belongs to the phases <strong>assess the result</strong> and <strong>adapt</strong>, this time with a view to the machine itself. Three questions guide the chapter: how does it recognise a fault? What may it do itself? And when does it call in a human?</p>
 </div>
 </section>
-<section id="typical-faults" class="slide level2">
-<h2>Typical faults</h2>
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>Draft</strong> – the English text will be added once the German version of this slide is final.</p>
+<section id="every-fault-has-its-signature" class="slide level2">
+<h2>Every fault has its signature</h2>
+
+<img data-src="kapitel09.en_files/figure-revealjs/cell-4-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<p>Only the pattern of two signals reveals the cause.</p>
 </div>
-</div>
+<div class="quelle">
+<p>Simulated signals</p>
 </div>
 <div class="vertiefung">
-<p><em>Draft – explanation and further-learning links will follow.</em></p>
+<p>Faults rarely reveal themselves through a single value but through a <strong>pattern of several signals</strong>. If current rises while speed falls, something is jammed. If current rises slowly over days while speed stays the same, the blades are getting blunt. If the wheels turn without the position changing, the machine is stuck.</p>
+<p>The blind sensor is treacherous. It continues to deliver values, just always the same one. Real readings always contain a little noise. <strong>Complete calm is suspicious.</strong> A simple check is therefore: has the value changed at all in the last few seconds although we are moving?</p>
+<p>Such comparisons are called <strong>plausibility checks</strong>. They need no artificial intelligence, only two sources that know the same thing by different routes.</p>
 </div>
+<aside class="notes">
+<p>Show the plots, cover the headings: what is going on here?</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
-<section id="detection-from-signals" class="slide level2">
-<h2>Detection from signals</h2>
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>Draft</strong> – the English text will be added once the German version of this slide is final.</p>
+<section id="warned-too-early-or-too-late" class="slide level2">
+<h2>Warned too early or too late?</h2>
+<div class="nl-aufgabe">
+<p><strong>Task:</strong> Find a setting with two hits and no false alarm. How long does detection take?</p>
 </div>
+<div class="nn-widget" data-widget="alarm">
+
 </div>
+<div class="quelle">
+<p>Simulated signal</p>
 </div>
 <div class="vertiefung">
-<p><em>Draft – explanation and further-learning links will follow.</em></p>
+<p>The simplest detection is a <strong>threshold</strong>: above 42 A there is an alarm. In the widget it goes off at every short peak, and the two real blockages are lost among false alarms. If you raise the threshold, the false alarms disappear, but at some point so do the hits.</p>
+<p>A <strong>waiting time</strong> helps. A warning is given only when the current stays high for several seconds. The price is the delay in which the blockage becomes more solid. It is the same dilemma as with the hoeing threshold in chapter 7.</p>
+<p>It gets better with more knowledge. If rotor speed is added, dense grass can be told apart from a blockage. Or you compare with the <strong>expected</strong> behaviour: how high should the current be at this speed and with this vegetation? <strong>Anomaly detection</strong> is based on this idea.</p>
 </div>
 </section>
 <section id="sec-reaktion" class="slide level2 unterkapitel">
-<h2>9.2 Reacting and escalating</h2>
+<h2>9.2 Responding and escalating</h2>
+<p>Solve it or get help</p>
 </section>
-<section id="escalation-levels" class="slide level2">
-<h2>Escalation levels</h2>
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>Draft</strong> – the English text will be added once the German version of this slide is final.</p>
+<section id="a-fault-in-five-steps" class="slide level2">
+<h2>A fault in five steps</h2>
+<div class="nn-widget" data-widget="film" data-film="videos/stoerfall.en" data-inhalt="The mulcher detects a blockage, tries twice to solve it itself, stops safely, reports to the control centre, and a human decides.">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="videos/stoerfall.en.jpg"></p>
+<figcaption>The mulcher detects a blockage, tries twice to solve it itself, stops safely, reports to the control centre, and a human decides.</figcaption>
+</figure>
 </div>
 </div>
+<div class="kern">
+<p>A good message says what is wrong and what has been tried.</p>
+</div>
+<div class="quelle">
+<p>Own film (example)</p>
 </div>
 <div class="vertiefung">
-<p><em>Draft – explanation and further-learning links will follow.</em></p>
+<p>The film shows a blockage from the first signal to the decision. The mulcher <strong>detects</strong> it from current and rotor speed. It <strong>tries to fix it itself</strong>, backs up and runs the blades in reverse. When that does not help it <strong>stops safely</strong>: blades off, brake on. Then it <strong>reports</strong>, and a <strong>human decides</strong>.</p>
+<p>Two details make the difference. The number of attempts is <strong>limited</strong>. Without a limit the machine might struggle for hours and cause damage. And the message does not say “error 17” but what is wrong, where the machine is, what state it is in and what has been tried.</p>
+<p>Whoever goes there must know that the blades have really stopped and cannot start again. More on this in chapter 10.</p>
 </div>
 </section>
-<section id="self-diagnosis" class="slide level2">
-<h2>Self-diagnosis</h2>
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>Draft</strong> – the English text will be added once the German version of this slide is final.</p>
-</div>
-</div>
+<section id="four-levels-and-a-red-button" class="slide level2">
+<h2>Four levels and a red button</h2>
+
+<img data-src="kapitel09.en_files/figure-revealjs/cell-5-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="quelle">
+<p>Own illustration</p>
 </div>
 <div class="vertiefung">
-<p><em>Draft – explanation and further-learning links will follow.</em></p>
+<p><strong>Escalation</strong> means passing a problem only as far up as necessary. At level 1 the machine helps itself. At level 2 it continues with restrictions. At level 3 it stops and brings itself into a safe state. At level 4 it calls a human. The more succeeds at the lower levels, the less downtime there is.</p>
+<p>The <strong>emergency stop</strong> is deliberately not part of this sequence. It is not a fifth level that comes at the end but a separate path that works <strong>at any time</strong>. It does not depend on whether the computer assesses the situation correctly. If someone presses the button, the discussion is over.</p>
+<p>For each fault on the earlier slide decide at which level it should start. A blunt blade can wait until the evening, a stuck wheel cannot.</p>
+</div>
+</section>
+<section id="does-the-machine-know-that-it-does-not-know" class="slide level2">
+<h2>Does the machine know that it does not know?</h2>
+
+<img data-src="kapitel09.en_files/figure-revealjs/cell-6-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<p>When in doubt, stop. Restart only with release.</p>
+</div>
+<div class="quelle">
+<p>Own illustration</p>
+</div>
+<div class="vertiefung">
+<p>A fault in the blades is annoying. A fault in <strong>perception</strong> is dangerous, because the machine then drives on with a false picture of the world. That is why it monitors itself.</p>
+<p>The means are simple. Every component regularly sends a sign of life, the <strong>heartbeat</strong>. A <strong>watchdog</strong> waits for it. If it is missing, the machine changes state. If one sensor fails, it continues more slowly provided another can take over its task. If the second fails, it stops.</p>
+<p>Note the arrows leading back. From degraded operation the machine may return by itself once the sensor delivers plausible values again. From the safe stop there is only one way out, and a <strong>human</strong> has to release it. Otherwise the blades might start again while someone is working on them.</p>
 </div>
 </section>
 <section id="sec-leitstand" class="slide level2 unterkapitel">
 <h2>9.3 Control centre and remote supervision</h2>
+<p>The human stays in the system</p>
 </section>
-<section id="remote-supervision" class="slide level2">
-<h2>Remote supervision</h2>
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>Draft</strong> – the English text will be added once the German version of this slide is final.</p>
+<section id="ten-messages-or-two" class="slide level2">
+<h2>Ten messages or two?</h2>
+<div class="nl-aufgabe">
+<p><strong>Task:</strong> Which machine needs help? Time yourself in both views.</p>
 </div>
+<div class="nn-widget" data-widget="leitstand">
+
 </div>
+<div class="quelle">
+<p>Own design with example data</p>
 </div>
 <div class="vertiefung">
-<p><em>Draft – explanation and further-learning links will follow.</em></p>
+<p>In the <strong>control centre</strong> the messages of all machines come together. The first view shows everything they send, neatly sorted by time. Did you see at once that mulcher 3 has stopped? In the second view two cards remain, one of them urgent, both with a suggestion.</p>
+<p>Good interfaces answer three questions at a glance: is there anything to do? How urgent is it? What should I do? Colour shows urgency and is reserved for exceptions. If everything is red, <strong>alarm fatigue</strong> sets in: after the twentieth false alarm you click away the real one too.</p>
+<p>The connection is also part of the design. In dead spots the machine must cope alone, and the control centre must show how old its data are. In future, AI agents could summarise messages and suggest the next trip.</p>
 </div>
 </section>
-<section id="human-machine-interface" class="slide level2">
-<h2>Human-machine interface</h2>
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>Draft</strong> – the English text will be added once the German version of this slide is final.</p>
+<section id="how-many-robots-can-one-person-handle" class="slide level2">
+<h2>How many robots can one person handle?</h2>
+<div class="nl-aufgabe">
+<p><strong>Task:</strong> How many machines do you look after if none should wait longer than 15 minutes?</p>
 </div>
+<div class="nn-widget" data-widget="aufsicht">
+
 </div>
+<div class="quelle">
+<p>Simplified queueing model (M/M/1), 10-hour day; cf. <span class="citation" data-cites="maritan2023">Maritan et al. (<a href="#/references" role="doc-biblioref" onclick="">2023</a>)</span></p>
 </div>
 <div class="vertiefung">
-<p><em>Draft – explanation and further-learning links will follow.</em></p>
+<p>The obvious calculation: one fault takes 10 minutes, each machine has 6 a day, so one hour of work per machine. In a ten-hour day one person can look after ten machines. This calculation is wrong.</p>
+<p>Faults do not come one after another but at random, sometimes three at once. The closer the person gets to full capacity, the longer the <strong>queue</strong> becomes. At 60% a stopped machine waits 15 minutes on average, at 90% as long as 90 minutes. The curve does not rise steadily, it shoots up. You know this from the supermarket checkout.</p>
+<p>In practice this means: plan some slack. And rather halve the number of faults than hire a second person. Studies from Britain show that the effort of supervision helps decide whether robots pay off (chapter 11).</p>
+<p><strong>Further learning</strong></p>
+<ul>
+<li>📖 <a href="https://doi.org/10.1016/j.atech.2022.100110">Economically optimal farmer supervision of crop robots</a> – when on-site and when remote supervision makes sense, open access</li>
+</ul>
 </div>
 </section>
 <section id="chapter-9-at-a-glance" class="slide level2">
 <h2>Chapter 9 at a glance</h2>
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>Draft</strong> – summary follows.</p>
-</div>
-</div>
-</div>
+<ul>
+<li><strong>Patterns</strong> of several signals reveal the cause</li>
+<li><strong>Threshold and waiting time:</strong> false alarms versus delay</li>
+<li><strong>Escalation:</strong> solve it as far down as possible</li>
+<li><strong>Emergency stop</strong> is not a level but a separate path</li>
+<li><strong>Control centre:</strong> show only what needs a decision</li>
+</ul>
 <div class="vertiefung">
-<p><em>Draft.</em></p>
+<p><strong>Self-check</strong> – can you …</p>
+<ol type="1">
+<li>tell a blockage from blunt blades by current and rotor speed?</li>
+<li>explain why a completely calm reading is suspicious?</li>
+<li>name the four escalation levels with examples?</li>
+<li>explain why the emergency stop is not a fifth level?</li>
+<li>word a good fault message?</li>
+<li>explain why fully occupied supervision does not work?</li>
+</ol>
+</div>
+</section>
+<section id="references" class="slide level2 quellen smaller scrollable">
+<h2>References</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-maritan2023" class="csl-entry" role="listitem">
+Maritan, Elias, James Lowenberg-DeBoer, Karl Behrendt, and Kit Franklin. 2023. <span>“Economically Optimal Farmer Supervision of Crop Robots.”</span> <em>Smart Agricultural Technology</em> 3: 100110. <a href="https://doi.org/10.1016/j.atech.2022.100110">https://doi.org/10.1016/j.atech.2022.100110</a>.
+</div>
 </div>
 
 </section>
@@ -491,6 +580,8 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
         ]
       });
     </script>
+    <script src="agrar.js"></script>
+    <script src="stoerung.js"></script>
     <script src="../kurs.js"></script>
     <script src="widgets.js"></script>
     <script id="quarto-html-after-body" type="application/javascript">

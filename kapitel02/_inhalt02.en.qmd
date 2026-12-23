@@ -1,138 +1,1148 @@
 ## Learning objectives
 
-<!-- DRAFT (06 Dec 2026): slide titles only; content follows once the German draft is final. -->
+```{python}
+#| include: false
+from maschinefig import *
+L = 'en'
+```
 
 ::: {.lernziele .zweispaltig}
 In this chapter you will learn:
 
-- [<span class="nr">2.1</span>Chassis and steering](#sec-fahrwerk)
-- [<span class="nr">2.2</span>Drive and energy](#sec-energie)
-- [<span class="nr">2.3</span>Computers and bus systems](#sec-rechner)
-- [<span class="nr">2.4</span>Single machine or swarm](#sec-konzepte)
+- [<span class="nr">2.1</span>From the job to the machine](#sec-auftrag)
+- [<span class="nr">2.2</span>Tool and energy](#sec-energie)
+- [<span class="nr">2.3</span>Sensor configuration](#sec-sensoren)
+- [<span class="nr">2.4</span>Chassis and steering](#sec-fahrwerk)
+- [<span class="nr">2.5</span>Computers and safety](#sec-rechner)
+- [<span class="nr">2.6</span>Implement](#sec-anbaugeraet)
+- [<span class="nr">2.7</span>One or several machines](#sec-konzepte)
 :::
 
-## 2.1 Chassis and steering {#sec-fahrwerk .unterkapitel}
+## 2.1 From the job to the machine {#sec-auftrag .unterkapitel}
 
-
+A fruit farm needs a mulcher
 
 ## Where are we in the cycle?
 
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
+```{python}
+#| fig-align: center
+kreislauf(L, aktiv=[1, 2])
+```
+
+::: {.kern}
+We build the machine that drives and works.
 :::
 
 ::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
+Before a machine can work autonomously it has to drive and power a tool. This chapter therefore covers the hardware behind the phases **drive** and **work**. We proceed like a development team: there is a **job**, it leads to six questions, and each answer fills in a piece of the blueprint. The result is the electric mulcher from [chapter 1](../kapitel01/kapitel01.en.html){target="_blank"}.
+
+Keep one recurring question in mind: which design decision limits the software later on? A chassis with a large turning radius needs wide headlands ([chapter 5](../kapitel05/kapitel05.en.html){target="_blank"}). A drive without current measurement cannot detect a blockage ([chapter 9](../kapitel09/kapitel09.en.html){target="_blank"}).
 :::
 
-## Chassis concepts
+## The job
 
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
+::: {.nl-aufgabe}
+**Task:** Which demands conflict with each other? And why does the tool come first?
 :::
 
-::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
-:::
+```{python}
+#| fig-align: center
+auftrag(L)
+```
 
-## Kinematics in one formula
-
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
-:::
-
-::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
-:::
-
-## Turning at the headland
-
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
+::: {.quelle}
+Own example [→ In detail: [Chapter 12.1](../kapitel12/kapitel12.en.html#/sec-anforderung){target="_blank"}]{style="font-size: 1.25em; line-height: 1; font-weight: bold; margin-left: .8em;"}
 :::
 
 ::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
+A fruit farm wants to keep the grass between the rows short. The rows are 3.5 m apart, of which 2.5 m are free for driving. At the end of the row there are 6 m to the fence. The dimensions are an example.
+
+First, the next four slides clarify which ways there are, which one pays off for the farm and which one we take here. Then the four wishes become **six design questions**, and they set the structure of this chapter. Four questions belong directly to the wishes. Two are added: what does the machine have to **see** (2.3)? And which **mower deck** do we use (2.6)? The order is not arbitrary. The **tool** comes first, because the machine is built for the work. At the beginning, however, we only fix its working width and energy demand. We choose the implement itself once vehicle and computers are settled. The tool determines the energy demand, tool and battery determine the weight, and the chassis has to carry both. Only then is it worth asking who controls the machine and how many are needed.
+
+In practice it is not that straightforward. If the result does not fit, you go back and change an earlier answer. That happens here too: the last question shows that not every demand is equally important and that money decides in the end.
+
+**In detail:**
+
+- [Chapter 12.1](../kapitel12/kapitel12.en.html#/sec-anforderung){target="_blank"}: how wishes become measurable requirements
 :::
 
-## 2.2 Drive and energy {#sec-energie .unterkapitel}
-
-
-
-## Drive concepts
-
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
+::: {.notes}
+Leave the demands on the board and tick them off at each interim result.
 :::
 
-::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
+## Which ways lead to autonomous mulching?
+
+```{python}
+#| fig-align: center
+varianten(L)
+```
+
+::: {.kern}
+Three autonomous ways compete with the farm that has a driver.
 :::
 
-## Energy demand and charging
-
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
-:::
-
-::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
-:::
-
-## 2.3 Computers and bus systems {#sec-rechner .unterkapitel}
-
-
-
-## Computing architecture
-
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
+::: {.quelle}
+Own illustration, example prices as on the next slide [→ In detail: [Chapter 1.2](../kapitel01/kapitel01.en.html#/sec-systeme){target="_blank"}]{style="font-size: 1.25em; line-height: 1; font-weight: bold; margin-left: .8em;"}
 :::
 
 ::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
+Today our farm mulches with a narrow-track tractor and a driver. This is the **benchmark**: every new solution has to be cheaper. Three ways lead to autonomous mulching.
+
+**Autonomous tractor:** the existing tractor gets a **retrofit kit** of sensors, computer and actuators. So only the “driver's brain” is developed. All implements stay. But this works only if the tractor can be retrofitted.
+
+**Carrier:** a new machine without a cab, built from the start to work without a driver. It carries standard implements on the three-point hitch and can replace the tractor for care work. In return it is the largest purchase.
+
+**Specialised robot:** a small, light machine that only mulches. Vehicle and tool are developed together. For all other care work the farm still needs tractor and driver.
+
+**Note two differences**, because they decide the calculation on the next slide:
+
+- **How much work does the machine take over?** In our calculation the autonomous tractor and the carrier do all the care work. The specialised robot only manages the mulching, here a quarter.
+- **What has to be bought?** A retrofit kit, a large machine, or a small robot in addition to the tractor.
+
+**Why is the robotic implement missing?** It is the fourth class from [chapter 1](../kapitel01/kapitel01.en.html){target="_blank"}: the implement works by itself, but a person drives the tractor. So it does not save a driver and answers a different question.
+
+The prices are examples and can be changed on the next slide.
+
+**In detail:**
+
+- [Chapter 1.2](../kapitel01/kapitel01.en.html#/sec-systeme){target="_blank"}: the four classes with examples
 :::
 
-## Bus systems
+## Which class pays off for the farm?
 
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
+::: {.nl-aufgabe}
+**Task:** The tractor cannot be retrofitted. What may the specialised robot cost? How can this limit be raised?
+:::
+
+::: {.nn-widget data-widget="betrieb"}
+:::
+
+::: {.quelle}
+Example calculation; prices based on @futurefarmingkit2024, @futurefarming2025 and @landwirt2026 [→ In detail: [Chapter 1.2](../kapitel01/kapitel01.en.html#/sec-systeme){target="_blank"} · [Chapter 11.2](../kapitel11/kapitel11.en.html#/sec-wirtschaft){target="_blank"}]{style="font-size: 1.25em; line-height: 1; font-weight: bold; margin-left: .8em;"}
 :::
 
 ::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
+Which class is best depends on the **farm**, not on the technology alone. The picture shows the cost per hectare and year for four options. The dashed line is the farm with a driver. Where a curve crosses it, the solution starts to pay off. Point at a curve with the mouse to see what the costs at this position are made up of.
+
+**Retrofitting the tractor:** most farms already have a narrow-track tractor for care work. If it can be retrofitted, this is often the cheapest solution, because you only buy sensors, computers and actuators. A 2024 overview gives €25,000 to €65,000 per retrofit kit. Not every tractor is suitable, and not every kit is available for every tractor.
+
+**Carrier:** machines such as the **Innotrac Caesar** use the existing implements and do almost all care work. According to its developer it costs from €150,000 and should pay off from about 35 ha (as of November 2025). With the initial values our calculation gives 74 ha. But if a **new tractor is due anyway** and the carrier replaces it, it is 35 ha. So it depends on what you compare it with. The calculation then assumes that the farm can do without this tractor.
+
+**Specialised robot:** it only takes over mulching, here a quarter of the care work. Someone still drives the rest. With the initial values it is therefore never the best solution. This changes with its **price** and with the share of the work it takes over. The purple box gives the **maximum price** below which it beats all the others. For development this is the most important number. A **robotic implement** is missing from the comparison because the driver remains.
+
+**Over how many years do we calculate?** The purchase price is not charged to a single year but spread over the **service life**. The default is 8 years, and the slider ranges from 3 to 20. The next slide shows when a machine has paid for itself.
+
+**How we calculate:** for each option we count only costs in which the options differ:
+
+$$\text{cost per ha} = \frac{\text{purchase price} \cdot 0.195}{\text{farm size}} + \text{labour per ha}$$
+
+$$\text{labour per ha} = \text{hours} \cdot \text{wage} \cdot \text{share of human work}$$
+
+- **Purchase price times 0.195** is the fixed cost per year: 12.5% depreciation (8 years, no residual value), 2% interest (4% on half the purchase price) and 5% maintenance. With a different service life only the depreciation changes: 20% for 5 years (0.27 in total), 10% for 10 years (0.17 in total).
+- **Share of human work** is 100% with a driver. The autonomous tractor and the carrier do all care work, only supervision remains, here 20%. The specialised robot only takes over mulching, a quarter of the work. What remains is 75% driving plus 20% supervision of that quarter, 80% in total.
+
+**What is bought** is shown under each name in the picture (k€ = €1,000, example prices). An existing tractor is already paid for and counts as zero.
+
+| Option | Tractor exists | New tractor due |
+|---|---|---|
+| Driver | nothing | tractor 80 |
+| Autonomous tractor | retrofit kit 45 (if possible) | tractor 80 + kit 45 |
+| Carrier | machine 150 | machine 150 |
+| Specialised robot | robot 40 | tractor 80 + robot 40 |
+
+**An example** with 30 ha, 20 h/ha, €25/h and an existing tractor:
+
+- Driver: 20 · 25 = **€500/ha**
+- Autonomous tractor: 45,000 · 0.195 / 30 = 293, plus 500 · 20% = 100, in total **€393/ha**
+- Carrier: 150,000 · 0.195 / 30 = 975, plus 100, in total **€1,075/ha**
+- Specialised robot: 40,000 · 0.195 / 30 = 260, plus 500 · 80% = 400, in total **€660/ha**
+
+**Why does the specialised robot change when a new tractor is due?** It only mulches. For the other three quarters of the care work the farm still needs a tractor and has to buy the new one. That is why the curve rises, just as it does for the driver. The robot itself does not become more expensive, and its threshold stays at 78 ha because both sides pay the same for the tractor.
+
+**Why does the carrier not change?** It replaces the tractor. Its curve is the same in all three cases. Its threshold still falls from 74 to 35 ha because the **comparison** becomes more expensive: the farm with a driver would now have to pay for the new tractor.
+
+**The threshold** is the difference in fixed costs divided by the saving per hectare. For the carrier with an existing tractor: €29,250 / (500 − 100) €/ha = 73.1, i.e. from 74 ha.
+
+**The maximum price of the specialised robot** results from turning the calculation round:
+
+$$\text{maximum price} = \frac{(\text{best other solution} - \text{own labour}) \cdot \text{farm size}}{0.195}$$
+
+- **Tractor cannot be retrofitted, 30 ha:** the best other solution is the driver at €500/ha. With the specialised robot, labour costs €400/ha. (500 − 400) · 30 / 0.195 = about **€15,400**.
+- **Tractor can be retrofitted, 30 ha:** the autonomous tractor costs €393/ha, which is less than the remaining labour alone with the specialised robot. It would not be the best solution even for free. This is surprising at first, but it comes from the share of work: even next to a free robot, someone drives 15 of 20 hours per hectare (€375), plus 1 hour of supervision (€25). The autonomous tractor needs only 4 hours of supervision (€100), and the retrofit kit costs €293/ha. The difference of €7/ha is small: below about 29 ha the picture changes.
+- **The strongest lever is the share of the work.** If it takes over 50 instead of 25% of the care work, only €300/ha of labour remain. Then at 30 ha it may cost about €14,200 even next to a tractor that can be retrofitted, and about €30,800 if it cannot be.
+
+If a new tractor is due, its price is also subtracted, because the farm needs it alongside the specialised robot.
+
+**Not included:** fuel (assumed to be the same for all), residual value, and whether one machine can cover the area in time. [Chapter 11](../kapitel11/kapitel11.en.html){target="_blank"} looks at the economics separately.
+
+**In detail:**
+
+- [Chapter 1.2](../kapitel01/kapitel01.en.html#/sec-systeme){target="_blank"}: the four classes with examples
+- [Chapter 11.2](../kapitel11/kapitel11.en.html#/sec-wirtschaft){target="_blank"}: costs, utilisation and contractors
+
+**Further learning**
+
+- 🌐 [Future Farming: Innotrac Caesar](https://www.futurefarming.com/smart-farming/innotrac-caesar-autonomous-implement-carrier-for-vegetable-and-fruit-cultivation/) – price and technology of the carrier
+- 🌐 [Future Farming: Autonomous tractors or field robots?](https://www.futurefarming.com/tech-in-focus/part-2-what-technology-will-lead-the-way-autonomous-tractors-or-field-robots/) – overview of retrofit kits
 :::
 
-## 2.4 Single machine or swarm {#sec-konzepte .unterkapitel}
+::: {.notes}
+Solution: about €15,400 at 30 ha. Raise it: take over more tasks, less supervision, larger farm (up to about 74 ha, then the carrier wins). Extra question: when does a carrier pay off from 35 ha? Initial values: autonomous tractor from 22 ha, carrier from 74 ha, specialised robot from 78 ha. 35 ha for the carrier results if a new tractor is due, or with 35 h/ha and €30/h. If the tractor cannot be retrofitted, the blue line disappears. Buying a new tractor plus retrofit kit just for this only saves money from 61 ha.
+:::
 
+## After how many years does the robot pay off?
 
+::: {.nl-aufgabe}
+**Task:** Does it help the specialised robot if it lasts 15 instead of 8 years? What else would have to change for it to pay for itself?
+:::
 
-## Swarm vs. single machine
+::: {.nn-widget data-widget="amortisation"}
+:::
 
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
+::: {.quelle}
+Same model and example values as on the previous slide, existing tractor can be retrofitted [→ In detail: [Chapter 11.2](../kapitel11/kapitel11.en.html#/sec-wirtschaft){target="_blank"}]{style="font-size: 1.25em; line-height: 1; font-weight: bold; margin-left: .8em;"}
 :::
 
 ::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
+A robot is bought once and works for many years. Wages, by contrast, are due every year. Would it not be unfair to compare both within one year? Yes, and that is why the previous slide already spread the purchase price over **8 years**. Here you see the same thing in a different form: all expenses **added up** over the years.
+
+**How to read the picture:** the farm with a driver starts at zero but pays €15,000 in wages every year. The machines start with their purchase price and then rise more slowly. Where a curve crosses the dashed line, the machine is **paid for**. This is the **payback point**. After that it saves money, but only if it lasts that long.
+
+$$\text{payback time} = \frac{\text{purchase price}}{\text{wages saved per year} - \text{interest and maintenance per year}}$$
+
+**Three examples** at 30 ha. Interest and maintenance together cost 7% of the purchase price per year:
+
+- **Autonomous tractor:** it saves €12,000 in wages and costs €3,150. 45,000 / 8,850 = about **5 years**.
+- **Carrier:** it also saves €12,000 but costs €10,500. 150,000 / 1,500 = **100 years**. It needs a larger farm.
+- **Specialised robot:** it saves €3,000 and costs €2,800. 40,000 / 200 = **200 years**.
+
+**Does a longer service life help?** Yes, but only to a limited extent. The maximum price of the specialised robot compared with the driver rises like this:
+
+| Service life | 5 years | 8 years | 10 years | 15 years |
+|---|---|---|---|---|
+| Maximum price at 30 ha | €11,100 | €15,400 | €17,600 | €22,000 |
+
+Even if it lasted forever, it could cost only just under €43,000, because interest and maintenance continue every year. So a long service life alone does not save the specialised robot. Its problem is that it **saves too little work**.
+
+**What really helps:**
+
+- **Taking over more work:** with 50% of the care work it is paid for after 12.5 years, with 65% after 8 years.
+- **Becoming cheaper:** at €15,000 it is paid for after just under 8 years.
+- **Rising wages:** if wages grow every year, the robot saves more every year. At 3% per year the payback time drops from 200 to about 25 years. That is still too long.
+
+**Be careful with long service lives:** batteries age, repairs become more frequent, and at some point there are no more spare parts and software updates. A tractor often lasts 20 years; with robots this experience is still missing. We therefore calculate cautiously with 8 years.
+
+**In detail:**
+
+- [Chapter 11.2](../kapitel11/kapitel11.en.html#/sec-wirtschaft){target="_blank"}: costs, utilisation and contractors
 :::
 
-## Example mulcher: design
+::: {.notes}
+Solution: 15 instead of 8 years do not help with the initial values, the crossing is at 200 years. Effective are the share of work (65%: 8 years) and the price (€15,000: just under 8 years). Show a combination: €25,000, 40%, 2% wage growth.
+:::
 
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
+## Why do we build the specialised robot anyway?
+
+```{python}
+#| fig-align: center
+klassenwahl(L)
+```
+
+::: {.kern}
+Our cost target at 30 ha: no more than about €15,000.
+:::
+
+::: {.quelle}
+Cost target from the example calculation, tractor cannot be retrofitted; carrier after @agxeed2026 [→ In detail: [Chapter 1.2](../kapitel01/kapitel01.en.html#/sec-systeme){target="_blank"}]{style="font-size: 1.25em; line-height: 1; font-weight: bold; margin-left: .8em;"}
 :::
 
 ::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
+If the tractor can be retrofitted, that is usually the better way. We therefore assume that our farm has **30 ha** and that its tractor **cannot be retrofitted**. Then the specialised robot has a chance if it costs no more than about **€15,000**. That is our **cost target**, and it is ambitious: sensors, computers, battery, drives and mower deck all have to fit into it. With every decision, check what it adds to the price.
+
+There is also a didactic reason: only here do you have to answer all the questions yourself, from the tool to the computer.
+
+In the table, “own” means: you have to design it. “Given” means: the tractor or the existing implement provides it. With the **autonomous tractor** only sensors and computers are added. With the **carrier** the vehicle is newly designed and the implement is bought. With the **robotic implement** it is the other way round.
+
+Keep the table in mind. With each of the following decisions you can ask yourself: would I even have a choice in another class? If you understand the specialised robot, you also understand the parts of the other three classes.
+
+**In detail:**
+
+- [Chapter 1.2](../kapitel01/kapitel01.en.html#/sec-systeme){target="_blank"}: the four classes with examples
+
+**Further learning**
+
+- 🌐 [AgXeed: AgBot W3](https://www.agxeed.com/solutions/agbots/agbot-w3-series/) – a carrier for orchards and vineyards
+:::
+
+## Interim result: job and class
+
+```{python}
+#| fig-align: center
+bauplan(L, 0)
+```
+
+::: {.kern}
+New: job and class. Six questions are open until the mulcher is finished.
+:::
+
+::: {.quelle}
+Own illustration, example values
+:::
+
+::: {.vertiefung}
+**Newly added:** the job is clear and the class is chosen: a **specialised robot** for 30 ha with a cost target of about €15,000.
+
+The **blueprint** accompanies us through the chapter. Dashed parts are still open, filled parts are decided. Whatever has just been added has a thick outline and the tag “new”. The bottom line shows what the robot can already do. After each section there is an interim result like this.
+
+We think from the tool, because the machine serves the work.
+
+With each answer, note two things: which demand of the job does it meet? And which options does it take away later? We collect the consequences at the end of the chapter.
+:::
+
+## 2.2 Tool and energy {#sec-energie .unterkapitel}
+
+Question 1: how wide, how much energy?
+
+## Diesel, electricity or both?
+
+::: {.nl-aufgabe}
+**Task:** Up to which power would you use a battery for 8 hours of work? What changes with a swappable battery?
+:::
+
+::: {.nn-widget data-widget="traeger"}
+:::
+
+::: {.quelle}
+Guide values, see “Learn more”; @topagrar2021; @futurefarming2025; @mocera2023
+:::
+
+::: {.vertiefung}
+Before we size the battery, it is worth taking a step back: does it have to be a battery at all? What matters is how much **power** the work needs and how long the machine should work **without a break**. Together they give the energy that has to be on board.
+
+**Diesel-electric** drives are common in larger field robots, for instance the AgBot by AgXeed. A diesel engine drives a generator, and electric motors move the wheels and the power take-off. The manufacturer's reason is much longer operating times than with a battery. At the same time you keep the advantage of electric drives: speed and torque can be controlled precisely, and the motor current reveals the load. The **Innotrac Caesar**, in contrast, uses a diesel engine with hydrostatic drive.
+
+**Purely electric** suits low power and places where charging or swapping the battery is easy. For heavy work the battery becomes too heavy; its weight itself costs energy and loads the soil. **Solar** is only enough for very light, slow machines such as the FarmDroid FD20.
+
+**Why do we stay with the battery?** Our mulcher needs about 5 kW on average, and the farmyard is close. For a cultivating robot the answer would be different.
+
+**Guide values of the calculation:** diesel engine 0.3 l per kWh of work, 0.84 kg per litre; battery 0.15 kWh per kg usable; solar 1 kWh per m² on a good day. We use the same consumption for both diesel options, although it differs in practice. Engine, generator and tank are not included in the weight. The limits of 300 kg, 1,000 kg and 10 m² are rough estimates and depend on the size of the machine.
+
+**Further learning**
+
+- 🌐 [top agrar: AgXeed uses field robots in practice](https://www.topagrar.com/technik/news/agxeed-setzt-agrarroboter-in-der-praxis-ein-12421291.html) – why the manufacturer combines diesel and electricity, in German
+- 📖 [Trends and Future Perspective of Electrification in Agricultural Tractor-Implement Applications](https://doi.org/10.3390/en16186601) – overview of hybrid and electric machines
+:::
+
+::: {.notes}
+A 300 kg battery is 45 kWh, i.e. a good 5 kW over 8 hours. With three swaps it would be a good 20 kW.
+:::
+
+## Where does the energy go?
+
+```{python}
+#| fig-align: center
+energiefluss(L)
+```
+
+::: {.kern}
+The tool determines the demand, not driving.
+:::
+
+::: {.quelle}
+Own illustration, example values; @farmdroid2023; @agriexpo2024 [→ In detail: [Chapter 3.3](../kapitel03/kapitel03.en.html#/sec-pflanze){target="_blank"}]{style="font-size: 1.25em; line-height: 1; font-weight: bold; margin-left: .8em;"}
+:::
+
+::: {.vertiefung}
+We start with the **tool**, not with the chassis. After all, the job is mulching, not driving. In many operations the tool also needs more energy than driving. When mulching dense grass the blades can use most of it; the figures in the picture are example values. Anyone who wants more range should therefore look at the work process first, for instance cutting height, rotor speed and sharp blades.
+
+We have decided on the battery. That makes it all the more important where its energy goes.
+
+Electric drives have a special advantage for automation: speed and torque can be controlled precisely, and the motor current reveals the load. The drive thus becomes a sensor as well. A mechanical power take-off lacks this information.
+
+**In detail:**
+
+- [Chapter 3.3](../kapitel03/kapitel03.en.html#/sec-pflanze){target="_blank"}: what the motor current reveals
+
+**Further learning**
+
+- 🌐 [FarmDroid FD20 factsheet](https://farmdroid.com/wp-content/uploads/Factsheet-FD20-Metricimperial-2023.pdf) – solar power and speed
+- 🌐 [AgBot 5.115T2](https://www.agriexpo.online/prod/agxeed-bv/product-190577-173008.html) – for comparison: 115 kW in a large machine
+:::
+
+## Will the battery last?
+
+::: {.nl-aufgabe}
+**Task:** How many charges do you need for the 5 ha? Does a mulcher twice as wide help?
+:::
+
+::: {.nn-widget data-widget="energie"}
+:::
+
+::: {.quelle}
+Example values, simplified model (see “Learn more”) [→ In detail: [Chapter 5.3](../kapitel05/kapitel05.en.html#/sec-mission){target="_blank"} · [Chapter 8.2](../kapitel08/kapitel08.en.html#/sec-regelung){target="_blank"}]{style="font-size: 1.25em; line-height: 1; font-weight: bold; margin-left: .8em;"}
+:::
+
+::: {.vertiefung}
+**How wide may the mulcher be?** The free alley is 2.5 m wide. At 1.5 m it fits through safely and drives each alley twice, there and back. Is the battery sufficient for this?
+
+Running time is battery capacity divided by power. The power has three parts:
+
+- **Spinning the blades:** even without grass the blades need energy, here 1.5 kW per metre of working width.
+- **Cutting:** the more grass there is per hour, the higher the load. It grows with width, speed and vegetation.
+- **Driving:** grows with speed.
+
+An example with the initial values: a width of 1.5 m at 4 km/h gives 0.6 ha per hour. Spinning the blades costs 2.3 kW, cutting 0.6 · 3 = 1.8 kW, driving 1 kW, about 5 kW in total. So 10 kWh last about 2 hours and are enough for 1.2 ha.
+
+**What does a wider mulcher bring?** With twice the width the power of the blades doubles, and the battery is empty after 1.1 instead of 2 hours. The area per charge still rises slightly, from 1.2 to 1.3 ha, because driving is spread over more area. So you finish sooner but have to charge more often. Driving faster has a similar effect but at some point makes the mulching result worse ([chapter 8](../kapitel08/kapitel08.en.html){target="_blank"}).
+
+All values are examples. A wider implement is also heavier and needs more force for driving, which is left out here. Measurements on a real mulcher vary greatly with the vegetation.
+
+**Back to the job:** at 0.6 ha per hour, 5 ha take a good 8 hours and 42 kWh, i.e. more than four charges of 10 kWh. Overlap and turning are not yet included.
+
+Three routes lead to longer operation: a larger battery, which in turn adds weight and soil pressure, a **swappable battery**, or **charging** at the field edge. Each solution affects planning. The machine must know when to turn back so that it can still reach the charging station.
+
+**In detail:**
+
+- [Chapter 5.3](../kapitel05/kapitel05.en.html#/sec-mission){target="_blank"}: when the mulcher has to charge
+- [Chapter 8.2](../kapitel08/kapitel08.en.html#/sec-regelung){target="_blank"}: which speed still gives a good mowing result
+:::
+
+::: {.notes}
+With the initial values 1.19 ha per charge, so a good four charges. At 3 m width 1.32 ha, still almost four, and the machine no longer fits into the alley. Use own measurements of the mulcher as soon as available.
+:::
+
+## Interim result: working width and battery
+
+```{python}
+#| fig-align: center
+bauplan(L, 1)
+```
+
+::: {.kern}
+New: working width and battery. But the robot cannot see anything yet.
+:::
+
+::: {.quelle}
+Own illustration, example values
+:::
+
+::: {.vertiefung}
+**Newly added:** the working width is 1.5 m, because the free alley measures 2.5 m and there must be some distance to the trunks. The battery holds 10 kWh and is **swappable**. A battery for the whole area would have to be a good four times as large. The extra weight would load the soil and cost energy itself.
+
+**The price:** someone has to change the batteries, or the mulcher has to drive to a station regularly. This later belongs in the mission plan ([chapter 5](../kapitel05/kapitel05.en.html){target="_blank"}).
+
+**Still open:** of the mower deck we only know width, energy demand and place so far: it is to sit at the rear. Which implement it will be is decided in 2.6. Next we clarify what the robot has to see.
+:::
+
+## 2.3 Sensor configuration {#sec-sensoren .unterkapitel}
+
+Question 2: what does it have to see, and from where?
+
+## Where does each sensor sit?
+
+```{python}
+#| fig-align: center
+sensorplatz(L)
+```
+
+::: {.kern}
+The best sensor is useless in the wrong place.
+:::
+
+::: {.quelle}
+Own schematic illustration, not to scale [→ In detail: [Chapter 3.4](../kapitel03/kapitel03.en.html#/sec-stoerung){target="_blank"}]{style="font-size: 1.25em; line-height: 1; font-weight: bold; margin-left: .8em;"}
+:::
+
+::: {.vertiefung}
+Working width and battery are decided. Before we put wheels under it, we clarify what the machine has to perceive. Sensors need good places, and these are scarce. The **sensor configuration** covers three questions: which sensors? Where do they sit? Where do they look? [Chapter 3](../kapitel03/kapitel03.en.html){target="_blank"} answers the first question in detail. Here we deal with the other two.
+
+- **GNSS antenna:** at the very top, with a clear view of the sky. Metal and superstructures next to it disturb reception.
+- **Lidar:** at the front and above the grass, at trunk height. If it sits too low, it measures blades of grass. If it sits too high, it measures twigs and leaves.
+- **Front camera:** at the front, raised and tilted slightly downwards. How high and how far is what you examine on the next slide.
+- **IMU** (inertial sensor, measures rotation and acceleration): fixed to the frame, near the centre of the vehicle and far from the mower deck, whose vibrations distort the measurement.
+- **Rear camera:** at the rear, looking at the mown area. Dust and grass fly most there, so it needs protection and must be easy to clean.
+- **Bumper switch:** at the very front. It triggers the emergency stop on contact and covers the area the camera cannot see.
+- **Current and speed** are measured by the drive itself. No separate place is needed.
+
+**Calibrating the position:** every sensor measures from its own place. For the measurements to fit together, the machine must know the position and viewing direction of each sensor precisely. An example: if the camera is turned by only 2°, a trunk 5 m away is already about 17 cm off ($5 \cdot \tan 2°$). Rigid mounts are therefore important. After every modification the sensors are calibrated again.
+
+**In detail:**
+
+- [Chapter 3.4](../kapitel03/kapitel03.en.html#/sec-stoerung){target="_blank"}: which sensors the mulcher needs and what disturbs them in the field
+- [Chapter 12.3](../kapitel12/kapitel12.en.html#/sec-schnittstellen){target="_blank"}: interfaces in ROS 2
+:::
+
+## How high, how far tilted?
+
+::: {.nl-aufgabe}
+**Task:** The mulcher drives at 8 km/h. Set the camera so that both conditions are met. What changes if it sits higher?
+:::
+
+::: {.nn-widget data-widget="blickfeld"}
+:::
+
+::: {.quelle}
+Simplified model, example values (see “Learn more”) [→ In detail: [Chapter 10.2](../kapitel10/kapitel10.en.html#/sec-normen){target="_blank"}]{style="font-size: 1.25em; line-height: 1; font-weight: bold; margin-left: .8em;"}
+:::
+
+::: {.vertiefung}
+A camera sees only a section. Two limits matter:
+
+- **Blind spot:** the ground directly in front of the machine that the camera does not see. Anyone standing there when it starts goes unnoticed.
+- **Viewing distance on the ground:** it must reach further than the machine needs to stop.
+
+Both depend on the mounting height $h$ and the tilt $\alpha$. The camera's vertical opening angle is 40° here, i.e. 20° upwards and downwards:
+
+$$\text{blind spot} = \frac{h}{\tan(\alpha + 20°)} \qquad \text{viewing distance} = \frac{h}{\tan(\alpha - 20°)}$$
+
+**Example** with $h = 1.2$ m and $\alpha = 35°$: the blind spot is 1.2 / tan 55° = 0.8 m long, and the view reaches 1.2 / tan 15° = 4.5 m. With a tilt of up to 20° the upper edge looks horizontally or upwards. The view is then no longer limited by geometry but by detection. We assume 8 m for this.
+
+**The trade-off:** more tilt makes the blind spot smaller but shortens the view ahead. A higher camera sees further, but also has a larger blind spot and has to be tilted more. It is also more likely to hit branches.
+
+**What viewing distance is needed?** As in [chapter 10](../kapitel10/kapitel10.en.html){target="_blank"} we calculate with 0.5 s reaction time, 2 m/s² braking and a 20% margin. At 8 km/h this gives 2.8 m. Driving faster means having to see further. For the blind spot we have set a maximum of 1 m as an example.
+
+**The blind spot never disappears completely** as long as the camera looks ahead at an angle. Other sensors have to cover the rest, for example ultrasound or the bumper switch. Nor does a simple camera replace a certified protective device.
+
+The calculation applies to points on level ground. A standing person enters the picture earlier. Tall grass and crests shorten the view.
+
+**In detail:**
+
+- [Chapter 10.2](../kapitel10/kapitel10.en.html#/sec-normen){target="_blank"}: standards for safety functions
+:::
+
+::: {.notes}
+Solution at 1.2 m height and 8 km/h: tilt about 31 to 43°. At 1.8 m height about 41 to 52°. With the initial values (10°) the blind spot is 2.1 m long.
+:::
+
+## Interim result: sensors
+
+```{python}
+#| fig-align: center
+bauplan(L, 2)
+```
+
+::: {.kern}
+New: sensors. The robot can see, but it cannot drive yet.
+:::
+
+::: {.quelle}
+Own illustration, example values
+:::
+
+::: {.vertiefung}
+**Newly added:** lidar and camera sit at the front, the GNSS antenna on top, the IMU in the middle and a second camera at the rear. The front camera is mounted so high and tilted so far that it covers the stopping distance.
+
+**The price:** every sensor costs money, space and care. It has to be mounted rigidly, calibrated and kept clean. A blind spot remains in front of the machine, which the bumper switch covers.
+
+**Still open:** the sensors see something, but the robot has no wheels yet. The chassis has to carry battery, sensors and later the mower deck. It must not block the view of the sensors.
+:::
+
+## 2.4 Chassis and steering {#sec-fahrwerk .unterkapitel}
+
+Question 3: how does it get round the trees without destroying the grass?
+
+## Four types of chassis compared
+
+```{python}
+#| fig-align: center
+fahrwerke(L)
+```
+
+::: {.kern}
+The chassis trades manoeuvrability against soil protection.
+:::
+
+::: {.quelle}
+Own schematic illustration [→ In detail: [Chapter 5.1](../kapitel05/kapitel05.en.html#/sec-abdeckung){target="_blank"}]{style="font-size: 1.25em; line-height: 1; font-weight: bold; margin-left: .8em;"}
+:::
+
+::: {.vertiefung}
+Working width, battery and sensors are decided, now the robot needs wheels. The job asks for two things that conflict: getting tightly round the trees and protecting the grass cover.
+
+When cornering, every machine turns about a point, the **instantaneous centre**. The chassis determines where it lies. With a **differential drive** the left and right wheels turn at different speeds; if they turn in opposite directions, the centre lies under the machine and it turns on the spot. The Scout Mini in the lab course drives this way. Its wheels slip sideways and scrub the soil.
+
+With **Ackermann steering** the centre lies on the extension of the rear axle. The turning radius is large, but all wheels roll cleanly. **All-wheel steering** turns front and rear wheels in opposite directions and roughly halves the radius. **Tracks** spread the weight over a large area but turn like a differential drive, slipping sideways. In permanent crops with a grass cover this is a real argument against turning on the spot.
+
+**In detail:**
+
+- [Chapter 5.1](../kapitel05/kapitel05.en.html#/sec-abdeckung){target="_blank"}: how the chassis affects turning
+
+**Further learning**
+
+- 🌐 [AgBot 5.115T2](https://www.agriexpo.online/prod/agxeed-bv/product-190577-173008.html) – a production machine with tracks
+- 📖 [Keller & Or (2022)](https://pmc.ncbi.nlm.nih.gov/articles/PMC9173810) – how weight and contact area load the soil
+:::
+
+## Where does the robot go?
+
+::: {.nl-aufgabe}
+**Task:** Test all four types: which can turn on the spot? Which are gentle on the soil?
+:::
+
+::: {.nn-widget data-widget="kinematik"}
+:::
+
+::: {.quelle}
+Simplified: track width and wheelbase 0.6 m [→ In detail: [Chapter 4.1](../kapitel04/kapitel04.en.html#/sec-koppel){target="_blank"} · [Chapter 5.2](../kapitel05/kapitel05.en.html#/sec-bahn){target="_blank"}]{style="font-size: 1.25em; line-height: 1; font-weight: bold; margin-left: .8em;"}
+:::
+
+::: {.vertiefung}
+All four types of chassis can be controlled with two numbers. Which two depends on the chassis. The result is always the driving speed $v$ and the turning rate $\omega$, and from them the radius of the curve $R = v/\omega$. The red dot is the **instantaneous centre** about which the machine is turning.
+
+**Differential drive:** you set the speeds of the left wheels $v_l$ and the right wheels $v_r$. With the track width $b$, $v = \frac{v_r + v_l}{2}$ and $\omega = \frac{v_r - v_l}{b}$. Example with $b = 0.6$ m: at 0.8 and 0.5 m/s, $v = 0.65$ m/s, $\omega = -0.5$ rad/s and the radius is 1.3 m. A negative $\omega$ means a right turn.
+
+**Tracks:** the same formulas apply. But the track touches the ground along its whole length, so its ends slip sideways more than the wheels do. In return it spreads the weight better.
+
+**Ackermann steering:** you set the speed and the steering angle $\delta$. With the wheelbase $l$, $R = \frac{l}{\tan \delta}$, measured at the rear axle. In the widget, a wheelbase of 0.6 m and 20° give about 1.65 m. A tractor with a wheelbase of 2.5 m and an angle of 30° needs 4.3 m.
+
+**All-wheel steering:** front and rear wheels steer in opposite directions. The radius is halved: $R = \frac{l}{2 \tan \delta}$.
+
+**What does sideways slip mean?** With a differential drive the wheels always point straight ahead, even in a curve. At the front and rear they therefore have to scrub sideways over the ground, the faster the higher the turning rate. Steered wheels, in contrast, point in the direction of travel and roll. With Ackermann and all-wheel steering the angle can be set at standstill, but the machine can only turn while it is moving.
+
+The formulas hold only if the wheels do not slip in the direction of travel. On wet grass or a slope a wheel spins and the machine covers less distance than the wheel revolutions suggest. This **slip** is the reason why [chapter 4](../kapitel04/kapitel04.en.html){target="_blank"} needs additional sensors. With a differential drive, sideways slip also shifts the instantaneous centre slightly; this is left out here.
+
+**In detail:**
+
+- [Chapter 4.1](../kapitel04/kapitel04.en.html#/sec-koppel){target="_blank"}: why wheel rotations alone are not enough
+- [Chapter 5.2](../kapitel05/kapitel05.en.html#/sec-bahn){target="_blank"}: how the robot follows a path
+:::
+
+::: {.notes}
+On the spot: differential drive and tracks with the sides running in opposite directions, but with strong sideways slip. Ackermann and all-wheel steering roll cleanly but need space. Transition to the next slide: how much space does this cost at the end of the row?
+:::
+
+## Which chassis fits the headland?
+
+::: {.nl-aufgabe}
+**Task:** Make the headland narrower. Which chassis fails first? What changes when the grass is protected?
+:::
+
+::: {.nn-widget data-widget="vorgewende"}
+:::
+
+::: {.quelle}
+Own calculation with four vehicles of the same size, example values [→ In detail: [Chapter 5.1](../kapitel05/kapitel05.en.html#/sec-abdeckung){target="_blank"}]{style="font-size: 1.25em; line-height: 1; font-weight: bold; margin-left: .8em;"}
+:::
+
+::: {.vertiefung}
+At the end of every row the machine has to get into the next alley. The strip for this is called the **headland**. In orchards a fence or a track limits it. How much space is needed follows directly from the chassis of the last two slides. What matters is its smallest radius compared with half the row spacing.
+
+- **Radius small enough:** the machine drives a simple **arc** into the next alley.
+- **Radius too large, plenty of space:** it swings out in a **loop** and only drives forwards.
+- **Radius too large, little space:** it reverses in a **three-point turn**. That costs time and is not possible with every trailed implement.
+- **Radius zero:** it turns **on the spot** and needs the least space but scrubs the grass cover.
+
+| Headland | Ackermann | All-wheel steering | Differential drive, tracks |
+|---|---|---|---|
+| **wide** (from 5.3 m) | loop, without stopping | arc, without stopping | on the spot or with a gentle arc |
+| **medium** (3.5 to 5.2 m) | only with reversing | arc, without stopping | on the spot; gently from 3.8 m, with reversing |
+| **narrow** (3 m) | does not fit | just fits | fits, but only on the spot |
+
+**What does this mean for our job?** At 6 m all four fit. But the differential drive loses its advantage as soon as we want to protect the grass: with arcs from a radius of 2 m it turns like an Ackermann vehicle. All-wheel steering is the most elegant solution here.
+
+**How it is calculated:** all four vehicles are the same size, 2.2 m long and 1.5 m wide with a wheelbase of 1.5 m. With a steering angle of at most 35° this gives a radius of 2.1 m for Ackermann and 1.1 m for all-wheel steering. The outline is moved along the path, and its outermost point gives the space needed. A safety distance to the fence, an overhanging implement and the time for steering in are left out, so more is needed in practice. Our mulcher in [chapter 5](../kapitel05/kapitel05.en.html){target="_blank"} has other dimensions; there a planner finds the path itself.
+
+**In detail:**
+
+- [Chapter 5.1](../kapitel05/kapitel05.en.html#/sec-abdeckung){target="_blank"}: tracks, headlands and the way into the next alley
+
+**Further learning**
+
+- 📖 [Fields2Cover](https://arxiv.org/abs/2210.07838) – open library that also plans turning manoeuvres
+:::
+
+::: {.notes}
+Solution for a row spacing of 3.5 m: Ackermann fails first (below 3.5 m) and already has to reverse from 5.2 m downwards. All-wheel steering needs 2.9 m, differential drive and tracks 2.7 m. With the grass protected both need 3.8 m and have to reverse. With wider rows (from 4.3 m) an arc is enough for Ackermann too.
+:::
+
+## What is each chassis good at, and what not?
+
+```{python}
+#| fig-align: center
+staerken(L)
+```
+
+::: {.kern}
+No chassis wins everywhere. The job decides.
+:::
+
+::: {.quelle}
+Own assessment; on soil pressure @keller2022 [→ In detail: [Chapter 4.1](../kapitel04/kapitel04.en.html#/sec-koppel){target="_blank"}]{style="font-size: 1.25em; line-height: 1; font-weight: bold; margin-left: .8em;"}
+:::
+
+::: {.vertiefung}
+The table sums up the last three slides and adds properties beyond turning. Green means good, yellow medium, red weak. It is our **own assessment** for comparing vehicles of similar size, not a measurement.
+
+**Differential drive.** *Advantages:* few parts, no steering, turns in the tightest space. *Disadvantages:* the wheels scrub in every curve. This also makes the position from wheel rotation inaccurate. On slopes it slides sideways more easily.
+
+**Ackermann steering.** *Advantages:* long proven, rolls cleanly, runs straight and steady even at speed. *Disadvantages:* large radius, so a wide headland or reversing.
+
+**All-wheel steering.** *Advantages:* turns tightly and protects the soil. If all wheels steer in the same direction it can even drive diagonally and thus hold its line on a slope. *Disadvantages:* more steering drives, sensors and wearing parts, more complex control.
+
+**Tracks.** *Advantages:* large contact area, high pulling force, manoeuvrable. *Disadvantages:* scrub most when turning, are heavy, expensive and wear on firm roads. The lower pressure mainly relieves the topsoil; deeper down the total weight still counts.
+
+Read the table from the **job**: first cross out the columns that do not matter for your task. When mowing grass the first two count most, with a tight cost target the fourth.
+
+**In detail:**
+
+- [Chapter 4.1](../kapitel04/kapitel04.en.html#/sec-koppel){target="_blank"}: why the position from wheel rotation drifts
+
+**Further learning**
+
+- 📖 [Keller & Or (2022)](https://pmc.ncbi.nlm.nih.gov/articles/PMC9173810) – why weight counts deeper down
+- 🌐 [AgBot 5.115T2](https://www.agriexpo.online/prod/agxeed-bv/product-190577-173008.html) – example of a tracked chassis
+:::
+
+::: {.notes}
+Exercise without a slide: which columns matter for our mulcher? Which chassis wins then? The next slide decides against all-wheel steering because of the cost target.
+:::
+
+## Interim result: chassis
+
+```{python}
+#| fig-align: center
+bauplan(L, 3)
+```
+
+::: {.kern}
+New: chassis. The robot can drive, but it cannot decide for itself yet.
+:::
+
+::: {.quelle}
+Own illustration, example values
+:::
+
+::: {.vertiefung}
+**Newly added:** we choose the **differential drive** with four wheel motors. The **cost target** of about €15,000 tips the balance: it is simple to build and needs no steering.
+
+**The price:** when turning on the spot the wheels would tear up the grass cover. So we forbid it in the software and allow only curves with a radius of a good 2 m. The mulcher could turn more tightly but **must not**. So we give up its greatest advantage, turning on the spot. In this way a demand concerning the soil becomes a rule for planning. How it reaches the next alley with these curves is explained in [chapter 5](../kapitel05/kapitel05.en.html){target="_blank"}.
+
+**A real alternative** would be all-wheel steering: it protects the soil and turns tightly but needs more mechanics. Without the tight cost target it would be the better choice.
+
+**Still open:** the robot can see and roll. But nobody evaluates the sensor data, and nobody stops it in an emergency.
+:::
+
+## 2.5 Computers and safety {#sec-rechner .unterkapitel}
+
+Question 4: who thinks, and who stops it?
+
+## Why several computers?
+
+```{python}
+#| fig-align: center
+rechner(L)
+```
+
+::: {.kern}
+Perception may fail, the emergency stop must not.
+:::
+
+::: {.quelle}
+Own simplified illustration [→ In detail: [Chapter 10.2](../kapitel10/kapitel10.en.html#/sec-normen){target="_blank"} · [Chapter 12.2](../kapitel12/kapitel12.en.html#/sec-bausteine){target="_blank"}]{style="font-size: 1.25em; line-height: 1; font-weight: bold; margin-left: .8em;"}
+:::
+
+::: {.vertiefung}
+The machine could now drive, but nobody is at the wheel any more. Who decides, and who stops it in an emergency?
+
+An autonomous machine spreads its tasks over several computers. The **main computer**, often with a graphics processor, detects plants and obstacles and plans the route. It is fast but does not guarantee fixed response times; one image may take 30 milliseconds, the next 80. **Controllers** regulate motors and steering in fixed time steps. They compute little, but reliably.
+
+Separate from these is the **safety controller**. If someone presses the emergency stop, the reaction must not depend on whether the main computer has just crashed. A separate, simple path therefore leads directly to cutting power to the drives. This principle of separation returns in [chapter 10](../kapitel10/kapitel10.en.html){target="_blank"} with the standards.
+
+As a rule of thumb: the greater the possible harm, the simpler and more independent the function should be.
+
+**In detail:**
+
+- [Chapter 10.2](../kapitel10/kapitel10.en.html#/sec-normen){target="_blank"}: standards for safety functions
+- [Chapter 12.2](../kapitel12/kapitel12.en.html#/sec-bausteine){target="_blank"}: which software runs on the computers
+:::
+
+## Interim result: computers
+
+```{python}
+#| fig-align: center
+bauplan(L, 4)
+```
+
+::: {.kern}
+New: computers and emergency stop. The robot drives by itself but does not mulch yet.
+:::
+
+::: {.quelle}
+Own illustration, example values
+:::
+
+::: {.vertiefung}
+**Newly added:** a **main computer** evaluates the sensors and plans the route. **Controllers** regulate the wheel motors. The **emergency stop** has its own path and disconnects the drives even if the main computer crashes.
+
+**The price:** several computers mean more cables, more software and more possible faults. In return, safety can be verified separately. “By itself” means here: the necessary hardware is on board. The software follows in the next chapters.
+
+**Still open:** the robot can see, drive and decide. It cannot do its actual work yet. The mower deck is missing, for which we have only planned width, energy and space so far.
+:::
+
+## 2.6 Implement {#sec-anbaugeraet .unterkapitel}
+
+Question 5: off the shelf or developed in-house?
+
+## Where does the vehicle end and the tool begin?
+
+```{python}
+#| fig-align: center
+schnittstellen(L)
+```
+
+::: {.kern}
+Standardised means interchangeable, one system means precisely matched.
+:::
+
+::: {.quelle}
+Own simplified illustration [→ In detail: [Chapter 6.1](../kapitel06/kapitel06.en.html#/sec-isobus){target="_blank"} · [Chapter 12.3](../kapitel12/kapitel12.en.html#/sec-schnittstellen){target="_blank"}]{style="font-size: 1.25em; line-height: 1; font-weight: bold; margin-left: .8em;"}
+:::
+
+::: {.vertiefung}
+The computers also have to talk to the tool. How they do so depends on the **class**.
+
+**Tractor, carrier and robotic implement** have a boundary between vehicle and implement. This is where a **standard interface** sits: mechanically the three-point hitch, for power the PTO, for data ISOBUS. That way machines from different manufacturers fit together. The price: the vehicle knows about the implement only what comes through this connection.
+
+**The specialised robot** has no such boundary. Our mulcher controls wheels and blades with the same computers. It can slow down at once when the current at the blades rises. In return no other implement fits it, and we have to develop everything ourselves. In robotics, programs often exchange their data via **ROS 2**; you will work with it in the lab course.
+
+How ISOBUS works and how an implement can even control the vehicle is the topic of **[chapter 6](../kapitel06/kapitel06.en.html){target="_blank"}**.
+
+**In detail:**
+
+- [Chapter 6.1](../kapitel06/kapitel06.en.html#/sec-isobus){target="_blank"}: how ISOBUS works
+- [Chapter 12.3](../kapitel12/kapitel12.en.html#/sec-schnittstellen){target="_blank"}: interfaces in ROS 2
+:::
+
+## Why not simply use a standard mulcher?
+
+```{python}
+#| fig-align: center
+standardgeraet(L)
+```
+
+::: {.kern}
+The standard implement costs weight, the special one costs money.
+:::
+
+::: {.quelle}
+Own illustration; weight and price after @landwirtmulcher2025 [→ In detail: [Chapter 11.2](../kapitel11/kapitel11.en.html#/sec-wirtschaft){target="_blank"}]{style="font-size: 1.25em; line-height: 1; font-weight: bold; margin-left: .8em;"}
+:::
+
+::: {.vertiefung}
+Mulchers can be bought ready-made. Why don't we simply attach one to our robot? Both ways have their price.
+
+**Way 1: standard mulcher.** It is proven, available at once and inexpensive. One example with a working width of 1.55 m weighs 341 kg and costs about €2,450 including VAT. But it expects a tractor: a **three-point hitch** to lift it and a **PTO** running at 540 revolutions per minute. The robot then has to provide both, plus a stronger frame. The specification also asks for at least 25 hp, about 18 kW. Our mulcher gets by with about 5 kW on average.
+
+**Why does even more weight come on top?** The raised implement hangs behind the rear axle and acts like a lever. An example: the centre of gravity of the 341 kg is 1 m behind the rear axle, and the wheelbase is 1.5 m. The front axle is then relieved by 341 · 1 / 1.5 = about 227 kg. A light robot would lift off at the front. It therefore needs a **counterweight** or has to be heavier from the start. This gives away an important advantage of the specialised robot: it was meant to be light and protect the soil. More weight also takes more energy to move.
+
+**Way 2: your own mower deck.** It sits directly in the vehicle, needs no three-point hitch and is matched precisely to the battery. In return it is developed for this one robot only, and the **development costs** are spread over a few units. An example calculation with an assumed €60,000 for development: with 20 robots that is €3,000 each, with only two robots €30,000. Material and production come on top. The standard mulcher, by contrast, is built in large numbers for many tractors.
+
+**Our mulcher takes the second way** because it is meant to stay light. This makes the cost target of €15,000 even harder to reach. It becomes somewhat cheaper if you buy common parts such as blades, bearings and motors and design only the housing and suspension yourself.
+
+If you want to use many different implements, you will tend to choose the first way. But then you are basically building a **carrier**, and that is larger and heavier for good reason.
+
+**In detail:**
+
+- [Chapter 11.2](../kapitel11/kapitel11.en.html#/sec-wirtschaft){target="_blank"}: costs and utilisation
+:::
+
+## The finished mulcher
+
+```{python}
+#| fig-align: center
+aufbau_mulcher(L)
+```
+
+::: {.kern}
+Look ahead to see where to go. Look back to see what is done.
+:::
+
+::: {.quelle}
+Own schematic illustration [→ In detail: [Chapter 3.4](../kapitel03/kapitel03.en.html#/sec-stoerung){target="_blank"} · [Chapter 12.2](../kapitel12/kapitel12.en.html#/sec-bausteine){target="_blank"}]{style="font-size: 1.25em; line-height: 1; font-weight: bold; margin-left: .8em;"}
+:::
+
+::: {.vertiefung}
+Five of the six questions are answered and all parts are in place. Four wheel motors move it as a **differential drive**. The blades have their **own motor**, whose current indicates the load. A **computer with ROS 2** processes the sensor data. The **emergency stop** acts directly on the drives, independently of everything else.
+
+The sensors are placed according to their tasks. At the front, lidar and camera look where the machine is going. On top, the antenna receives satellite signals. At the rear, a second camera checks the result. This rear sensor is exactly what many machines lack that can only drive.
+
+Consider which parts you could leave out if the mulcher worked only in open meadows without trees, and which under no circumstances. [Chapter 3](../kapitel03/kapitel03.en.html){target="_blank"} covers the sensors one by one.
+
+**In detail:**
+
+- [Chapter 3.4](../kapitel03/kapitel03.en.html#/sec-stoerung){target="_blank"}: which sensors the mulcher needs
+- [Chapter 12.2](../kapitel12/kapitel12.en.html#/sec-bausteine){target="_blank"}: the software blueprint
+:::
+
+## Interim result: implement
+
+```{python}
+#| fig-align: center
+bauplan(L, 5)
+```
+
+::: {.kern}
+New: mower deck. The robot can now mulch too. But is one enough?
+:::
+
+::: {.quelle}
+Own illustration, example values
+:::
+
+::: {.vertiefung}
+**Newly added:** its **own mower deck**, 1.5 m wide, with its own motor. Driving and tool share the computers. If the load on the blades rises, the robot can slow down at once.
+
+**The price:** the mower deck fits only this robot, and its development is expensive. Another implement cannot simply be attached. In return the robot stays light, because it needs neither a three-point hitch nor a counterweight.
+
+**Still open:** the robot has become a mulcher. But it needs a good 8 hours for the 5 ha, and if it fails, the work stops.
+:::
+
+## 2.7 One or several machines {#sec-konzepte .unterkapitel}
+
+Question 6: is one enough, and does it pay off?
+
+## One large or several small?
+
+```{python}
+#| fig-align: center
+ausfall(L)
+```
+
+::: {.kern}
+Many small machines fail more often, but rarely all at once.
+:::
+
+::: {.quelle}
+Own illustration, equal total capacity assumed [→ In detail: [Chapter 9.3](../kapitel09/kapitel09.en.html#/sec-leitstand){target="_blank"} · [Chapter 11.2](../kapitel11/kapitel11.en.html#/sec-wirtschaft){target="_blank"}]{style="font-size: 1.25em; line-height: 1; font-weight: bold; margin-left: .8em;"}
+:::
+
+::: {.vertiefung}
+One mulcher needs a good 8 hours for the 5 ha, plus battery changes and turning. This can be done in a long working day. Building it wider is not possible because the alley dictates the width. More output would therefore only be available with **more machines**. Do we need them? Resilience is a first argument in their favour.
+
+[Chapter 1](../kapitel01/kapitel01.en.html){target="_blank"} compared large and small machines by area and weight. Here **resilience** is added. The picture shows the general case. If the only large machine stops, the work stops. If one of eight robots fails, seven eighths of the capacity remain, about 88%.
+
+But that is only half the truth. Eight machines also have eight times as many parts that can break. If each fails on 2% of days, at least one is affected on about 15% of days ($1 - 0.98^8$). The farm therefore has frequent small problems instead of rare large ones, and needs somebody to deal with them.
+
+Coordination, charging and transport to the next field come on top. Intermediate forms combine both sides: in the **leader-follower** principle an unmanned machine follows a driven tractor. A **control centre** supervises several robots at once ([chapter 9](../kapitel09/kapitel09.en.html){target="_blank"}).
+
+**In detail:**
+
+- [Chapter 9.3](../kapitel09/kapitel09.en.html#/sec-leitstand){target="_blank"}: how many robots one person can supervise
+- [Chapter 11.2](../kapitel11/kapitel11.en.html#/sec-wirtschaft){target="_blank"}: how many machines a farm needs
+:::
+
+## How urgent is mulching?
+
+```{python}
+#| fig-align: center
+zeitfenster(L)
+```
+
+::: {.kern}
+Mulching can wait for a few days. One mulcher is therefore enough.
+:::
+
+::: {.quelle}
+Own calculation, example values; mulching interval after @oeser2022 [→ In detail: [Chapter 11.2](../kapitel11/kapitel11.en.html#/sec-wirtschaft){target="_blank"}]{style="font-size: 1.25em; line-height: 1; font-weight: bold; margin-left: .8em;"}
+:::
+
+::: {.vertiefung}
+More machines pay off above all when the work has to fit into a short **time window**. What about mulching?
+
+**The demand:** one mulcher covers 5 ha in a long working day. For all 30 ha it therefore needs **6 days**.
+
+**The time window:** a recommendation from organic fruit growing gives an interval of 4 to 6 weeks for the alleys and advises leaving every second alley standing at first. We calculate cautiously with 4 weeks, i.e. 20 working days, and mow all alleys. That leaves 14 days in reserve. Even if the mulcher is in the workshop for 4 days, it finishes in time.
+
+**The comparison:** when hoeing, every day counts because the weeds soon grow too large. If the same machine had only 4 days for it, it would not finish. A second or a larger machine is then needed. Crop protection and harvest are **time-critical** tasks of this kind too.
+
+**What becomes of the fourth demand?** The farm wanted the work to go on if something fails. On closer questioning it turns out that a standstill of a few days is tolerable for mulching. The demand is therefore relaxed. That is not cheating but good development practice: a demand that costs a lot and brings little should be questioned.
+
+There are limits to this. If the grass is very tall, the energy demand rises and the result gets worse.
+
+**In detail:**
+
+- [Chapter 11.2](../kapitel11/kapitel11.en.html#/sec-wirtschaft){target="_blank"}: how many machines a farm needs for a time window
+
+**Further learning**
+
+- 📖 [Alternierendes Mähen fördert die Artenvielfalt](https://orgprints.org/id/eprint/44994/4/34.PA_Alternate_mowing_Final_DE_revised_NO.pdf) – practice tip on mulching in orchards, 2022, in German
+:::
+
+## Final result: one mulcher
+
+```{python}
+#| fig-align: center
+bauplan(L, 6)
+```
+
+::: {.kern}
+New: we stay with one mulcher. All six questions are now answered.
+:::
+
+::: {.quelle}
+Own illustration, example values
+:::
+
+::: {.vertiefung}
+**Newly added:** not another machine but a decision. We stay with **one mulcher**, because mulching is not time-critical.
+
+**The price:** if it fails, mulching stops until it is repaired. The farm has to notice the failure quickly and have spare parts or a service. If necessary, the existing tractor steps in.
+
+**Still open:** technically the blueprint is complete. Whether the mulcher also pays off is clarified on the last slides of this section.
+:::
+
+## Every decision has consequences
+
+```{python}
+#| fig-align: center
+folgen(L)
+```
+
+::: {.kern}
+The design sets the tasks, the software has to solve them.
+:::
+
+::: {.quelle}
+Own illustration
+:::
+
+::: {.vertiefung}
+The blueprint is complete. But no answer came for free. Each one created a task that the software now has to solve. Because the wheels slip, counting revolutions is not enough. Because the battery is small, charging belongs in the plan. Because only one machine is driving, a failure has to be noticed quickly.
+
+Read the picture as a **map** of the next chapters. And try it yourself: what changes in the right-hand column if you choose all-wheel steering or a large battery?
+:::
+
+## What does our mulcher cost?
+
+```{python}
+#| fig-align: center
+kostenschaetzung(L)
+```
+
+::: {.kern}
+Estimated: about €40,000. Economical would be at most about €15,000.
+:::
+
+::: {.quelle}
+Own rough estimate with assumed values, net; comparison price @futurefarmingoz2026 [→ Limit from 2.1: [Which class pays off?](#/which-class-pays-off-for-the-farm)]{style="font-size: 1.25em; line-height: 1; font-weight: bold; margin-left: .8em;"}
+:::
+
+::: {.vertiefung}
+At the beginning of the chapter we calculated: at 30 ha the specialised robot may cost at most about **€15,400**, otherwise the driver with the existing tractor is cheaper. Now we know the blueprint and can estimate what the mulcher really costs.
+
+| Item | Assumption | € |
+|---|---|---|
+| Battery | two swappable batteries of 10 kWh each, charger | 5,000 |
+| Drive | four wheel motors with gears and controllers | 4,000 |
+| Frame, wheels, housing | small series, welded | 3,000 |
+| Mower deck | 1.5 m, own motor | 3,000 |
+| Sensors | lidar, two cameras, RTK GNSS, IMU | 3,000 |
+| Computers | main computer and controllers | 3,000 |
+| Safety | safety controller, bumper switch, emergency stop | 3,000 |
+| Cables, small parts | | 2,000 |
+| **Material** | | **26,000** |
+| Assembly and testing | 80 hours at €50 | 4,000 |
+| Development | €500,000, spread over 100 units | 5,000 |
+| Sales, service, warranty | | 5,000 |
+| **Selling price** | | **40,000** |
+
+**How accurate is this?** It is a **rough estimate**, and single items can easily be off by half. But the order of magnitude is plausible: the small weeding robot Oz by Naïo is listed at €30,000 without tools in a market overview (as of February 2026). And €40,000 was also the initial value for the specialised robot at the beginning of the chapter.
+
+**What does the picture show?** Battery, drive, frame and mower deck together already cost €15,000. So the money is used up **before the mulcher sees or decides anything**. Even if assembly, development and sales cost nothing, the material alone would be far above the limit at €26,000.
+
+**It can also become more expensive.** A certified safety laser scanner for outdoor use alone costs more than €6,000. And development is only this cheap because we assume 100 mulchers sold. With 10 units it would be €50,000 per mulcher.
+:::
+
+## Does it pay off?
+
+::: {.nl-aufgabe}
+**Task:** How much of the care work would the mulcher have to take over to pay off at 30 ha? What does a second one change?
+:::
+
+::: {.nn-widget data-widget="kostennutzen"}
+:::
+
+::: {.kern}
+Costs and benefits do not match here, and for fleets often even less so.
+:::
+
+::: {.quelle}
+Example calculation as in 2.1; fleet after @futurefarmingviti2024 [→ In detail: [Chapter 11.2](../kapitel11/kapitel11.en.html#/sec-wirtschaft){target="_blank"}]{style="font-size: 1.25em; line-height: 1; font-weight: bold; margin-left: .8em;"}
+:::
+
+::: {.vertiefung}
+This closes the circle to the calculation at the beginning of the chapter. We compare what the mulcher **costs** per year and what it **saves** per year:
+
+- **Costs:** €40,000 · 0.195 = **€7,800 per year** (depreciation, interest, maintenance)
+- **Benefit:** 30 ha · 20 h/ha · €25/h = €15,000 of care work. It takes over a quarter of this, minus 20% supervision: 15,000 · 0.25 · 0.8 = **€3,000 per year**
+
+So the farm loses about €4,800 every year. Dividing the benefit by 0.195 gives the maximum price of about **€15,400** again.
+
+**Why does it hit fleets in particular?** Each robot adds costs, but the work saved stays the same: the grass is only mulched once. Two mulchers cost €15,600 per year and still save €3,000. Each of them could then cost only about €7,700.
+
+**Small, cheap robots do not solve this automatically either.** A mowing robot for orchards and vineyards is listed at €12,540 in a market overview (as of November 2024), which is below our limit. But it needs about 10 days for 1 ha. With one pass every 4 weeks, one robot covers just under 3 ha, so 30 ha take about **11 units**. That is about €138,000.
+
+**When can it pay off after all?**
+
+- **More work per machine:** from 65% of the care work, the €40,000 mulcher breaks even at 30 ha too. This is why carriers with many implements are so interesting.
+- **A longer service life alone does not help:** even over 20 years it still costs €4,800 per year, which is more than it saves.
+- **Larger farm or contractor:** with a quarter of the work it needs 78 ha.
+- **Time-critical work:** a fleet then brings a benefit that is missing here, for example a harvest that is saved.
+- **Nobody available to drive:** then the hourly wage is the wrong yardstick.
+
+A British study on arable farming reaches a more favourable result: there several small autonomous machines do almost all field work, run up to 22 hours a day and **replace** expensive large tractors. We have neither: our mulcher does only one job, and the tractor stays on the farm.
+
+**Conclusion of the chapter:** the mulcher is technically feasible, but under our assumptions not economical. The cost-benefit ratio is difficult for specialised robots and often cannot be achieved at all for fleets. So calculate **before** you build, and first check whether a retrofit kit or a carrier fits better.
+
+**Not included:** electricity, residual value, subsidies, protected soil and the time the farm manager gains. The comparison is only with the driver. From about 74 ha the carrier is better in our calculation.
+
+**In detail:**
+
+- [Chapter 11.2](../kapitel11/kapitel11.en.html#/sec-wirtschaft){target="_blank"}: costs, utilisation and contractors
+
+**Further learning**
+
+- 📖 [Economics of autonomous equipment for arable farms](https://doi.org/10.1007/s11119-021-09822-x) – the British study on arable farming
+:::
+
+::: {.notes}
+Solution: from 65% of the care work (€7,800 / €12,000). A second mulcher only doubles the costs, the benefit stays at €3,000. Discussion: which benefit did the calculation forget?
 :::
 
 ## Chapter 2 at a glance
 
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – summary follows.
-:::
+- **Class:** farm size and the existing tractor help to decide
+- **Energy:** power and working time decide between diesel, electricity and both
+- **Sensors:** mounting place and viewing direction decide what the machine sees
+- **Chassis:** manoeuvrability against soil protection
+- **Computers:** perception and safety are separate
+- **Implement:** standard costs weight, own development costs money
+- **Several machines:** useful for time-critical work, which mulching is not
+- **Costs and benefits:** €40,000 estimated, €15,000 allowed; fleets often unprofitable
 
 ::: {.vertiefung}
-*Draft.*
+**Self-check** – can you …
+
+1. derive a maximum price for the specialised robot from the farm size?
+2. give reasons whether a retrofit, a carrier or a specialised robot suits a farm?
+3. explain why many larger field robots are diesel-electric?
+4. explain why the design starts with the tool?
+5. calculate running time from battery capacity and power?
+6. explain why tilting a camera further makes the blind spot smaller and the view shorter?
+7. calculate the driving speed and turning rate of a differential drive?
+8. justify the right chassis for a narrow and a wide headland?
+9. explain why our mulcher must not turn on the spot?
+10. explain why the emergency stop does not run through the main computer?
+11. say for each of the four classes what you have to design yourself?
+12. explain what a standard interface to the implement brings and what it costs?
+13. explain why a standard mulcher makes the robot heavier?
+14. explain why one machine is enough for mulching but perhaps not for hoeing?
+15. make a rough estimate of the cost of a robot and compare it with the maximum price?
+16. explain why a fleet raises the costs but not automatically the benefit?
+17. name the consequences for the software of three decisions?
+:::
+
+## References {.quellen}
+
+::: {#refs}
 :::

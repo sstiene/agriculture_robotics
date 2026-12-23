@@ -1,123 +1,654 @@
 ## Learning objectives
 
-<!-- DRAFT (06 Dec 2026): slide titles only; content follows once the German draft is final. -->
+```{python}
+#| include: false
+from lokalisierungfig import *
+L = 'en'
+```
 
 ::: {.lernziele .zweispaltig}
 In this chapter you will learn:
 
 - [<span class="nr">4.1</span>Where am I?](#sec-koppel)
-- [<span class="nr">4.2</span>Perceiving the environment](#sec-umwelt)
-- [<span class="nr">4.3</span>Rows and obstacles](#sec-reihen)
+- [<span class="nr">4.2</span>Kalman filters](#sec-filter)
+- [<span class="nr">4.3</span>Particle filters](#sec-partikel)
+- [<span class="nr">4.4</span>Capturing the environment](#sec-umwelt)
+- [<span class="nr">4.5</span>Rows and obstacles](#sec-reihen)
 :::
 
 ## 4.1 Where am I? {#sec-koppel .unterkapitel}
 
-
+Dead reckoning, GNSS and fusion
 
 ## Where are we in the cycle?
 
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
+```{python}
+#| fig-align: center
+kreislauf(L, aktiv=[1])
+```
+
+::: {.kern}
+If you do not know where you are, you cannot follow a path.
 :::
 
 ::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
+This chapter belongs to the phase **drive**. Chapter 3 showed what sensors measure. Now the task is to turn many uncertain readings into a usable answer: where am I, and what is around me?
+
+The idea behind it is surprisingly ordinary. Walking through your home at night, you estimate your steps and occasionally feel for a wall. A robot works in exactly the same way: it **predicts** where it should be and **corrects** itself with measurements.
 :::
 
-## Dead reckoning
+## A rectangle driven blind
 
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
+::: {.nl-aufgabe}
+**Task:** Set first one error to zero, then the other. Which does more harm?
 :::
 
-::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
+::: {.nn-widget data-widget="koppel"}
 :::
 
-## Fusion with GNSS
-
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
-:::
-
-::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
-:::
-
-## Kalman filter intuitively
-
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
+::: {.quelle}
+Simulation with random errors
 :::
 
 ::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
+With **dead reckoning** the machine computes its position from speed and direction: $x_{k+1} = x_k + v\,\Delta t \cos\theta$ and $y_{k+1} = y_k + v\,\Delta t \sin\theta$. It needs no view of the outside. But every small error stays in the calculation forever.
+
+The widget drives the same rectangle forty times, each time with a slightly different random error. Without errors all runs end at the start. With errors a cloud of end points forms. Its size is a measure of the **uncertainty**. Compare the two sliders: rotation errors usually do more harm because the machine then continues in the wrong direction.
+
+In the lab course you will measure this drift on the Scout Mini yourself. Drive a square and compare start and finish.
 :::
 
-## 4.2 Perceiving the environment {#sec-umwelt .unterkapitel}
+## Whom does the robot believe?
 
-
-
-## Point clouds
-
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
+::: {.nl-aufgabe}
+**Task:** Make GNSS very inaccurate. Where does the green curve move?
 :::
 
-::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
+::: {.nn-widget data-widget="fusion"}
 :::
 
-## Maps
-
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
+::: {.quelle}
+Example values; fusion of two normal distributions
 :::
 
 ::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
+The prediction says 70 cm, GNSS says 120 cm. Who is right? Probably neither entirely. **Sensor fusion** forms a weighted mean: the more accurate source counts more. With an uncertainty of 30 cm in the prediction and 15 cm for GNSS, the reading gets the weight $K = \frac{30^2}{30^2 + 15^2} = 0.8$. The result is 110 cm.
+
+The width of the green curve is remarkable. It is narrower than both others: 13.4 cm instead of 30 and 15. Two inaccurate sources together give a more accurate one, provided their errors are independent.
+
+This requires honest figures. If a receiver under trees reports 2 cm although it is 2 m off, it pulls the result in the wrong direction with full force. Reproduce this in the widget by setting the GNSS uncertainty to 2 cm.
 :::
 
-## 4.3 Rows and obstacles {#sec-reihen .unterkapitel}
+## 4.2 Kalman filters {#sec-filter .unterkapitel}
 
+How the machine calculates with uncertainty
 
+## Predict, measure, correct
 
-## Row detection
-
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
+::: {.nn-widget data-widget="film" data-film="videos/unsicherheit.en" data-inhalt="A mulcher drives under trees. Without GNSS its uncertainty ellipse grows; afterwards it shrinks again with the first reading."}
+![A mulcher drives under trees. Without GNSS its uncertainty ellipse grows; afterwards it shrinks again with the first reading.](videos/unsicherheit.en.jpg)
 :::
 
-::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
+::: {.kern}
+A good filter also knows how uncertain it is.
 :::
 
-## Obstacle detection
-
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
-:::
-
-::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
-:::
-
-## Bridge to chapter 7
-
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
+::: {.quelle}
+Own film, one-dimensional model with example values
 :::
 
 ::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
+The **Kalman filter** repeats the fusion we have just seen many times per second. It alternates between two steps. In the **prediction** it extrapolates the motion, and uncertainty grows. In the **correction** it takes a reading into account, and uncertainty shrinks.
+
+The film shows what happens under trees. While GNSS is missing there are only predictions, and the ellipse grows steadily. So the filter knows that it knows less. This information is valuable: if the ellipse becomes wider than the alley, the machine should stop or use another sensor, for example the lidar for the tree row.
+
+The factor with which a reading counts is called the **Kalman gain**. It is the same $K$ as in the fusion. The next slides show where it comes from. In the lab course the ROS 2 package robot_localization does this calculation and combines odometry, IMU and GNSS.
+
+**Further learning**
+
+- 🌐 [Nav2: navigation concepts](https://docs.nav2.org/concepts/index.html) – how localisation is integrated in ROS 2
+:::
+
+::: {.notes}
+Pause before the trees end: what should the machine do now?
+:::
+
+## Believe, drive, measure: the Bayes filter
+
+```{python}
+#| fig-align: center
+bayes(L)
+```
+
+| | |
+|---|---|
+| **Predict** | $\overline{bel}(x_t) = \int p(x_t \mid u_t, x_{t-1})\; bel(x_{t-1})\, dx_{t-1}$ |
+| **Correct** | $bel(x_t) = \eta \; p(z_t \mid x_t)\; \overline{bel}(x_t)$ |
+
+: {tbl-colwidths="[24,76]"}
+
+
+::: {.quelle}
+Own calculation; notation after @thrun2005
+:::
+
+::: {.vertiefung}
+A mulcher drives along a row with four trees and does not know where it is. Its **belief** ($bel$) says for every place how likely it is. This procedure is called the **Bayes filter**. Kalman, EKF and particle filters are only different ways of computing it.
+
+**The symbols:** $x_t$ is the state at time $t$, here the position. $u_t$ is the motion, $z_t$ the measurement.
+
+**Predict.** How likely is it to be at $x_t$ now? Go through all places $x_{t-1}$ where you might have been before. For each one ask how well the drive $u_t$ fits from there to $x_t$, and add everything up. That is the integral. $p(x_t \mid u_t, x_{t-1})$ is called the **motion model**. Because the drive is inexact, the peaks become wider.
+
+**Correct.** Bayes' theorem says: multiply the prediction by the probability of measuring exactly this at this place. $p(z_t \mid x_t)$ is called the **sensor model**. The factor $\eta$ only makes sure that all probabilities add up to 1.
+
+In the picture two measurements are enough because only one pair of trees is exactly 2 m apart. The assumption is that the state contains everything important from the past (**Markov assumption**).
+
+**Further learning**
+
+- 📖 [Probabilistic Robotics](https://robots.stanford.edu/probabilistic-robotics/) – Thrun, Burgard and Fox, the standard textbook with slides and figures
+:::
+
+::: {.notes}
+First discuss pictures 1 to 3 only and ask: which peak survives the second measurement?
+:::
+
+## The Kalman filter with numbers
+
+::: {.nl-aufgabe}
+**Task:** Go through one round and check K yourself. What uncertainty is reached after four rounds?
+:::
+
+::: {.nn-widget data-widget="kalman1d"}
+:::
+
+::: {.quelle}
+Own simulation; formulas after @welch2006
+:::
+
+::: {.vertiefung}
+The Kalman filter is a Bayes filter with one simplification: every belief is a **Gaussian**. Then two numbers are enough, the mean $x$ and the variance $P$. The integral and the product become five short formulas.
+
+**Predict:** $\bar x = x + u$ and $\bar P = P + Q$. The mean moves along. The variances add up because driving error and old uncertainty have nothing to do with each other. Note: it is the **variances** that add, not the standard deviations. 40 cm and 30 cm give 50 cm, not 70.
+
+**Correct:** we blend prediction and measurement: $x = \bar x + K\,(z - \bar x)$. The bracket is called the **innovation** and says how surprising the measurement is.
+
+**Where does $K$ come from?** The variance of the blend is $P = (1-K)^2 \bar P + K^2 R$. We look for the $K$ that makes it smallest. Differentiating and setting to zero gives $-2(1-K)\bar P + 2KR = 0$, so
+
+$$K = \frac{\bar P}{\bar P + R}, \qquad P = (1-K)\,\bar P .$$
+
+**Three checks:** if the sensor is perfect ($R = 0$), $K = 1$ and only the measurement counts. If it is useless ($R$ huge), $K$ is almost 0. And because $K$ is never negative, every measurement makes the estimate more certain, even a poor one. At least that is what the filter believes: if $R$ is wrong, it is overconfident.
+
+**Further learning**
+
+- 📖 [An Introduction to the Kalman Filter](https://www.cs.unc.edu/~welch/kalman/kalmanIntro.html) – Welch and Bishop, short introduction with a numerical example
+:::
+
+::: {.notes}
+With the default values: P̄ = 0.16 + 0.09 = 0.25, R = 0.0625, K = 0.8. Then set the measurement noise to 80 cm.
+:::
+
+## From one number to position and heading
+
+
+| Step | One number | Several quantities | In words |
+|:--|:--|:--|:--|
+| Predict | $\bar x = x + u$ | $\bar{\mathbf x} = A\,\mathbf x + B\,\mathbf u$ | Move the state along |
+| | $\bar P = P + Q$ | $\bar P = A P A^\top + Q$ | Move the uncertainty along, add driving error |
+| Correct | $K = \frac{\bar P}{\bar P + R}$ | $K = \bar P H^\top (H \bar P H^\top + R)^{-1}$ | Whom to believe? |
+| | $x = \bar x + K(z - \bar x)$ | $\mathbf x = \bar{\mathbf x} + K(\mathbf z - H\bar{\mathbf x})$ | Pull towards the measurement |
+| | $P = (1-K)\bar P$ | $P = (I - K H)\,\bar P$ | More certain now |
+
+: {tbl-colwidths="[15,22,33,30]"}
+
+
+::: {.kern}
+The same five steps. H says what the sensor sees.
+:::
+
+::: {.quelle}
+After @welch2006 and @thrun2005
+:::
+
+::: {.vertiefung}
+A machine has more than one quantity, for example position and heading: $\mathbf x = (x, y, \theta)^\top$. The formulas stay the same, only with matrices. Read the table row by row from left to right.
+
+**$P$ is now a matrix.** The diagonal holds the variances of $x$, $y$ and $\theta$. Next to them are the **relationships**: if you do not know exactly where you are heading, after a few metres you do not know how far to the side you are either. Drawn, $P$ becomes an ellipse.
+
+**$H$ says what the sensor sees.** This is the most important new building block. GNSS measures only position, a compass only heading:
+
+$$H_\text{GNSS} = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \end{pmatrix}, \qquad H_\text{compass} = \begin{pmatrix} 0 & 0 & 1 \end{pmatrix}$$
+
+So $H\bar{\mathbf x}$ is the measurement you expect. Every sensor gets its own $H$ and $R$, and the corrections can be carried out one after the other. This is how sensor fusion works.
+
+**The nice thing about the relationships:** after a drive, a GNSS reading also improves the heading although GNSS does not measure it at all. $K$ transfers the correction through the off-diagonal entries of $P$.
+
+The matrix $A$ describes how the state changes without intervention, $B$ translates the motion $\mathbf u$ into a change of state.
+
+**Further learning**
+
+- 📖 [An Introduction to the Kalman Filter](https://www.cs.unc.edu/~welch/kalman/kalmanIntro.html) – Welch and Bishop, short introduction with a numerical example
+- 📖 [Probabilistic Robotics](https://robots.stanford.edu/probabilistic-robotics/) – Thrun, Burgard and Fox, the standard textbook with slides and figures
+:::
+
+## When the ellipse becomes a banana
+
+```{python}
+#| fig-align: center
+banane(L)
+```
+
+| | |
+|---|---|
+| **Curved models** | $\bar{\mathbf x} = g(\mathbf u, \mathbf x)$, expected measurement $h(\bar{\mathbf x})$ |
+| **EKF** | approximate by a straight line with $G = \partial g / \partial \mathbf x$ and $H = \partial h / \partial \mathbf x$ |
+
+: {tbl-colwidths="[24,76]"}
+
+
+::: {.quelle}
+Own simulation, 700 drives of 10 m, ±: one standard deviation
+:::
+
+::: {.vertiefung}
+The Kalman filter assumes that everything is **linear**. Driving is not. If you drive a distance $d$ in direction $\theta$, you end up at
+
+$$g = \begin{pmatrix} x + d\cos\theta \\ y + d\sin\theta \\ \theta \end{pmatrix}.$$
+
+Sine and cosine bend the Gaussian. If the heading is uncertain, the possible positions lie on an arc, the **banana**.
+
+The **extended Kalman filter (EKF)** helps itself with an approximation: at the current estimate it replaces the curve by its tangent. For this it needs the derivatives, collected in the **Jacobian matrix**:
+
+$$G = \begin{pmatrix} 1 & 0 & -d\sin\theta \\ 0 & 1 & \;\;d\cos\theta \\ 0 & 0 & 1 \end{pmatrix}$$
+
+Read the last column like this: a small heading error shifts the position more the further you drive. After that it calculates as usual, only with $\bar P = G P G^\top + Q$ and the innovation $\mathbf z - h(\bar{\mathbf x})$.
+
+On the left of the picture the approximation is good. On the right the ellipse reaches where the machine cannot be at all, and misses the ends of the banana. So the EKF is good as long as uncertainty stays small. It also sticks to **one** peak. The **unscented Kalman filter (UKF)** manages without derivatives by sending a few carefully chosen points through the curve. From there it is only a small step to the next slide: why not simply use many random points?
+
+**Further learning**
+
+- 📖 [Probabilistic Robotics](https://robots.stanford.edu/probabilistic-robotics/) – Thrun, Burgard and Fox, the standard textbook with slides and figures
+:::
+
+## 4.3 Particle filters {#sec-partikel .unterkapitel}
+
+Many guesses instead of one formula
+
+## Dots instead of formulas: the particle filter
+
+::: {.fig-h260}
+```{python}
+#| fig-align: center
+verteilung(L)
+```
+:::
+
+| Step | For every particle $i$ | In words |
+|:--|:--|:--|
+| Predict | $x_t^{[i]} \sim p(x_t \mid u_t, x_{t-1}^{[i]})$ | drive along and roll the dice |
+| Weight | $w^{[i]} = \eta\; p(z_t \mid x_t^{[i]})$ | How well does the measurement fit? |
+| Resample | draw $x^{[i]}$ with probability $w^{[i]}$ | multiply the good, drop the bad |
+
+: {tbl-colwidths="[18,44,38]"}
+
+
+::: {.quelle}
+Own illustration after @thrun2005
+:::
+
+::: {.vertiefung}
+A Gaussian cannot represent three possible places; it puts one peak in the middle, where there may be nothing at all. **Particles** can. Where there are many, it is likely. You need no formula for the distribution, only enough dots.
+
+**Predict.** The symbol $\sim$ means “drawn at random from”. Every particle follows the motion and gets its own random error. This replaces the integral of the Bayes filter. The straight line may become a banana; nobody minds.
+
+**Weight.** Every particle asks itself: if I were right, how likely would this measurement be? With Gaussian noise this is $w \propto \exp\!\left(-\frac{(z - h(x))^2}{2\sigma^2}\right)$. The $h$ is the same expected measurement as in the EKF, but without a derivative. The factor $\eta$ divides by the sum of all weights.
+
+**Resample.** Without this step a single particle would soon hold all the weight. How uneven the weights are is measured by the **effective number of particles** $N_\text{eff} = 1 / \sum_i (w^{[i]})^2$. If all are equal it is $N$; if one has everything it is 1. Many programs only resample when $N_\text{eff}$ falls below $N/2$, because every resampling also costs diversity.
+
+**Low-variance resampling.** Lay all weights one after the other on a strip of length 1 and draw with $N$ evenly spaced arrows. Only the first arrow is random. A particle with three times the average weight therefore gets almost exactly three copies.
+
+**The price:** the effort grows with the number of particles, and the number needed grows strongly with the number of quantities in the state. For position and heading it works well.
+
+**Further learning**
+
+- 📖 [Probabilistic Robotics](https://robots.stanford.edu/probabilistic-robotics/) – Thrun, Burgard and Fox, the standard textbook with slides and figures
+- 💻 [PythonRobotics: Particle Filter](https://github.com/AtsushiSakai/PythonRobotics/tree/master/Localization/particle_filter) – Python script to try out
+:::
+
+## The motion model: how wrongly do we drive?
+
+::: {.nl-aufgabe}
+**Task:** With which model does the cloud most readily become a banana? Then set one of the errors to zero.
+:::
+
+::: {.nn-widget data-widget="bewegung"}
+:::
+
+::: {.quelle}
+Own simulation with 260 particles; models simplified after @thrun2005
+:::
+
+::: {.vertiefung}
+The motion model $p(x_t \mid u_t, x_{t-1})$ describes where you end up **and how wrong you may be**. Which one fits depends on what you can measure or command.
+
+**Speed and turn rate.** Speed $v$ and turn rate $\omega$ are known, for example as a command to the motors or from an IMU. In each short time step new noise is added. Much of it cancels out, so the cloud grows rather slowly.
+
+**Wheel odometry.** The wheels report how far they have turned. Each short drive is split into rotating ($\delta_1$), driving straight ($s$) and rotating again ($\delta_2$). The error grows with rotation **and** distance, weighted by $\alpha_1$ and $\alpha_2$. These values are determined in test drives. Because the actual motion is measured here, the model is usually more accurate than one that only knows the commands. On wet grass, however, the wheels slip and the values have to be increased.
+
+**Steering angle.** Tractors steer with the front wheels; the curvature is $\tan(\varphi)/L$ with wheelbase $L$. A badly adjusted steering is a **systematic** error: it does not cancel out but always points in the same direction. In the widget each particle keeps its steering error, and the cloud fans out widely. Such an error can also be estimated by including it in the state.
+
+The strength of the noise is a setting with consequences. If it is too small, the filter is too sure of itself and loses the machine. If it is too large, the estimate stays unsteady.
+
+**Further learning**
+
+- 📖 [Probabilistic Robotics](https://robots.stanford.edu/probabilistic-robotics/) – Thrun, Burgard and Fox, the standard textbook with slides and figures
+:::
+
+## The sensor model: where could I measure this?
+
+::: {.nl-aufgabe}
+**Task:** Which two sensors would you combine to get exactly one position in the orchard?
+:::
+
+::: {.nn-widget data-widget="sensormodell"}
+:::
+
+::: {.quelle}
+Own calculation; purple: probability of the measurement at this place
+:::
+
+::: {.vertiefung}
+The sensor model $p(z \mid x)$ turns the question round. It does not ask “Where am I?” but: “**If** I were here, how likely would this measurement be?” Ask this question for every place on the map and you get the purple picture. Dark means: the measurement fits here.
+
+Every sensor model has two parts. The **expected measurement** $h(x)$ comes from the map. The **noise** $\sigma$ says how much deviation is normal:
+
+$$p(z \mid x) = \frac{1}{\sqrt{2\pi}\,\sigma} \exp\!\left(-\frac{(z - h(x))^2}{2\sigma^2}\right)$$
+
+**The shapes reveal what a sensor can do.** GNSS gives a spot. The distance to a known tree gives a ring; only two or three trees fix the position. The distance to the rows is very accurate across and useless along. If you know distance and angle but not the number of the tree, there are as many spots as trees. The compass says nothing at all about position.
+
+**Several sensors** are combined by multiplying, provided their errors are independent: $p(z_1, z_2 \mid x) = p(z_1 \mid x)\; p(z_2 \mid x)$. Rows and GNSS complement each other well because one helps across and the other along.
+
+**In practice** there is one more thing: measurements are sometimes simply wrong, for example when a person stands in front of the tree. That is why a small probability for outliers is added. Otherwise a single bad reading would wipe out all good particles. With lidar you do not compare every tree individually but look up for each point how far away the nearest obstacle on the map is (*likelihood field*).
+
+**Further learning**
+
+- 📖 [Probabilistic Robotics](https://robots.stanford.edu/probabilistic-robotics/) – Thrun, Burgard and Fox, the standard textbook with slides and figures
+- 🌐 [Nav2: AMCL](https://docs.nav2.org/configuration/packages/configuring-amcl.html) – the particle filter from the lab course with its parameters
+:::
+
+::: {.notes}
+Good answers: row distance for across plus tree with angle for along; GNSS picks the correct alley.
+:::
+
+## The particle filter step by step
+
+::: {.nn-widget data-widget="pfschritte"}
+:::
+
+::: {.quelle}
+Own simulation; resampling after @sakai2018, models after @thrun2005
+:::
+
+::: {.vertiefung}
+Press “Step” and watch the bars at the bottom right. They show the spread of the cloud after each step: **red** (motion) makes it grow, **purple and green** (measurement) usually make it shrink.
+
+**1 Project.** Every particle drives the same distance but in **its own** direction. Even without driving errors the cloud spreads because the headings differ.
+
+**2 Add noise.** Now every particle gets its own random driving error from the motion model. This is not a flaw but necessary: after resampling many particles lie exactly on top of each other. Only the noise separates them again.
+
+**3 Measure.** The sensor delivers a value. Purple shows at which places it fits well. The particles do not change yet.
+
+**4 Weight.** Every particle gets its weight $w = p(z \mid x)$, drawn here as size. The dots do not move. The estimate becomes more certain because the bad ones hardly count any more.
+
+**5 Resample.** In the lottery strip each particle is as wide as its weight. Evenly spaced arrows decide who lives on. Afterwards all weigh the same again and the next round begins.
+
+**Experiments worth trying**
+
+- **Sensor: distance to the rows.** The cloud becomes narrow across and longer and longer along.
+- **Sensor: compass.** The spread of position keeps growing. But the lines on the dots align.
+- **Sensor: all four together.** The cloud stays small. $N_\text{eff}$ drops sharply, however, because only a few particles fit everything.
+- **Motion noise at 0.** After a few rounds the cloud collapses to a few dots. The filter is certain and can no longer correct itself (**impoverishment**).
+- **Measurement noise at 0.3.** Almost all particles die at once. More particles or a more honest $\sigma$ help.
+
+**Further learning**
+
+- 💻 [PythonRobotics: Particle Filter](https://github.com/AtsushiSakai/PythonRobotics/tree/master/Localization/particle_filter) – Python script to try out
+- 🌐 [Nav2: AMCL](https://docs.nav2.org/configuration/packages/configuring-amcl.html) – the particle filter from the lab course with its parameters
+:::
+
+::: {.notes}
+Click through one round and ask before each step whether the spread will grow or shrink. Then change the sensor and press play.
+:::
+
+## Which alley am I in?
+
+::: {.nl-aufgabe}
+**Task:** Let the mulcher drive. From where is it certain? Then try 100 particles and roll several times.
+:::
+
+::: {.nn-widget data-widget="partikel"}
+:::
+
+::: {.quelle}
+Simulation; procedure after @sakai2018, scene and measurement model our own. Dashed: missing trees
+:::
+
+::: {.vertiefung}
+The Kalman filter tracks **one** guess together with its uncertainty. When switching on in an orchard this is not enough: all alleys look the same. The **particle filter** therefore tracks hundreds of guesses at once. Each red dot says: “Maybe I am here.”
+
+Then three steps repeat. **Predict:** all dots move along. **Weight:** the lidar measures the distances to the trees. Dots where the map matches count more. **Resample:** bad dots disappear, good ones are multiplied. Only the **gaps** in the rows reveal which alley it is. So irregularities help.
+
+With few particles it often goes wrong. If by chance none is left at the right place, the filter settles on a wrong alley and is very sure about it. Practical implementations therefore keep scattering new dots. Or you ask GNSS once. The rough heading is given here, for example by a compass.
+
+**Further learning**
+
+- 💻 [PythonRobotics: Particle Filter](https://github.com/AtsushiSakai/PythonRobotics/tree/master/Localization/particle_filter) – Python script to try out
+:::
+
+## Which filter for what?
+
+
+| | Kalman filter | EKF | Particle filter |
+|:--|:--|:--|:--|
+| Belief | one Gaussian | one Gaussian | any shape |
+| Models | linear | almost straight curves | any |
+| Several places at once | no | no | yes |
+| Computing effort | very small | small | large |
+| Typical task | smoothing speed | combining GNSS, IMU and wheels | finding the position on a known map |
+| In ROS 2 | | robot_localization | Nav2 AMCL |
+
+: {tbl-colwidths="[22,22,27,29]"}
+
+
+::: {.kern}
+One peak: EKF. Several peaks: particle filter.
+:::
+
+::: {.quelle}
+Own compilation after @thrun2005
+:::
+
+::: {.vertiefung}
+All three compute the same Bayes filter. They differ in how they **store** the belief: as two numbers, as a vector with a matrix or as a cloud of dots.
+
+**Rule of thumb:** if the machine roughly knows where it is and the sensors are well-behaved, use the EKF. It is fast and easily runs many times per second. If there are several possible places or no starting position, use the particle filter.
+
+**Often both work together.** An EKF combines wheels and IMU into a smooth motion. A particle filter uses this as its prediction and compares the lidar with the map. This is also how Nav2 is designed: **AMCL** is a particle filter that adapts the number of particles. By default there are 500 to 2,000. As motion models it offers differential drive and omnidirectional, as sensor model the *likelihood field* by default.
+
+**Look for the terms of this chapter in the AMCL parameters:** `alpha1` to `alpha5` are the motion noise, `sigma_hit` is the measurement noise, `resample_interval` the resampling. With `recovery_alpha_slow` and `recovery_alpha_fast` the filter scatters new particles when the measurements suddenly no longer fit. By default this is switched off.
+
+**Further learning**
+
+- 🌐 [Nav2: AMCL](https://docs.nav2.org/configuration/packages/configuring-amcl.html) – the particle filter from the lab course with its parameters
+- 📖 [Probabilistic Robotics](https://robots.stanford.edu/probabilistic-robotics/) – Thrun, Burgard and Fox, the standard textbook with slides and figures
+:::
+
+## 4.4 Capturing the environment {#sec-umwelt .unterkapitel}
+
+Point clouds and maps
+
+## From points to trees
+
+```{python}
+#| fig-align: center
+punktwolke(L)
+```
+
+::: {.kern}
+Filter, group, check: this is how points become objects.
+:::
+
+::: {.quelle}
+Simulated point cloud
+:::
+
+::: {.vertiefung}
+With every revolution a lidar delivers tens of thousands of points. Each has a position but no meaning. Three steps turn them into objects. First the ground is **filtered** out. On level ground a height limit is enough; on a slope a plane is estimated. Then neighbouring points are **grouped** into clusters. Finally size and shape are checked: a narrow, tall cluster is probably a trunk.
+
+The height limit shows a typical dilemma. At 40 cm, as in the picture, the grass disappears, but so does a fallen branch or a fawn. If it is lower, the grass remains as clutter.
+
+The advantage of the method: it needs no training data, runs fast and is easy to understand. Its limit is pure geometry. It cannot tell whether a narrow cluster is a trunk, a post or a person.
+
+**Further learning**
+
+- 📖 [Multi-Modal Detection and Mapping of Obstacles in Agriculture](https://pmc.ncbi.nlm.nih.gov/articles/PMC7806069) – occupancy grids from several sensors in the field, open access
+:::
+
+::: {.notes}
+Use own point cloud from the test field once released.
+:::
+
+## Two maps of the same orchard
+
+```{python}
+#| fig-align: center
+karten(L)
+```
+
+::: {.kern}
+The grid tells you where to drive. Landmarks tell you where you are.
+:::
+
+::: {.quelle}
+Own illustration, simulated orchard
+:::
+
+::: {.vertiefung}
+A map answers either “Where can I drive?” or “How do I recognise where I am?”. The **occupancy grid** divides the area into cells and remembers for each whether it is free, occupied or unknown. It is suited to planning paths. The **landmark map** stores only distinctive points, here the trunks. Because every tree stands slightly differently, a pattern like a constellation emerges from which the machine can infer its position.
+
+If there is no map it has to be created while driving. **SLAM** (simultaneous localisation and mapping) builds the map and determines the machine’s own position in it at the same time. In tree rows this is hard because many places look alike.
+
+Maps age. In May branches hang into an alley that was still clear in March. Trunks stay put and are therefore good landmarks; leaves are poor ones.
+
+**Further learning**
+
+- 📖 [Multi-Modal Detection and Mapping of Obstacles in Agriculture](https://pmc.ncbi.nlm.nih.gov/articles/PMC7806069) – occupancy grids from several sensors in the field, open access
+:::
+
+## 4.5 Rows and obstacles {#sec-reihen .unterkapitel}
+
+Geometric perception for driving
+
+## Where does the row run?
+
+::: {.nl-aufgabe}
+**Task:** Increase the number of outliers. When does RANSAC become unreliable too?
+:::
+
+::: {.nn-widget data-widget="reihe"}
+:::
+
+::: {.quelle}
+Simulated trunk positions; outliers lie on one side
+:::
+
+::: {.vertiefung}
+Under tree canopies the machine can find its way by the crop itself. It looks for trunks in the lidar data and fits a straight line through them. This gives distance and angle to the row, and the controller in chapter 5 needs nothing more.
+
+The problem is **outliers**: tufts of grass, posts, hanging branches. If the line is fitted through all points, they pull the result sideways. **RANSAC** (random sample consensus) proceeds differently. It picks two points at random, draws a line and counts how many other points lie close to it. It repeats this many times. The line with the most supporters wins, and the remaining points are ignored.
+
+RANSAC fails when the outliers form a line themselves, such as a fence next to the row. In arable farming a similar principle is applied to plant rows in the camera image.
+:::
+
+## Stop or drive on?
+
+```{python}
+#| fig-align: center
+hindernis(L)
+```
+
+::: {.kern}
+Same point cloud, different meaning.
+:::
+
+::: {.quelle}
+Own schematic illustration; cf. @lohar2021
+:::
+
+::: {.vertiefung}
+To the lidar the three scenes look almost the same: a mound of points of similar height and width. But the right reaction differs. The machine drives over grass, since that is its job. In front of a stone it must stop or the blades will be damaged. A fawn presses itself into the grass and does not run away.
+
+Geometry alone cannot solve this. With a cautious threshold the machine stops at every tuft. With a generous one it runs over the fawn. We speak of **false alarms** and **missed obstacles**, and both cannot be reduced to zero at once.
+
+Further sensors help: the thermal camera detects the animal, radar or an impact sensor the stone. Or a trained model distinguishes the classes in the camera image. That is the subject of chapter 7, and the protection of people and animals that of chapter 10.
+
+**Further learning**
+
+- 📖 [FieldSAFE: Dataset for Obstacle Detection in Agriculture](https://arxiv.org/abs/1709.03526) – dataset with camera, thermal, lidar and radar, open access
+:::
+
+::: {.notes}
+First show only the lidar part (cover the top) and vote.
+:::
+
+## Where is something, and what is it?
+
+```{python}
+#| fig-align: center
+semantik(L)
+```
+
+::: {.kern}
+Position is enough to avoid. Deciding requires meaning.
+:::
+
+::: {.quelle}
+Own schematic illustration
+:::
+
+::: {.vertiefung}
+**Geometric perception** provides position and size. It is enough to avoid a trunk or follow a row. **Semantic perception** gives things a name. Only then can the machine decide whether to stop, go round or work.
+
+The two complement each other. The camera recognises “person”, the lidar measures “4.2 m away”. If both pieces of information are overlaid, the machine knows how much time it has to stop.
+
+Driving mainly needs geometry, plus semantics for a few critical cases. For working it is the other way round: to separate weeds from crops you must above all know what is growing there.
 :::
 
 ## Chapter 4 at a glance
 
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – summary follows.
-:::
+- **Dead reckoning** works everywhere, but its errors grow
+- **Fusion** weights each source by its accuracy
+- **Bayes filter:** motion adds uncertainty, measurement removes it
+- **Kalman filter and EKF:** one belief as a Gaussian
+- **Particle filter:** move, weight, resample
+- **Point clouds** become objects by filtering and grouping
+- **Geometry** says where, **semantics** says what
 
 ::: {.vertiefung}
-*Draft.*
+**Self-check** – can you …
+
+1. explain why rotation errors matter so much in dead reckoning?
+2. calculate the weight of a reading from two uncertainties?
+3. describe what the Kalman filter does when GNSS drops out?
+4. explain the five formulas of the Kalman filter in words?
+5. explain why the EKF fails with large heading uncertainty?
+6. name the steps of the particle filter and say when the spread grows?
+7. sketch the shape of the measurement likelihood for three sensors?
+8. name the three steps from point cloud to tree trunk?
+9. explain RANSAC in your own words?
+10. explain why geometry alone is not enough in tall grass?
+:::
+
+## References {.quellen}
+
+::: {#refs}
 :::

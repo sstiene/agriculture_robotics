@@ -34,7 +34,26 @@
       margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
       vertical-align: middle;
     }
-  </style>
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }  </style>
   <link rel="stylesheet" href="kapitel01_files/libs/revealjs/dist/theme/quarto-6cea7cacd6d1f5f3b36ead3e09593da4.css">
   <link href="kapitel01_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="kapitel01_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
@@ -149,48 +168,40 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Hochschule Osnabrück
 </section>
 <section id="lernziele" class="slide level2">
 <h2>Lernziele</h2>
-<!-- ENTWURF (Stand 06.12.2026): Stichpunkte und geplante Darstellungen. Abbildungen, Erklärtexte (vertiefung) und englische Fassung folgen. -->
 <div class="lernziele zweispaltig">
 <p>In diesem Kapitel lernen Sie:</p>
 <ul>
-<li><a href="#/sec-motivation"><span class="nr">1.1</span>Warum Agrarrobotik?</a></li>
-<li><a href="#/sec-systeme"><span class="nr">1.2</span>Systemklassen und Markt</a></li>
+<li><a href="#/sec-motivation"><span class="nr">1.1</span>Fahren ist noch nicht arbeiten</a></li>
+<li><a href="#/sec-systeme"><span class="nr">1.2</span>Systeme und Markt</a></li>
 <li><a href="#/sec-autonomie"><span class="nr">1.3</span>Autonomiestufen</a></li>
 <li><a href="#/sec-kreislauf"><span class="nr">1.4</span>Der Kreislauf als roter Faden</a></li>
 </ul>
 </div>
 </section>
 <section id="sec-motivation" class="slide level2 unterkapitel">
-<h2>1.1 Warum Agrarrobotik?</h2>
-<p>Treiber, Chancen und Grenzen</p>
+<h2>1.1 Fahren ist noch nicht arbeiten</h2>
+<p>Was eine autonome Landmaschine können muss</p>
 </section>
-<section id="treiber-der-automatisierung" class="slide level2">
-<h2>Treiber der Automatisierung</h2>
-<div class="columns">
-<div class="column" style="width:52%;">
-<ul>
-<li>Fachkräftemangel und Saisonarbeit: Arbeitskraft wird knapp und teuer</li>
-<li>Präzision: Einzelpflanze statt Teilfläche statt Schlag</li>
-<li>Weniger Pflanzenschutzmittel und Dünger, mehr mechanische Verfahren</li>
-<li>Bodenschutz: leichtere Maschinen, weniger Verdichtung</li>
-<li>Dokumentationspflichten und Nachweise wachsen</li>
-</ul>
-</div><div class="column" style="width:48%;">
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>🖼 Geplante Darstellung</strong></p>
-<p>Fünf Icons im Kreis um eine Feld-Silhouette; je Icon ein Schlagwort. Optional eine Kennzahl je Treiber (aktuelle Zahl zu Saisonarbeitskräften bzw. Pflanzenschutz-Reduktionszielen vor der Vorlesung recherchieren).</p>
+<section id="was-macht-der-fahrer-heute" class="slide level2">
+<h2>Was macht der Fahrer heute?</h2>
+<div class="nl-aufgabe">
+<p><strong>Aufgabe:</strong> Ordnen Sie jede Aufgabe einer Gruppe zu. Wie viel davon ist Fahren?</p>
 </div>
+<div class="nn-widget" data-widget="fahrer">
+
 </div>
-</div>
-</div></div>
 <div class="vertiefung">
-<p><strong>Kernaussage:</strong> Agrarrobotik wird nicht aus Technikbegeisterung getrieben, sondern von Arbeitskräftemangel, Umweltauflagen und dem Wunsch nach Präzision.</p>
-<p><em>Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.</em></p>
+<p>Wer einen Mulcher durch eine Obstanlage fährt, lenkt nicht nur. Er stellt die Schnitthöhe ein, hört, wenn das Mulchwerk schwer läuft, sieht im Rückspiegel, ob Gras stehen bleibt, und überlegt, ob der Akku noch für die nächste Reihe reicht. Diese Aufgaben lassen sich in vier Gruppen ordnen: <strong>Fahren</strong>, <strong>Arbeiten</strong>, <strong>Beobachten</strong> und <strong>Organisieren</strong>. In der Übung gehört je ein Viertel der Aufgaben zu jeder Gruppe. Die Auswahl ist ein Beispiel, bei anderen Verfahren verschieben sich die Anteile.</p>
+<p>Der Fahrer ist damit zugleich Sensor, Regler und Disponent. Steigt er ab, muss die Maschine jede dieser Rollen selbst übernehmen, oder jemand anderes muss sie übernehmen. Besonders leicht übersieht man das Beobachten, weil es nebenbei geschieht: Ein ungewohntes Geräusch reicht, und der Fahrer hält an.</p>
+<p>Eine solche Aufgabenanalyse ist der erste Schritt, bevor man eine Arbeit automatisiert. Sie zeigt, welche Sensoren und Regelungen fehlen, und verhindert, dass man nur das Lenken ersetzt.</p>
+<p><strong>Weiterlernen</strong></p>
+<ul>
+<li>📖 <a href="https://arxiv.org/abs/2511.02937">Ag-ODD: Einsatzgrenzen autonomer Landmaschinen</a> – Felske u. a. (2025), frei zugänglich; beschreibt Fahren und Arbeitsprozess gemeinsam</li>
+<li>🌐 <a href="https://www.aem.org/news/guidance-document-clears-up-ambiguity-around-nonroad-equipment-autonomy">AEM: Autonomiestufen für Maschinen abseits der Straße</a> – wer in welcher Stufe welche Aufgabe übernimmt</li>
+</ul>
 </div>
 <aside class="notes">
-<p>Einstieg mit Frage ans Publikum: Wer kommt vom Hof? Welche Arbeiten sind dort am mühsamsten?</p>
+<p>Einstieg: Wer kommt vom Hof? Zwei Minuten Aufgaben auf Zuruf sammeln, dann erst die Übung lösen.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -202,113 +213,124 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Hochschule Osnabrück
           overflow: hidden!important;
           display:block!important;
       }</style></aside>
+</section>
+<section id="perfekt-gefahren-schlecht-gearbeitet" class="slide level2">
+<h2>Perfekt gefahren, schlecht gearbeitet</h2>
+<div class="nn-widget" data-widget="film" data-film="videos/fahren-arbeiten.de" data-inhalt="Zwei Mulcher folgen ihrer Spur auf 2 cm genau. Bei Mulcher B verstopft das Mulchwerk, er mäht nur 60 Prozent der Reihe und fährt trotzdem weiter.">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="videos/fahren-arbeiten.de.jpg"></p>
+<figcaption>Zwei Mulcher folgen ihrer Spur auf 2 cm genau. Bei Mulcher B verstopft das Mulchwerk, er mäht nur 60 Prozent der Reihe und fährt trotzdem weiter.</figcaption>
+</figure>
+</div>
+</div>
+<div class="kern">
+<p>Autonom fahren heißt noch nicht autonom arbeiten.</p>
+</div>
+<div class="quelle">
+<p>Eigener Film (Beispielwerte); zum Einsatzbereich: <span class="citation" data-cites="felske2025">Felske u.&nbsp;a. (<a href="#/quellen" role="doc-biblioref" onclick="">2025</a>)</span></p>
+</div>
+<div class="vertiefung">
+<p>Im Film folgen beide Mulcher ihrer Spur auf zwei Zentimeter genau (Beispielwerte). Aus Sicht der Navigation sind sie gleich gut. Bei Mulcher B verstopft aber das Mulchwerk, und er lässt einen Teil der Reihe stehen. Er bemerkt es nicht, weil er nur seine Position überwacht.</p>
+<p>Darin unterscheidet sich eine Landmaschine von einem autonomen Auto. Beim Auto ist die Fahrt die ganze Aufgabe. Auf dem Feld ist sie nur Mittel zum Zweck: Entscheidend ist, ob das Gras gemäht, das Unkraut entfernt oder das Saatgut abgelegt ist. Fahren und Arbeiten sind außerdem gekoppelt. Wer schneller fährt, verändert den Schnitt; wer mehr Last am Mulchwerk hat, muss langsamer fahren.</p>
+<p>Der <strong>Einsatzbereich</strong> (Operational Design Domain, ODD) beschreibt, unter welchen Bedingungen ein autonomes System arbeiten darf. Für die Landwirtschaft schlagen Felske und Kollegen ein Ag-ODD vor, das neben der Umgebung auch den Arbeitsprozess enthält. Die Kernthese dieser Vorlesung lautet deshalb: <strong>Autonom fahren heißt noch nicht autonom arbeiten.</strong></p>
+<p><strong>Weiterlernen</strong></p>
+<ul>
+<li>📖 <a href="https://arxiv.org/abs/2511.02937">Toward an Agricultural Operational Design Domain</a> – Felske u. a. (2025), frei zugänglich; erweitert ein Schichtenmodell aus dem Straßenverkehr um eine Prozessebene</li>
+</ul>
+</div>
+</section>
+<section id="was-treibt-die-automatisierung" class="slide level2">
+<h2>Was treibt die Automatisierung?</h2>
+
+<img data-src="kapitel01_files/figure-revealjs/cell-3-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<p>Weniger Hände, schwerere Maschinen, strengere Nachweise: Roboter setzen an allen Stellen an.</p>
+</div>
+<div class="quelle">
+<p>Daten: <span class="citation" data-cites="destatis2024">Statistisches Bundesamt (<a href="#/quellen" role="doc-biblioref" onclick="">2024</a>)</span>; <span class="citation" data-cites="topagrar2023"><span class="nocase">top agrar</span> (<a href="#/quellen" role="doc-biblioref" onclick="">2024</a>)</span>; <span class="citation" data-cites="keller2022">Keller und Or (<a href="#/quellen" role="doc-biblioref" onclick="">2022</a>)</span>; <span class="citation" data-cites="azghadi2025">Rahimi Azghadi u.&nbsp;a. (<a href="#/quellen" role="doc-biblioref" onclick="">2025</a>)</span> (Mittelwert); <span class="citation" data-cites="lwk2026">Landwirtschaftskammer Niedersachsen (<a href="#/quellen" role="doc-biblioref" onclick="">2026</a>)</span></p>
+</div>
+<div class="vertiefung">
+<p>Vier Entwicklungen machen Agrarroboter interessant. <strong>Arbeitskraft:</strong> Zwischen 2020 und 2023 sank die Zahl der Beschäftigten in der deutschen Landwirtschaft um rund 7 % auf 876 000. Davon waren 242 800 Saisonkräfte, die vor allem Sonderkulturen brauchen. <strong>Bodenschutz:</strong> Voll beladene Mähdrescher wogen Ende der 1950er-Jahre etwa 4 t, heute bis zu 36 t. Breite Reifen schützen die Oberfläche, der Druck im Unterboden steigt trotzdem. Ohne Fahrer lohnen sich auch kleinere, leichtere Maschinen, weil niemand mehr je Maschine bezahlt werden muss.</p>
+<p><strong>Präzision:</strong> Wer einzelne Pflanzen erkennt, behandelt nur dort, wo es nötig ist. In Feldversuchen mit Zuckerrohr sparte punktuelles Spritzen im Mittel 35 % Herbizid und wirkte dabei zu 97 % so gut wie Flächenspritzung. Die Ersparnis hängt stark davon ab, wie viel Unkraut im Feld steht. <strong>Nachweise:</strong> Ab dem 1. Januar 2027 müssen berufliche Anwender in Deutschland Pflanzenschutzmaßnahmen elektronisch und maschinenlesbar aufzeichnen. Eine Maschine, die ihre Arbeit selbst protokolliert, nimmt diese Arbeit ab.</p>
+<p>Achten Sie beim Lesen solcher Zahlen auf den Zusammenhang: Der Versuch stammt aus Australien, die Ergebnisse gelten nicht automatisch für Zuckerrüben in Niedersachsen.</p>
+<p><strong>Weiterlernen</strong></p>
+<ul>
+<li>🌐 <a href="https://www.destatis.de/DE/Presse/Pressemitteilungen/2024/01/PD24_021_41.html">Destatis: Betriebe und Arbeitskräfte 2023</a> – amtliche Zahlen, kurz</li>
+<li>📖 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9173810">Farm vehicles approaching weights of sauropods</a> – Keller und Or (2022), frei zugänglich</li>
+<li>📖 <a href="https://arxiv.org/abs/2401.13931">Precision Robotic Spot-Spraying</a> – Feldversuche auf 25 ha, frei zugänglich</li>
+<li>🌐 <a href="https://www.pflanzenschutzdienst-niedersachsen.de/pflanzenschutz/news/29578_Dokumentationspflicht_von_Pflanzenschutzmittel-Anwendungen_Neue_Vorgaben_ab_2026">LWK Niedersachsen: Dokumentationspflicht im Pflanzenschutz</a> – was ab wann gilt</li>
+</ul>
+</div>
 </section>
 <section id="was-ist-ein-agrarroboter" class="slide level2">
 <h2>Was ist ein Agrarroboter?</h2>
-<div class="columns">
-<div class="column" style="width:52%;">
-<ul>
-<li>Mobile Maschine, die <strong>wahrnimmt</strong>, <strong>entscheidet</strong> und <strong>handelt</strong></li>
-<li>Im Feld: wechselnde Umgebung, Witterung, lebende Objekte</li>
-<li>Nicht nur Fahrzeug: Werkzeug und Prozess gehören dazu</li>
-<li>Vom Assistenzsystem bis zur unbeaufsichtigten Maschine</li>
-</ul>
-</div><div class="column" style="width:48%;">
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>🖼 Geplante Darstellung</strong></p>
-<p>Sense-Plan-Act-Schema als drei Blöcke, darunter Beispiel „Hackroboter“: Kamera → Unkraut erkannt → Hackmesser schwenkt aus.</p>
+<div class="nl-aufgabe">
+<p><strong>Aufgabe:</strong> Beobachten Sie die drei Schritte. Was passiert, wenn die Kamera verschmutzt?</p>
 </div>
+<div class="nn-widget" data-widget="hackroboter">
+
 </div>
-</div>
-</div></div>
 <div class="vertiefung">
-<p><strong>Kernaussage:</strong> Ein Agrarroboter verbindet Wahrnehmung, Entscheidung und Handlung – und das Handeln umfasst neben dem Fahren vor allem das Arbeiten.</p>
-<p><em>Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.</em></p>
-</div>
-</section>
-<section id="chancen-und-grenzen" class="slide level2">
-<h2>Chancen und Grenzen</h2>
-<div class="columns">
-<div class="column" style="width:52%;">
+<p>Ein Roboter <strong>nimmt wahr</strong>, <strong>entscheidet</strong> und <strong>handelt</strong>, und zwar immer wieder von vorn. Beim Hackroboter sieht die Kamera eine Pflanze, der Rechner entscheidet zwischen Kultur und Unkraut, und das Messer hackt oder weicht aus. Weil die Kamera vorn und das Messer hinten sitzt, muss sich die Maschine merken, wo die Pflanze steht, bis das Messer sie erreicht. Die Animation zeigt das Prinzip vereinfacht.</p>
+<p>Setzen Sie den Haken bei „Kamera verschmutzt“: Der Roboter verwechselt nun einen Teil der Pflanzen, lässt Unkraut stehen und beschädigt Kulturpflanzen. Fahren und Mechanik funktionieren weiter, das Ergebnis wird trotzdem schlecht. Auf dem Feld kommen Staub, Gegenlicht, Regen und Pflanzen in jeder Wuchsform dazu. Das unterscheidet Agrarroboter von Robotern in einer Fabrikhalle.</p>
+<p>Die Grenze zum Assistenzsystem ist fließend. Ein Lenksystem nimmt ebenfalls wahr und handelt, überlässt aber viele Entscheidungen dem Menschen. Wie man diese Abstufung beschreibt, zeigt Abschnitt 1.3.</p>
+<p><strong>Weiterlernen</strong></p>
 <ul>
-<li>Chancen: 24/7-Einsatz, kleine leichte Einheiten, neue Verfahren (z. B. Laser-, Spot-Behandlung)</li>
-<li>Grenzen: Kosten, Robustheit, Service im Feld, Flächenleistung</li>
-<li>Rechtsrahmen und Haftung noch im Wandel</li>
-<li>Akzeptanz bei Landwirten und Öffentlichkeit</li>
+<li>📖 <a href="https://arxiv.org/abs/2401.13931">Precision Robotic Spot-Spraying</a> – ein vollständiges Beispiel vom Kamerabild bis zur Düse, frei zugänglich</li>
+<li>🌐 <a href="https://farmdroid.com/wp-content/uploads/Factsheet-FD20-metricimperial-2025.pdf">FarmDroid FD20, Datenblatt</a> – anderer Weg: Der Roboter merkt sich beim Säen per GNSS, wo die Kulturpflanzen stehen</li>
 </ul>
-</div><div class="column" style="width:48%;">
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>🖼 Geplante Darstellung</strong></p>
-<p>Zweispaltige Gegenüberstellung Chancen | Grenzen mit Ampelfarben; unten Pfeil „Thema der Kapitel 10 und 11“.</p>
-</div>
-</div>
-</div>
-</div></div>
-<div class="vertiefung">
-<p><strong>Kernaussage:</strong> Die Technik ist da, aber Wirtschaftlichkeit, Robustheit und Recht entscheiden über den Einsatz in der Praxis.</p>
-<p><em>Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.</em></p>
 </div>
 </section>
 <section id="sec-systeme" class="slide level2 unterkapitel">
-<h2>1.2 Systemklassen und Markt</h2>
-<p>Was heute auf Feldern, in Ställen und Gewächshäusern fährt</p>
+<h2>1.2 Systeme und Markt</h2>
+<p>Was heute auf Feldern und in Ställen arbeitet</p>
 </section>
-<section id="systemklassen-im-überblick" class="slide level2">
-<h2>Systemklassen im Überblick</h2>
-<div class="columns">
-<div class="column" style="width:52%;">
-<ul>
-<li>Feldroboter (Hacken, Säen, Spot-Spraying)</li>
-<li>Autonome Traktoren und Nachrüstlösungen (Retrofit)</li>
-<li>Ernteroboter für Obst und Gemüse, Gewächshausroboter</li>
-<li>Stallroboter: Melken, Füttern, Entmisten</li>
-<li>Drohnen für Monitoring und Ausbringung</li>
-</ul>
-</div><div class="column" style="width:48%;">
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>🖼 Geplante Darstellung</strong></p>
-<p>Matrix: Zeilen = Systemklassen, Spalten = Einsatzort (Feld, Sonderkultur, Gewächshaus, Stall, Luft); Kreuze in den Zellen. Eigene schematische Piktogramme statt Herstellerfotos.</p>
+<section id="wo-arbeiten-agrarroboter" class="slide level2">
+<h2>Wo arbeiten Agrarroboter?</h2>
+
+<img data-src="kapitel01_files/figure-revealjs/cell-4-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<p>Einsatzort und Aufgabe bestimmen die Bauform. Wir bleiben ab jetzt auf dem Feld.</p>
 </div>
+<div class="quelle">
+<p>Eigene Darstellung, typische Zuordnung</p>
 </div>
-</div>
-</div></div>
 <div class="vertiefung">
-<p><strong>Kernaussage:</strong> Agrarroboter sind keine einheitliche Gerätegruppe – Einsatzort und Aufgabe bestimmen Bauform und Technik.</p>
-<p><em>Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.</em></p>
+<p>„Agrarroboter“ ist keine einheitliche Gerätegruppe. Einsatzort und Aufgabe bestimmen, wie eine Maschine aussieht. Auf dem <strong>Acker</strong> zählen Fläche und Bodenschonung, in <strong>Obst- und Weinbau</strong> schmale Gassen und Baumkronen, die das Satellitensignal stören. Im <strong>Gewächshaus</strong> sind Wege und Licht besser beherrschbar, dafür müssen Ernteroboter weiche Früchte einzeln greifen, ohne sie zu beschädigen.</p>
+<p>Am weitesten verbreitet sind Roboter im <strong>Stall</strong>. Nach Schätzungen melken in Deutschland inzwischen über 20 % der Milchviehbetriebe automatisch. Das hat einen technischen Grund: Der Melkroboter steht an einem festen Ort, und die Kuh kommt zu ihm. Navigation, Wetter und Gelände entfallen.</p>
+<p>Die Matrix zeigt typische Einsatzorte, keine festen Grenzen. Unser Beispiel, der autonome Mulcher, gehört zur zweiten Zeile und arbeitet zwischen Baumreihen.</p>
+<p><strong>Weiterlernen</strong></p>
+<ul>
+<li>🌐 <a href="https://www.topagrar.com/rind/news/konventionell-oder-automatisch-melken-wer-die-wahl-hat-26102.html">top agrar: Konventionell oder automatisch melken?</a> – Vor- und Nachteile von Melkrobotern</li>
+<li>🌐 <a href="https://www.agrarwelt.com/feldroboter-2025-vom-farmdroid-bis-zum-agxeed-wer-ersetzt-den-traktor/">Feldroboter 2025: Vom FarmDroid bis zum AgXeed</a> – Überblick mit Praxisstimmen</li>
+</ul>
 </div>
 </section>
-<section id="marktbeispiele" class="slide level2">
-<h2>Marktbeispiele</h2>
-<div class="columns">
-<div class="column" style="width:52%;">
-<ul>
-<li>Feld: FarmDroid FD20 (solar, Säen und Hacken), Naïo, Agrointelli Robotti, AgXeed</li>
-<li>Präzisionsbehandlung: Ecorobotix (Spot-Spraying), Carbon Robotics (LaserWeeder)</li>
-<li>Große Hersteller: autonome Traktoren und Kits (z. B. John Deere, Fendt, CNH)</li>
-<li>Stall: Melkroboter sind seit Jahren Stand der Technik</li>
-</ul>
-</div><div class="column" style="width:48%;">
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>🖼 Geplante Darstellung</strong></p>
-<p>Tabelle Hersteller | Systemklasse | Aufgabe | Antrieb; nur Text, keine Fremdbilder. Hinweis „Stand: Vorlesungsjahr – vor jeder Vorlesung aktualisieren“.</p>
+<section id="vier-klassen-von-feldrobotik" class="slide level2">
+<h2>Vier Klassen von Feldrobotik</h2>
+
+<img data-src="kapitel01_files/figure-revealjs/cell-5-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<p>Farbig ist der Roboter: mal das Fahrzeug, mal das Gerät, mal beides.</p>
 </div>
+<div class="quelle">
+<p>Eigene Darstellung und Einteilung; Beispiele: <span class="citation" data-cites="farmprogress2025">Farm Progress (<a href="#/quellen" role="doc-biblioref" onclick="">2025</a>)</span>; <span class="citation" data-cites="farmequipment2026">Farm Equipment (<a href="#/quellen" role="doc-biblioref" onclick="">2026</a>)</span>; <span class="citation" data-cites="topagrar2025"><span class="nocase">top agrar</span> (<a href="#/quellen" role="doc-biblioref" onclick="">2025</a>)</span>; <span class="citation" data-cites="agxeed2026">AgXeed (<a href="#/quellen" role="doc-biblioref" onclick="">2026</a>)</span>; <span class="citation" data-cites="farmdroid2023">FarmDroid (<a href="#/quellen" role="doc-biblioref" onclick="">2023</a>)</span>; <span class="citation" data-cites="futurefarming2024">Future Farming (<a href="#/quellen" role="doc-biblioref" onclick="">2024</a>)</span>; <span class="citation" data-cites="producer2026">The Western Producer (<a href="#/quellen" role="doc-biblioref" onclick="">2026</a>)</span></p>
 </div>
-</div>
-</div></div>
 <div class="vertiefung">
-<p><strong>Kernaussage:</strong> Der Markt ist in Bewegung: Spezialisierte Start-ups und etablierte Landtechnikhersteller verfolgen unterschiedliche Wege.</p>
-<p><em>Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.</em></p>
+<p>Auf dem Feld heißt vieles „Roboter“, was technisch wenig gemeinsam hat. Für diese Vorlesung unterscheiden wir vier Klassen. Die Frage dahinter lautet: <strong>Welcher Teil wird autonom, das Fahrzeug, das Gerät oder beides?</strong></p>
+<p><strong>1. Autonomer Traktor.</strong> Ein normaler Traktor lernt, ohne Fahrer zu fahren. Das geht <strong>ab Werk</strong> oder als <strong>Nachrüstung</strong>. John Deere bietet beides an: große Traktoren kommen auf Wunsch vorbereitet aus dem Werk, neuere vorhandene lassen sich umrüsten. PTx Trimble OutRun ist ein reiner Nachrüstsatz. Der Vorteil: Maschine und Geräte sind schon da, und ein Mensch kann weiterhin einsteigen.</p>
+<p><strong>2. Autonomer Geräteträger.</strong> Er ist von Anfang an ohne Fahrer gedacht und hat keine Kabine, bietet aber Dreipunkt und Zapfwelle wie ein Traktor. So arbeitet er mit <strong>üblichen Anbaugeräten</strong>. Beispiele sind der AgBot von AgXeed und die Verfahrenstechnische Einheit (VTE) von Krone und Lemken, die 2028 auf den Markt kommen soll. Bei der VTE steuert das Gerät die Antriebseinheit.</p>
+<p><strong>3. Spezialroboter.</strong> Fahrzeug und Werkzeug bilden eine Einheit für wenige Aufgaben. Der FarmDroid FD20 sät und hackt. Lero von Nature Robots aus Osnabrück ist für Gemüsebeete gebaut, kartiert Pflanzen und bekämpft Unkraut. Solche Roboter können klein und leicht sein, brauchen aber eigene Werkzeuge.</p>
+<p><strong>4. Robotisches Anbaugerät.</strong> Hier fährt weiter ein Mensch, aber das Gerät nimmt selbst wahr, entscheidet und handelt. Der LaserWeeder von Carbon Robotics erkennt Unkraut und zerstört es mit Lasern, die ARA von Ecorobotix spritzt punktgenau.</p>
+<p><strong>Die Klassen lassen sich kombinieren.</strong> Ein robotisches Anbaugerät hinter einem autonomen Traktor ergibt eine Maschine, die beides kann. Darin steckt schon die Idee aus Abschnitt 1.3: Fahren und Arbeiten werden getrennt voneinander autonom.</p>
+<p><strong>Weiterlernen</strong></p>
+<ul>
+<li>🌐 <a href="https://www.farmprogress.com/farming-equipment/01249001-slideshow">Farm Progress: John Deere rolls out autonomous tractors</a> – ab Werk und als Nachrüstung, Englisch</li>
+<li>🌐 <a href="https://www.topagrar.com/technik/news/krone-und-lemken-wollen-mit-agrarroboter-combined-powers-2028-auf-den-markt-a-20020226.html">top agrar: Krone und Lemken starten 2028</a> – Stand der VTE</li>
+<li>🌐 <a href="https://naturerobots.com/de/news/lero-robot-prototype/">Nature Robots: Lero</a> – Entstehung und Technik</li>
+<li>🌐 <a href="https://carbonrobotics.com/laserweeder">Carbon Robotics: LaserWeeder</a> – technische Daten, Englisch</li>
+</ul>
 </div>
 <aside class="notes">
-<p>Aktualität vor der Vorlesung prüfen – Firmen, Produktnamen und Übernahmen ändern sich schnell.</p>
+<p>Vor jeder Vorlesung prüfen: Produktnamen und Marktstand der Beispiele.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -321,114 +343,326 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Hochschule Osnabrück
           display:block!important;
       }</style></aside>
 </section>
-<section id="kleiner-roboter-oder-große-maschine" class="slide level2">
-<h2>Kleiner Roboter oder große Maschine?</h2>
-<div class="columns">
-<div class="column" style="width:52%;">
-<ul>
-<li>Klein: leicht, bodenschonend, Schwarm möglich, aber geringe Flächenleistung</li>
-<li>Groß: hohe Leistung, vorhandene Geräte nutzbar, aber schwer und teuer</li>
-<li>Retrofit: bestehender Traktor wird autonom</li>
-<li>Diskussion: Was passt zu welchem Betrieb?</li>
-</ul>
-</div><div class="column" style="width:48%;">
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>🖼 Geplante Darstellung</strong></p>
-<p>Skala von „Kleinroboter“ bis „autonomer Großtraktor“ mit Achsen Gewicht, Flächenleistung, Investition; Beispiele als Punkte darauf.</p>
+<section id="welche-klasse-ist-das" class="slide level2">
+<h2>Welche Klasse ist das?</h2>
+<div class="nl-aufgabe">
+<p><strong>Aufgabe:</strong> Ordnen Sie die sechs Systeme zu. Fragen Sie jeweils: Was daran ist der Roboter?</p>
 </div>
+<div class="nn-widget" data-widget="klassen">
+
 </div>
+<div class="quelle">
+<p>Eigene Einteilung</p>
 </div>
-</div></div>
 <div class="vertiefung">
-<p><strong>Kernaussage:</strong> Es gibt nicht die eine richtige Größe – die Wahl hängt von Kultur, Fläche, Arbeitsfenster und Betriebsstruktur ab.</p>
-<p><em>Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.</em></p>
+<p>Zwei Fragen genügen meistens. <strong>Fährt es ohne Mensch?</strong> Wenn nicht, ist es ein robotisches Anbaugerät. <strong>Woher kommt das Werkzeug?</strong> Nutzt die Maschine übliche Anbaugeräte, ist sie ein Traktor oder ein Geräteträger, je nachdem, ob es noch einen Fahrerplatz gibt. Bringt sie ihr eigenes Werkzeug mit, ist sie ein Spezialroboter.</p>
+<p>Einige Systeme liegen zwischen den Klassen. Der Robotti etwa hat keine Kabine und trägt übliche Geräte, gehört also zu den Geräteträgern, ist aber leichter gebaut als ein Traktor. Lero wechselt seine Werkzeuge, sie sind jedoch für ihn gemacht.</p>
+<p>Die Klasse sagt viel über den Alltag aus: Welche Geräte kann der Betrieb weiter nutzen? Wer darf einsteigen und selbst fahren? Und wie viel Arbeit hängt an einem einzigen Anbieter?</p>
+</div>
+</section>
+<section id="wer-baut-sie" class="slide level2">
+<h2>Wer baut sie?</h2>
+<table class="table-striped caption-top">
+<colgroup>
+<col style="width: 17%">
+<col style="width: 28%">
+<col style="width: 28%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Klasse</th>
+<th>System</th>
+<th>Aufgabe</th>
+<th>Stand Dezember 2026</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Traktor</td>
+<td><strong>PTx Trimble</strong> OutRun</td>
+<td>Bodenbearbeitung, Überladewagen</td>
+<td>Nachrüstsatz am Markt</td>
+</tr>
+<tr class="even">
+<td>Geräteträger</td>
+<td><strong>AgXeed</strong> AgBot</td>
+<td>Traktorarbeiten, 156 PS</td>
+<td>am Markt, 20 Mio. € neues Kapital</td>
+</tr>
+<tr class="odd">
+<td>Geräteträger</td>
+<td><strong>Krone/Lemken</strong> VTE</td>
+<td>Traktorarbeiten</td>
+<td>Verkaufsstart 2028 geplant</td>
+</tr>
+<tr class="even">
+<td>Geräteträger</td>
+<td><strong>Robotti</strong></td>
+<td>Geräte tragen</td>
+<td>neuer Eigentümer nach Insolvenz</td>
+</tr>
+<tr class="odd">
+<td>Spezialroboter</td>
+<td><strong>FarmDroid</strong> FD20</td>
+<td>säen, hacken</td>
+<td>am Markt</td>
+</tr>
+<tr class="even">
+<td>Spezialroboter</td>
+<td><strong>Naïo</strong></td>
+<td>hacken in Gemüse und Wein</td>
+<td>übernommen und verkleinert</td>
+</tr>
+<tr class="odd">
+<td>Anbaugerät</td>
+<td><strong>Carbon Robotics</strong> LaserWeeder</td>
+<td>Unkraut mit Laser bekämpfen</td>
+<td>am Markt</td>
+</tr>
+</tbody>
+</table>
+<div class="kern">
+<p>Fragen Sie nicht nur, was ein Roboter kann, sondern auch, wer ihn in fünf Jahren repariert.</p>
+</div>
+<div class="quelle">
+<p>Auswahl; <span class="citation" data-cites="farmdroid2023">FarmDroid (<a href="#/quellen" role="doc-biblioref" onclick="">2023</a>)</span>; <span class="citation" data-cites="farmequipment2026">Farm Equipment (<a href="#/quellen" role="doc-biblioref" onclick="">2026</a>)</span>; <span class="citation" data-cites="topagrar2025"><span class="nocase">top agrar</span> (<a href="#/quellen" role="doc-biblioref" onclick="">2025</a>)</span>; <span class="citation" data-cites="profi2026"><span class="nocase">profi</span> (<a href="#/quellen" role="doc-biblioref" onclick="">2026</a>)</span>; <span class="citation" data-cites="robagri2025">RobAgri (<a href="#/quellen" role="doc-biblioref" onclick="">2025</a>)</span></p>
+</div>
+<div class="vertiefung">
+<p>Die Tabelle ist eine Auswahl und bewusst mit einem Datum versehen, denn der Markt bewegt sich schnell. Sie ist nach den vier Klassen sortiert. In allen vier gibt es bereits kaufbare Systeme, aber keine Klasse hat sich bisher durchgesetzt.</p>
+<p>Interessant ist der Vergleich der letzten Spalte. AgXeed meldete im Dezember 2026 frisches Kapital von 20 Millionen Euro und über 100 Maschinen im Einsatz. Im selben Jahr wurde AgroIntelli, der Hersteller des Robotti, insolvent. Naïo aus Toulouse wurde bereits 2025 von einem neuen Unternehmen übernommen; von 49 Stellen blieben 20.</p>
+<p>Für einen Betrieb zählt deshalb neben der Technik auch die Frage, ob es in fünf Jahren noch Ersatzteile, Updates und Service gibt.</p>
+<p><strong>Weiterlernen</strong></p>
+<ul>
+<li>🌐 <a href="https://www.agrarzeitung.de/nachrichten/start-up/autonome-landtechnik-20-mio.--fuer-feldroboter-160689">agrarzeitung: 20 Mio. € für Feldroboter</a> – AgXeed, Dezember 2026</li>
+<li>🌐 <a href="https://www.profi.de/aktuell/aktuelle-meldungen/aas-rettet-robotti-durch-ubernahme-der-vermogenswerte-des-feldroboters-20032238.html">profi: AAS rettet Robotti</a> – Dezember 2026</li>
+<li>🌐 <a href="https://portail.robagri.fr/blog/le-coin-veille-2/naio-technologies-reprise-partielle-et-maintien-d-emplois-pour-l-entreprise-de-robots-agricoles-32">RobAgri: Reprise partielle de Naïo</a> – Dezember 2025, Französisch</li>
+</ul>
+</div>
+<aside class="notes">
+<p>Vor jeder Vorlesung prüfen: Firmen, Produktnamen und Eigentümer ändern sich schnell.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="viele-kleine-oder-eine-große-maschine" class="slide level2">
+<h2>Viele kleine oder eine große Maschine?</h2>
+<div class="nl-aufgabe">
+<p><strong>Aufgabe:</strong> Ihnen bleiben 5 trockene Tage für 60 ha. Welche Lösung wählen Sie, und was spricht dagegen?</p>
+</div>
+<div class="nn-widget" data-widget="groesse">
+
+</div>
+<div class="quelle">
+<p>Gewichte nach <span class="citation" data-cites="farmdroid2023">FarmDroid (<a href="#/quellen" role="doc-biblioref" onclick="">2023</a>)</span> und <span class="citation" data-cites="agriexpo2024">AgriExpo (<a href="#/quellen" role="doc-biblioref" onclick="">2024</a>)</span>; ohne Wende- und Nebenzeiten</p>
+</div>
+<div class="vertiefung">
+<p>Die <strong>Flächenleistung</strong> folgt aus Arbeitsbreite und Geschwindigkeit: <span class="math inline">\(W = b \cdot v / 10\)</span> mit <span class="math inline">\(W\)</span> in ha/h, <span class="math inline">\(b\)</span> in m und <span class="math inline">\(v\)</span> in km/h. Ein kleiner Roboter mit 3 m Breite und 1 km/h schafft 0,3 ha/h, in 20 Stunden also 6 ha. Das passt zu den 6,5 ha pro Tag, die der Hersteller für den FarmDroid FD20 angibt. Wenden, Nachfüllen und Störungen sind nicht eingerechnet; in der Praxis liegt die Leistung darunter.</p>
+<p>Die große Maschine gewinnt bei der Schlagkraft, etwa wenn das Wetter nur wenige Tage zum Arbeiten lässt. Die kleinen gewinnen beim Bodendruck und bei der Ausfallsicherheit: Steht einer von fünf Robotern, laufen vier weiter. Dafür müssen fünf Maschinen gewartet, geladen und beaufsichtigt werden. Die Gewichte im Rechner orientieren sich am FD20 (1,25 t) und am AgBot 5.115T2 (7,8 t ohne Anbaugerät).</p>
+<p>Eine richtige Antwort für alle gibt es nicht. Vergleichen Sie einen Gemüsebetrieb mit 15 ha, einen Obstbaubetrieb mit 40 ha und einen Ackerbaubetrieb mit 800 ha.</p>
+<p><strong>Weiterlernen</strong></p>
+<ul>
+<li>🌐 <a href="https://farmdroid.com/wp-content/uploads/Factsheet-FD20-Metricimperial-2023.pdf">FarmDroid FD20, Datenblatt</a> – Arbeitsbreite, Tempo, Tagesleistung</li>
+<li>🌐 <a href="https://www.agriexpo.online/prod/agxeed-bv/product-190577-173008.html">AgBot 5.115T2, technische Daten</a> – Leistung, Gewicht, Geschwindigkeit</li>
+<li>📖 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9173810">Keller und Or (2022)</a> – warum das Gewicht im Unterboden zählt</li>
+</ul>
+</div>
+<aside class="notes">
+<p>Rechenweg: 60 ha in 5 Tagen sind 12 ha pro Tag, also zwei kleine Roboter oder ein halb ausgelasteter Geräteträger. Gegenfragen: Wer beaufsichtigt? Was passiert bei Ausfall?</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="warum-scheitert-ein-roboter-der-funktioniert" class="slide level2">
+<h2>Warum scheitert ein Roboter, der funktioniert?</h2>
+<div class="columns" style="font-size: .84em">
+<div class="column" style="width:50%;">
+<p><strong>Dafür spricht</strong></p>
+<ul>
+<li>arbeitet auch nachts und am Wochenende</li>
+<li>leichte Maschinen, neue Verfahren</li>
+<li>lückenlose Dokumentation</li>
+</ul>
+</div><div class="column" style="width:50%;">
+<p><strong>Dagegen spricht</strong></p>
+<ul>
+<li>hohe Investition, kurze Einsatzzeit im Jahr</li>
+<li><strong>Wertverlust kaum abschätzbar</strong></li>
+<li>Störungen, Service, Aufsicht</li>
+<li>offene Fragen bei Recht und Haftung</li>
+</ul>
+</div></div>
+<div style="font-size: .84em">
+<p><strong>Ein Fall: der Feldroboter Robotti</strong></p>
+</div>
+<div class="fig-h200" style="margin: -16px 0 -48px">
+<div id="3c19fb58" class="cell" data-execution_count="5">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="kapitel01_files/figure-revealjs/cell-6-output-1.svg" class="quarto-figure quarto-figure-center"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div class="kern">
+<p>Ein Roboter für 100.000 € verliert im Jahr 11.000 € oder 20.000 €, je nach Annahme.</p>
+</div>
+<div class="quelle">
+<p><span class="citation" data-cites="futurefarming2026">Future Farming (<a href="#/quellen" role="doc-biblioref" onclick="">2026</a>)</span>; <span class="citation" data-cites="profi2026"><span class="nocase">profi</span> (<a href="#/quellen" role="doc-biblioref" onclick="">2026</a>)</span>; Beispielrechnung nach <span class="citation" data-cites="farmdroid2026">FarmDroid (<a href="#/quellen" role="doc-biblioref" onclick="">2026</a>)</span> und <span class="citation" data-cites="gleed2026">Gleed (<a href="#/quellen" role="doc-biblioref" onclick="">2026</a>)</span>, nur Wertverlust</p>
+</div>
+<div class="vertiefung">
+<p>AgroIntelli aus Dänemark hatte mit dem <strong>Robotti</strong> ein Produkt, das auf Betrieben lief: Über 65 Maschinen waren ausgeliefert. Trotzdem meldete das Unternehmen Ende Februar 2026 Insolvenz an, weil das Geld nicht reichte. Nach Einschätzung der Fachzeitschrift Future Farming fehlten Kapital, Vertrieb und ein Servicenetz, nicht die technische Reife. Im Dezember 2026 übernahm der britische Vertriebspartner Autonomous Agri Solutions Rechte, Marke und Bestand.</p>
+<p>Der Fall zeigt, dass Technik nur eine von mehreren Hürden ist. Ein Feldroboter arbeitet oft nur wenige Wochen im Jahr, muss aber wie eine große Maschine finanziert werden. Fällt er in dieser Zeit aus, braucht der Betrieb sofort Hilfe. Dazu kommen offene Rechtsfragen, etwa wer haftet, wenn niemand danebensteht.</p>
+<p><strong>Der Wertverlust als Risiko:</strong> Bei einem Traktor lässt sich der Restwert aus Alter, Betriebsstunden, Marke und Zustand gut schätzen. Für Feldroboter fehlt diese Erfahrung, denn der Gebrauchtmarkt entsteht erst (Stand Dezember 2026). Ihr Wert hängt außerdem an Dingen, die der Landwirt nicht beeinflussen kann: Gibt es den Hersteller noch? Liefert er Updates und Ersatzteile? Laufen Clouddienste weiter, und gilt die Lizenz auch für den nächsten Besitzer? Ein mechanisch gesunder Roboter kann so unverkäuflich werden.</p>
+<p><strong>Was das ausmacht:</strong> Der Hersteller FarmDroid rechnet mit 7 Jahren Nutzung und 20 % Restwert. Bei einem angenommenen Kaufpreis von 100.000 € sind das 80.000 € / 7 = rund 11.400 € im Jahr. Der Berater Graham Gleed empfiehlt, mit null Restwert zu rechnen, und hält 5 Jahre Herstellerunterstützung für realistisch. Dann sind es 100.000 € / 5 = 20.000 € im Jahr. Derselbe Roboter kostet also fast doppelt so viel, nur weil die Annahme eine andere ist. Miete, Leasing oder ein Dienstleister verlagern dieses Risiko ganz oder teilweise auf den Anbieter.</p>
+<p>Zwei spätere Kapitel greifen das auf: Kapitel 10 behandelt Sicherheit und Recht, Kapitel 11 rechnet nach, wann sich ein Roboter lohnt.</p>
+<p><strong>Weiterlernen</strong></p>
+<ul>
+<li>🌐 <a href="https://www.futurefarming.com/tech-in-focus/field-robots/robotti-is-back-uk-company-autonomous-agri-solutions-steps-in-to-secure-the-robot-s-future/">Future Farming: Robotti is back</a> – Hintergründe der Insolvenz, Englisch</li>
+<li>🌐 <a href="https://www.profi.de/aktuell/aktuelle-meldungen/aas-rettet-robotti-durch-ubernahme-der-vermogenswerte-des-feldroboters-20032238.html">profi: AAS rettet Robotti</a> – Übernahme im Dezember 2026</li>
+<li>🌐 <a href="https://www.futurefarming.com/tech-in-focus/field-robots/can-second-hand-robots-make-autonomous-farming-affordable-for-smaller-growers/">Future Farming: Can second-hand robots make autonomous farming affordable?</a> – was den Wert eines gebrauchten Roboters bestimmt, Englisch (<span class="citation" data-cites="hekkert2026">Hekkert (<a href="#/quellen" role="doc-biblioref" onclick="">2026</a>)</span>)</li>
+</ul>
 </div>
 </section>
 <section id="sec-autonomie" class="slide level2 unterkapitel">
 <h2>1.3 Autonomiestufen</h2>
 <p>Was heißt eigentlich „autonom“?</p>
 </section>
-<section id="stufenmodelle" class="slide level2">
-<h2>Stufenmodelle</h2>
-<div class="columns">
-<div class="column" style="width:52%;">
-<ul>
-<li>SAE J3016 (Straßenverkehr): Stufen 0–5</li>
-<li>Übertragung auf Landtechnik, z. B. von Herstellern auf Traktoren angewandt</li>
-<li>AEM-Stufenmodell für Non-Road-Maschinen (2025)</li>
-<li>Kernfrage je Stufe: Wer überwacht, wer greift ein?</li>
-</ul>
-</div><div class="column" style="width:48%;">
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>🖼 Geplante Darstellung</strong></p>
-<p>Treppengrafik mit 6 Stufen; je Stufe „Mensch macht“ / „Maschine macht“ als zwei Balken. Beispiele aus der Landtechnik zuordnen (Lenksystem, Vorgewendeautomatik, Leader-Follower, fahrerlos).</p>
+<section id="wer-überwacht-wer-greift-ein" class="slide level2">
+<h2>Wer überwacht, wer greift ein?</h2>
+
+<img data-src="kapitel01_files/figure-revealjs/cell-7-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<p>Die Stufe sagt, was der Mensch noch tun muss.</p>
 </div>
-</div>
-</div>
-</div></div>
-<div class="vertiefung">
-<p><strong>Kernaussage:</strong> Autonomiestufen beschreiben, wie viel Überwachung und Eingriff noch beim Menschen liegt.</p>
-<p><em>Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.</em></p>
-</div>
-</section>
-<section id="fahren-und-arbeiten" class="slide level2">
-<h2>Fahren UND Arbeiten</h2>
-<div class="columns">
-<div class="column" style="width:52%;">
-<ul>
-<li>Straßenfahrzeuge: Autonomie = Fahraufgabe</li>
-<li>Landmaschinen: Fahren und Arbeitsprozess sind gekoppelt</li>
-<li>Ag-ODD: Einsatzbereich beschreibt auch den Prozess, nicht nur die Umgebung</li>
-<li>Kernthese der Vorlesung: Autonom fahren heißt noch nicht autonom arbeiten</li>
-</ul>
-</div><div class="column" style="width:48%;">
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>🖼 Geplante Darstellung</strong></p>
-<p>Zwei Zahnräder „Fahren“ und „Arbeiten“, die ineinandergreifen; daneben Zitatbox mit der Kernthese.</p>
-</div>
-</div>
-</div>
-</div></div>
 <div class="quelle">
-<p>Felske et al.&nbsp;(2025), Ag-ODD, arXiv:2511.02937</p>
+<p>Vereinfacht nach <span class="citation" data-cites="aem2025">Association of Equipment Manufacturers (<a href="#/quellen" role="doc-biblioref" onclick="">2025</a>)</span></p>
 </div>
 <div class="vertiefung">
-<p><strong>Kernaussage:</strong> Eine autonome Landmaschine muss neben der Fahrt den Arbeitsprozess selbst überwachen und anpassen – das unterscheidet sie vom Robotaxi.</p>
-<p><em>Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.</em></p>
+<p>Aus dem Straßenverkehr kennt man die sechs Stufen der Norm SAE J3016. Der Herstellerverband AEM hat sie 2025 auf Maschinen übertragen, die nicht auf der Straße fahren. Entscheidend ist in jeder Stufe dieselbe Frage: Was macht der Mensch noch?</p>
+<p>Bis Stufe 2 sitzt er auf der Maschine und verantwortet den Ablauf. In <strong>Stufe 3</strong> erledigt die Maschine Aufgaben unter festgelegten Bedingungen, der Mensch überwacht aktiv und darf dabei auch außerhalb der Maschine sein. In <strong>Stufe 4</strong> arbeitet sie in einem abgegrenzten Bereich, und er greift nur bei Bedarf ein. Erst in <strong>Stufe 5</strong> ist keine Aufsicht mehr vorgesehen.</p>
+<p>Der Sprung von 4 auf 5 ist größer, als die Grafik vermuten lässt. Solange jemand eingreifen kann, darf die Maschine bei einer Störung anhalten und um Hilfe bitten. Ohne Aufsicht muss sie auch seltene Fälle selbst sicher beherrschen. Nennen Sie deshalb bei einer Maschine immer die Bedingungen, unter denen die Stufe gilt.</p>
+<p><strong>Weiterlernen</strong></p>
+<ul>
+<li>📖 <a href="https://www.aem.org/getmedia/ed13df2e-e7de-486a-98bb-5f7e3f306e46/AEM-Guidance-Document-Non-Print-Autonomy.pdf">AEM: Levels of Autonomy for Non-Road Equipment</a> – Originaldokument, Englisch, frei zugänglich</li>
+<li>🌐 <a href="https://www.aem.org/news/guidance-document-clears-up-ambiguity-around-nonroad-equipment-autonomy">AEM: Einführung zum Dokument</a> – warum eine gemeinsame Sprache nötig ist</li>
+</ul>
 </div>
 </section>
-<section id="aufgabenanalyse-was-macht-der-fahrer-heute" class="slide level2">
-<h2>Aufgabenanalyse: Was macht der Fahrer heute?</h2>
-<div class="columns">
-<div class="column" style="width:52%;">
-<ul>
-<li>Fahren: lenken, Geschwindigkeit, Vorgewende, Hindernisse</li>
-<li>Arbeiten: Gerät einstellen, Arbeitstiefe, Drehzahl, Ausbringmenge</li>
-<li>Beobachten: Arbeitsqualität, Verstopfungen, Verschleiß</li>
-<li>Organisieren: nachfüllen, tanken/laden, Reihenfolge der Flächen</li>
-</ul>
-</div><div class="column" style="width:48%;">
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>🖼 Geplante Darstellung</strong></p>
-<p>Fahrerkabine schematisch mit Sprechblasen, was der Fahrer gerade tut; die Aufgaben farbig nach Fahren/Arbeiten/Beobachten/Organisieren.</p>
+<section id="eine-zahl-reicht-nicht" class="slide level2">
+<h2>Eine Zahl reicht nicht</h2>
+<div class="nl-aufgabe">
+<p><strong>Aufgabe:</strong> Ordnen Sie die fünf Maschinen ein. Welche fährt gut, arbeitet aber schlecht?</p>
 </div>
+<div class="nn-widget" data-widget="autonomie">
+
 </div>
+<div class="quelle">
+<p>Eigene Einordnung; zwei Achsen nach <span class="citation" data-cites="felske2025">Felske u.&nbsp;a. (<a href="#/quellen" role="doc-biblioref" onclick="">2025</a>)</span></p>
 </div>
-</div></div>
 <div class="vertiefung">
-<p><strong>Kernaussage:</strong> Der Fahrer ist Sensor, Regler und Disponent zugleich; jede dieser Rollen muss ein autonomes System ersetzen.</p>
-<p><em>Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.</em></p>
+<p>Eine einzelne Stufe beschreibt eine Landmaschine unvollständig. Ein Traktor mit Lenksystem fährt fast von allein, sein Gerät stellt aber weiterhin der Mensch ein. Eine kameragesteuerte Hacke hält sich selbst an die Pflanzenreihe, während der Mensch fährt. Beide sind „ein bisschen autonom“, jedoch auf ganz verschiedene Weise.</p>
+<p>Deshalb trennen wir zwei Achsen: <strong>Fahren</strong> und <strong>Arbeiten</strong>. Auch das Ag-ODD-Konzept unterscheidet zwischen der Automatisierung der Fahrt und der des Arbeitsprozesses. Der Vorschlag in der Übung ist eine didaktische Einschätzung, keine amtliche Einstufung. Eine Stufe Unterschied ist gut begründbar. Interessant ist die Diskussion darüber.</p>
+<p>Suchen Sie im Raster die leere Ecke: Viele Systeme liegen weit rechts und unten. Der Mulcher B aus dem Film gehört dorthin. Der Weg nach oben rechts führt über Sensoren für das Arbeitsergebnis und über Regelungen, die darauf reagieren. Davon handeln vor allem die Kapitel 6 bis 9.</p>
+<p><strong>Weiterlernen</strong></p>
+<ul>
+<li>📖 <a href="https://arxiv.org/abs/2511.02937">Toward an Agricultural Operational Design Domain</a> – Felske u. a. (2025); enthält eine eigene Grafik mit beiden Achsen</li>
+</ul>
+</div>
+</section>
+<section id="sec-kreislauf" class="slide level2 unterkapitel">
+<h2>1.4 Der Kreislauf als roter Faden</h2>
+<p>Planen, fahren, arbeiten, Ergebnis erfassen, anpassen</p>
+</section>
+<section id="der-kreislauf-autonomer-arbeit" class="slide level2">
+<h2>Der Kreislauf autonomer Arbeit</h2>
+
+<img data-src="kapitel01_files/figure-revealjs/cell-8-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<p>Erst wer sein Ergebnis prüft und sich anpasst, arbeitet autonom.</p>
+</div>
+<div class="vertiefung">
+<p>Ein autonomer Arbeitsgang besteht aus fünf Phasen. <strong>Planen</strong> legt Auftrag, Route und Einstellungen fest. <strong>Fahren</strong> bringt die Maschine an den richtigen Ort. Beim <strong>Arbeiten</strong> führt das Gerät den eigentlichen Prozess aus. <strong>Ergebnis erfassen</strong> prüft, ob das Ziel erreicht ist. <strong>Anpassen</strong> ändert Einstellungen oder Plan, und der Kreislauf beginnt von vorn.</p>
+<p>Der Kreislauf läuft verschieden schnell. Eine Regelung passt die Fahrgeschwindigkeit in Sekunden an die Last an. Zwischen zwei Reihen lässt sich die Schnitthöhe ändern. Und die Erfahrungen einer Saison fließen in die Planung der nächsten ein.</p>
+<p>Dieses Bild begegnet Ihnen in jedem Kapitel wieder. Farbig ist dann nur der Teil, um den es gerade geht. Fragen Sie sich bei jeder neuen Technik, zu welcher Phase sie gehört und was fehlt, wenn man sie weglässt.</p>
+<p><strong>Weiterlernen</strong></p>
+<ul>
+<li>📖 <a href="https://arxiv.org/abs/2511.02937">Ag-ODD (2025)</a> – beschreibt, welche Umgebungs- und Prozessgrößen ein solcher Kreislauf kennen muss</li>
+</ul>
+</div>
+</section>
+<section id="unser-beispiel-der-autonome-mulcher" class="slide level2">
+<h2>Unser Beispiel: der autonome Mulcher</h2>
+<div class="fig-h380">
+<div id="7755410e" class="cell" data-execution_count="8">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="kapitel01_files/figure-revealjs/cell-9-output-1.svg" class="quarto-figure quarto-figure-center"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div class="kern">
+<p>Eine überschaubare Aufgabe, in der alle fünf Phasen vorkommen.</p>
+</div>
+<div class="quelle">
+<p>Eigene schematische Darstellung</p>
+</div>
+<div class="vertiefung">
+<p>Durch viele Kapitel begleitet uns ein elektrischer Mulcher, der in Obstanlagen das Gras zwischen den Baumreihen kurz hält. Die Aufgabe ist überschaubar und enthält trotzdem alles, was autonomes Arbeiten schwierig macht.</p>
+<p>Er <strong>fährt</strong> in engen Gassen, wo Baumkronen das Satellitensignal stören. Deshalb ergänzt ein LiDAR die Satellitenortung und misst den Abstand zu den Stämmen. Er <strong>arbeitet</strong> mit rotierenden Messern, deren Last vom Bewuchs abhängt; Motorstrom und Drehzahl zeigen, wie schwer sie es haben. Eine Kamera hinter dem Gerät <strong>erfasst das Ergebnis</strong>: Wo steht noch Gras? Daraus folgt die <strong>Anpassung</strong>, etwa langsamer zu fahren.</p>
+<p>Die Zeichnung ist schematisch. Aufbau und Sensoren werden in den Kapiteln 2 und 3 genauer beschrieben. In den Kapiteln 5, 6, 8 und 9 plant der Mulcher seine Bahnen, regelt seine Last, prüft seine Arbeit und meldet Störungen.</p>
+<p><strong>Weiterlernen</strong></p>
+<ul>
+<li>🌐 <a href="https://www.agriexpo.online/prod/agxeed-bv/product-190577-173008.html">AgBot 5.115T2, technische Daten</a> – Vergleich: Sensoren und Sicherheitseinrichtungen einer Serienmaschine</li>
+</ul>
+</div>
+</section>
+<section id="ein-arbeitsgang-im-kreislauf" class="slide level2">
+<h2>Ein Arbeitsgang im Kreislauf</h2>
+<div class="nn-widget" data-widget="film" data-film="videos/kreislauf.de" data-inhalt="Der Mulcher plant zwei Reihen mit 5 km/h, mäht Reihe 1 und lässt in dichtem Gras Lücken. Die Kamera findet die Lücken, er fährt mit 3 km/h weiter und mäht Reihe 2 vollständig.">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="videos/kreislauf.de.jpg"></p>
+<figcaption>Der Mulcher plant zwei Reihen mit 5 km/h, mäht Reihe 1 und lässt in dichtem Gras Lücken. Die Kamera findet die Lücken, er fährt mit 3 km/h weiter und mäht Reihe 2 vollständig.</figcaption>
+</figure>
+</div>
+</div>
+<div class="kern">
+<p>Reihe 1 liefert die Erfahrung, Reihe 2 nutzt sie.</p>
+</div>
+<div class="quelle">
+<p>Eigener Film (Beispielwerte)</p>
+</div>
+<div class="vertiefung">
+<p>Der Film zeigt zwei Reihen mit dichtem Gras in der Mitte. In Reihe 1 fährt der Mulcher mit 5 km/h und lässt im dichten Gras Streifen stehen. Die Kamera erkennt die Lücken. Für Reihe 2 senkt er das Tempo auf 3 km/h und mäht vollständig. Alle Werte sind Beispiele.</p>
+<p>Vergleichen Sie mit Mulcher B aus dem ersten Film: Beiden misslingt zunächst ein Teil der Arbeit. Der Unterschied liegt in den letzten beiden Phasen. Wer sein Ergebnis nicht erfasst, kann sich auch nicht anpassen.</p>
+<p>Der Film vereinfacht stark. In Wirklichkeit kostet langsameres Fahren Zeit und Energie, deshalb würde man nur im dichten Gras bremsen und nicht auf der ganzen Reihe. Offen bleibt auch, was mit den Lücken in Reihe 1 geschieht: noch einmal fahren oder hinnehmen? Solche Abwägungen behandelt Kapitel 8.</p>
+<p><strong>Weiterlernen</strong></p>
+<ul>
+<li>🌐 <a href="https://www.manim.community">Manim Community</a> – freie Python-Bibliothek, mit der die Filme dieses Kapitels entstanden sind</li>
+</ul>
 </div>
 <aside class="notes">
-<p>Interaktiv: Studierende sammeln in 2 Minuten Fahreraufgaben (Zuruf oder Umfrage) – danach mit der Folie vergleichen.</p>
+<p>Film bei „Erfassen“ anhalten und fragen: Was würden Sie jetzt ändern?</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -441,102 +675,111 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Hochschule Osnabrück
           display:block!important;
       }</style></aside>
 </section>
-<section id="sec-kreislauf" class="slide level2 unterkapitel">
-<h2>1.4 Der Kreislauf als roter Faden</h2>
-<p>Planen – Fahren – Arbeiten – Ergebnis erfassen – Anpassen</p>
-</section>
-<section id="der-kreislauf-autonomer-arbeit" class="slide level2">
-<h2>Der Kreislauf autonomer Arbeit</h2>
-<div class="columns">
-<div class="column" style="width:52%;">
-<ul>
-<li><strong>Planen:</strong> Auftrag, Route, Parameter</li>
-<li><strong>Fahren:</strong> lokalisieren, navigieren, ausweichen</li>
-<li><strong>Arbeiten:</strong> Gerät steuern, Prozess ausführen</li>
-<li><strong>Ergebnis erfassen:</strong> Qualität messen</li>
-<li><strong>Anpassen:</strong> Parameter und Plan nachführen</li>
-</ul>
-</div><div class="column" style="width:48%;">
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>🖼 Geplante Darstellung</strong></p>
-<p>Große Kreislaufgrafik mit fünf Segmenten (wird in jedem Kapitel wiederverwendet, aktuelles Segment hervorgehoben). Später als Python-Grafik in einer gemeinsamen fig.py.</p>
-</div>
-</div>
-</div>
-</div></div>
-<div class="vertiefung">
-<p><strong>Kernaussage:</strong> Der Kreislauf verbindet alle Kapitel: Jedes Kapitel vertieft ein Segment.</p>
-<p><em>Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.</em></p>
-</div>
-</section>
-<section id="laufendes-beispiel-der-mulcher" class="slide level2">
-<h2>Laufendes Beispiel: der Mulcher</h2>
-<div class="columns">
-<div class="column" style="width:52%;">
-<ul>
-<li>Elektrischer Mulcher in Obstanlagen und Weihnachtsbaumkulturen</li>
-<li>Fahren: zwischen Baumreihen, unter Kronen</li>
-<li>Arbeiten: Schnitthöhe, Drehzahl, Last</li>
-<li>Ergebnis: Mulchbild, ausgelassene Stellen</li>
-<li>Taucht in den Kapiteln 2, 3, 5, 6, 8 und 9 wieder auf</li>
-</ul>
-</div><div class="column" style="width:48%;">
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>🖼 Geplante Darstellung</strong></p>
-<p>Eigenes Foto des Mulchers aus der AG (falls vorhanden) mit eingezeichneten Kreislauf-Phasen; sonst Skizze Draufsicht Baumreihe mit Mulcher.</p>
-</div>
-</div>
-</div>
-</div></div>
-<div class="vertiefung">
-<p><strong>Kernaussage:</strong> Am Mulcher lässt sich jede Phase des Kreislaufs an einem greifbaren Beispiel zeigen.</p>
-<p><em>Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.</em></p>
-</div>
-</section>
 <section id="aufbau-der-vorlesung-und-des-praktikums" class="slide level2">
 <h2>Aufbau der Vorlesung und des Praktikums</h2>
-<div class="columns">
-<div class="column" style="width:52%;">
-<ul>
-<li>11 Kapitel entlang des Kreislaufs</li>
-<li>Praktikum: 6 Termine mit ROS 2 auf Scout-Mini-Robotern, synchron zur Vorlesung</li>
-<li>Danach: Hausarbeit</li>
-<li>Lernskript, Mehr-dazu-Texte und KI-Tutor zum Nacharbeiten</li>
-</ul>
-</div><div class="column" style="width:48%;">
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>🖼 Geplante Darstellung</strong></p>
-<p>Zeitstrahl über das Semester: Vorlesungskapitel oben, Praktikumstermine unten, Pfeile für die Synchronisation; Hausarbeit als Block am Ende.</p>
+
+<img data-src="kapitel01_files/figure-revealjs/cell-10-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<p>Die Vorlesung liefert die Konzepte, das Praktikum setzt sie um.</p>
 </div>
-</div>
-</div>
-</div></div>
 <div class="vertiefung">
-<p><strong>Kernaussage:</strong> Vorlesung liefert die Konzepte, das Praktikum die praktische Umsetzung mit ROS 2.</p>
-<p><em>Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.</em></p>
+<p>Die elf Kapitel folgen dem Kreislauf; die Farben entsprechen seinen Phasen. Die Kapitel 2 bis 5 bringen die Maschine zum Fahren, 6 und 7 behandeln das Arbeiten, 8 die Qualität und 9 den Umgang mit Störungen. Kapitel 1, 10 und 11 bilden den Rahmen. Die Zuordnung ist vereinfacht, denn viele Themen berühren mehrere Phasen.</p>
+<p>Das <strong>Praktikum</strong> begleitet die Kapitel 2 bis 8 mit sechs Terminen. Sie arbeiten mit ROS 2, erst in der Simulation und dann am echten Roboter zwischen Obstbaumreihen. ROS 2 kommt nur im Praktikum vor; in der Vorlesung geht es um die Konzepte dahinter.</p>
+<p>Zum Nacharbeiten gibt es zu jeder Folie den Text „Mehr dazu“ (Taste <strong>I</strong>), das Lernskript mit allen Texten am Stück und den KI-Tutor (Taste <strong>K</strong>), der die aktuelle Folie kennt.</p>
+<p><strong>Weiterlernen</strong></p>
+<ul>
+<li>🌐 <a href="https://sstiene.github.io/agriculture_robotics/">Kursübersicht</a> – alle Kapitel und die sechs Praktikumstermine</li>
+<li>🌐 <a href="https://github.com/sstiene/agriculture_robotics/blob/main/AI-TUTOR.md">Anleitung zum KI-Tutor</a> – Einrichtung und Tipps, Englisch</li>
+</ul>
 </div>
 </section>
 <section id="kapitel-1-auf-einen-blick" class="slide level2">
 <h2>Kapitel 1 auf einen Blick</h2>
 <ul>
-<li>Agrarrobotik wird von Arbeitskräftemangel, Präzision und Umweltzielen getrieben</li>
-<li>Systemklassen reichen vom Kleinroboter bis zum autonomen Traktor</li>
-<li>Autonomie heißt in der Landwirtschaft Fahren <strong>und</strong> Arbeiten</li>
-<li>Der Kreislauf Planen – Fahren – Arbeiten – Ergebnis erfassen – Anpassen ist der rote Faden</li>
+<li><strong>Fahren ist nicht arbeiten:</strong> Der Fahrer ist auch Sensor, Regler und Disponent</li>
+<li><strong>Treiber:</strong> weniger Arbeitskräfte, Bodenschutz, Präzision, Nachweispflichten</li>
+<li><strong>Vier Klassen:</strong> Traktor, Geräteträger, Spezialroboter, Anbaugerät</li>
+<li><strong>Autonomie</strong> hat zwei Achsen: Fahren und Arbeiten</li>
+<li><strong>Roter Faden:</strong> Planen – Fahren – Arbeiten – Ergebnis erfassen – Anpassen</li>
 </ul>
 <div class="vertiefung">
 <p><strong>Zur Selbstkontrolle</strong> – können Sie …</p>
 <ol type="1">
-<li>Nennen Sie drei Treiber der Agrarrobotik.</li>
-<li>Warum reicht ein Stufenmodell aus dem Straßenverkehr für Landmaschinen nicht aus?</li>
-<li>Welche Aufgaben des Fahrers muss ein autonomes System übernehmen?</li>
+<li>die vier Aufgabengruppen des Fahrers nennen und je ein Beispiel geben?</li>
+<li>erklären, warum ein Mulcher perfekt fahren und trotzdem schlecht arbeiten kann?</li>
+<li>drei Treiber der Agrarrobotik mit einer Zahl belegen?</li>
+<li>ein neues System einer der vier Klassen zuordnen und das begründen?</li>
+<li>die Flächenleistung aus Arbeitsbreite und Geschwindigkeit berechnen?</li>
+<li>begründen, warum eine einzelne Autonomiestufe für Landmaschinen nicht ausreicht?</li>
+<li>die fünf Phasen des Kreislaufs am Mulcher beschreiben?</li>
 </ol>
+</div>
+</section>
+<section id="quellen" class="slide level2 quellen smaller scrollable">
+<h2>Quellen</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" style="font-size: .66em; line-height: 1.15" role="list">
+<div id="ref-agriexpo2024" class="csl-entry" role="listitem">
+AgriExpo. 2024. <em>Crawler tractor AgBot 5.115T2, AgXeed B.V.</em> <a href="https://www.agriexpo.online/prod/agxeed-bv/product-190577-173008.html">https://www.agriexpo.online/prod/agxeed-bv/product-190577-173008.html</a>.
+</div>
+<div id="ref-agxeed2026" class="csl-entry" role="listitem">
+AgXeed. 2026. <em>AgBot W3 series</em>. <a href="https://www.agxeed.com/solutions/agbots/agbot-w3-series/">https://www.agxeed.com/solutions/agbots/agbot-w3-series/</a>.
+</div>
+<div id="ref-aem2025" class="csl-entry" role="listitem">
+Association of Equipment Manufacturers. 2025. <em>Levels of Autonomy for Non-Road Equipment</em>. <a href="https://www.aem.org/getmedia/ed13df2e-e7de-486a-98bb-5f7e3f306e46/AEM-Guidance-Document-Non-Print-Autonomy.pdf">https://www.aem.org/getmedia/ed13df2e-e7de-486a-98bb-5f7e3f306e46/AEM-Guidance-Document-Non-Print-Autonomy.pdf</a>.
+</div>
+<div id="ref-farmequipment2026" class="csl-entry" role="listitem">
+Farm Equipment. 2026. <em>Farmers Gain Trust in Autonomy with PTx OutRun Retrofit Kit</em>. <a href="https://www.farm-equipment.com/articles/25473-technology-corner-farmers-gain-trust-in-autonomy-with-ptx-outrun-retrofit-kit">https://www.farm-equipment.com/articles/25473-technology-corner-farmers-gain-trust-in-autonomy-with-ptx-outrun-retrofit-kit</a>.
+</div>
+<div id="ref-farmprogress2025" class="csl-entry" role="listitem">
+Farm Progress. 2025. <em>John Deere rolls out autonomous tractors</em>. <a href="https://www.farmprogress.com/farming-equipment/01249001-slideshow">https://www.farmprogress.com/farming-equipment/01249001-slideshow</a>.
+</div>
+<div id="ref-farmdroid2023" class="csl-entry" role="listitem">
+FarmDroid. 2023. <em>FD20 Factsheet: Automatic Seeding and Weeding Robot</em>. <a href="https://farmdroid.com/wp-content/uploads/Factsheet-FD20-Metricimperial-2023.pdf">https://farmdroid.com/wp-content/uploads/Factsheet-FD20-Metricimperial-2023.pdf</a>.
+</div>
+<div id="ref-farmdroid2026" class="csl-entry" role="listitem">
+FarmDroid. 2026. <em>The investment case for a field robot that seeds and weeds</em>. <a href="https://farmdroid.com/blog/the-investment-case-for-a-field-robot-that-seeds-and-weeds/">https://farmdroid.com/blog/the-investment-case-for-a-field-robot-that-seeds-and-weeds/</a>.
+</div>
+<div id="ref-felske2025" class="csl-entry" role="listitem">
+Felske, Mirco, Jannik Redenius, Georg Happich, und Julius Schöning. 2025. <em>Toward an Agricultural Operational Design Domain: A Framework</em>. <a href="https://arxiv.org/abs/2511.02937">https://arxiv.org/abs/2511.02937</a>.
+</div>
+<div id="ref-futurefarming2024" class="csl-entry" role="listitem">
+Future Farming. 2024. <em>Field robot Lero.03 offers extensive navigation and versatility</em>. <a href="https://www.futurefarming.com/crop-solutions/field-robot-lero-03-offers-extensive-navigation-and-versatility/">https://www.futurefarming.com/crop-solutions/field-robot-lero-03-offers-extensive-navigation-and-versatility/</a>.
+</div>
+<div id="ref-futurefarming2026" class="csl-entry" role="listitem">
+Future Farming. 2026. <em>Robotti is back: UK company Autonomous Agri Solutions steps in to secure the robot’s future</em>. <a href="https://www.futurefarming.com/tech-in-focus/field-robots/robotti-is-back-uk-company-autonomous-agri-solutions-steps-in-to-secure-the-robot-s-future/">https://www.futurefarming.com/tech-in-focus/field-robots/robotti-is-back-uk-company-autonomous-agri-solutions-steps-in-to-secure-the-robot-s-future/</a>.
+</div>
+<div id="ref-gleed2026" class="csl-entry" role="listitem">
+Gleed, Graham. 2026. <em>Everyone Agrees Autonomous Systems Have a Place in Agriculture. So Why Aren’t They Finding One? Precision Farming Dealer</em>. <a href="https://www.precisionfarmingdealer.com/blogs/1-from-the-virtual-terminal/post/7108-everyone-agrees-autonomous-systems-have-a-place-in-agriculture-so-why-arent-they-finding-one">https://www.precisionfarmingdealer.com/blogs/1-from-the-virtual-terminal/post/7108-everyone-agrees-autonomous-systems-have-a-place-in-agriculture-so-why-arent-they-finding-one</a>.
+</div>
+<div id="ref-hekkert2026" class="csl-entry" role="listitem">
+Hekkert, Geert. 2026. <em>Can second-hand robots make autonomous farming affordable for smaller growers? Future Farming</em>. <a href="https://www.futurefarming.com/tech-in-focus/field-robots/can-second-hand-robots-make-autonomous-farming-affordable-for-smaller-growers/">https://www.futurefarming.com/tech-in-focus/field-robots/can-second-hand-robots-make-autonomous-farming-affordable-for-smaller-growers/</a>.
+</div>
+<div id="ref-keller2022" class="csl-entry" role="listitem">
+Keller, Thomas, und Dani Or. 2022. <span>„Farm vehicles approaching weights of sauropods exceed safe mechanical limits for soil functioning“</span>. <em>Proceedings of the National Academy of Sciences</em> 119 (21): e2117699119. <a href="https://doi.org/10.1073/pnas.2117699119">https://doi.org/10.1073/pnas.2117699119</a>.
+</div>
+<div id="ref-lwk2026" class="csl-entry" role="listitem">
+Landwirtschaftskammer Niedersachsen. 2026. <em>Dokumentationspflicht von Pflanzenschutzmittel-Anwendungen: Neue Vorgaben ab 2026</em>. <a href="https://www.pflanzenschutzdienst-niedersachsen.de/pflanzenschutz/news/29578_Dokumentationspflicht_von_Pflanzenschutzmittel-Anwendungen_Neue_Vorgaben_ab_2026">https://www.pflanzenschutzdienst-niedersachsen.de/pflanzenschutz/news/29578_Dokumentationspflicht_von_Pflanzenschutzmittel-Anwendungen_Neue_Vorgaben_ab_2026</a>.
+</div>
+<div id="ref-profi2026" class="csl-entry" role="listitem">
+<span class="nocase">profi</span>. 2026. <em>Autonomous Agri Solutions (AAS) rettet Robotti durch Übernahme der Vermögenswerte des Feldroboters</em>. <a href="https://www.profi.de/aktuell/aktuelle-meldungen/aas-rettet-robotti-durch-ubernahme-der-vermogenswerte-des-feldroboters-20032238.html">https://www.profi.de/aktuell/aktuelle-meldungen/aas-rettet-robotti-durch-ubernahme-der-vermogenswerte-des-feldroboters-20032238.html</a>.
+</div>
+<div id="ref-azghadi2025" class="csl-entry" role="listitem">
+Rahimi Azghadi, Mostafa, Alex Olsen, Jake Wood, u.&nbsp;a. 2025. <em>Precision Robotic Spot-Spraying: Reducing Herbicide Use and Enhancing Environmental Outcomes in Sugarcane</em>. <a href="https://arxiv.org/abs/2401.13931">https://arxiv.org/abs/2401.13931</a>.
+</div>
+<div id="ref-robagri2025" class="csl-entry" role="listitem">
+RobAgri. 2025. <em>Naïo Technologies : Reprise partielle et maintien d’emplois pour l’entreprise de robots agricoles</em>. <a href="https://portail.robagri.fr/blog/le-coin-veille-2/naio-technologies-reprise-partielle-et-maintien-d-emplois-pour-l-entreprise-de-robots-agricoles-32">https://portail.robagri.fr/blog/le-coin-veille-2/naio-technologies-reprise-partielle-et-maintien-d-emplois-pour-l-entreprise-de-robots-agricoles-32</a>.
+</div>
+<div id="ref-destatis2024" class="csl-entry" role="listitem">
+Statistisches Bundesamt. 2024. <em>Rund 7 800 landwirtschaftliche Betriebe weniger seit dem Jahr 2020. Pressemitteilung Nr. 021</em>. <a href="https://www.destatis.de/DE/Presse/Pressemitteilungen/2024/01/PD24_021_41.html">https://www.destatis.de/DE/Presse/Pressemitteilungen/2024/01/PD24_021_41.html</a>.
+</div>
+<div id="ref-producer2026" class="csl-entry" role="listitem">
+The Western Producer. 2026. <em>Carbon ATK autonomous retrofit designed for large-acre farming</em>. <a href="https://www.producer.com/crops/carbon-atk-autonomous-retrofit-designed-for-large-acre-farming/">https://www.producer.com/crops/carbon-atk-autonomous-retrofit-designed-for-large-acre-farming/</a>.
+</div>
+<div id="ref-topagrar2023" class="csl-entry" role="listitem">
+<span class="nocase">top agrar</span>. 2024. <em>Deutlich weniger Arbeitskräfte in der Landwirtschaft von 2020 bis 2023</em>. <a href="https://www.topagrar.com/betriebsleitung/news/7-weniger-arbeitskraefte-in-der-landwirtschaft-von-2020-bis-2023-20002802.html">https://www.topagrar.com/betriebsleitung/news/7-weniger-arbeitskraefte-in-der-landwirtschaft-von-2020-bis-2023-20002802.html</a>.
+</div>
+<div id="ref-topagrar2025" class="csl-entry" role="listitem">
+<span class="nocase">top agrar</span>. 2025. <em>Autonome Landtechnik: Krone und Lemken starten 2028 den Verkauf der Einheit Combined Powers</em>. <a href="https://www.topagrar.com/technik/news/krone-und-lemken-wollen-mit-agrarroboter-combined-powers-2028-auf-den-markt-a-20020226.html">https://www.topagrar.com/technik/news/krone-und-lemken-wollen-mit-agrarroboter-combined-powers-2028-auf-den-markt-a-20020226.html</a>.
+</div>
 </div>
 
 </section>
@@ -759,6 +1002,8 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Hochschule Osnabrück
       });
     </script>
     <script src="beispiel.js"></script>
+    <script src="agrar.js"></script>
+    <script src="einfuehrung.js"></script>
     <script src="../kurs.js"></script>
     <script src="widgets.js"></script>
     <script id="quarto-html-after-body" type="application/javascript">

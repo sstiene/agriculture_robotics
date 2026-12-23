@@ -1,6 +1,10 @@
 ## Lernziele
 
-<!-- ENTWURF (Stand 06.12.2026): Stichpunkte und geplante Darstellungen. Abbildungen, Erklärtexte (vertiefung) und englische Fassung folgen. -->
+```{python}
+#| include: false
+from planungfig import *
+L = 'de'
+```
 
 ::: {.lernziele .zweispaltig}
 In diesem Kapitel lernen Sie:
@@ -12,214 +16,275 @@ In diesem Kapitel lernen Sie:
 
 ## 5.1 Flächen abdecken {#sec-abdeckung .unterkapitel}
 
-Coverage Path Planning
+Von der Feldgrenze zu den Bahnen
 
 ## Einordnung: Wo stehen wir im Kreislauf?
 
-:::: {.columns}
-::: {.column width="52%"}
-- Schwerpunkt dieses Kapitels: **Planen und Fahren**
-- Kreislauf: Planen – Fahren – Arbeiten – Ergebnis erfassen – Anpassen
-- Laufendes Beispiel: der Mulcher
-:::
-::: {.column width="48%"}
-::: {.callout-note appearance="simple" icon=false}
-**🖼 Geplante Darstellung**
+```{python}
+#| fig-align: center
+kreislauf(L, aktiv=[0, 1])
+```
 
-Wiederkehrende Kreislaufgrafik aus Kapitel 1; die Phasen dieses Kapitels farbig hervorgehoben, die übrigen grau.
+::: {.kern}
+Aus einem Auftrag wird eine Bahn, aus der Bahn eine Lenkbewegung.
 :::
-:::
-::::
 
 ::: {.vertiefung}
-**Kernaussage:** Dieses Kapitel vertieft den Kreislauf im Bereich Planen und Fahren.
+Dieses Kapitel verbindet zwei Phasen. Beim **Planen** entsteht aus dem Auftrag „Mulche die Anlage Nord“ eine Folge von Bahnen, Wendungen und Ladestopps. Beim **Fahren** hält ein Regler die Maschine auf dieser Bahn.
 
-*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+Beides hängt zusammen. Ein Plan mit engen Kurven nützt nichts, wenn die Maschine sie nicht fahren kann (Kapitel 2). Und eine genaue Regelung hilft wenig, wenn die Position unsicher ist (Kapitel 4). Am Ende geht es um die größere Frage, was passiert, wenn der Plan nicht aufgeht.
 :::
 
-## Coverage-Planung
+## In welche Richtung fahren?
 
-:::: {.columns}
-::: {.column width="52%"}
-- Ziel: Fläche vollständig und überlappungsarm bearbeiten
-- Bahnen parallel zur längsten Kante oder zu Reihen
-- Arbeitsbreite bestimmt Bahnabstand
-- Hindernisse und unregelmäßige Ränder
+::: {.nl-aufgabe}
+**Aufgabe:** Finden Sie die schnellste Richtung. Bleibt sie gleich, wenn Sie die Arbeitsbreite ändern?
 :::
-::: {.column width="48%"}
-::: {.callout-note appearance="simple" icon=false}
-**🖼 Geplante Darstellung**
 
-Feldpolygon mit eingezeichneten Bahnen in zwei Richtungen; Vergleich der Anzahl Wendungen (Python-Grafik).
+::: {.nn-widget data-widget="bahnen"}
 :::
+
+::: {.quelle}
+6 km/h, 24 s je Wendung, Vorgewende vernachlässigt; vgl. @mier2023
 :::
-::::
 
 ::: {.vertiefung}
-**Kernaussage:** Die Bahnrichtung bestimmt Anzahl der Wendungen und damit Zeit, Energie und Bodenbelastung.
+**Coverage-Planung** sucht Bahnen, die eine Fläche vollständig und mit wenig Überlappung abdecken. Der Bahnabstand folgt aus der Arbeitsbreite. Frei wählbar ist vor allem die **Richtung**, und sie entscheidet über die Zahl der Wendungen.
 
-*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+Die gefahrene Strecke auf dem Feld bleibt fast gleich, egal in welche Richtung man fährt. Die Wendungen aber kosten Zeit, Energie und Bodenschonung. Das Widget rechnet mit 6 km/h und 24 Sekunden je Wendung. Meist gewinnt die Richtung entlang der längsten Kante, weil sie wenige lange Bahnen ergibt.
+
+In der Praxis kommen weitere Gründe hinzu: Am Hang fährt man quer zum Gefälle, um Erosion zu bremsen, oder längs dazu, damit die Maschine nicht abrutscht. In Baum- und Weinanlagen ist die Richtung durch die Reihen vorgegeben. Hindernisse teilen das Feld in Teilflächen, die einzeln geplant werden.
+
+**Weiterlernen**
+
+- 📖 [Fields2Cover](https://arxiv.org/abs/2210.07838) – offene Bibliothek für Vorgewende, Bahnen, Route und Wenden
 :::
 
-## Vorgewende
+## Warum kleine Felder teuer sind
 
-:::: {.columns}
-::: {.column width="52%"}
-- Vorgewende für das Wenden reservieren
-- Breite hängt von Wenderadius und Gerät ab
-- Vorgewende wird am Ende extra bearbeitet
-- Fahrmuster: Beet, Schleife, Bahnüberspringen
-:::
-::: {.column width="48%"}
-::: {.callout-note appearance="simple" icon=false}
-**🖼 Geplante Darstellung**
+```{python}
+#| fig-align: center
+vorgewende(L)
+```
 
-Draufsicht Feld mit Vorgewende und drei Wendemustern; Kennzahl „Anteil Vorgewende an Gesamtfläche“.
+::: {.kern}
+Halbe Wendebreite hilft kleinen Feldern am meisten.
 :::
+
+::: {.quelle}
+Eigene Rechnung, rechteckige Felder, maßstäblich gezeichnet
 :::
-::::
 
 ::: {.vertiefung}
-**Kernaussage:** Das Vorgewende ist ein Kompromiss zwischen Wendefläche und Bearbeitung – bei kleinen Feldern wird es teuer.
+Das Vorgewende geht nicht verloren, es wird am Schluss gesondert bearbeitet. Aber dort wird gewendet, rangiert und mehrfach gefahren, der Boden leidet und die Leistung sinkt. Bei 12 m Breite rund um das Feld macht es auf 8 ha gut 17 % der Fläche aus, auf 2 ha 33 % und auf einem halben Hektar 60 %.
 
-*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+Die Rechnung: Ein Feld von 100 m × 50 m hat 5 000 m². Zieht man ringsum 12 m ab, bleiben 76 m × 26 m, also 1 976 m². Der Rest ist Vorgewende.
+
+Daraus folgt ein Vorteil für wendige, kurze Maschinen. Halbiert sich die Vorgewendebreite, gewinnen gerade kleine und unregelmäßige Flächen, auf denen große Technik unwirtschaftlich ist. In Obstanlagen genügt meist ein Vorgewende an beiden Reihenenden.
+
+**Weiterlernen**
+
+- 📖 [Fields2Cover](https://arxiv.org/abs/2210.07838) – offene Bibliothek für Vorgewende, Bahnen, Route und Wenden
+:::
+
+## Wie kommt er in die nächste Gasse?
+
+::: {.nl-aufgabe}
+**Aufgabe:** Wie schmal darf das Vorgewende sein? Vergleichen Sie beide Wege und beide Hecklängen.
+:::
+
+::: {.nn-widget data-widget="wende"}
+:::
+
+::: {.quelle}
+Hybrid A\* nach @dolgov2010, berechnet mit @sakai2018 (MIT-Lizenz); Beispielmaße
+:::
+
+::: {.vertiefung}
+Am Reihenende muss der Mulcher um den letzten Baum herum. Um die Grasnarbe zu schonen, fährt er keine engeren Bögen als gut 2 m Radius (Kapitel 2), die nächste Gasse ist aber nur 3,5 m entfernt. Ein einfacher Bogen bräuchte über 4,5 m. Also muss er rangieren. Überspringt er eine Gasse, passt der Bogen, und er kommt ohne Rückwärtsfahren aus. Die ausgelassenen Gassen sind dann auf dem Rückweg dran.
+
+Den Weg sucht **Hybrid A\***. Der bekannte Suchalgorithmus A\* hüpft von Kästchen zu Kästchen. Hybrid A\* probiert stattdessen Bogenstücke aus, die das Fahrzeug wirklich fahren kann, vorwärts und rückwärts. Jedes Zurücksetzen kostet Strafpunkte. Am Ende gewinnt der günstigste gefundene Weg, nicht unbedingt der bestmögliche.
+
+Beachten Sie das **Heck**. Mit 1,3 m Überstand findet der Planer erst ab 5 m Vorgewende einen Weg, mit 0,6 m schon ab 3,5 m. Die Maße sind Beispielwerte. Für die Zeit rechnen wir mit 3 km/h und 4 Sekunden je Richtungswechsel.
+
+**Weiterlernen**
+
+- 💻 [PythonRobotics: Hybrid A*](https://github.com/AtsushiSakai/PythonRobotics/tree/master/PathPlanning/HybridAStar) – Python-Skript zum Ausprobieren, Englisch
 :::
 
 ## 5.2 Bahnfolge {#sec-bahn .unterkapitel}
 
 Vom Plan zur Lenkbewegung
 
-## Der Reihe folgen
+## Zwei Zahlen zum Lenken
 
-:::: {.columns}
-::: {.column width="52%"}
-- Sollbahn aus Karte oder aus Reihenerkennung
-- Querabweichung und Winkelfehler als Regelgrößen
-- Beispiel Mulcher: Mitte der Fahrgasse halten
-:::
-::: {.column width="48%"}
-::: {.callout-note appearance="simple" icon=false}
-**🖼 Geplante Darstellung**
+```{python}
+#| fig-align: center
+abweichung(L)
+```
 
-Skizze Fahrgasse mit Sollbahn, Querabweichung $e$ und Winkelfehler $\psi$.
+::: {.kern}
+Wie weit daneben, und wie schief? Mehr muss der Regler nicht wissen.
 :::
+
+::: {.quelle}
+Eigene schematische Darstellung
 :::
-::::
 
 ::: {.vertiefung}
-**Kernaussage:** Bahnfolge regelt Querabweichung und Kurswinkel – egal ob die Sollbahn aus GNSS-Karte oder Reihenerkennung stammt.
+Um einer Bahn zu folgen, genügen zwei Größen. Die **Querabweichung** $e$ sagt, wie weit die Maschine seitlich neben der Bahn ist. Der **Winkelfehler** $\psi$ sagt, wie schief sie dazu steht. Ein Regler, der nur auf $e$ achtet, lenkt zu lange und schießt über die Bahn hinaus. Erst mit dem Winkel weiß er, dass er schon auf dem richtigen Weg zurück ist.
 
-*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+Woher die Bahn stammt, spielt für den Regler keine Rolle. Auf dem Acker kommt sie aus der Karte und wird mit RTK-GNSS verglichen. In der Obstanlage liefert die Reihenerkennung aus Kapitel 4 Abstand und Winkel direkt; die Sollbahn ist dann die Mitte der Gasse.
+
+Wie genau muss es sein? Beim Mulchen genügen einige Zentimeter, beim Hacken dicht an der Pflanze zählt jeder. Prüfen Sie außerdem, **welcher Punkt** der Maschine auf der Bahn bleiben soll. Beim Hackgerät ist es das Werkzeug und nicht die Mitte des Fahrzeugs.
 :::
 
-## Pure Pursuit
+## Wie weit voraus schauen?
 
-:::: {.columns}
-::: {.column width="52%"}
-- Zielpunkt in Vorausschaudistanz $L_d$ auf der Bahn
-- Krümmung $\kappa = \frac{2 \sin\alpha}{L_d}$
-- Kleines $L_d$: genau, aber unruhig; großes $L_d$: ruhig, schneidet Kurven
+::: {.nl-aufgabe}
+**Aufgabe:** Suchen Sie eine gute Vorausschau für 3 km/h. Funktioniert sie auch bei 10 km/h?
 :::
-::: {.column width="48%"}
-::: {.callout-note appearance="simple" icon=false}
-**🖼 Geplante Darstellung**
 
-Interaktives Widget: Bahn, Fahrzeug, Schieberegler für $L_d$, gefahrene Bahn wird gezeichnet.
+::: {.nn-widget data-widget="purepursuit"}
 :::
+
+::: {.quelle}
+Simulation mit träger Lenkung (0,35 s); Verfahren nach @coulter1992
 :::
-::::
 
 ::: {.vertiefung}
-**Kernaussage:** Pure Pursuit ist einfach und robust; die Vorausschaudistanz ist der wichtigste Einstellparameter.
+**Pure Pursuit** ahmt nach, wie Menschen lenken: Man schaut auf einen Punkt voraus und fährt im Bogen dorthin. Liegt der Zielpunkt im Abstand $L_d$ unter dem Winkel $\alpha$, hat der Bogen die Krümmung $\kappa = \frac{2 \sin\alpha}{L_d}$. Das wiederholt der Regler viele Male pro Sekunde.
 
-*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+Der wichtigste Parameter ist die **Vorausschaudistanz** $L_d$. Ist sie klein, folgt die Maschine genau, wird bei höherem Tempo aber unruhig, weil die Lenkung nicht nachkommt. Ist sie groß, fährt sie ruhig und schneidet die Kurven. Viele Umsetzungen vergrößern $L_d$ deshalb mit der Geschwindigkeit.
+
+Das Verfahren stammt aus der mobilen Robotik der 1980er-Jahre und wird bis heute genutzt, auch als Variante in Nav2. Es rechnet nicht mit Schlupf: Am Hang fährt die Maschine dauerhaft ein Stück unterhalb der Bahn. Dagegen hilft ein zusätzlicher Regelanteil.
+
+**Weiterlernen**
+
+- 📖 [Implementation of the Pure Pursuit Path Tracking Algorithm](https://www.ri.cmu.edu/publications/implementation-of-the-pure-pursuit-path-tracking-algorithm/) – Coulter (1992), kurz und gut lesbar, Englisch
 :::
 
-## Nav2 im Praktikum
+## Geht es auch ohne Vorausschau?
 
-:::: {.columns}
-::: {.column width="52%"}
-- Globaler Planer, lokaler Regler, Kostenkarten
-- Behavior Trees steuern den Ablauf
-- Praktikumstermin: Wegpunkte mit Nav2 auf dem Scout Mini
+::: {.nl-aufgabe}
+**Aufgabe:** Bringen Sie Pure Pursuit bei 12 km/h zum Schaukeln. Was macht Stanley bei demselben Tempo?
 :::
-::: {.column width="48%"}
-::: {.callout-note appearance="simple" icon=false}
-**🖼 Geplante Darstellung**
 
-Architekturbild Nav2 (eigene vereinfachte Zeichnung): BT Navigator, Planner, Controller, Costmaps.
+::: {.nn-widget data-widget="stanley"}
 :::
+
+::: {.quelle}
+Simulation mit träger Lenkung (0,35 s); Stanley nach @thrun2006, Umsetzung angelehnt an @sakai2018
 :::
-::::
 
 ::: {.vertiefung}
-**Kernaussage:** Nav2 setzt die Konzepte dieses Kapitels als ROS-2-Framework um.
+Der **Stanley-Regler** ist nach dem Roboterauto benannt, das 2005 die DARPA Grand Challenge gewann. Er schaut nicht voraus, sondern verrechnet genau die beiden Zahlen von vorhin: $\delta = \psi + \arctan\frac{k \cdot e}{v}$. Der erste Teil richtet die Maschine parallel zur Bahn aus, der zweite zieht sie seitlich heran. Durch die Teilung durch das Tempo $v$ lenkt sie bei schneller Fahrt sanfter.
 
-*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+Entscheidend ist, **welcher Punkt** geregelt wird. Stanley hält die **Vorderachse** auf der Bahn. In der Kurve läuft die Hinterachse dann innen, hier um gut 20 cm. Pure Pursuit führt die Hinterachse und ist bei langsamer Fahrt mit kurzer Vorausschau genauer. Bei 12 km/h und kurzer Vorausschau schaukelt er sich dagegen auf, während Stanley ruhig bleibt.
+
+Keiner der beiden ist also immer besser. Hängt das Werkzeug am Heck, zählt die Hinterachse. Und jeder Regler braucht seine Einstellung für das Tempo, mit dem gearbeitet wird.
+
+**Weiterlernen**
+
+- 💻 [PythonRobotics: Stanley Control](https://github.com/AtsushiSakai/PythonRobotics/tree/master/PathTracking/stanley_control) – Python-Skript zum Ausprobieren, Englisch
+- 💻 [PythonRobotics: Pure Pursuit](https://github.com/AtsushiSakai/PythonRobotics/tree/master/PathTracking/pure_pursuit) – Python-Skript zum Ausprobieren, Englisch
+:::
+
+## Wer macht was in Nav2?
+
+```{python}
+#| fig-align: center
+nav2(L)
+```
+
+::: {.kern}
+Planner sucht den Weg, Controller fährt ihn, Behaviors helfen aus der Klemme.
+:::
+
+::: {.quelle}
+Vereinfacht nach @nav2
+:::
+
+::: {.vertiefung}
+**Nav2** ist das Navigationspaket von ROS 2, mit dem Sie im Praktikum arbeiten. Es trennt die Aufgaben sauber. Der **Planner** sucht einen Weg zum Ziel und benutzt dafür die globale **Kostenkarte**. Der **Controller** folgt diesem Weg und weicht dabei aus; er schaut nur auf die nähere Umgebung. Pure Pursuit ist einer der möglichen Controller. Die **Behaviors** greifen ein, wenn die Maschine feststeckt.
+
+Den Ablauf steuert ein **Behavior Tree**. Das ist eine Art Ablaufplan aus Bausteinen wie „plane einen Weg“, „fahre ihn ab“ und „setze zurück, falls das misslingt“. Man kann ihn ändern, ohne den Rest neu zu programmieren.
+
+Nav2 ist für das Fahren von A nach B gedacht. Flächen abzudecken gehört nicht zum Kern; dafür gibt es Erweiterungen auf Basis von Fields2Cover. Vom Mulchwerk weiß Nav2 nichts. Die Arbeit zu steuern bleibt unsere Aufgabe.
+
+**Weiterlernen**
+
+- 🌐 [Nav2: Navigationskonzepte](https://docs.nav2.org/concepts/index.html) – Begriffe und Aufbau, Englisch
+- 🌐 [Fields2Cover (ROS)](https://index.ros.org/p/fields2cover) – Paket und Verweis auf die Nav2-Erweiterung, Englisch
 :::
 
 ## 5.3 Einsatzplanung {#sec-mission .unterkapitel}
 
 Mehr als eine Route
 
-## Was zur Mission gehört
+## Ein Arbeitstag für den Mulcher
 
-:::: {.columns}
-::: {.column width="52%"}
-- Reihenfolge der Flächen und Feldzufahrten
-- Nachfüllen, Laden, Entleeren
-- Arbeitsfenster: Wetter, Bodenzustand, Wachstumsstadium
-- Straßenfahrt zwischen Feldern (rechtlich, Kapitel 10)
-:::
-::: {.column width="48%"}
-::: {.callout-note appearance="simple" icon=false}
-**🖼 Geplante Darstellung**
+```{python}
+#| fig-align: center
+mission(L)
+```
 
-Hofkarte mit mehreren Schlägen, Ladestation und Route; Zeitleiste mit Arbeit, Fahrt, Laden.
+::: {.kern}
+Der Plan endet nicht am Feldrand.
 :::
+
+::: {.quelle}
+Eigenes Beispiel; zur Straßenfahrt: @agrarwelt2026
 :::
-::::
 
 ::: {.vertiefung}
-**Kernaussage:** Einsatzplanung umfasst Logistik und Zeitfenster – nicht nur die Bahn auf dem Feld.
+Eine **Mission** umfasst mehr als die Bahnen auf einem Feld. Welche Fläche kommt zuerst? Wann wird geladen? Wie kommt die Maschine von A nach B? Im Bild arbeitet der Mulcher auf Feld A und B, fährt dann zum Hof zurück, lädt und bearbeitet zuletzt Feld C.
 
-*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+Grenzen setzen vor allem drei Dinge. **Energie:** Der Rest im Akku muss immer für den Rückweg reichen. **Zeitfenster:** Nach Regen ist der Boden zu weich, in der Blüte darf man manche Arbeiten nur nachts erledigen. **Wege:** Autonome Feldroboter fahren in Deutschland nach heutigem Stand nicht selbstständig auf öffentlichen Straßen. Oft muss sie jemand umsetzen (Kapitel 10).
+
+Die beste Reihenfolge zu finden ist schon bei wenigen Feldern knifflig: Drei Felder ergeben 6 Reihenfolgen, zehn Felder über 3,6 Millionen. Programme suchen deshalb gute statt perfekte Lösungen.
 :::
 
-## Neu planen
+## Der Plan geht nicht auf. Und nun?
 
-:::: {.columns}
-::: {.column width="52%"}
-- Hindernis, gesperrte Bahn, Akku schneller leer
-- Auftrag geändert, Wetter umgeschlagen
-- Lokal ausweichen vs. Mission neu planen
-- Wer entscheidet: Maschine oder Mensch?
+::: {.nl-aufgabe}
+**Aufgabe:** Wer entscheidet in diesen fünf Situationen? Begründen Sie, bevor Sie auflösen.
 :::
-::: {.column width="48%"}
-::: {.callout-note appearance="simple" icon=false}
-**🖼 Geplante Darstellung**
 
-Entscheidungsbaum: Ereignis → lokale Reaktion / Neuplanung / Mensch fragen.
+::: {.nn-widget data-widget="entscheiden"}
 :::
-:::
-::::
 
 ::: {.vertiefung}
-**Kernaussage:** Gute Systeme unterscheiden, was sie selbst lösen und wann sie den Menschen einbeziehen.
+Kein Plan übersteht den Feldtag unverändert. Hilfreich ist eine Einteilung in drei Stufen. Kleinigkeiten löst die Maschine **selbst**, sie weicht aus und kehrt zurück. Ändern sich die Voraussetzungen, **plant sie neu**: andere Reihenfolge, früherer Ladestopp, eine Reihe auslassen. Bei unklaren oder folgenreichen Lagen **fragt sie einen Menschen**.
 
-*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+Wo die Grenze liegt, ist keine rein technische Frage. Drei Überlegungen helfen: Wie sicher ist sich die Maschine? Wie schlimm wäre ein Irrtum? Und lässt sich die Entscheidung zurücknehmen? Eine ausgelassene Reihe kann man nachholen, ein überfahrenes Tier nicht.
+
+Fragt die Maschine zu oft, spart sie keine Arbeit. Fragt sie zu selten, wird sie gefährlich. Kapitel 9 führt den Gedanken mit Eskalationsstufen und Leitstand weiter.
 :::
 
 ## Kapitel 5 auf einen Blick
 
-- Coverage-Planung optimiert Bahnen, Wendungen und Vorgewende
-- Bahnfolge regelt Querabweichung und Kurswinkel; Pure Pursuit ist ein einfacher Regler
-- Einsatzplanung umfasst Logistik, Energie und Zeitfenster
+- **Bahnrichtung** bestimmt die Zahl der Wendungen
+- **Vorgewende** kostet auf kleinen Feldern am meisten
+- **Wenden:** Eine Gasse zu überspringen erspart das Rangieren
+- **Bahnfolge** braucht Querabweichung und Winkelfehler
+- **Pure Pursuit** führt die Hinterachse, **Stanley** die Vorderachse
+- **Mission:** Energie, Zeitfenster und Wege mitplanen
 
 ::: {.vertiefung}
 **Zur Selbstkontrolle** – können Sie …
 
-1. Wie beeinflusst die Bahnrichtung die Effizienz?
-2. Was bewirkt eine größere Vorausschaudistanz bei Pure Pursuit?
-3. Welche Ereignisse erfordern eine Neuplanung der Mission?
+1. begründen, welche Bahnrichtung für ein langes, schmales Feld sinnvoll ist?
+2. den Anteil des Vorgewendes für ein rechteckiges Feld berechnen?
+3. Querabweichung und Winkelfehler an einer Skizze zeigen?
+4. erklären, was eine zu kleine Vorausschaudistanz bewirkt?
+5. begründen, warum der Mulcher beim Wenden eine Gasse überspringt?
+6. Pure Pursuit und Stanley-Regler vergleichen?
+7. Planner, Controller und Behavior Tree in Nav2 unterscheiden?
+8. je ein Beispiel für selbst lösen, neu planen und Mensch fragen nennen?
+:::
+
+## Quellen {.quellen}
+
+::: {#refs}
 :::

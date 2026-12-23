@@ -1,6 +1,10 @@
 ## Learning objectives
 
-<!-- DRAFT (06 Dec 2026): slide titles only; content follows once the German draft is final. -->
+```{python}
+#| include: false
+from sensorikfig import *
+L = 'en'
+```
 
 ::: {.lernziele .zweispaltig}
 In this chapter you will learn:
@@ -13,116 +17,263 @@ In this chapter you will learn:
 
 ## 3.1 Position and motion {#sec-position .unterkapitel}
 
-
+GNSS, IMU and odometry
 
 ## Where are we in the cycle?
 
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
+```{python}
+#| fig-align: center
+kreislauf(L, aktiv=[1, 3])
+```
+
+::: {.kern}
+Sensors help with driving and show how well the work was done.
 :::
 
 ::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
+Sensors appear at two points in the cycle. When **driving** they answer the questions “Where am I?” and “What is around me?”. When **assessing the result** they show whether the work succeeded. Many projects equip only the first half and are later surprised by mulcher B from chapter 1.
+
+This chapter sorts sensors by task: first position and motion, then the environment, then plants and process. It ends with the question of what dust, light and vegetation do to the readings.
 :::
 
-## GNSS and RTK
+## Metres or centimetres?
 
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
+```{python}
+#| fig-align: center
+gnss(L)
+```
+
+::: {.kern}
+RTK is accurate to 1 to 2 cm, but only with a clear view of the sky.
+:::
+
+::: {.quelle}
+Simulated points; accuracies after @sapos2025
 :::
 
 ::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
+Satellite positioning measures the travel time of signals from several satellites. The atmosphere delays these signals, so simple receivers are off by several decimetres to metres. That is fine for car navigation but not for a row of plants.
+
+With **RTK** (real-time kinematic) a second antenna stands at a precisely known location. This base station sees the same disturbances as the machine and continuously sends **correction data**. With these and the carrier wave of the signal, the receiver reaches 1 to 2 cm. In Germany the **SAPOS** service provides such data via mobile internet; in Lower Saxony it is free of charge. The simpler SAPOS service without carrier phase achieves 0.3 to 0.8 m.
+
+RTK needs a clear view of the sky, a data connection and some time after start-up. Under tree canopies and next to buildings satellites are missing or signals arrive by detours (**multipath**). The receiver then reports a poorer status. The machine must evaluate this status, otherwise it trusts a wrong position.
+
+**Further learning**
+
+- 🌐 [SAPOS brochure 2025](https://zentrale-stelle-sapos.de/wp-content/uploads/2025/09/20250918_SAPOS-Broschuere_2025_de_web.pdf) – services and accuracies at a glance (in German)
+- 🌐 [SAPOS in Lower Saxony](https://www.topagrar.com/technik/news/sapos-bleibt-in-niedersachsen-dauerhaft-gebuehrenfrei-13428853.html) – permanently free of charge, also for farmers (in German)
 :::
 
-## IMU and odometry
+## Why does odometry lose its way?
 
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
+```{python}
+#| fig-align: center
+odometrie(L)
+```
+
+::: {.kern}
+Accurate over a short distance, wrong over a long one.
+:::
+
+::: {.quelle}
+Simulated: 3% distance error and slow angular drift
 :::
 
 ::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
+**Odometry** counts wheel revolutions and converts them into distance. An **IMU** (inertial measurement unit) measures accelerations and turning rates, often a hundred times per second. Neither needs a view of the outside, and both deliver smooth, fast data.
+
+Their drawback: small errors add up. In the picture odometry overestimates the distance by 3% and rotates imperceptibly. After the first row this is hardly noticeable; at the end it is more than five metres off. The error fluctuates with the direction of travel but grows overall. An error in angle is especially treacherous because it affects every further metre. Slip on wet grass increases the error.
+
+GNSS behaves the other way round: individual readings scatter or drop out, but the error does not grow with distance. Together they are therefore better than either sensor alone. Chapter 4 shows how to combine them.
 :::
 
 ## 3.2 Environment sensors {#sec-umgebung .unterkapitel}
 
+Lidar, camera, radar, ultrasound
 
+## How do you measure distances?
 
-## Sensors compared
+```{python}
+#| fig-align: center
+prinzipien(L)
+```
 
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
+::: {.kern}
+Two tricks are enough: measure travel time or compare images.
+:::
+
+::: {.quelle}
+Own schematic illustration
 :::
 
 ::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
+Almost all distance sensors use one of two tricks. The first is **travel time**: a signal goes to the object and back, giving $d = \frac{c \cdot t}{2}$. **Lidar** uses laser light. For 10 m, light needs only 67 billionths of a second there and back. **Radar** works with radio waves and uses the frequency shift to detect how fast an object is approaching. **Ultrasound** uses sound, is cheap and reaches only a few metres.
+
+The second trick is **image shift**. A stereo camera looks at the same spot from two viewpoints. Near objects shift a lot between the images, distant ones hardly at all. You know this from looking at your thumb with your left and right eye in turn.
+
+The weaknesses follow from the principle. Laser pulses also hit dust particles and blades of grass. Stereo cameras need light and texture. Radar penetrates dust but delivers only a coarse picture.
+
+**Further learning**
+
+- 📖 [Sensing Technology Survey for Obstacle Detection in Vegetation](https://www.mdpi.com/2673-7590/1/3/36/htm) – review article with field trials, open access
 :::
 
-## Measuring principles in brief
+## Which sensor can still see?
 
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
+::: {.nl-aufgabe}
+**Task:** Switch on the conditions of a night drive under trees. Which two sensors do you take?
+:::
+
+::: {.nn-widget data-widget="sensorwahl"}
+:::
+
+::: {.quelle}
+Own teaching assessment based on @lohar2021
 :::
 
 ::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
+No sensor can do everything. A camera sees colours and therefore also what an object is, but it needs light. Lidar measures at night just as well as by day but loses range in dust and tall grass. Radar remains usable in dust but has low resolution. Thermal cameras find people and animals well, especially against a cool background.
+
+A review of obstacles in vegetation reaches the same conclusion: thermal imaging and, in one trial, lidar found hidden objects, ordinary cameras much less so. Radar detects hidden things easily but with coarse resolution. The levels in the exercise are a teaching assessment and depend on the model in practice.
+
+Two sensors with **different** weaknesses are therefore worth more than two identical ones. This is called **diverse redundancy**. The same sun blinds two cameras.
+
+**Further learning**
+
+- 📖 [Sensing Technology Survey for Obstacle Detection in Vegetation](https://www.mdpi.com/2673-7590/1/3/36/htm) – review article with field trials, open access
+- 📖 [Ambient awareness for agricultural robotic vehicles](https://arxiv.org/abs/2104.05270) – stereo, lidar, radar and thermal imaging in the field, open access
 :::
 
 ## 3.3 Plant and process sensors {#sec-pflanze .unterkapitel}
 
+What the machine knows about its work
 
+## Is the plant healthy?
 
-## Plant sensors
+::: {.nl-aufgabe}
+**Task:** Move the slider from healthy to stressed. Which of the two bands changes more?
+:::
 
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
+::: {.nn-widget data-widget="ndvi"}
+:::
+
+::: {.quelle}
+Simplified, simulated spectral curve
 :::
 
 ::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
+Healthy leaves absorb red light for photosynthesis and strongly reflect near infrared (NIR). Our eye sees only the green remainder; a **multispectral camera** measures both ranges. When the plant comes under stress, reflectance in the red rises and in the NIR it falls.
+
+The **NDVI** (normalised difference vegetation index) sums this up in one number: $NDVI = \frac{NIR - Red}{NIR + Red}$. Bare soil is close to zero; dense healthy stands often reach 0.8 and more. The curves here are simplified and simulated.
+
+The NDVI tells you **that** something is wrong but not **what**. Nitrogen deficiency, drought and disease can look alike. In dense stands it hardly changes any more. It is good for comparing zones in a field and poor as the sole diagnosis. Such sensors sit on the vehicle, on a drone or in a satellite.
 :::
 
-## Process sensors
+## The motor as a sensor
 
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
+```{python}
+#| fig-align: center
+strom(L)
+```
+
+::: {.kern}
+Motor current reveals how hard the blades are working.
+:::
+
+::: {.quelle}
+Simulated example values
 :::
 
 ::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
+To work, the machine needs **process sensors**. They do not measure the environment but what is happening in the implement: force, torque, rotational speed, pressure, flow or fill level. With electric drives the motor itself delivers the most important signal, because the current rises with the load.
+
+The picture shows simulated data. Where the grass is dense the current rises. If it exceeds the limit, the blades may stall. The machine could respond by driving more slowly. This idea returns in chapter 6 as load control, in chapter 8 as a control loop and in chapter 9 as fault detection.
+
+A single value is ambiguous. High current can mean dense grass, a blunt blade or a branch. Only together with rotor speed, driving speed and the camera image does it become a clear statement.
+:::
+
+::: {.notes}
+Replace with own measurement of the mulcher as soon as available.
 :::
 
 ## 3.4 Sensors under field conditions {#sec-stoerung .unterkapitel}
 
+Dust, light and vegetation
 
+## The same row, four images
 
-## What goes wrong in the field
+```{python}
+#| fig-align: center
+stoerungen(L)
+```
 
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
+::: {.kern}
+Avoid, complement, detect: only all three make a system robust.
+:::
+
+::: {.quelle}
+Computer-generated images
 :::
 
 ::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
+A data sheet describes the sensor in the laboratory. The field adds conditions that are not listed there. **Backlight** overexposes part of the image and lets the rest disappear in shadow. **Dust** lays a veil over the scene; lidar then measures points in the air. **Dirt on the lens** always covers the same spots, and that makes it detectable: if an area of the image does not change while driving, something is wrong.
+
+Three strategies help. **Avoid:** mount the sensor high, shield it, use a wiper or compressed air. **Complement:** use a second sensor with different weaknesses. **Detect:** monitor your own data quality and drive more slowly or stop when in doubt.
+
+The images are computer-generated. To assess a real system you need recordings from your own area of use, especially the bad ones.
+
+**Further learning**
+
+- 📖 [Ambient awareness for agricultural robotic vehicles](https://arxiv.org/abs/2104.05270) – stereo, lidar, radar and thermal imaging in the field, open access
 :::
 
-## Example mulcher: sensor concept
+::: {.notes}
+Use own recordings from the test field once released.
+:::
 
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
+## Which sensors does the mulcher need?
+
+```{python}
+#| fig-align: center
+sensorkonzept(L)
+```
+
+::: {.kern}
+First the task, then the sensor.
+:::
+
+::: {.quelle}
+Own schematic illustration, not to scale
 :::
 
 ::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
+A sensor concept starts not with a catalogue but with the tasks. The mulcher must know its **position**, detect **obstacles**, monitor its **load** and check the **result**. Every task needs at least one sensor.
+
+In the open, RTK GNSS leads. Between the trees the lidar takes over, seeing the trunks on the left and right. The IMU bridges short gaps. The front camera looks for obstacles, the rear one checks the mown strip. Current and rotor speed come from the drive and cost almost nothing.
+
+For each sensor ask: what happens if it fails? Without lidar the machine loses its bearings between the trees and has to stop. If the rear camera fails it can keep working but no longer knows how well. Answers like these lead to the fault concept in chapter 9.
 :::
 
 ## Chapter 3 at a glance
 
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – summary follows.
-:::
+- **RTK GNSS** measures to 1 to 2 cm but needs a clear view
+- **Odometry and IMU** are accurate briefly and drift over time
+- **No sensor can do everything:** combine different weaknesses
+- **Process sensors** make the work measurable
+- **Sensor concept:** first the task, then the sensor
 
 ::: {.vertiefung}
-*Draft.*
+**Self-check** – can you …
+
+1. explain how RTK reaches centimetres and why it fails under trees?
+2. describe why an angular error in odometry is especially harmful?
+3. calculate the travel time of a laser pulse for 15 m?
+4. choose two sensors with different weaknesses for a night drive?
+5. calculate the NDVI and name its limits?
+6. explain which process variables you would measure on the mulcher?
+:::
+
+## References {.quellen}
+
+::: {#refs}
 :::

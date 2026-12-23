@@ -34,7 +34,26 @@
       margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
       vertical-align: middle;
     }
-  </style>
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }  </style>
   <link rel="stylesheet" href="kapitel05.en_files/libs/revealjs/dist/theme/quarto-6cea7cacd6d1f5f3b36ead3e09593da4.css">
   <link href="kapitel05.en_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="kapitel05.en_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
@@ -149,140 +168,254 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 </section>
 <section id="learning-objectives" class="slide level2">
 <h2>Learning objectives</h2>
-<!-- DRAFT (06 Dec 2026): slide titles only; content follows once the German draft is final. -->
 <div class="lernziele zweispaltig">
 <p>In this chapter you will learn:</p>
 <ul>
-<li><a href="#/sec-abdeckung"><span class="nr">5.1</span>Covering fields</a></li>
-<li><a href="#/sec-bahn"><span class="nr">5.2</span>Path following</a></li>
+<li><a href="#/sec-abdeckung"><span class="nr">5.1</span>Covering an area</a></li>
+<li><a href="#/sec-bahn"><span class="nr">5.2</span>Path tracking</a></li>
 <li><a href="#/sec-mission"><span class="nr">5.3</span>Mission planning</a></li>
 </ul>
 </div>
 </section>
 <section id="sec-abdeckung" class="slide level2 unterkapitel">
-<h2>5.1 Covering fields</h2>
+<h2>5.1 Covering an area</h2>
+<p>From field boundary to passes</p>
 </section>
 <section id="where-are-we-in-the-cycle" class="slide level2">
 <h2>Where are we in the cycle?</h2>
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>Draft</strong> – the English text will be added once the German version of this slide is final.</p>
-</div>
-</div>
+
+<img data-src="kapitel05.en_files/figure-revealjs/cell-3-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<p>A job becomes a path, and the path becomes a steering movement.</p>
 </div>
 <div class="vertiefung">
-<p><em>Draft – explanation and further-learning links will follow.</em></p>
+<p>This chapter connects two phases. When <strong>planning</strong>, the job “mow orchard North” becomes a sequence of passes, turns and charging stops. When <strong>driving</strong>, a controller keeps the machine on this path.</p>
+<p>The two are linked. A plan with tight curves is useless if the machine cannot drive them (chapter 2). And precise control helps little if the position is uncertain (chapter 4). The chapter ends with the bigger question of what happens when the plan does not work out.</p>
 </div>
 </section>
-<section id="coverage-planning" class="slide level2">
-<h2>Coverage planning</h2>
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>Draft</strong> – the English text will be added once the German version of this slide is final.</p>
+<section id="which-direction-to-drive" class="slide level2">
+<h2>Which direction to drive?</h2>
+<div class="nl-aufgabe">
+<p><strong>Task:</strong> Find the fastest direction. Does it stay the same when you change the working width?</p>
 </div>
+<div class="nn-widget" data-widget="bahnen">
+
 </div>
+<div class="quelle">
+<p>6 km/h, 24 s per turn, headland neglected; cf. <span class="citation" data-cites="mier2023">Mier et al. (<a href="#/references" role="doc-biblioref" onclick="">2023</a>)</span></p>
 </div>
 <div class="vertiefung">
-<p><em>Draft – explanation and further-learning links will follow.</em></p>
+<p><strong>Coverage planning</strong> looks for passes that cover an area completely with little overlap. The distance between passes follows from the working width. The main free choice is the <strong>direction</strong>, and it determines the number of turns.</p>
+<p>The distance driven in the field stays almost the same whichever way you go. The turns, however, cost time, energy and soil protection. The widget assumes 6 km/h and 24 seconds per turn. The direction along the longest edge usually wins because it gives a few long passes.</p>
+<p>In practice there are further reasons: on slopes one drives across the gradient to slow erosion, or along it so that the machine does not slide. In orchards and vineyards the rows dictate the direction. Obstacles divide the field into parts that are planned separately.</p>
+<p><strong>Further learning</strong></p>
+<ul>
+<li>📖 <a href="https://arxiv.org/abs/2210.07838">Fields2Cover</a> – open library for headlands, passes, route and turns</li>
+</ul>
 </div>
 </section>
-<section id="headlands" class="slide level2">
-<h2>Headlands</h2>
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>Draft</strong> – the English text will be added once the German version of this slide is final.</p>
+<section id="why-small-fields-are-expensive" class="slide level2">
+<h2>Why small fields are expensive</h2>
+
+<img data-src="kapitel05.en_files/figure-revealjs/cell-4-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<p>Halving the turning width helps small fields the most.</p>
 </div>
-</div>
+<div class="quelle">
+<p>Own calculation, rectangular fields, drawn to scale</p>
 </div>
 <div class="vertiefung">
-<p><em>Draft – explanation and further-learning links will follow.</em></p>
+<p>The headland is not lost; it is worked separately at the end. But this is where machines turn, manoeuvre and drive repeatedly, so the soil suffers and output falls. With a width of 12 m all round, it takes up a good 17% of an 8 ha field, 33% of 2 ha and 60% of half a hectare.</p>
+<p>The calculation: a field of 100 m × 50 m has 5,000 m². Subtracting 12 m all round leaves 76 m × 26 m, i.e.&nbsp;1,976 m². The rest is headland.</p>
+<p>This gives agile, short machines an advantage. If the headland width is halved, it is the small and irregular areas that gain, where large machinery is uneconomical. In orchards a headland at both row ends is usually enough.</p>
+<p><strong>Further learning</strong></p>
+<ul>
+<li>📖 <a href="https://arxiv.org/abs/2210.07838">Fields2Cover</a> – open library for headlands, passes, route and turns</li>
+</ul>
+</div>
+</section>
+<section id="how-does-it-get-into-the-next-alley" class="slide level2">
+<h2>How does it get into the next alley?</h2>
+<div class="nl-aufgabe">
+<p><strong>Task:</strong> How narrow may the headland be? Compare both routes and both rear lengths.</p>
+</div>
+<div class="nn-widget" data-widget="wende">
+
+</div>
+<div class="quelle">
+<p>Hybrid A* after <span class="citation" data-cites="dolgov2010">Dolgov et al. (<a href="#/references" role="doc-biblioref" onclick="">2010</a>)</span>, computed with <span class="citation" data-cites="sakai2018">Sakai et al. (<a href="#/references" role="doc-biblioref" onclick="">2018</a>)</span> (MIT licence); example dimensions</p>
+</div>
+<div class="vertiefung">
+<p>At the end of the row the mulcher has to get around the last tree. To protect the grass cover it drives no curves tighter than a radius of a good 2 m (chapter 2), but the next alley is only 3.5 m away. A simple arc would need more than 4.5 m. So it has to manoeuvre. If it skips one alley the arc fits and it manages without reversing. The skipped alleys are then done on the way back.</p>
+<p><strong>Hybrid A*</strong> searches for the path. The well-known search algorithm A* hops from cell to cell. Hybrid A* instead tries out arcs the vehicle can really drive, forwards and backwards. Every reversal costs penalty points. In the end the cheapest path found wins, not necessarily the best possible one.</p>
+<p>Look at the <strong>rear</strong>. With an overhang of 1.3 m the planner only finds a path from 5 m of headland, with 0.6 m already from 3.5 m. The dimensions are example values. For the time we assume 3 km/h and 4 seconds per change of direction.</p>
+<p><strong>Further learning</strong></p>
+<ul>
+<li>💻 <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/PathPlanning/HybridAStar">PythonRobotics: Hybrid A*</a> – Python script to try out</li>
+</ul>
 </div>
 </section>
 <section id="sec-bahn" class="slide level2 unterkapitel">
-<h2>5.2 Path following</h2>
+<h2>5.2 Path tracking</h2>
+<p>From plan to steering movement</p>
 </section>
-<section id="following-the-row" class="slide level2">
-<h2>Following the row</h2>
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>Draft</strong> – the English text will be added once the German version of this slide is final.</p>
+<section id="two-numbers-for-steering" class="slide level2">
+<h2>Two numbers for steering</h2>
+
+<img data-src="kapitel05.en_files/figure-revealjs/cell-5-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<p>How far off, and how skewed? The controller needs to know nothing else.</p>
 </div>
-</div>
+<div class="quelle">
+<p>Own schematic illustration</p>
 </div>
 <div class="vertiefung">
-<p><em>Draft – explanation and further-learning links will follow.</em></p>
+<p>Two quantities are enough to follow a path. The <strong>cross-track error</strong> <span class="math inline">\(e\)</span> says how far the machine is to the side of the path. The <strong>heading error</strong> <span class="math inline">\(\psi\)</span> says how skewed it is. A controller that only looks at <span class="math inline">\(e\)</span> steers for too long and overshoots. Only with the angle does it know that it is already on its way back.</p>
+<p>Where the path comes from makes no difference to the controller. In the arable field it comes from the map and is compared with RTK GNSS. In the orchard, the row detection from chapter 4 delivers distance and angle directly; the target path is then the middle of the alley.</p>
+<p>How accurate must it be? For mulching a few centimetres are fine; for hoeing close to the plant every one counts. Also check <strong>which point</strong> of the machine is supposed to stay on the path. For a hoe it is the tool, not the centre of the vehicle.</p>
 </div>
 </section>
-<section id="pure-pursuit" class="slide level2">
-<h2>Pure pursuit</h2>
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>Draft</strong> – the English text will be added once the German version of this slide is final.</p>
+<section id="how-far-to-look-ahead" class="slide level2">
+<h2>How far to look ahead?</h2>
+<div class="nl-aufgabe">
+<p><strong>Task:</strong> Find a good look-ahead for 3 km/h. Does it also work at 10 km/h?</p>
 </div>
+<div class="nn-widget" data-widget="purepursuit">
+
 </div>
+<div class="quelle">
+<p>Simulation with sluggish steering (0.35 s); method after <span class="citation" data-cites="coulter1992">Coulter (<a href="#/references" role="doc-biblioref" onclick="">1992</a>)</span></p>
 </div>
 <div class="vertiefung">
-<p><em>Draft – explanation and further-learning links will follow.</em></p>
+<p><strong>Pure pursuit</strong> imitates how people steer: you look at a point ahead and drive towards it in an arc. If the target point lies at distance <span class="math inline">\(L_d\)</span> and angle <span class="math inline">\(\alpha\)</span>, the arc has the curvature <span class="math inline">\(\kappa = \frac{2 \sin\alpha}{L_d}\)</span>. The controller repeats this many times per second.</p>
+<p>The most important parameter is the <strong>look-ahead distance</strong> <span class="math inline">\(L_d\)</span>. If it is small the machine follows closely but becomes unsteady at higher speed because the steering cannot keep up. If it is large it drives smoothly and cuts corners. Many implementations therefore increase <span class="math inline">\(L_d\)</span> with speed.</p>
+<p>The method comes from mobile robotics of the 1980s and is still used today, also as a variant in Nav2. It does not account for slip: on a slope the machine permanently drives slightly below the path. An additional control term helps against this.</p>
+<p><strong>Further learning</strong></p>
+<ul>
+<li>📖 <a href="https://www.ri.cmu.edu/publications/implementation-of-the-pure-pursuit-path-tracking-algorithm/">Implementation of the Pure Pursuit Path Tracking Algorithm</a> – Coulter (1992), short and readable</li>
+</ul>
 </div>
 </section>
-<section id="nav2-in-the-lab-course" class="slide level2">
-<h2>Nav2 in the lab course</h2>
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>Draft</strong> – the English text will be added once the German version of this slide is final.</p>
+<section id="does-it-work-without-looking-ahead" class="slide level2">
+<h2>Does it work without looking ahead?</h2>
+<div class="nl-aufgabe">
+<p><strong>Task:</strong> Make pure pursuit oscillate at 12 km/h. What does Stanley do at the same speed?</p>
 </div>
+<div class="nn-widget" data-widget="stanley">
+
 </div>
+<div class="quelle">
+<p>Simulation with sluggish steering (0.35 s); Stanley after <span class="citation" data-cites="thrun2006"><span class="nocase">Thrun et al.</span> (<a href="#/references" role="doc-biblioref" onclick="">2006</a>)</span>, implementation based on <span class="citation" data-cites="sakai2018">Sakai et al. (<a href="#/references" role="doc-biblioref" onclick="">2018</a>)</span></p>
 </div>
 <div class="vertiefung">
-<p><em>Draft – explanation and further-learning links will follow.</em></p>
+<p>The <strong>Stanley controller</strong> is named after the robot car that won the DARPA Grand Challenge in 2005. It does not look ahead but combines exactly the two numbers from before: <span class="math inline">\(\delta = \psi + \arctan\frac{k \cdot e}{v}\)</span>. The first part aligns the machine parallel to the path, the second pulls it sideways towards it. Dividing by the speed <span class="math inline">\(v\)</span> makes it steer more gently when driving fast.</p>
+<p>What matters is <strong>which point</strong> is controlled. Stanley keeps the <strong>front axle</strong> on the path. In a curve the rear axle then runs on the inside, here by a good 20 cm. Pure pursuit guides the rear axle and is more accurate at low speed with a short look-ahead. At 12 km/h with a short look-ahead, however, it starts to oscillate while Stanley stays calm.</p>
+<p>So neither is always better. If the tool is mounted at the rear, the rear axle counts. And every controller must be tuned for the speed at which the work is done.</p>
+<p><strong>Further learning</strong></p>
+<ul>
+<li>💻 <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/PathTracking/stanley_control">PythonRobotics: Stanley Control</a> – Python script to try out</li>
+<li>💻 <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/PathTracking/pure_pursuit">PythonRobotics: Pure Pursuit</a> – Python script to try out</li>
+</ul>
+</div>
+</section>
+<section id="who-does-what-in-nav2" class="slide level2">
+<h2>Who does what in Nav2?</h2>
+
+<img data-src="kapitel05.en_files/figure-revealjs/cell-6-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<p>The planner finds the route, the controller drives it, behaviors help out.</p>
+</div>
+<div class="quelle">
+<p>Simplified after <span class="citation" data-cites="nav2">Open Navigation (<a href="#/references" role="doc-biblioref" onclick="">n.d.</a>)</span></p>
+</div>
+<div class="vertiefung">
+<p><strong>Nav2</strong> is the navigation package of ROS 2 you will use in the lab course. It separates the tasks cleanly. The <strong>planner</strong> looks for a route to the goal using the global <strong>costmap</strong>. The <strong>controller</strong> follows this route and avoids obstacles; it looks only at the immediate surroundings. Pure pursuit is one of the possible controllers. The <strong>behaviors</strong> step in when the machine gets stuck.</p>
+<p>A <strong>behavior tree</strong> controls the procedure. It is a kind of flow chart made of building blocks such as “plan a route”, “drive it” and “back up if that fails”. It can be changed without reprogramming the rest.</p>
+<p>Nav2 is designed for driving from A to B. Covering areas is not part of the core; there are extensions based on Fields2Cover for that. Nav2 knows nothing about the blades. Controlling the work remains our job.</p>
+<p><strong>Further learning</strong></p>
+<ul>
+<li>🌐 <a href="https://docs.nav2.org/concepts/index.html">Nav2: navigation concepts</a> – terms and structure</li>
+<li>🌐 <a href="https://index.ros.org/p/fields2cover">Fields2Cover (ROS)</a> – package and link to the Nav2 extension</li>
+</ul>
 </div>
 </section>
 <section id="sec-mission" class="slide level2 unterkapitel">
 <h2>5.3 Mission planning</h2>
+<p>More than a route</p>
 </section>
-<section id="what-a-mission-includes" class="slide level2">
-<h2>What a mission includes</h2>
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>Draft</strong> – the English text will be added once the German version of this slide is final.</p>
+<section id="a-working-day-for-the-mulcher" class="slide level2">
+<h2>A working day for the mulcher</h2>
+
+<img data-src="kapitel05.en_files/figure-revealjs/cell-7-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<p>The plan does not end at the edge of the field.</p>
 </div>
-</div>
+<div class="quelle">
+<p>Own example; on road travel: <span class="citation" data-cites="agrarwelt2026"><span class="nocase">agrarwelt.com</span> (<a href="#/references" role="doc-biblioref" onclick="">2026</a>)</span></p>
 </div>
 <div class="vertiefung">
-<p><em>Draft – explanation and further-learning links will follow.</em></p>
+<p>A <strong>mission</strong> covers more than the passes in one field. Which area comes first? When is it time to charge? How does the machine get from A to B? In the picture the mulcher works on fields A and B, returns to the farm, charges and finally does field C.</p>
+<p>Three things set the limits. <strong>Energy:</strong> what is left in the battery must always be enough for the way back. <strong>Time windows:</strong> after rain the soil is too soft, and during flowering some jobs may only be done at night. <strong>Routes:</strong> as things stand, autonomous field robots in Germany do not drive on public roads by themselves. Often somebody has to move them (chapter 10).</p>
+<p>Finding the best order is tricky even with a few fields: three fields give 6 orders, ten fields more than 3.6 million. Programs therefore look for good rather than perfect solutions.</p>
 </div>
 </section>
-<section id="replanning" class="slide level2">
-<h2>Replanning</h2>
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>Draft</strong> – the English text will be added once the German version of this slide is final.</p>
+<section id="the-plan-fails.-now-what" class="slide level2">
+<h2>The plan fails. Now what?</h2>
+<div class="nl-aufgabe">
+<p><strong>Task:</strong> Who decides in these five situations? Give your reasons before showing the solution.</p>
 </div>
-</div>
+<div class="nn-widget" data-widget="entscheiden">
+
 </div>
 <div class="vertiefung">
-<p><em>Draft – explanation and further-learning links will follow.</em></p>
+<p>No plan survives a day in the field unchanged. It helps to distinguish three levels. The machine solves trifles <strong>by itself</strong>: it avoids and returns. If the conditions change, it <strong>replans</strong>: a different order, an earlier charging stop, skipping a row. In unclear or consequential situations it <strong>asks a human</strong>.</p>
+<p>Where the line runs is not a purely technical question. Three considerations help: how certain is the machine? How bad would a mistake be? And can the decision be undone? A skipped row can be done later, a run-over animal cannot.</p>
+<p>If the machine asks too often it saves no work. If it asks too rarely it becomes dangerous. Chapter 9 continues this idea with escalation levels and a control centre.</p>
 </div>
 </section>
 <section id="chapter-5-at-a-glance" class="slide level2">
 <h2>Chapter 5 at a glance</h2>
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>Draft</strong> – summary follows.</p>
-</div>
-</div>
-</div>
+<ul>
+<li><strong>Direction</strong> determines the number of turns</li>
+<li><strong>Headlands</strong> cost most on small fields</li>
+<li><strong>Turning:</strong> skipping an alley avoids manoeuvring</li>
+<li><strong>Path tracking</strong> needs cross-track and heading error</li>
+<li><strong>Pure pursuit</strong> guides the rear axle, <strong>Stanley</strong> the front axle</li>
+<li><strong>Mission:</strong> plan energy, time windows and routes too</li>
+</ul>
 <div class="vertiefung">
-<p><em>Draft.</em></p>
+<p><strong>Self-check</strong> – can you …</p>
+<ol type="1">
+<li>explain which direction makes sense for a long, narrow field?</li>
+<li>calculate the headland share for a rectangular field?</li>
+<li>show cross-track and heading error in a sketch?</li>
+<li>explain what a look-ahead distance that is too small causes?</li>
+<li>explain why the mulcher skips an alley when turning?</li>
+<li>compare pure pursuit and the Stanley controller?</li>
+<li>distinguish planner, controller and behavior tree in Nav2?</li>
+<li>give one example each of solving itself, replanning and asking a human?</li>
+</ol>
+</div>
+</section>
+<section id="references" class="slide level2 quellen smaller scrollable">
+<h2>References</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-agrarwelt2026" class="csl-entry" role="listitem">
+<span class="nocase">agrarwelt.com</span>. 2026. <em>Wenn Der Traktor Selbst Fährt: Rechtliche Hürden in Deutschland</em>. <a href="https://www.agrarwelt.com/wenn-der-traktor-selbst-faehrt-rechtliche-huerden-in-deutschland/">https://www.agrarwelt.com/wenn-der-traktor-selbst-faehrt-rechtliche-huerden-in-deutschland/</a>.
+</div>
+<div id="ref-coulter1992" class="csl-entry" role="listitem">
+Coulter, R. Craig. 1992. <em>Implementation of the Pure Pursuit Path Tracking Algorithm</em>. CMU-RI-TR-92-01. Robotics Institute, Carnegie Mellon University. <a href="https://www.ri.cmu.edu/publications/implementation-of-the-pure-pursuit-path-tracking-algorithm/">https://www.ri.cmu.edu/publications/implementation-of-the-pure-pursuit-path-tracking-algorithm/</a>.
+</div>
+<div id="ref-dolgov2010" class="csl-entry" role="listitem">
+Dolgov, Dmitri, Sebastian Thrun, Michael Montemerlo, and James Diebel. 2010. <span>“Path Planning for Autonomous Vehicles in Unknown Semi-Structured Environments.”</span> <em>The International Journal of Robotics Research</em> 29 (5): 485–501. <a href="https://doi.org/10.1177/0278364909359210">https://doi.org/10.1177/0278364909359210</a>.
+</div>
+<div id="ref-mier2023" class="csl-entry" role="listitem">
+Mier, Gonzalo, João Valente, and Sytze de Bruin. 2023. <em>Fields2Cover: An Open-Source Coverage Path Planning Library for Unmanned Agricultural Vehicles</em>. <a href="https://arxiv.org/abs/2210.07838">https://arxiv.org/abs/2210.07838</a>.
+</div>
+<div id="ref-nav2" class="csl-entry" role="listitem">
+Open Navigation. n.d. <em>Nav2 Documentation: Navigation Concepts</em>. <a href="https://docs.nav2.org/concepts/index.html">https://docs.nav2.org/concepts/index.html</a>.
+</div>
+<div id="ref-sakai2018" class="csl-entry" role="listitem">
+Sakai, Atsushi, Daniel Ingram, Joseph Dinius, Karan Chawla, Antonin Raffin, and Alexis Paques. 2018. <em>PythonRobotics: A Python Code Collection of Robotics Algorithms</em>. <a href="https://arxiv.org/abs/1808.10703">https://arxiv.org/abs/1808.10703</a>.
+</div>
+<div id="ref-thrun2006" class="csl-entry" role="listitem">
+<span class="nocase">Thrun, Sebastian, Mike Montemerlo, Hendrik Dahlkamp, David Stavens, et al.</span> 2006. <span>“Stanley: The Robot That Won the DARPA Grand Challenge.”</span> <em>Journal of Field Robotics</em> 23 (9): 661–92. <a href="https://doi.org/10.1002/rob.20147">https://doi.org/10.1002/rob.20147</a>.
+</div>
 </div>
 
 </section>
@@ -504,6 +637,9 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
         ]
       });
     </script>
+    <script src="agrar.js"></script>
+    <script src="wende-daten.js"></script>
+    <script src="planung.js"></script>
     <script src="../kurs.js"></script>
     <script src="widgets.js"></script>
     <script id="quarto-html-after-body" type="application/javascript">

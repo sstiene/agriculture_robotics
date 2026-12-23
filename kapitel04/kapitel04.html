@@ -34,7 +34,26 @@
       margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
       vertical-align: middle;
     }
-  </style>
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }  </style>
   <link rel="stylesheet" href="kapitel04_files/libs/revealjs/dist/theme/quarto-6cea7cacd6d1f5f3b36ead3e09593da4.css">
   <link href="kapitel04_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="kapitel04_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
@@ -149,262 +168,729 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Hochschule Osnabrück
 </section>
 <section id="lernziele" class="slide level2">
 <h2>Lernziele</h2>
-<!-- ENTWURF (Stand 06.12.2026): Stichpunkte und geplante Darstellungen. Abbildungen, Erklärtexte (vertiefung) und englische Fassung folgen. -->
 <div class="lernziele zweispaltig">
 <p>In diesem Kapitel lernen Sie:</p>
 <ul>
 <li><a href="#/sec-koppel"><span class="nr">4.1</span>Wo bin ich?</a></li>
-<li><a href="#/sec-umwelt"><span class="nr">4.2</span>Umgebung erfassen</a></li>
-<li><a href="#/sec-reihen"><span class="nr">4.3</span>Reihen und Hindernisse</a></li>
+<li><a href="#/sec-filter"><span class="nr">4.2</span>Kalman-Filter</a></li>
+<li><a href="#/sec-partikel"><span class="nr">4.3</span>Partikelfilter</a></li>
+<li><a href="#/sec-umwelt"><span class="nr">4.4</span>Umgebung erfassen</a></li>
+<li><a href="#/sec-reihen"><span class="nr">4.5</span>Reihen und Hindernisse</a></li>
 </ul>
 </div>
 </section>
 <section id="sec-koppel" class="slide level2 unterkapitel">
 <h2>4.1 Wo bin ich?</h2>
-<p>Koppelnavigation und GNSS</p>
+<p>Koppelnavigation, GNSS und Fusion</p>
 </section>
 <section id="einordnung-wo-stehen-wir-im-kreislauf" class="slide level2">
 <h2>Einordnung: Wo stehen wir im Kreislauf?</h2>
-<div class="columns">
-<div class="column" style="width:52%;">
-<ul>
-<li>Schwerpunkt dieses Kapitels: <strong>Fahren (Lokalisierung und Wahrnehmung)</strong></li>
-<li>Kreislauf: Planen – Fahren – Arbeiten – Ergebnis erfassen – Anpassen</li>
-</ul>
-</div><div class="column" style="width:48%;">
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>🖼 Geplante Darstellung</strong></p>
-<p>Wiederkehrende Kreislaufgrafik aus Kapitel 1; die Phasen dieses Kapitels farbig hervorgehoben, die übrigen grau.</p>
+
+<img data-src="kapitel04_files/figure-revealjs/cell-3-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<p>Wer nicht weiß, wo er ist, kann keiner Bahn folgen.</p>
 </div>
-</div>
-</div>
-</div></div>
 <div class="vertiefung">
-<p><strong>Kernaussage:</strong> Dieses Kapitel vertieft den Kreislauf im Bereich Fahren (Lokalisierung und Wahrnehmung).</p>
-<p><em>Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.</em></p>
+<p>Dieses Kapitel gehört zur Phase <strong>Fahren</strong>. Kapitel 3 hat gezeigt, was Sensoren messen. Jetzt geht es darum, aus vielen unsicheren Messwerten eine brauchbare Antwort zu machen: Wo bin ich, und was steht um mich herum?</p>
+<p>Der Gedanke dahinter ist überraschend alltäglich. Wenn Sie nachts durch Ihre Wohnung gehen, schätzen Sie Ihre Schritte und tasten ab und zu nach einer Wand. Genau so arbeitet ein Roboter: Er <strong>sagt voraus</strong>, wo er sein müsste, und <strong>korrigiert</strong> sich mit Messungen.</p>
 </div>
 </section>
-<section id="koppelnavigation" class="slide level2">
-<h2>Koppelnavigation</h2>
-<div class="columns">
-<div class="column" style="width:52%;">
-<ul>
-<li>Position aus Geschwindigkeit und Richtung fortschreiben</li>
-<li><span class="math inline">\(x_{k+1} = x_k + v \Delta t \cos\theta\)</span>, <span class="math inline">\(y_{k+1} = y_k + v \Delta t \sin\theta\)</span></li>
-<li>Fehler summieren sich auf</li>
-</ul>
-</div><div class="column" style="width:48%;">
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>🖼 Geplante Darstellung</strong></p>
-<p>Animation/Widget: Roboter fährt Rechteck, mit Rauschen auf <span class="math inline">\(v\)</span> und <span class="math inline">\(\theta\)</span>; Endpunkt weicht ab. Mehrere Durchläufe als Streuung.</p>
+<section id="blind-im-rechteck" class="slide level2">
+<h2>Blind im Rechteck</h2>
+<div class="nl-aufgabe">
+<p><strong>Aufgabe:</strong> Setzen Sie erst den einen, dann den anderen Fehler auf null. Welcher schadet mehr?</p>
 </div>
+<div class="nn-widget" data-widget="koppel">
+
 </div>
+<div class="quelle">
+<p>Simulation mit zufälligen Fehlern</p>
 </div>
-</div></div>
 <div class="vertiefung">
-<p><strong>Kernaussage:</strong> Koppelnavigation ist kurzfristig gut, ihre Fehler wachsen aber ohne Korrektur unbegrenzt.</p>
-<p><em>Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.</em></p>
+<p>Bei der <strong>Koppelnavigation</strong> rechnet die Maschine ihre Position aus Tempo und Richtung fort: <span class="math inline">\(x_{k+1} = x_k + v\,\Delta t \cos\theta\)</span> und <span class="math inline">\(y_{k+1} = y_k + v\,\Delta t \sin\theta\)</span>. Sie braucht keinen Blick nach außen. Jeder kleine Fehler bleibt allerdings für immer in der Rechnung.</p>
+<p>Das Widget fährt dasselbe Rechteck vierzigmal, jedes Mal mit etwas anderem Zufallsfehler. Ohne Fehler enden alle Fahrten am Start. Mit Fehlern bildet sich eine Wolke von Endpunkten. Ihre Größe ist ein Maß für die <strong>Unsicherheit</strong>. Vergleichen Sie die beiden Regler: Drehfehler schaden meist mehr, weil die Maschine danach in die falsche Richtung weiterfährt.</p>
+<p>Im Praktikum messen Sie diese Drift am Scout Mini selbst. Fahren Sie ein Quadrat und vergleichen Sie Start und Ende.</p>
 </div>
 </section>
-<section id="fusion-mit-gnss" class="slide level2">
-<h2>Fusion mit GNSS</h2>
-<div class="columns">
-<div class="column" style="width:52%;">
-<ul>
-<li>GNSS: absolut, aber verrauscht und manchmal weg</li>
-<li>Odometrie/IMU: glatt, aber driftend</li>
-<li>Idee: beide gewichten nach ihrer Unsicherheit</li>
-</ul>
-</div><div class="column" style="width:48%;">
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>🖼 Geplante Darstellung</strong></p>
-<p>Zwei Gaußkurven (Vorhersage, Messung) und ihr Produkt als schmalere Kurve; Schieberegler für die beiden Varianzen (Widget-Idee).</p>
+<section id="wem-glaubt-der-roboter" class="slide level2">
+<h2>Wem glaubt der Roboter?</h2>
+<div class="nl-aufgabe">
+<p><strong>Aufgabe:</strong> Machen Sie das GNSS sehr ungenau. Wohin wandert die grüne Kurve?</p>
 </div>
+<div class="nn-widget" data-widget="fusion">
+
 </div>
+<div class="quelle">
+<p>Beispielwerte; Fusion zweier Normalverteilungen</p>
 </div>
-</div></div>
 <div class="vertiefung">
-<p><strong>Kernaussage:</strong> Sensorfusion kombiniert Quellen nach ihrer Unsicherheit und ist dadurch besser als jede einzelne.</p>
-<p><em>Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.</em></p>
+<p>Die Vorhersage sagt 70 cm, das GNSS sagt 120 cm. Wer hat recht? Vermutlich keiner ganz. <strong>Sensorfusion</strong> bildet einen gewichteten Mittelwert: Die genauere Quelle zählt mehr. Bei 30 cm Unsicherheit in der Vorhersage und 15 cm beim GNSS bekommt die Messung das Gewicht <span class="math inline">\(K = \frac{30^2}{30^2 + 15^2} = 0{,}8\)</span>. Das Ergebnis liegt bei 110 cm.</p>
+<p>Bemerkenswert ist die Breite der grünen Kurve. Sie ist schmaler als beide anderen: 13,4 cm statt 30 und 15. Zwei ungenaue Quellen ergeben zusammen eine genauere, sofern ihre Fehler voneinander unabhängig sind.</p>
+<p>Das setzt ehrliche Angaben voraus. Meldet ein Empfänger unter Bäumen 2 cm, obwohl er 2 m danebenliegt, zieht er das Ergebnis mit voller Kraft in die falsche Richtung. Stellen Sie das im Widget nach, indem Sie die GNSS-Unsicherheit auf 2 cm setzen.</p>
 </div>
 </section>
-<section id="kalman-filter-intuitiv" class="slide level2">
-<h2>Kalman-Filter intuitiv</h2>
-<div class="columns">
-<div class="column" style="width:52%;">
-<ul>
-<li>Vorhersage mit Bewegungsmodell → Unsicherheit wächst</li>
-<li>Korrektur mit Messung → Unsicherheit schrumpft</li>
-<li>Kalman-Gain: Wie sehr vertraue ich der Messung?</li>
-<li>In ROS 2: robot_localization (→ Praktikum)</li>
-</ul>
-</div><div class="column" style="width:48%;">
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>🖼 Geplante Darstellung</strong></p>
-<p>Zyklusgrafik Vorhersage ↔︎ Korrektur; darunter 1D-Beispiel als Zeitreihe mit Unsicherheitsband, das bei GNSS-Ausfall unter Bäumen breiter wird.</p>
+<section id="sec-filter" class="slide level2 unterkapitel">
+<h2>4.2 Kalman-Filter</h2>
+<p>Wie die Maschine mit Unsicherheit rechnet</p>
+</section>
+<section id="vorhersagen-messen-korrigieren" class="slide level2">
+<h2>Vorhersagen, messen, korrigieren</h2>
+<div class="nn-widget" data-widget="film" data-film="videos/unsicherheit.de" data-inhalt="Ein Mulcher fährt unter Bäumen hindurch. Ohne GNSS wächst seine Unsicherheitsellipse, danach schrumpft sie mit der ersten Messung wieder.">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="videos/unsicherheit.de.jpg"></p>
+<figcaption>Ein Mulcher fährt unter Bäumen hindurch. Ohne GNSS wächst seine Unsicherheitsellipse, danach schrumpft sie mit der ersten Messung wieder.</figcaption>
+</figure>
 </div>
 </div>
+<div class="kern">
+<p>Ein guter Filter weiß auch, wie unsicher er ist.</p>
 </div>
-</div></div>
+<div class="quelle">
+<p>Eigener Film, eindimensionales Modell mit Beispielwerten</p>
+</div>
 <div class="vertiefung">
-<p><strong>Kernaussage:</strong> Der Kalman-Filter wechselt zwischen Vorhersage und Korrektur; ohne Messung wächst die Unsicherheit.</p>
-<p><em>Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.</em></p>
+<p>Der <strong>Kalman-Filter</strong> wiederholt die Fusion von eben viele Male pro Sekunde. Er wechselt zwischen zwei Schritten. In der <strong>Vorhersage</strong> rechnet er die Bewegung fort, und die Unsicherheit wächst. In der <strong>Korrektur</strong> verrechnet er eine Messung, und die Unsicherheit schrumpft.</p>
+<p>Der Film zeigt, was unter Bäumen geschieht. Solange GNSS fehlt, gibt es nur Vorhersagen, und die Ellipse wird stetig größer. Der Filter weiß also, dass er weniger weiß. Diese Information ist wertvoll: Wird die Ellipse breiter als die Fahrgasse, sollte die Maschine anhalten oder einen anderen Sensor nutzen, etwa den LiDAR für die Baumreihe.</p>
+<p>Der Faktor, mit dem eine Messung zählt, heißt <strong>Kalman-Gain</strong>. Es ist dasselbe <span class="math inline">\(K\)</span> wie bei der Fusion. Die nächsten Folien zeigen, woher es kommt. Im Praktikum übernimmt das ROS-2-Paket robot_localization diese Rechnung und verbindet Odometrie, IMU und GNSS.</p>
+<p><strong>Weiterlernen</strong></p>
+<ul>
+<li>🌐 <a href="https://docs.nav2.org/concepts/index.html">Nav2: Navigationskonzepte</a> – wie Lokalisierung in ROS 2 eingebunden ist, Englisch</li>
+</ul>
+</div>
+<aside class="notes">
+<p>Film vor dem Ende der Bäume anhalten: Was soll die Maschine jetzt tun?</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="glauben-fahren-messen-der-bayes-filter" class="slide level2">
+<h2>Glauben, fahren, messen: der Bayes-Filter</h2>
+
+<img data-src="kapitel04_files/figure-revealjs/cell-4-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><table class="caption-top">
+<colgroup>
+<col style="width: 24%">
+<col style="width: 76%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>Vorhersagen</strong></td>
+<td><span class="math inline">\(\overline{bel}(x_t) = \int p(x_t \mid u_t, x_{t-1})\; bel(x_{t-1})\, dx_{t-1}\)</span></td>
+</tr>
+<tr class="even">
+<td><strong>Korrigieren</strong></td>
+<td><span class="math inline">\(bel(x_t) = \eta \; p(z_t \mid x_t)\; \overline{bel}(x_t)\)</span></td>
+</tr>
+</tbody>
+</table>
+<div class="quelle">
+<p>Eigene Rechnung; Notation nach <span class="citation" data-cites="thrun2005">Thrun u.&nbsp;a. (<a href="#/quellen" role="doc-biblioref" onclick="">2005</a>)</span></p>
+</div>
+<div class="vertiefung">
+<p>Ein Mulcher fährt an einer Reihe mit vier Bäumen entlang und weiß nicht, wo er ist. Sein <strong>Glaube</strong> (englisch <em>belief</em>, <span class="math inline">\(bel\)</span>) sagt für jeden Ort, wie wahrscheinlich er ist. Dieses Vorgehen heißt <strong>Bayes-Filter</strong>. Kalman-, EKF- und Partikelfilter sind nur verschiedene Arten, es auszurechnen.</p>
+<p><strong>Die Zeichen:</strong> <span class="math inline">\(x_t\)</span> ist der Zustand zur Zeit <span class="math inline">\(t\)</span>, hier der Ort. <span class="math inline">\(u_t\)</span> ist die Bewegung, <span class="math inline">\(z_t\)</span> die Messung.</p>
+<p><strong>Vorhersagen.</strong> Wie wahrscheinlich ist es, jetzt bei <span class="math inline">\(x_t\)</span> zu sein? Man geht alle Orte <span class="math inline">\(x_{t-1}\)</span> durch, an denen man vorher gewesen sein könnte. Für jeden fragt man, wie gut die Fahrt <span class="math inline">\(u_t\)</span> von dort nach <span class="math inline">\(x_t\)</span> passt, und addiert alles auf. Das ist das Integral. <span class="math inline">\(p(x_t \mid u_t, x_{t-1})\)</span> heißt <strong>Bewegungsmodell</strong>. Weil die Fahrt ungenau ist, werden die Berge breiter.</p>
+<p><strong>Korrigieren.</strong> Der Satz von Bayes sagt: Multipliziere die Vorhersage mit der Wahrscheinlichkeit, an diesem Ort genau das zu messen. <span class="math inline">\(p(z_t \mid x_t)\)</span> heißt <strong>Sensormodell</strong>. Der Faktor <span class="math inline">\(\eta\)</span> sorgt nur dafür, dass am Ende alle Wahrscheinlichkeiten zusammen 1 ergeben.</p>
+<p>Im Bild reichen zwei Messungen, weil nur ein Baumpaar genau 2 m auseinander steht. Vorausgesetzt wird, dass der Zustand alles Wichtige aus der Vergangenheit enthält (<strong>Markov-Annahme</strong>).</p>
+<p><strong>Weiterlernen</strong></p>
+<ul>
+<li>📖 <a href="https://robots.stanford.edu/probabilistic-robotics/">Probabilistic Robotics</a> – Thrun, Burgard und Fox, das Standardwerk mit Folien und Abbildungen, Englisch</li>
+</ul>
+</div>
+<aside class="notes">
+<p>Erst nur Bild 1 bis 3 besprechen und fragen: Welcher Berg überlebt die zweite Messung?</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="der-kalman-filter-mit-zahlen" class="slide level2">
+<h2>Der Kalman-Filter mit Zahlen</h2>
+<div class="nl-aufgabe">
+<p><strong>Aufgabe:</strong> Gehen Sie eine Runde durch und rechnen Sie K nach. Welche Unsicherheit stellt sich nach vier Runden ein?</p>
+</div>
+<div class="nn-widget" data-widget="kalman1d">
+
+</div>
+<div class="quelle">
+<p>Eigene Simulation; Formeln nach <span class="citation" data-cites="welch2006">Welch und Bishop (<a href="#/quellen" role="doc-biblioref" onclick="">2006</a>)</span></p>
+</div>
+<div class="vertiefung">
+<p>Der Kalman-Filter ist ein Bayes-Filter mit einer Vereinfachung: Jeder Glaube ist eine <strong>Gaußkurve</strong>. Dann genügen zwei Zahlen, der Mittelwert <span class="math inline">\(x\)</span> und die Varianz <span class="math inline">\(P\)</span>. Aus Integral und Produkt werden fünf kurze Formeln.</p>
+<p><strong>Vorhersagen:</strong> <span class="math inline">\(\bar x = x + u\)</span> und <span class="math inline">\(\bar P = P + Q\)</span>. Der Mittelwert wandert mit. Die Varianzen addieren sich, weil Fahrfehler und alte Unsicherheit nichts miteinander zu tun haben. Beachten Sie: Es addieren sich die <strong>Varianzen</strong>, nicht die Standardabweichungen. Aus 40 cm und 30 cm werden 50 cm, nicht 70.</p>
+<p><strong>Korrigieren:</strong> Wir mischen Vorhersage und Messung: <span class="math inline">\(x = \bar x + K\,(z - \bar x)\)</span>. Der Klammerausdruck heißt <strong>Innovation</strong> und sagt, wie überraschend die Messung ist.</p>
+<p><strong>Woher kommt <span class="math inline">\(K\)</span>?</strong> Die Varianz der Mischung ist <span class="math inline">\(P = (1-K)^2 \bar P + K^2 R\)</span>. Wir suchen das <span class="math inline">\(K\)</span>, bei dem sie am kleinsten ist. Ableiten und null setzen ergibt <span class="math inline">\(-2(1-K)\bar P + 2KR = 0\)</span>, also</p>
+<p><span class="math display">\[K = \frac{\bar P}{\bar P + R}, \qquad P = (1-K)\,\bar P .\]</span></p>
+<p><strong>Drei Proben:</strong> Ist der Sensor perfekt (<span class="math inline">\(R = 0\)</span>), wird <span class="math inline">\(K = 1\)</span>, und nur die Messung zählt. Ist er unbrauchbar (<span class="math inline">\(R\)</span> riesig), wird <span class="math inline">\(K\)</span> fast 0. Und weil <span class="math inline">\(K\)</span> nie negativ ist, macht jede Messung die Schätzung sicherer, selbst eine schlechte. Zumindest glaubt das der Filter: Stimmt <span class="math inline">\(R\)</span> nicht, ist er zu selbstsicher.</p>
+<p><strong>Weiterlernen</strong></p>
+<ul>
+<li>📖 <a href="https://www.cs.unc.edu/~welch/kalman/kalmanIntro.html">An Introduction to the Kalman Filter</a> – Welch und Bishop, kurze Einführung mit Zahlenbeispiel, Englisch</li>
+</ul>
+</div>
+<aside class="notes">
+<p>Mit den Startwerten: P̄ = 0,16 + 0,09 = 0,25, R = 0,0625, K = 0,8. Danach Messrauschen auf 80 cm stellen.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="von-einer-zahl-zu-ort-und-richtung" class="slide level2">
+<h2>Von einer Zahl zu Ort und Richtung</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 15%">
+<col style="width: 22%">
+<col style="width: 33%">
+<col style="width: 30%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Schritt</th>
+<th style="text-align: left;">Eine Zahl</th>
+<th style="text-align: left;">Mehrere Größen</th>
+<th style="text-align: left;">In Worten</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Vorhersagen</td>
+<td style="text-align: left;"><span class="math inline">\(\bar x = x + u\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\bar{\mathbf x} = A\,\mathbf x + B\,\mathbf u\)</span></td>
+<td style="text-align: left;">Zustand mitbewegen</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(\bar P = P + Q\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\bar P = A P A^\top + Q\)</span></td>
+<td style="text-align: left;">Unsicherheit mitbewegen, Fahrfehler dazu</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Korrigieren</td>
+<td style="text-align: left;"><span class="math inline">\(K = \frac{\bar P}{\bar P + R}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(K = \bar P H^\top (H \bar P H^\top + R)^{-1}\)</span></td>
+<td style="text-align: left;">Wem glauben?</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(x = \bar x + K(z - \bar x)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\mathbf x = \bar{\mathbf x} + K(\mathbf z - H\bar{\mathbf x})\)</span></td>
+<td style="text-align: left;">Zur Messung hin ziehen</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(P = (1-K)\bar P\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(P = (I - K H)\,\bar P\)</span></td>
+<td style="text-align: left;">Sicherer geworden</td>
+</tr>
+</tbody>
+</table>
+<div class="kern">
+<p>Dieselben fünf Schritte. H sagt, was der Sensor sieht.</p>
+</div>
+<div class="quelle">
+<p>Nach <span class="citation" data-cites="welch2006">Welch und Bishop (<a href="#/quellen" role="doc-biblioref" onclick="">2006</a>)</span> und <span class="citation" data-cites="thrun2005">Thrun u.&nbsp;a. (<a href="#/quellen" role="doc-biblioref" onclick="">2005</a>)</span></p>
+</div>
+<div class="vertiefung">
+<p>Eine Maschine hat mehr als eine Größe, zum Beispiel Ort und Richtung: <span class="math inline">\(\mathbf x = (x, y, \theta)^\top\)</span>. Die Formeln bleiben dieselben, nur mit Matrizen. Lesen Sie die Tabelle Zeile für Zeile von links nach rechts.</p>
+<p><strong><span class="math inline">\(P\)</span> ist jetzt eine Matrix.</strong> Auf der Diagonalen stehen die Varianzen von <span class="math inline">\(x\)</span>, <span class="math inline">\(y\)</span> und <span class="math inline">\(\theta\)</span>. Daneben stehen die <strong>Zusammenhänge</strong>: Wer nicht genau weiß, wohin er schaut, weiß nach einigen Metern auch nicht, wie weit er seitlich ist. Gezeichnet ergibt <span class="math inline">\(P\)</span> eine Ellipse.</p>
+<p><strong><span class="math inline">\(H\)</span> sagt, was der Sensor sieht.</strong> Das ist der wichtigste neue Baustein. GNSS misst nur den Ort, ein Kompass nur die Richtung:</p>
+<p><span class="math display">\[H_\text{GNSS} = \begin{pmatrix} 1 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 \end{pmatrix}, \qquad H_\text{Kompass} = \begin{pmatrix} 0 &amp; 0 &amp; 1 \end{pmatrix}\]</span></p>
+<p><span class="math inline">\(H\bar{\mathbf x}\)</span> ist also die Messung, die man erwartet. Jeder Sensor bekommt sein eigenes <span class="math inline">\(H\)</span> und <span class="math inline">\(R\)</span>, und die Korrekturen lassen sich nacheinander ausführen. So entsteht Sensorfusion.</p>
+<p><strong>Das Schöne an den Zusammenhängen:</strong> Eine GNSS-Messung verbessert nach einer Fahrt auch die Richtung, obwohl GNSS sie gar nicht misst. <span class="math inline">\(K\)</span> überträgt die Korrektur über die Nebeneinträge von <span class="math inline">\(P\)</span>.</p>
+<p>Die Matrix <span class="math inline">\(A\)</span> beschreibt, wie sich der Zustand ohne Eingriff ändert, <span class="math inline">\(B\)</span> übersetzt die Bewegung <span class="math inline">\(\mathbf u\)</span> in eine Zustandsänderung.</p>
+<p><strong>Weiterlernen</strong></p>
+<ul>
+<li>📖 <a href="https://www.cs.unc.edu/~welch/kalman/kalmanIntro.html">An Introduction to the Kalman Filter</a> – Welch und Bishop, kurze Einführung mit Zahlenbeispiel, Englisch</li>
+<li>📖 <a href="https://robots.stanford.edu/probabilistic-robotics/">Probabilistic Robotics</a> – Thrun, Burgard und Fox, das Standardwerk mit Folien und Abbildungen, Englisch</li>
+</ul>
+</div>
+</section>
+<section id="wenn-aus-der-ellipse-eine-banane-wird" class="slide level2">
+<h2>Wenn aus der Ellipse eine Banane wird</h2>
+
+<img data-src="kapitel04_files/figure-revealjs/cell-5-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><table class="caption-top">
+<colgroup>
+<col style="width: 24%">
+<col style="width: 76%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>Kurvige Modelle</strong></td>
+<td><span class="math inline">\(\bar{\mathbf x} = g(\mathbf u, \mathbf x)\)</span>, erwartete Messung <span class="math inline">\(h(\bar{\mathbf x})\)</span></td>
+</tr>
+<tr class="even">
+<td><strong>EKF</strong></td>
+<td>als Gerade annähern mit <span class="math inline">\(G = \partial g / \partial \mathbf x\)</span> und <span class="math inline">\(H = \partial h / \partial \mathbf x\)</span></td>
+</tr>
+</tbody>
+</table>
+<div class="quelle">
+<p>Eigene Simulation, 700 Fahrten über 10 m, ±: eine Standardabweichung</p>
+</div>
+<div class="vertiefung">
+<p>Der Kalman-Filter setzt voraus, dass alles <strong>linear</strong> ist. Fahren ist es nicht. Wer eine Strecke <span class="math inline">\(d\)</span> in Richtung <span class="math inline">\(\theta\)</span> fährt, landet bei</p>
+<p><span class="math display">\[g = \begin{pmatrix} x + d\cos\theta \\ y + d\sin\theta \\ \theta \end{pmatrix}.\]</span></p>
+<p>Sinus und Kosinus verbiegen die Gaußkurve. Ist die Richtung unsicher, liegen die möglichen Orte auf einem Bogen, der <strong>Banane</strong>.</p>
+<p>Der <strong>Extended Kalman Filter (EKF)</strong> behilft sich mit einer Näherung: Er ersetzt die Kurve an der aktuellen Schätzung durch ihre Tangente. Dafür braucht er die Ableitungen, zusammengefasst in der <strong>Jacobi-Matrix</strong>:</p>
+<p><span class="math display">\[G = \begin{pmatrix} 1 &amp; 0 &amp; -d\sin\theta \\ 0 &amp; 1 &amp; \;\;d\cos\theta \\ 0 &amp; 0 &amp; 1 \end{pmatrix}\]</span></p>
+<p>Lesen Sie die letzte Spalte so: Ein kleiner Richtungsfehler verschiebt den Ort umso mehr, je weiter man fährt. Danach rechnet er wie gewohnt, nur mit <span class="math inline">\(\bar P = G P G^\top + Q\)</span> und der Innovation <span class="math inline">\(\mathbf z - h(\bar{\mathbf x})\)</span>.</p>
+<p>Links im Bild ist die Näherung gut. Rechts ragt die Ellipse dorthin, wo die Maschine gar nicht sein kann, und verfehlt die Enden der Banane. Der EKF ist also gut, solange die Unsicherheit klein bleibt. Er bleibt außerdem bei <strong>einem</strong> Berg. Der <strong>Unscented Kalman Filter (UKF)</strong> kommt ohne Ableitungen aus, indem er einige gezielt gewählte Punkte durch die Kurve schickt. Von da ist es nur ein kleiner Schritt zur nächsten Folie: Warum nicht gleich viele zufällige Punkte?</p>
+<p><strong>Weiterlernen</strong></p>
+<ul>
+<li>📖 <a href="https://robots.stanford.edu/probabilistic-robotics/">Probabilistic Robotics</a> – Thrun, Burgard und Fox, das Standardwerk mit Folien und Abbildungen, Englisch</li>
+</ul>
+</div>
+</section>
+<section id="sec-partikel" class="slide level2 unterkapitel">
+<h2>4.3 Partikelfilter</h2>
+<p>Viele Vermutungen statt einer Formel</p>
+</section>
+<section id="punkte-statt-formeln-der-partikelfilter" class="slide level2">
+<h2>Punkte statt Formeln: der Partikelfilter</h2>
+<div class="fig-h260">
+<div id="12ee02d2" class="cell" data-execution_count="5">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="kapitel04_files/figure-revealjs/cell-6-output-1.svg" class="quarto-figure quarto-figure-center"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<table class="caption-top">
+<colgroup>
+<col style="width: 18%">
+<col style="width: 44%">
+<col style="width: 38%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Schritt</th>
+<th style="text-align: left;">Für jedes Partikel <span class="math inline">\(i\)</span></th>
+<th style="text-align: left;">In Worten</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Vorhersagen</td>
+<td style="text-align: left;"><span class="math inline">\(x_t^{[i]} \sim p(x_t \mid u_t, x_{t-1}^{[i]})\)</span></td>
+<td style="text-align: left;">mitfahren und dabei würfeln</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Gewichten</td>
+<td style="text-align: left;"><span class="math inline">\(w^{[i]} = \eta\; p(z_t \mid x_t^{[i]})\)</span></td>
+<td style="text-align: left;">Wie gut passt die Messung?</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Neu ziehen</td>
+<td style="text-align: left;">ziehe <span class="math inline">\(x^{[i]}\)</span> mit Wahrscheinlichkeit <span class="math inline">\(w^{[i]}\)</span></td>
+<td style="text-align: left;">Gutes vermehren, Schlechtes streichen</td>
+</tr>
+</tbody>
+</table>
+<div class="quelle">
+<p>Eigene Darstellung nach <span class="citation" data-cites="thrun2005">Thrun u.&nbsp;a. (<a href="#/quellen" role="doc-biblioref" onclick="">2005</a>)</span></p>
+</div>
+<div class="vertiefung">
+<p>Eine Gaußkurve kann drei mögliche Orte nicht darstellen; sie legt einen Berg in die Mitte, wo womöglich gar nichts ist. <strong>Partikel</strong> können es. Wo viele liegen, ist es wahrscheinlich. Man braucht keine Formel für die Verteilung, nur genügend Punkte.</p>
+<p><strong>Vorhersagen.</strong> Das Zeichen <span class="math inline">\(\sim\)</span> heißt „zufällig gezogen aus“. Jedes Partikel fährt die Bewegung mit und bekommt dabei einen eigenen zufälligen Fehler. Das ersetzt das Integral aus dem Bayes-Filter. Aus der Geraden darf eine Banane werden, das stört niemanden.</p>
+<p><strong>Gewichten.</strong> Jedes Partikel fragt sich: Wenn ich recht hätte, wie wahrscheinlich wäre dann diese Messung? Bei Gaußrauschen ist das <span class="math inline">\(w \propto \exp\!\left(-\frac{(z - h(x))^2}{2\sigma^2}\right)\)</span>. Das <span class="math inline">\(h\)</span> ist dieselbe erwartete Messung wie beim EKF, aber ohne Ableitung. Der Faktor <span class="math inline">\(\eta\)</span> teilt durch die Summe aller Gewichte.</p>
+<p><strong>Neu ziehen.</strong> Ohne diesen Schritt hätte bald ein einziges Partikel das ganze Gewicht. Wie einseitig die Gewichte sind, misst die <strong>wirksame Partikelzahl</strong> <span class="math inline">\(N_\text{eff} = 1 / \sum_i (w^{[i]})^2\)</span>. Sind alle gleich, ist sie <span class="math inline">\(N\)</span>; hat eines alles, ist sie 1. Viele Programme ziehen nur neu, wenn <span class="math inline">\(N_\text{eff}\)</span> unter <span class="math inline">\(N/2\)</span> fällt, denn jedes Neuziehen kostet auch Vielfalt.</p>
+<p><strong>Low-Variance-Ziehung.</strong> Man legt alle Gewichte hintereinander auf ein Band der Länge 1 und zieht mit <span class="math inline">\(N\)</span> Pfeilen in gleichem Abstand. Nur der erste Pfeil wird gewürfelt. So bekommt ein Partikel mit dem dreifachen Durchschnittsgewicht ziemlich genau drei Kopien.</p>
+<p><strong>Der Preis:</strong> Der Aufwand wächst mit der Zahl der Partikel, und die nötige Zahl wächst stark mit der Zahl der Größen im Zustand. Für Ort und Richtung geht es gut.</p>
+<p><strong>Weiterlernen</strong></p>
+<ul>
+<li>📖 <a href="https://robots.stanford.edu/probabilistic-robotics/">Probabilistic Robotics</a> – Thrun, Burgard und Fox, das Standardwerk mit Folien und Abbildungen, Englisch</li>
+<li>💻 <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/Localization/particle_filter">PythonRobotics: Particle Filter</a> – Python-Skript zum Ausprobieren, Englisch</li>
+</ul>
+</div>
+</section>
+<section id="das-bewegungsmodell-wie-falsch-fährt-man" class="slide level2">
+<h2>Das Bewegungsmodell: Wie falsch fährt man?</h2>
+<div class="nl-aufgabe">
+<p><strong>Aufgabe:</strong> Bei welchem Modell wird aus der Wolke am ehesten eine Banane? Stellen Sie dann einen der Fehler auf null.</p>
+</div>
+<div class="nn-widget" data-widget="bewegung">
+
+</div>
+<div class="quelle">
+<p>Eigene Simulation mit 260 Partikeln; Modelle vereinfacht nach <span class="citation" data-cites="thrun2005">Thrun u.&nbsp;a. (<a href="#/quellen" role="doc-biblioref" onclick="">2005</a>)</span></p>
+</div>
+<div class="vertiefung">
+<p>Das Bewegungsmodell <span class="math inline">\(p(x_t \mid u_t, x_{t-1})\)</span> beschreibt, wo man landet <strong>und wie sehr man sich dabei irren kann</strong>. Welches passt, hängt davon ab, was man messen oder befehlen kann.</p>
+<p><strong>Tempo und Drehrate.</strong> Bekannt sind Tempo <span class="math inline">\(v\)</span> und Drehrate <span class="math inline">\(\omega\)</span>, etwa als Befehl an die Motoren oder von einer IMU. In jedem kurzen Zeitschritt kommt neues Rauschen dazu. Vieles davon hebt sich auf, deshalb wächst die Wolke eher langsam.</p>
+<p><strong>Radodometrie.</strong> Die Räder melden, wie weit sie sich gedreht haben. Man zerlegt jede kurze Fahrt in Drehen (<span class="math inline">\(\delta_1\)</span>), Geradeausfahren (<span class="math inline">\(s\)</span>) und nochmals Drehen (<span class="math inline">\(\delta_2\)</span>). Der Fehler wächst mit der Drehung <strong>und</strong> der Strecke, gewichtet mit <span class="math inline">\(\alpha_1\)</span> und <span class="math inline">\(\alpha_2\)</span>. Diese Werte bestimmt man mit Testfahrten. Weil hier die wirkliche Bewegung gemessen wird, ist das Modell meist genauer als eines, das nur die Befehle kennt. Auf nassem Gras rutschen die Räder aber durch, und man muss die Werte erhöhen.</p>
+<p><strong>Lenkwinkel.</strong> Schlepper lenken mit den Vorderrädern, die Krümmung ist <span class="math inline">\(\tan(\varphi)/L\)</span> mit Radstand <span class="math inline">\(L\)</span>. Eine schlecht eingestellte Lenkung ist ein <strong>systematischer</strong> Fehler: Er hebt sich nicht auf, sondern zeigt immer in dieselbe Richtung. Im Widget behält jedes Partikel seinen Lenkfehler, und die Wolke fächert weit auf. Einen solchen Fehler kann man auch mitschätzen, indem man ihn in den Zustand aufnimmt.</p>
+<p>Die Stärke des Rauschens ist eine Einstellung mit Folgen. Zu klein gewählt, ist sich der Filter zu sicher und verliert die Maschine. Zu groß gewählt, bleibt die Schätzung unruhig.</p>
+<p><strong>Weiterlernen</strong></p>
+<ul>
+<li>📖 <a href="https://robots.stanford.edu/probabilistic-robotics/">Probabilistic Robotics</a> – Thrun, Burgard und Fox, das Standardwerk mit Folien und Abbildungen, Englisch</li>
+</ul>
+</div>
+</section>
+<section id="das-sensormodell-wo-könnte-ich-das-messen" class="slide level2">
+<h2>Das Sensormodell: Wo könnte ich das messen?</h2>
+<div class="nl-aufgabe">
+<p><strong>Aufgabe:</strong> Welche zwei Sensoren würden Sie kombinieren, um in der Anlage genau einen Ort zu erhalten?</p>
+</div>
+<div class="nn-widget" data-widget="sensormodell">
+
+</div>
+<div class="quelle">
+<p>Eigene Rechnung; lila: Wahrscheinlichkeit der Messung an diesem Ort</p>
+</div>
+<div class="vertiefung">
+<p>Das Sensormodell <span class="math inline">\(p(z \mid x)\)</span> dreht die Frage um. Es fragt nicht „Wo bin ich?“, sondern: „<strong>Wenn</strong> ich hier wäre, wie wahrscheinlich wäre diese Messung?“ Stellt man diese Frage für jeden Ort der Karte, entsteht das lila Bild. Dunkel heißt: Hier passt die Messung.</p>
+<p>Jedes Sensormodell besteht aus zwei Teilen. Die <strong>erwartete Messung</strong> <span class="math inline">\(h(x)\)</span> kommt aus der Karte. Das <strong>Rauschen</strong> <span class="math inline">\(\sigma\)</span> sagt, wie viel Abweichung normal ist:</p>
+<p><span class="math display">\[p(z \mid x) = \frac{1}{\sqrt{2\pi}\,\sigma} \exp\!\left(-\frac{(z - h(x))^2}{2\sigma^2}\right)\]</span></p>
+<p><strong>Die Formen verraten, was ein Sensor kann.</strong> GNSS ergibt einen Fleck. Der Abstand zu einem bekannten Baum ergibt einen Ring, erst zwei oder drei Bäume legen den Ort fest. Der Abstand zu den Reihen ist quer sehr genau und längs nutzlos. Kennt man Abstand und Winkel, aber nicht die Nummer des Baums, gibt es so viele Flecken wie Bäume. Der Kompass sagt über den Ort gar nichts.</p>
+<p><strong>Mehrere Sensoren</strong> verrechnet man durch Multiplizieren, sofern ihre Fehler unabhängig sind: <span class="math inline">\(p(z_1, z_2 \mid x) = p(z_1 \mid x)\; p(z_2 \mid x)\)</span>. Reihen und GNSS ergänzen sich gut, weil der eine quer und der andere längs hilft.</p>
+<p><strong>In der Praxis</strong> kommt noch etwas dazu: Messungen sind manchmal schlicht falsch, etwa wenn ein Mensch vor dem Baum steht. Deshalb addiert man eine kleine Wahrscheinlichkeit für Ausreißer. Sonst löscht eine einzige Fehlmessung alle guten Partikel. Beim LiDAR vergleicht man nicht jeden Baum einzeln, sondern schaut für jeden Messpunkt nach, wie weit das nächste Hindernis der Karte entfernt ist (<em>likelihood field</em>).</p>
+<p><strong>Weiterlernen</strong></p>
+<ul>
+<li>📖 <a href="https://robots.stanford.edu/probabilistic-robotics/">Probabilistic Robotics</a> – Thrun, Burgard und Fox, das Standardwerk mit Folien und Abbildungen, Englisch</li>
+<li>🌐 <a href="https://docs.nav2.org/configuration/packages/configuring-amcl.html">Nav2: AMCL</a> – der Partikelfilter aus dem Praktikum mit seinen Parametern, Englisch</li>
+</ul>
+</div>
+<aside class="notes">
+<p>Gute Antworten: Reihenabstand für quer plus Baum mit Winkel für längs; GNSS wählt die richtige Gasse.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="der-partikelfilter-schritt-für-schritt" class="slide level2">
+<h2>Der Partikelfilter Schritt für Schritt</h2>
+<div class="nn-widget" data-widget="pfschritte">
+
+</div>
+<div class="quelle">
+<p>Eigene Simulation; Neuziehen nach <span class="citation" data-cites="sakai2018">Sakai u.&nbsp;a. (<a href="#/quellen" role="doc-biblioref" onclick="">2018</a>)</span>, Modelle nach <span class="citation" data-cites="thrun2005">Thrun u.&nbsp;a. (<a href="#/quellen" role="doc-biblioref" onclick="">2005</a>)</span></p>
+</div>
+<div class="vertiefung">
+<p>Drücken Sie „Schritt“ und beobachten Sie die Balken rechts unten. Sie zeigen die Streuung der Wolke nach jedem Schritt: <strong>Rot</strong> (Bewegung) lässt sie wachsen, <strong>Lila und Grün</strong> (Messung) lassen sie meist schrumpfen.</p>
+<p><strong>1 Projizieren.</strong> Jedes Partikel fährt dieselbe Strecke, aber in <strong>seine</strong> Richtung. Schon ohne Fahrfehler läuft die Wolke auseinander, weil die Richtungen verschieden sind.</p>
+<p><strong>2 Verrauschen.</strong> Jetzt bekommt jedes Partikel einen eigenen zufälligen Fahrfehler aus dem Bewegungsmodell. Das ist kein Schönheitsfehler, sondern nötig: Nach dem Neuziehen liegen viele Partikel genau aufeinander. Erst das Rauschen trennt sie wieder.</p>
+<p><strong>3 Messen.</strong> Der Sensor liefert einen Wert. Lila zeigt, an welchen Orten er gut passt. Die Partikel ändern sich noch nicht.</p>
+<p><strong>4 Gewichten.</strong> Jedes Partikel bekommt sein Gewicht <span class="math inline">\(w = p(z \mid x)\)</span>, hier als Größe gezeichnet. Die Punkte bewegen sich nicht. Sicherer wird die Schätzung, weil die schlechten kaum noch zählen.</p>
+<p><strong>5 Neu ziehen.</strong> Im Losband ist jedes Partikel so breit wie sein Gewicht. Gleichmäßig verteilte Pfeile bestimmen, wer weiterlebt. Danach wiegen alle wieder gleich viel, und die nächste Runde beginnt.</p>
+<p><strong>Lohnende Versuche</strong></p>
+<ul>
+<li><strong>Sensor: Abstand zu den Reihen.</strong> Quer wird die Wolke schmal, längs wird sie immer länger.</li>
+<li><strong>Sensor: Kompass.</strong> Die Streuung des Ortes wächst weiter. Die Striche an den Punkten richten sich aber aus.</li>
+<li><strong>Sensor: Alle vier zusammen.</strong> Die Wolke bleibt klein. <span class="math inline">\(N_\text{eff}\)</span> sinkt allerdings stark, weil nur wenige Partikel zu allem passen.</li>
+<li><strong>Bewegungsrauschen auf 0.</strong> Die Wolke fällt nach einigen Runden auf wenige Punkte zusammen. Der Filter ist sich sicher und kann sich nicht mehr korrigieren (<strong>Verarmung</strong>).</li>
+<li><strong>Messrauschen auf 0,3.</strong> Fast alle Partikel sterben auf einmal. Abhilfe schaffen mehr Partikel oder ein ehrlicheres <span class="math inline">\(\sigma\)</span>.</li>
+</ul>
+<p><strong>Weiterlernen</strong></p>
+<ul>
+<li>💻 <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/Localization/particle_filter">PythonRobotics: Particle Filter</a> – Python-Skript zum Ausprobieren, Englisch</li>
+<li>🌐 <a href="https://docs.nav2.org/configuration/packages/configuring-amcl.html">Nav2: AMCL</a> – der Partikelfilter aus dem Praktikum mit seinen Parametern, Englisch</li>
+</ul>
+</div>
+<aside class="notes">
+<p>Eine Runde einzeln durchklicken und vor jedem Schritt fragen, ob die Streuung wächst oder schrumpft. Dann Sensor wechseln und abspielen.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="in-welcher-gasse-stehe-ich" class="slide level2">
+<h2>In welcher Gasse stehe ich?</h2>
+<div class="nl-aufgabe">
+<p><strong>Aufgabe:</strong> Lassen Sie den Mulcher fahren. Ab wo ist er sich sicher? Versuchen Sie es dann mit 100 Partikeln und würfeln Sie mehrmals.</p>
+</div>
+<div class="nn-widget" data-widget="partikel">
+
+</div>
+<div class="quelle">
+<p>Simulation; Ablauf nach <span class="citation" data-cites="sakai2018">Sakai u.&nbsp;a. (<a href="#/quellen" role="doc-biblioref" onclick="">2018</a>)</span>, Szene und Messmodell eigene Ergänzung. Gestrichelt: fehlende Bäume</p>
+</div>
+<div class="vertiefung">
+<p>Der Kalman-Filter verfolgt <strong>eine</strong> Vermutung samt Unsicherheit. Beim Einschalten in einer Obstanlage reicht das nicht: Alle Gassen sehen gleich aus. Der <strong>Partikelfilter</strong> verfolgt deshalb Hunderte Vermutungen gleichzeitig. Jeder rote Punkt sagt: „Vielleicht stehe ich hier.“</p>
+<p>Dann wiederholen sich drei Schritte. <strong>Vorhersagen:</strong> Alle Punkte fahren mit. <strong>Gewichten:</strong> Der LiDAR misst die Abstände zu den Bäumen. Punkte, an denen die Karte dazu passt, zählen mehr. <strong>Neu ziehen:</strong> Schlechte Punkte verschwinden, gute werden vervielfacht. Erst die <strong>Lücken</strong> in den Reihen verraten, welche Gasse es ist. Unregelmäßigkeiten helfen also.</p>
+<p>Mit wenigen Partikeln geht es oft schief. Ist am richtigen Ort zufällig keiner übrig, einigt sich der Filter auf eine falsche Gasse und ist sich dabei sehr sicher. Praktische Umsetzungen streuen deshalb immer wieder neue Punkte ein. Oder man fragt einmal das GNSS. Die grobe Fahrtrichtung ist hier vorgegeben, etwa durch einen Kompass.</p>
+<p><strong>Weiterlernen</strong></p>
+<ul>
+<li>💻 <a href="https://github.com/AtsushiSakai/PythonRobotics/tree/master/Localization/particle_filter">PythonRobotics: Particle Filter</a> – Python-Skript zum Ausprobieren, Englisch</li>
+</ul>
+</div>
+</section>
+<section id="welcher-filter-wofür" class="slide level2">
+<h2>Welcher Filter wofür?</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 22%">
+<col style="width: 22%">
+<col style="width: 27%">
+<col style="width: 28%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: left;">Kalman-Filter</th>
+<th style="text-align: left;">EKF</th>
+<th style="text-align: left;">Partikelfilter</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Glaube</td>
+<td style="text-align: left;">eine Gaußkurve</td>
+<td style="text-align: left;">eine Gaußkurve</td>
+<td style="text-align: left;">beliebige Form</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Modelle</td>
+<td style="text-align: left;">linear</td>
+<td style="text-align: left;">fast gerade Kurven</td>
+<td style="text-align: left;">beliebig</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Mehrere Orte zugleich</td>
+<td style="text-align: left;">nein</td>
+<td style="text-align: left;">nein</td>
+<td style="text-align: left;">ja</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Rechenaufwand</td>
+<td style="text-align: left;">sehr klein</td>
+<td style="text-align: left;">klein</td>
+<td style="text-align: left;">groß</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Typische Aufgabe</td>
+<td style="text-align: left;">Tempo glätten</td>
+<td style="text-align: left;">GNSS, IMU und Räder verbinden</td>
+<td style="text-align: left;">Position in bekannter Karte finden</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">In ROS 2</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">robot_localization</td>
+<td style="text-align: left;">Nav2 AMCL</td>
+</tr>
+</tbody>
+</table>
+<div class="kern">
+<p>Ein Berg: EKF. Mehrere Berge: Partikelfilter.</p>
+</div>
+<div class="quelle">
+<p>Eigene Zusammenstellung nach <span class="citation" data-cites="thrun2005">Thrun u.&nbsp;a. (<a href="#/quellen" role="doc-biblioref" onclick="">2005</a>)</span></p>
+</div>
+<div class="vertiefung">
+<p>Alle drei rechnen denselben Bayes-Filter. Sie unterscheiden sich darin, wie sie den Glauben <strong>speichern</strong>: als zwei Zahlen, als Vektor mit Matrix oder als Punktwolke.</p>
+<p><strong>Faustregel:</strong> Weiß die Maschine ungefähr, wo sie ist, und sind die Sensoren gutmütig, nimmt man den EKF. Er ist schnell und läuft problemlos viele Male pro Sekunde. Gibt es mehrere mögliche Orte oder fehlt eine Startposition, nimmt man den Partikelfilter.</p>
+<p><strong>Oft arbeiten beide zusammen.</strong> Ein EKF verbindet Räder und IMU zu einer glatten Bewegung. Ein Partikelfilter nutzt diese als Vorhersage und vergleicht den LiDAR mit der Karte. So ist es auch in Nav2 vorgesehen: <strong>AMCL</strong> ist ein Partikelfilter, der die Zahl der Partikel anpasst. In der Voreinstellung sind es 500 bis 2 000. Als Bewegungsmodelle bietet er Differenzialantrieb und omnidirektional, als Sensormodell standardmäßig das <em>likelihood field</em>.</p>
+<p><strong>Suchen Sie die Begriffe dieses Kapitels in den AMCL-Parametern:</strong> <code>alpha1</code> bis <code>alpha5</code> sind das Bewegungsrauschen, <code>sigma_hit</code> ist das Messrauschen, <code>resample_interval</code> das Neuziehen. Mit <code>recovery_alpha_slow</code> und <code>recovery_alpha_fast</code> streut der Filter neue Partikel ein, wenn die Messungen plötzlich nicht mehr passen. In der Voreinstellung ist das ausgeschaltet.</p>
+<p><strong>Weiterlernen</strong></p>
+<ul>
+<li>🌐 <a href="https://docs.nav2.org/configuration/packages/configuring-amcl.html">Nav2: AMCL</a> – der Partikelfilter aus dem Praktikum mit seinen Parametern, Englisch</li>
+<li>📖 <a href="https://robots.stanford.edu/probabilistic-robotics/">Probabilistic Robotics</a> – Thrun, Burgard und Fox, das Standardwerk mit Folien und Abbildungen, Englisch</li>
+</ul>
 </div>
 </section>
 <section id="sec-umwelt" class="slide level2 unterkapitel">
-<h2>4.2 Umgebung erfassen</h2>
+<h2>4.4 Umgebung erfassen</h2>
 <p>Punktwolken und Karten</p>
 </section>
-<section id="punktwolken" class="slide level2">
-<h2>Punktwolken</h2>
-<div class="columns">
-<div class="column" style="width:52%;">
-<ul>
-<li>LiDAR liefert Punkte in 3D</li>
-<li>Bodenfilter: Boden vs.&nbsp;Objekte trennen</li>
-<li>Clustern: Stämme, Pfähle, Hindernisse</li>
-</ul>
-</div><div class="column" style="width:48%;">
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>🖼 Geplante Darstellung</strong></p>
-<p>Eigene Punktwolke einer Baumreihe vom Testfeld, Boden grau, Stämme farbig geclustert.</p>
+<section id="von-punkten-zu-bäumen" class="slide level2">
+<h2>Von Punkten zu Bäumen</h2>
+
+<img data-src="kapitel04_files/figure-revealjs/cell-7-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<p>Filtern, gruppieren, prüfen: So werden aus Punkten Objekte.</p>
 </div>
+<div class="quelle">
+<p>Simulierte Punktwolke</p>
 </div>
-</div>
-</div></div>
 <div class="vertiefung">
-<p><strong>Kernaussage:</strong> Aus rohen Punktwolken entstehen durch Filtern und Clustern Objekte, mit denen die Navigation arbeiten kann.</p>
-<p><em>Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.</em></p>
+<p>Ein LiDAR liefert bei jeder Umdrehung Zehntausende Punkte. Jeder hat eine Position, aber keine Bedeutung. In drei Schritten werden daraus Objekte. Zuerst <strong>filtert</strong> man den Boden heraus. Auf ebener Fläche genügt eine Höhengrenze, am Hang schätzt man eine Ebene. Dann <strong>gruppiert</strong> man benachbarte Punkte zu Clustern. Zuletzt prüft man Größe und Form: Ein schmaler, hoher Cluster ist vermutlich ein Stamm.</p>
+<p>Die Höhengrenze zeigt ein typisches Dilemma. Liegt sie bei 40 cm wie im Bild, verschwindet das Gras, aber auch ein liegender Ast oder ein Rehkitz. Liegt sie tiefer, bleibt das Gras als Störung übrig.</p>
+<p>Vorteil des Verfahrens: Es braucht keine Trainingsdaten, läuft schnell und lässt sich nachvollziehen. Seine Grenze ist die reine Geometrie. Ob ein schmaler Cluster Stamm, Pfahl oder Mensch ist, sagt sie nicht.</p>
+<p><strong>Weiterlernen</strong></p>
+<ul>
+<li>📖 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7806069">Multi-Modal Detection and Mapping of Obstacles in Agriculture</a> – Belegungsgitter aus mehreren Sensoren im Feld, frei zugänglich</li>
+</ul>
 </div>
+<aside class="notes">
+<p>Eigene Punktwolke vom Testfeld einsetzen, sobald freigegeben.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
-<section id="karten" class="slide level2">
-<h2>Karten</h2>
-<div class="columns">
-<div class="column" style="width:52%;">
-<ul>
-<li>Belegungsgitter (Occupancy Grid)</li>
-<li>Merkmalskarten: Baumstämme als Landmarken</li>
-<li>SLAM: Karte bauen und gleichzeitig lokalisieren</li>
-<li>Karten altern: Vegetation wächst</li>
-</ul>
-</div><div class="column" style="width:48%;">
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>🖼 Geplante Darstellung</strong></p>
-<p>Nebeneinander: Belegungsgitter und Landmarkenkarte derselben Obstanlage.</p>
+<section id="zwei-karten-derselben-anlage" class="slide level2">
+<h2>Zwei Karten derselben Anlage</h2>
+
+<img data-src="kapitel04_files/figure-revealjs/cell-8-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<p>Das Gitter sagt, wo man fahren kann. Landmarken sagen, wo man ist.</p>
 </div>
+<div class="quelle">
+<p>Eigene Darstellung, simulierte Anlage</p>
 </div>
-</div>
-</div></div>
 <div class="vertiefung">
-<p><strong>Kernaussage:</strong> Karten machen Lokalisierung ohne GNSS möglich, müssen aber im Feld mit der Vegetation mitwachsen.</p>
-<p><em>Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.</em></p>
+<p>Eine Karte beantwortet entweder die Frage „Wo kann ich fahren?“ oder „Woran erkenne ich, wo ich bin?“. Das <strong>Belegungsgitter</strong> teilt die Fläche in Zellen und merkt sich für jede, ob sie frei, belegt oder unbekannt ist. Es eignet sich zum Planen von Wegen. Die <strong>Landmarkenkarte</strong> speichert nur markante Punkte, hier die Stämme. Weil jeder Baum etwas anders steht, ergibt sich ein Muster wie bei einem Sternbild, und die Maschine kann ihre Position daraus ableiten.</p>
+<p>Fehlt eine Karte, muss sie beim Fahren entstehen. <strong>SLAM</strong> (Simultaneous Localization and Mapping) baut die Karte und bestimmt gleichzeitig die eigene Position darin. In Baumreihen ist das schwierig, weil viele Stellen gleich aussehen.</p>
+<p>Karten altern. Im Mai hängen Zweige in die Gasse, die im März noch frei war. Stämme bleiben stehen und sind deshalb gute Landmarken, Blätter sind schlechte.</p>
+<p><strong>Weiterlernen</strong></p>
+<ul>
+<li>📖 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7806069">Multi-Modal Detection and Mapping of Obstacles in Agriculture</a> – Belegungsgitter aus mehreren Sensoren im Feld, frei zugänglich</li>
+</ul>
 </div>
 </section>
 <section id="sec-reihen" class="slide level2 unterkapitel">
-<h2>4.3 Reihen und Hindernisse</h2>
+<h2>4.5 Reihen und Hindernisse</h2>
 <p>Geometrische Wahrnehmung für die Fahrt</p>
 </section>
-<section id="reihenerkennung" class="slide level2">
-<h2>Reihenerkennung</h2>
-<div class="columns">
-<div class="column" style="width:52%;">
-<ul>
-<li>Unter Baumkronen: Stämme mit LiDAR als Linie schätzen</li>
-<li>Im Ackerbau: Pflanzenreihen im Kamerabild</li>
-<li>Linienschätzung, z. B. RANSAC oder Hough</li>
-<li>Ergebnis: Abstand und Winkel zur Reihe</li>
-</ul>
-</div><div class="column" style="width:48%;">
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>🖼 Geplante Darstellung</strong></p>
-<p>Draufsicht Punktwolke mit erkannten Stammpunkten und angepasster Geraden; Ausreißer markiert.</p>
+<section id="wo-verläuft-die-reihe" class="slide level2">
+<h2>Wo verläuft die Reihe?</h2>
+<div class="nl-aufgabe">
+<p><strong>Aufgabe:</strong> Erhöhen Sie die Zahl der Störpunkte. Ab wann wird auch RANSAC unzuverlässig?</p>
 </div>
+<div class="nn-widget" data-widget="reihe">
+
 </div>
+<div class="quelle">
+<p>Simulierte Stammpositionen; Störpunkte liegen auf einer Seite</p>
 </div>
-</div></div>
 <div class="vertiefung">
-<p><strong>Kernaussage:</strong> Reihenerkennung liefert eine relative Lage zur Kultur und ersetzt dort GNSS, wo es versagt.</p>
-<p><em>Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.</em></p>
+<p>Unter Baumkronen kann sich die Maschine an der Kultur selbst orientieren. Sie sucht im LiDAR-Bild die Stämme und legt eine Gerade hindurch. Daraus folgen Abstand und Winkel zur Reihe, und mehr braucht der Regler in Kapitel 5 nicht.</p>
+<p>Das Problem sind <strong>Ausreißer</strong>: Grasbüschel, Pfähle, herabhängende Äste. Legt man die Gerade durch alle Punkte, ziehen sie das Ergebnis zur Seite. <strong>RANSAC</strong> (Random Sample Consensus) geht anders vor. Das Verfahren wählt zufällig zwei Punkte, zieht eine Gerade und zählt, wie viele andere Punkte dicht daran liegen. Das wiederholt es viele Male. Die Gerade mit den meisten Anhängern gewinnt, und die übrigen Punkte werden ignoriert.</p>
+<p>RANSAC versagt, wenn die Störpunkte selbst eine Linie bilden, etwa ein Zaun neben der Reihe. Im Ackerbau verwendet man ein ähnliches Prinzip mit Pflanzenreihen im Kamerabild.</p>
 </div>
 </section>
-<section id="hinderniserkennung" class="slide level2">
-<h2>Hinderniserkennung</h2>
-<div class="columns">
-<div class="column" style="width:52%;">
-<ul>
-<li>Was ist Hindernis, was ist überfahrbar?</li>
-<li>Hohes Gras vs.&nbsp;Stein vs.&nbsp;Mensch</li>
-<li>Geometrisch (Höhe, Größe) – reicht nicht immer</li>
-<li>Ausblick: Semantik per KI in Kapitel 7</li>
-</ul>
-</div><div class="column" style="width:48%;">
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>🖼 Geplante Darstellung</strong></p>
-<p>Drei Szenen nebeneinander (Gras, Stein, Person) mit Punktwolke; Frage „Halt oder weiterfahren?“ unter jeder Szene.</p>
+<section id="halten-oder-weiterfahren" class="slide level2">
+<h2>Halten oder weiterfahren?</h2>
+
+<img data-src="kapitel04_files/figure-revealjs/cell-9-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<p>Gleiche Punktwolke, andere Bedeutung.</p>
 </div>
+<div class="quelle">
+<p>Eigene schematische Darstellung; vgl. <span class="citation" data-cites="lohar2021">Lohar u.&nbsp;a. (<a href="#/quellen" role="doc-biblioref" onclick="">2021</a>)</span></p>
 </div>
-</div>
-</div></div>
 <div class="vertiefung">
-<p><strong>Kernaussage:</strong> Geometrie allein unterscheidet nicht zuverlässig zwischen Gras und Hindernis – dafür braucht es semantische Wahrnehmung.</p>
-<p><em>Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.</em></p>
+<p>Für den LiDAR sehen die drei Szenen fast gleich aus: ein Hügel aus Punkten, etwa gleich hoch und breit. Die richtige Reaktion ist aber verschieden. Über Gras fährt die Maschine hinweg, das ist ja ihre Aufgabe. Vor einem Stein muss sie halten, sonst nimmt das Mulchwerk Schaden. Ein Rehkitz drückt sich ins Gras und läuft nicht weg.</p>
+<p>Rein geometrisch lässt sich das nicht lösen. Stellt man die Schwelle vorsichtig ein, bleibt die Maschine vor jedem Büschel stehen. Stellt man sie großzügig ein, überfährt sie das Kitz. Man spricht von <strong>Fehlalarmen</strong> und <strong>übersehenen Hindernissen</strong>, und beide lassen sich nicht gleichzeitig auf null bringen.</p>
+<p>Weitere Sensoren helfen: Die Wärmebildkamera erkennt das Tier, Radar oder ein Schlagsensor den Stein. Oder ein gelerntes Modell unterscheidet die Klassen im Kamerabild. Darum geht es in Kapitel 7, und um den Schutz von Menschen und Tieren in Kapitel 10.</p>
+<p><strong>Weiterlernen</strong></p>
+<ul>
+<li>📖 <a href="https://arxiv.org/abs/1709.03526">FieldSAFE: Dataset for Obstacle Detection in Agriculture</a> – Datensatz mit Kamera, Wärmebild, LiDAR und Radar, frei zugänglich</li>
+</ul>
 </div>
+<aside class="notes">
+<p>Erst nur den LiDAR-Teil zeigen lassen (oben abdecken) und abstimmen.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
-<section id="brücke-zu-kapitel-7" class="slide level2">
-<h2>Brücke zu Kapitel 7</h2>
-<div class="columns">
-<div class="column" style="width:52%;">
-<ul>
-<li>Geometrisch: Wo ist etwas?</li>
-<li>Semantisch: Was ist es?</li>
-<li>Fahren braucht beides, Arbeiten vor allem Semantik</li>
-</ul>
-</div><div class="column" style="width:48%;">
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>🖼 Geplante Darstellung</strong></p>
-<p>Zweispaltige Gegenüberstellung „geometrische Wahrnehmung (hier)“ vs.&nbsp;„semantische Wahrnehmung (Kapitel 7)“ mit Beispielen.</p>
+<section id="wo-ist-etwas-und-was-ist-es" class="slide level2">
+<h2>Wo ist etwas, und was ist es?</h2>
+
+<img data-src="kapitel04_files/figure-revealjs/cell-10-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<p>Zum Ausweichen genügt die Position. Zum Entscheiden braucht es die Bedeutung.</p>
 </div>
+<div class="quelle">
+<p>Eigene schematische Darstellung</p>
 </div>
-</div>
-</div></div>
 <div class="vertiefung">
-<p><strong>Kernaussage:</strong> Dieses Kapitel klärt die Geometrie; welche Objekte es sind, beantwortet die Bildverarbeitung in Kapitel 7.</p>
-<p><em>Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.</em></p>
+<p><strong>Geometrische Wahrnehmung</strong> liefert Position und Größe. Sie reicht, um einem Stamm auszuweichen oder einer Reihe zu folgen. <strong>Semantische Wahrnehmung</strong> gibt den Dingen einen Namen. Erst dann lässt sich entscheiden, ob die Maschine halten, umfahren oder arbeiten soll.</p>
+<p>Beide ergänzen sich. Die Kamera erkennt „Mensch“, der LiDAR misst „4,2 m entfernt“. Legt man beide Informationen übereinander, weiß die Maschine, wie viel Zeit ihr zum Anhalten bleibt.</p>
+<p>Zum Fahren braucht man vor allem Geometrie und für wenige kritische Fälle Semantik. Zum Arbeiten ist es umgekehrt: Wer Unkraut von Kultur trennen will, muss vor allem wissen, was dort wächst.</p>
 </div>
 </section>
 <section id="kapitel-4-auf-einen-blick" class="slide level2">
 <h2>Kapitel 4 auf einen Blick</h2>
 <ul>
-<li>Koppelnavigation driftet, GNSS ist verrauscht – Fusion verbindet beides</li>
-<li>Der Kalman-Filter gewichtet Vorhersage und Messung nach Unsicherheit</li>
-<li>Punktwolken werden gefiltert, geclustert und zu Karten</li>
-<li>Reihenerkennung ersetzt GNSS unter Kronen</li>
+<li><strong>Koppelnavigation</strong> funktioniert überall, aber ihre Fehler wachsen</li>
+<li><strong>Fusion</strong> gewichtet jede Quelle nach ihrer Genauigkeit</li>
+<li><strong>Bayes-Filter:</strong> Bewegung macht unsicherer, Messung sicherer</li>
+<li><strong>Kalman-Filter und EKF:</strong> ein Glaube als Gaußkurve</li>
+<li><strong>Partikelfilter:</strong> bewegen, gewichten, neu ziehen</li>
+<li><strong>Punktwolken</strong> werden durch Filtern und Gruppieren zu Objekten</li>
+<li><strong>Geometrie</strong> sagt wo, <strong>Semantik</strong> sagt was</li>
 </ul>
 <div class="vertiefung">
 <p><strong>Zur Selbstkontrolle</strong> – können Sie …</p>
 <ol type="1">
-<li>Was passiert mit der Unsicherheit eines Kalman-Filters bei GNSS-Ausfall?</li>
-<li>Wie kann man eine Baumreihe in einer Punktwolke finden?</li>
-<li>Warum reicht geometrische Hinderniserkennung im Feld nicht aus?</li>
+<li>erklären, warum Drehfehler bei der Koppelnavigation so stark wirken?</li>
+<li>das Gewicht einer Messung aus zwei Unsicherheiten berechnen?</li>
+<li>beschreiben, was der Kalman-Filter bei GNSS-Ausfall tut?</li>
+<li>die fünf Formeln des Kalman-Filters in Worten erklären?</li>
+<li>begründen, warum der EKF bei großer Richtungsunsicherheit versagt?</li>
+<li>die Schritte des Partikelfilters nennen und sagen, wann die Streuung wächst?</li>
+<li>zu drei Sensoren die Form der Messwahrscheinlichkeit skizzieren?</li>
+<li>die drei Schritte von der Punktwolke zum Baumstamm nennen?</li>
+<li>RANSAC in eigenen Worten erklären?</li>
+<li>begründen, warum Geometrie allein im hohen Gras nicht genügt?</li>
 </ol>
+</div>
+</section>
+<section id="quellen" class="slide level2 quellen smaller scrollable">
+<h2>Quellen</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-lohar2021" class="csl-entry" role="listitem">
+Lohar, Shreya, Lei Zhu, Stanley Young, Peter Graf, und Michael Blanton. 2021. <span>„Sensing Technology Survey for Obstacle Detection in Vegetation“</span>. <em>Future Transportation</em> 1 (3). <a href="https://www.mdpi.com/2673-7590/1/3/36">https://www.mdpi.com/2673-7590/1/3/36</a>.
+</div>
+<div id="ref-sakai2018" class="csl-entry" role="listitem">
+Sakai, Atsushi, Daniel Ingram, Joseph Dinius, Karan Chawla, Antonin Raffin, und Alexis Paques. 2018. <em>PythonRobotics: a Python code collection of robotics algorithms</em>. <a href="https://arxiv.org/abs/1808.10703">https://arxiv.org/abs/1808.10703</a>.
+</div>
+<div id="ref-thrun2005" class="csl-entry" role="listitem">
+Thrun, Sebastian, Wolfram Burgard, und Dieter Fox. 2005. <em>Probabilistic Robotics</em>. MIT Press. <a href="https://robots.stanford.edu/probabilistic-robotics/">https://robots.stanford.edu/probabilistic-robotics/</a>.
+</div>
+<div id="ref-welch2006" class="csl-entry" role="listitem">
+Welch, Greg, und Gary Bishop. 2006. <em>An Introduction to the Kalman Filter</em>. TR 95-041. University of North Carolina at Chapel Hill, Department of Computer Science. <a href="https://www.cs.unc.edu/~welch/kalman/kalmanIntro.html">https://www.cs.unc.edu/~welch/kalman/kalmanIntro.html</a>.
+</div>
 </div>
 
 </section>
@@ -626,6 +1112,9 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Hochschule Osnabrück
         ]
       });
     </script>
+    <script src="agrar.js"></script>
+    <script src="lokalisierung.js"></script>
+    <script src="filter.js"></script>
     <script src="../kurs.js"></script>
     <script src="widgets.js"></script>
     <script id="quarto-html-after-body" type="application/javascript">

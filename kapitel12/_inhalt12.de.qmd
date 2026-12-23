@@ -1,0 +1,321 @@
+## Lernziele
+
+```{python}
+#| include: false
+from architekturfig import *
+L = 'de'
+```
+
+::: {.lernziele .zweispaltig}
+In diesem Kapitel lernen Sie:
+
+- [<span class="nr">12.1</span>Vom Use-Case zu Anforderungen](#sec-anforderung)
+- [<span class="nr">12.2</span>Fähigkeiten und Bausteine](#sec-bausteine)
+- [<span class="nr">12.3</span>Schnittstellen](#sec-schnittstellen)
+- [<span class="nr">12.4</span>Schritt für Schritt integrieren](#sec-integration)
+:::
+
+## 12.1 Vom Use-Case zu Anforderungen {#sec-anforderung .unterkapitel}
+
+Erst die Aufgabe, dann das Paket
+
+## Einordnung: Wo stehen wir im Kreislauf?
+
+```{python}
+#| fig-align: center
+kreislauf(L, aktiv=[0, 1, 2])
+```
+
+::: {.kern}
+Heute setzen wir zusammen, was Sie bisher einzeln kennen.
+:::
+
+::: {.vertiefung}
+Sie kennen die Bausteine: Sensoren (Kapitel 3), Lokalisierung (Kapitel 4) sowie Planung und Bahnfolge (Kapitel 5). Keiner davon mulcht eine Gasse. Erst zusammen, richtig verbunden und passend eingestellt, erledigen sie einen Auftrag.
+
+Die Algorithmen müssen Sie dafür nicht selbst programmieren. Sie müssen aber entscheiden, welche Sie brauchen, wie sie zusammenpassen und woran Sie erkennen, dass das Ergebnis gut genug ist. Dieses Kapitel zeigt den Weg in vier Schritten: Anforderungen, Bausteine, Schnittstellen, Integration.
+
+Wir gehen ihn am autonomen Mulcher durch. Danach gehen Sie ihn mit dem Use-Case Ihrer Gruppe.
+:::
+
+## Was genau soll der Roboter können?
+
+```{python}
+#| fig-align: center
+steckbrief(L)
+```
+
+::: {.kern}
+Was man nicht messen kann, kann man auch nicht bestehen.
+:::
+
+::: {.quelle}
+Eigenes Beispiel
+:::
+
+::: {.vertiefung}
+„Der Roboter soll die Anlage mulchen“ ist ein Wunsch, keine Anforderung. Niemand kann daran prüfen, ob er fertig ist. Ein **Steckbrief** macht daraus fünf Angaben: Was ist der Auftrag, wo findet er statt, welches Ergebnis zählt, welche Grenzen gelten, und wann bricht der Roboter ab?
+
+Eine gute Anforderung ist **messbar**. „Er fährt genau“ lässt sich nicht prüfen, „höchstens 20 cm neben der Spur“ schon. Beschreiben Sie außerdem das **Ergebnis** und nicht die Technik. „Er benutzt einen Partikelfilter“ legt eine Lösung fest, bevor Sie wissen, ob Sie sie brauchen.
+
+Das Feld **Abbruch** wird am häufigsten vergessen. Es entscheidet aber darüber, ob man das System unbeaufsichtigt lassen kann. Je kleiner der Use-Case, desto besser: Eine Gasse, die sicher funktioniert, ist mehr wert als eine ganze Anlage auf dem Papier.
+:::
+
+## Wie genau ist genau genug?
+
+::: {.nl-aufgabe}
+**Aufgabe:** Mindestens 80 % der Gasse sollen gemulcht werden. Welche Ortung reicht dafür unter Bäumen?
+:::
+
+::: {.nn-widget data-widget="genauigkeit"}
+:::
+
+::: {.quelle}
+Beispielwerte, Fehler vorsichtig addiert, zwei Fahrten je Gasse
+:::
+
+::: {.vertiefung}
+Woher kommen die 20 cm? Aus der Aufgabe. Die Gasse ist 2,5 m breit, das Mulchwerk 1,5 m. Fährt der Mulcher in der Mitte, bleiben auf jeder Seite 50 cm. Er fährt die Gasse aber zweimal, einmal nach links und einmal nach rechts versetzt, damit ein breiterer Streifen kurz wird. Bei 30 cm **Versatz** sind 84 % gemulcht, und es bleiben 20 cm **Toleranz**.
+
+Dieser Toleranz steht der mögliche Fehler gegenüber. Er hat zwei Hauptquellen: Der Roboter weiß nicht genau, wo er ist (**Ortung**), und er trifft die Bahn nicht genau (**Regelung**). Wir addieren beide. Das ist vorsichtig gerechnet, denn oft gleichen sie sich teilweise aus.
+
+So entscheidet die Rechnung über den Baustein. GNSS ohne Korrektur scheidet sofort aus. RTK wäre genau genug, aber nur unter freiem Himmel. Unter Baumkronen kann es weit danebenliegen. Mit LiDAR und Karte der Stämme reicht es. Die Fehlerwerte sind Beispiele; für Ihren Roboter müssen Sie sie messen.
+:::
+
+::: {.notes}
+Lösung: Versatz 25 bis 30 cm ergibt 80 bis 84 %. Es bleiben 25 bis 20 cm, LiDAR und Karte (16 cm) reichen. Diskutieren: Was passiert bei 40 cm Versatz?
+:::
+
+## 12.2 Fähigkeiten und Bausteine {#sec-bausteine .unterkapitel}
+
+Nehmen, einstellen oder selbst schreiben
+
+## Welche Fähigkeiten braucht der Mulcher?
+
+::: {.nl-aufgabe}
+**Aufgabe:** Der Steckbrief gilt. Was braucht die erste Version, was kommt später, was gar nicht?
+:::
+
+::: {.nn-widget data-widget="faehigkeiten"}
+:::
+
+::: {.quelle}
+Eigenes Beispiel
+:::
+
+::: {.vertiefung}
+Zwischen Anforderung und Software steht ein Zwischenschritt, den viele überspringen: die Liste der **Fähigkeiten**. Sie sagt, was der Roboter können muss, aber noch nicht, wie. Für jede Fähigkeit fragen Sie: Welche Zeile im Steckbrief verlangt sie? Finden Sie keine, brauchen Sie die Fähigkeit nicht.
+
+So fallen Dinge weg, die technisch reizvoll sind, aber nichts beitragen. Eine Karte während der Fahrt zu bauen lohnt sich nicht, wenn die Stämme schon eingemessen sind. Andere Fähigkeiten sind sinnvoll, aber erst **später**. Wer sie trotzdem gleich einbaut, sucht Fehler an zu vielen Stellen zugleich.
+
+Bei Ihrem Use-Case kann das Ergebnis anders ausfallen. Eine Drohne braucht keine Gassen, ein Roboter in einer unbekannten Halle braucht sehr wohl eine Karte.
+:::
+
+## Welcher Baustein passt?
+
+| Fähigkeit | Baustein in ROS 2 | Passt, wenn … |
+|---|---|---|
+| Bewegung glätten | **robot_localization** | Räder und IMU Daten liefern |
+| Position in der Karte | **AMCL** | es eine Karte und einen LiDAR gibt |
+| Karte bauen | **slam_toolbox** | es noch keine Karte gibt |
+| Weg suchen | **Nav2 Planner** | Start und Ziel bekannt sind |
+| Bahn folgen | **Regulated Pure Pursuit** | der Weg festliegt und das Tempo wechselt |
+| Notfalls anhalten | **Collision Monitor** | Sensoren den Nahbereich sehen |
+
+::: {.kern}
+Erst lesen, was ein Baustein voraussetzt, dann, was er kann.
+:::
+
+::: {.quelle}
+Auswahl; @nav2; @macenski2021; @macenski2023
+:::
+
+::: {.vertiefung}
+Für jede Fähigkeit gibt es fertige Pakete. Die Theorie dahinter kennen Sie: **robot_localization** ist ein Kalman-Filter, **AMCL** ein Partikelfilter (Kapitel 4). **Regulated Pure Pursuit** ist der Regler aus Kapitel 5, der in engen Kurven und nahe an Hindernissen langsamer wird. Der **Collision Monitor** prüft die Sensordaten direkt und umgeht dabei Planung und Kostenkarte.
+
+Wichtiger als der Name ist die dritte Spalte. Jeder Baustein setzt etwas voraus. AMCL ohne Karte ist nutzlos. **slam_toolbox** baut zweidimensionale Karten; in einer Anlage mit starkem Gefälle kann das zu wenig sein. Lesen Sie deshalb zuerst, was ein Paket **erwartet**, und dann, was es liefert.
+
+Der Collision Monitor verringert das Risiko, ersetzt aber keine geprüfte Sicherheitstechnik. Der Not-Halt muss auch funktionieren, wenn die Software abstürzt (Kapitel 10).
+
+**Weiterlernen**
+
+- 🌐 [Nav2: Odometrie mit robot_localization](https://docs.nav2.org/setup_guides/odom/setup_robot_localization.html) – Ein- und Ausgänge des Filters, Englisch
+- 🌐 [Nav2: Regulated Pure Pursuit](https://docs.nav2.org/configuration/packages/configuring-regulated-pp.html) – alle Parameter mit Vorgabewerten, Englisch
+- 🌐 [Nav2: Collision Monitor](https://docs.nav2.org/configuration/packages/configuring-collision-monitor.html) – Aufgabe und Parameter, Englisch
+- 📖 [A Survey of Modern & Capable Mobile Robotics Algorithms in ROS 2](https://arxiv.org/abs/2307.15236) – Überblick der Entwickler, Englisch
+:::
+
+## Der Bauplan der Software
+
+```{python}
+#| fig-align: center
+bauplan(L)
+```
+
+::: {.kern}
+Selbst geschrieben wird nur, was unseren Auftrag ausmacht.
+:::
+
+::: {.quelle}
+Eigene vereinfachte Darstellung
+:::
+
+::: {.vertiefung}
+Eine **Architektur** zeigt, welche Teile es gibt und wer wem was schickt. Lesen Sie das Bild von links nach rechts: Die Sensoren liefern Daten, die Lokalisierung macht daraus eine Position, Nav2 plant und fährt, das Fahrwerk führt aus. Darüber sitzt die **Ablauflogik**. Sie kennt den Auftrag und entscheidet, was als Nächstes geschieht.
+
+Die Farben zeigen, wo Ihre Arbeit liegt. Die Hardware und ihre Treiber sind **vorhanden**. Lokalisierung und Nav2 sind **fertige Pakete**, aber ihre Parameter müssen zum Roboter und zur Gasse passen. Nur zwei Teile schreiben wir **selbst**: die Ablauflogik und den kleinen Node, der das Mulchwerk ein- und ausschaltet. Kein Paket kennt unseren Auftrag.
+
+Halten Sie die eigenen Teile klein und trennen Sie sie sauber. Der Mulcher-Node muss nichts über Karten wissen. Tauscht man später das Mulchwerk gegen eine Spritzdüse, ändert sich nur dieser eine Node.
+
+**Weiterlernen**
+
+- 🌐 [Nav2: Navigationskonzepte](https://docs.nav2.org/concepts/index.html) – Begriffe und Aufbau, Englisch
+:::
+
+## 12.3 Schnittstellen {#sec-schnittstellen .unterkapitel}
+
+Wo es in der Praxis klemmt
+
+## Sechs Angaben für jede Verbindung
+
+```{python}
+#| fig-align: center
+vertrag(L)
+```
+
+::: {.kern}
+Stimmt eine Angabe nicht, ist die Verbindung gestört, oft ohne Fehlermeldung.
+:::
+
+::: {.quelle}
+Eigenes Beispiel; zur Zustellung: @rosqos2026
+:::
+
+::: {.vertiefung}
+Jeder Pfeil im Bauplan ist eine Verbindung, und jede Verbindung ist ein kleiner **Vertrag**. Sender und Empfänger müssen sich über sechs Dinge einig sein: Wie heißt das Topic, welchen Typ hat die Nachricht, auf welches Koordinatensystem beziehen sich die Werte, in welcher Einheit stehen sie, wie oft kommen sie, und wie werden sie zugestellt?
+
+Die **Zustellung** (Quality of Service, QoS) überrascht viele. Sensoren senden oft „best effort“: Geht eine Nachricht verloren, kommt gleich die nächste. Verlangt der Empfänger „reliable“, also garantierte Zustellung, kommt keine Verbindung zustande. Beide laufen, aber es fließen keine Daten.
+
+Schreiben Sie diese Tabelle für jeden Pfeil **vor** dem Programmieren. In Gruppen ist sie auch die Grenze der Arbeitsteilung: Steht der Vertrag, können zwei Personen unabhängig an beiden Seiten arbeiten.
+
+**Weiterlernen**
+
+- 🌐 [ROS 2: Quality of Service](https://docs.ros.org/en/jazzy/Concepts/Intermediate/About-Quality-of-Service-Settings.html) – Zustellung im Detail, Englisch
+:::
+
+## Vier Koordinatensysteme, eine Kette
+
+```{python}
+#| fig-align: center
+rahmen(L)
+```
+
+::: {.quelle}
+Nach @meeussen2010 und @nav2
+:::
+
+::: {.vertiefung}
+Der LiDAR meldet „Hindernis in 2 m, geradeaus“. Geradeaus von wo? Vom Sensor aus. Damit daraus ein Punkt in der Anlage wird, braucht der Roboter eine Kette von Umrechnungen: vom Sensor (**laser**) zum Roboter (**base_link**), von dort zum Startpunkt (**odom**) und weiter zur Karte (**map**).
+
+Warum zwei Bezüge, odom und map? Die Odometrie ist **glatt**, driftet aber. Für die Regelung ist das ideal, denn die Lenkung mag keine Sprünge. Die Lokalisierung in der Karte **driftet nicht**, korrigiert sich dafür sprunghaft. Für die Planung ist das richtig. ROS 2 benutzt beide nebeneinander.
+
+Jedes Glied hat genau **einen** Lieferanten. Veröffentlichen zwei Nodes dieselbe Umrechnung, springt der Roboter in der Anzeige hin und her. Das letzte Glied messen Sie selbst: Sitzt der LiDAR 30 cm vor der Mitte, steht aber 0 im System, liegt jedes Hindernis in der Karte 30 cm zu nah, und der Roboter hält zu früh. Sitzt er hinten, hält er zu spät.
+
+**Weiterlernen**
+
+- 🌐 [Nav2: Koordinatensysteme einrichten](https://docs.nav2.org/setup_guides/transformation/setup_transforms.html) – Anleitung mit Beispiel, Englisch
+- 📖 [REP 105: Coordinate Frames for Mobile Platforms](https://reps.openrobotics.org/rep-0105/) – die Vereinbarung im Original, Englisch
+:::
+
+## Alles läuft, nichts geht. Woran liegt es?
+
+::: {.nl-aufgabe}
+**Aufgabe:** Führen Sie die Befehle aus und finden Sie in jedem Fall die Ursache. Erwartet: Position mit 30 Hz.
+:::
+
+::: {.nn-widget data-widget="fehlersuche"}
+:::
+
+::: {.quelle}
+Vereinfachte Ausgaben, eigenes Beispiel; zur Zustellung: @rosqos2026
+:::
+
+::: {.vertiefung}
+Drei der vier Fälle sehen gleich aus: Die Kostenkarte ist leer. Trotzdem ist die Ursache jedes Mal eine andere. Raten hilft nicht, **messen** schon. Drei Befehle decken die meisten Schnittstellenfehler auf: Wer sendet und wer hört zu (`ros2 topic info -v`)? Ist die Kette der Koordinatensysteme geschlossen (`tf2_echo`)? Kommen die Daten oft genug (`ros2 topic hz`)?
+
+Gehen Sie vom Symptom **rückwärts** durch den Bauplan. Ist die Kostenkarte leer, prüfen Sie zuerst ihren Eingang, dann den Treiber. Pendelt der Roboter, prüfen Sie die Position, bevor Sie am Regler drehen. Ein falsch eingestellter Regler und eine zu seltene Position sehen von außen gleich aus.
+
+Ändern Sie immer nur **eine** Sache und messen Sie erneut. Schreiben Sie Symptom, Messung und Ursache auf. In der Hausarbeit ist eine gute Fehlersuche genauso wertvoll wie eine gelungene Fahrt.
+:::
+
+## 12.4 Schritt für Schritt integrieren {#sec-integration .unterkapitel}
+
+Vom Bauplan zum fahrenden Roboter
+
+## Alles auf einmal oder Stufe für Stufe?
+
+```{python}
+#| fig-align: center
+stufen(L)
+```
+
+::: {.kern}
+Nie zwei neue Dinge gleichzeitig testen.
+:::
+
+::: {.quelle}
+Eigenes Beispiel; Grenzwerte sind Beispielwerte
+:::
+
+::: {.vertiefung}
+Wer alle Bausteine verbindet und dann zum ersten Mal startet, hat viele mögliche Fehlerquellen zugleich. Besser ist es, das System **stufenweise** aufzubauen. Jede Stufe fügt eine Fähigkeit hinzu und hat einen Test mit klarer Grenze. Erst wenn er bestanden ist, geht es weiter. Tritt danach ein Fehler auf, liegt er wahrscheinlich im neuen Teil.
+
+Beachten Sie die Reihenfolge: **Not-Halt und Anhalten kommen vor der ersten selbstständigen Zielfahrt.** Das Arbeitsgerät kommt zuletzt, denn ein Roboter, der die Spur nicht hält, soll keine Messer drehen.
+
+Durchlaufen Sie die Stufen zuerst in der **Simulation**, dann auf freier Fläche und zuletzt in der Gasse. Die Simulation findet falsche Namen und Koordinatensysteme. Nasses Gras, Schlupf und Baumkronen zeigt erst das Feld. Die Grenzwerte im Bild stammen aus dem Steckbrief und der Genauigkeitsrechnung.
+:::
+
+## Ihr Use-Case auf einer Seite
+
+::: {.nl-aufgabe}
+**Aufgabe:** Füllen Sie die Felder mit Ihrer Gruppe aus. Tauschen Sie danach mit einer anderen Gruppe.
+:::
+
+::: {.nn-widget data-widget="skizze"}
+:::
+
+::: {.vertiefung}
+Jetzt sind Sie dran. Füllen Sie die sechs Felder mit Ihrer Gruppe aus, Stichworte genügen. Beginnen Sie mit Feld 1 bis 3. Erst wenn die Anforderung eine Zahl enthält, lohnt es sich, über Bausteine zu sprechen.
+
+**Prüfen Sie Ihre Skizze mit vier Fragen:** Könnte eine fremde Person messen, ob das Ergebnis erreicht ist? Gehört jeder Baustein zu einer Anforderung? Ist klar, was Sie selbst schreiben? Und wissen Sie, was Sie als Erstes testen?
+
+Die Seite ist die Grundlage Ihrer **Architekturskizze**. Ergänzen Sie danach einen Bauplan mit Pfeilen und für jeden Pfeil die sechs Angaben. Die Texte bleiben nur erhalten, wenn Sie die Lernsession speichern. Der KI-Tutor (🤖) sieht Ihre Eintragungen und kann Rückfragen stellen. Entscheiden müssen Sie selbst.
+:::
+
+## Kapitel 12 auf einen Blick
+
+- **Steckbrief:** Auftrag, Ort, Ergebnis, Grenzen, Abbruch
+- **Anforderungen** sind messbar und folgen aus der Aufgabe
+- **Fähigkeiten** zuerst, Pakete danach
+- **Architektur:** vorhanden, eingestellt oder selbst geschrieben
+- **Schnittstellen:** sechs Angaben für jede Verbindung
+- **Integration:** eine Stufe, ein Test, dann die nächste
+
+::: {.vertiefung}
+**Zur Selbstkontrolle** – können Sie …
+
+1. aus einem Wunsch eine messbare Anforderung machen?
+2. die erlaubte Spurabweichung aus Gasse, Arbeitsbreite und Versatz berechnen?
+3. begründen, warum der Mulcher keine neue Karte bauen muss?
+4. für AMCL und slam_toolbox nennen, was sie voraussetzen?
+5. im Bauplan zeigen, was man selbst schreibt, und das begründen?
+6. die sechs Angaben einer Schnittstelle nennen?
+7. erklären, warum es odom und map gibt?
+8. eine leere Kostenkarte mit drei Befehlen untersuchen?
+9. eine sinnvolle Reihenfolge der Integration vorschlagen?
+:::
+
+## Quellen {.quellen}
+
+::: {#refs}
+:::

@@ -34,7 +34,26 @@
       margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
       vertical-align: middle;
     }
-  </style>
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }  </style>
   <link rel="stylesheet" href="kapitel11_files/libs/revealjs/dist/theme/quarto-6cea7cacd6d1f5f3b36ead3e09593da4.css">
   <link href="kapitel11_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="kapitel11_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
@@ -149,7 +168,6 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Hochschule Osnabrück
 </section>
 <section id="lernziele" class="slide level2">
 <h2>Lernziele</h2>
-<!-- ENTWURF (Stand 06.12.2026): Stichpunkte und geplante Darstellungen. Abbildungen, Erklärtexte (vertiefung) und englische Fassung folgen. -->
 <div class="lernziele zweispaltig">
 <p>In diesem Kapitel lernen Sie:</p>
 <ul>
@@ -165,100 +183,65 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Hochschule Osnabrück
 </section>
 <section id="einordnung-wo-stehen-wir-im-kreislauf" class="slide level2">
 <h2>Einordnung: Wo stehen wir im Kreislauf?</h2>
-<div class="columns">
-<div class="column" style="width:52%;">
-<ul>
-<li>Schwerpunkt dieses Kapitels: <strong>Ergebnis erfassen und Planen (Betrieb)</strong></li>
-<li>Kreislauf: Planen – Fahren – Arbeiten – Ergebnis erfassen – Anpassen</li>
-</ul>
-</div><div class="column" style="width:48%;">
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>🖼 Geplante Darstellung</strong></p>
-<p>Wiederkehrende Kreislaufgrafik aus Kapitel 1; die Phasen dieses Kapitels farbig hervorgehoben, die übrigen grau.</p>
+
+<img data-src="kapitel11_files/figure-revealjs/cell-3-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<p>Was heute erfasst wird, plant morgen mit.</p>
 </div>
-</div>
-</div>
-</div></div>
 <div class="vertiefung">
-<p><strong>Kernaussage:</strong> Dieses Kapitel vertieft den Kreislauf im Bereich Ergebnis erfassen und Planen (Betrieb).</p>
-<p><em>Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.</em></p>
+<p>Der Kreislauf schließt sich, und zwar jetzt auf der Ebene des ganzen Betriebs. Bisher ging es um einen Arbeitsgang: planen, fahren, arbeiten, messen, nachstellen. Nun geht es um die Saison und das Konto. Was die Maschine <strong>erfasst</strong>, wird zum Nachweis, zur Rechnung und zur Grundlage für den nächsten <strong>Plan</strong>.</p>
+<p>Drei Fragen bleiben für das letzte Kapitel: Was passiert mit den Daten? Rechnet sich das Ganze? Und wie verändert es die Arbeit der Menschen auf dem Betrieb?</p>
 </div>
 </section>
-<section id="dokumentation-und-rückverfolgbarkeit" class="slide level2">
-<h2>Dokumentation und Rückverfolgbarkeit</h2>
-<div class="columns">
-<div class="column" style="width:52%;">
-<ul>
-<li>Pflichten: Pflanzenschutz, Düngung</li>
-<li>Automatisch: wer, wann, wo, was, wie viel</li>
-<li>ISOBUS TC-BAS/TC-GEO als Datenquelle</li>
-</ul>
-</div><div class="column" style="width:48%;">
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>🖼 Geplante Darstellung</strong></p>
-<p>Datensatz eines Arbeitsgangs als Karte und Tabelle.</p>
+<section id="der-bericht-schreibt-sich-selbst" class="slide level2">
+<h2>Der Bericht schreibt sich selbst</h2>
+
+<img data-src="kapitel11_files/figure-revealjs/cell-4-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="quelle">
+<p>Beispieldaten; <span class="citation" data-cites="aef2020">Agricultural Industry Electronics Foundation (<a href="#/quellen" role="doc-biblioref" onclick="">2020</a>)</span>; <span class="citation" data-cites="lwk2026">Landwirtschaftskammer Niedersachsen (<a href="#/quellen" role="doc-biblioref" onclick="">2026</a>)</span></p>
 </div>
-</div>
-</div>
-</div></div>
 <div class="vertiefung">
-<p><strong>Kernaussage:</strong> Autonome Maschinen dokumentieren ihre Arbeit automatisch und lückenlos.</p>
-<p><em>Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.</em></p>
+<p>Eine autonome Maschine weiß ohnehin, wo sie ist, was sie tut und wann. Sie muss es nur aufschreiben. Links steht das Ergebnis als <strong>Karte</strong>, rechts als <strong>Tabelle</strong>. Beide stammen aus denselben Messwerten.</p>
+<p>Der Standard dafür kommt aus der ISOBUS-Welt. <strong>TC-BAS</strong> erfasst Summen je Auftrag, also Fläche, Zeit und Menge. <strong>TC-GEO</strong> hält die Werte zu jedem Ort fest und macht daraus eine Karte.</p>
+<p>Für Pflanzenschutz und Düngung sind Aufzeichnungen <strong>Pflicht</strong>. Anwendungen von Pflanzenschutzmitteln müssen ab dem 1. Januar 2027 elektronisch dokumentiert sein. Beim Mulchen verlangt das niemand, nützlich ist es trotzdem. Beachten Sie die rote Stelle: Eine ehrliche Aufzeichnung zeigt auch, was <strong>nicht</strong> erledigt wurde.</p>
+<p><strong>Weiterlernen</strong></p>
+<ul>
+<li>📖 <a href="https://www.aef-online.org/fileadmin/MEDIA/downloads/2020/AEF_Handfan_dt_01.pdf">AEF: ISOBUS-Funktionalitäten</a> – was TC-BAS und TC-GEO aufzeichnen</li>
+<li>🌐 <a href="https://www.pflanzenschutzdienst-niedersachsen.de/pflanzenschutz/news/29578_Dokumentationspflicht_von_Pflanzenschutzmittel-Anwendungen_Neue_Vorgaben_ab_2026">Landwirtschaftskammer Niedersachsen: Dokumentationspflicht</a> – aktuelle Vorgaben zum Pflanzenschutz</li>
+</ul>
 </div>
 </section>
-<section id="datenformate-und-fmis" class="slide level2">
-<h2>Datenformate und FMIS</h2>
-<div class="columns">
-<div class="column" style="width:52%;">
-<ul>
-<li>Farm-Management-Informationssysteme</li>
-<li>ISO-XML, Herstellerformate, Schnittstellen</li>
-<li>Daten aus dem Feld zurück in die Planung</li>
-</ul>
-</div><div class="column" style="width:48%;">
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>🖼 Geplante Darstellung</strong></p>
-<p>Datenfluss: Maschine → Terminal → Cloud/FMIS → Planung → Applikationskarte → Maschine.</p>
+<section id="vom-feld-ins-büro-und-zurück" class="slide level2">
+<h2>Vom Feld ins Büro und zurück</h2>
+
+<img data-src="kapitel11_files/figure-revealjs/cell-5-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="quelle">
+<p>Eigene Darstellung</p>
 </div>
-</div>
-</div>
-</div></div>
 <div class="vertiefung">
-<p><strong>Kernaussage:</strong> Daten schließen den Kreislauf: Ergebnisse der Arbeit fließen in die nächste Planung.</p>
-<p><em>Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.</em></p>
+<p>Aufgezeichnete Daten nützen wenig, wenn sie auf der Maschine bleiben. Sie wandern in die <strong>Betriebssoftware</strong>, im Fachjargon Farm-Management-Informationssystem oder kurz <strong>FMIS</strong>. Dort liegen Schläge, Aufträge, Betriebsmittel und Ergebnisse zusammen.</p>
+<p>Damit Maschine und Software verschiedener Hersteller sich verstehen, gibt es ein gemeinsames Dateiformat: <strong>ISO-XML</strong>. Es funktioniert in beide Richtungen. Hin kommen Aufträge und Applikationskarten, zurück die erledigte Arbeit. Daneben gibt es Schnittstellen der Hersteller, die bequemer sind, aber nur untereinander passen.</p>
+<p>Ein Beispiel für den Rückweg: Reihe 4 zeigt drei Mal hintereinander hohen Aufwuchs und hohen Strombedarf. Der nächste Auftrag plant dort weniger Tempo ein oder kommt eine Woche früher.</p>
+<p><strong>Weiterlernen</strong></p>
+<ul>
+<li>📖 <a href="https://www.aef-online.org/fileadmin/MEDIA/downloads/2020/AEF_Handfan_dt_01.pdf">AEF: ISOBUS-Funktionalitäten</a> – was TC-BAS und TC-GEO aufzeichnen</li>
+</ul>
 </div>
 </section>
-<section id="datensouveränität" class="slide level2">
-<h2>Datensouveränität</h2>
-<div class="columns">
-<div class="column" style="width:52%;">
-<ul>
-<li>Wem gehören Maschinendaten?</li>
-<li>Datenzugang nach EU Data Act</li>
-<li>Vertrauen als Voraussetzung für Akzeptanz</li>
-</ul>
-</div><div class="column" style="width:48%;">
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>🖼 Geplante Darstellung</strong></p>
-<p>Akteure Landwirt – Hersteller – Dienstleister mit Datenflüssen und Fragezeichen.</p>
+<section id="wem-gehören-die-daten" class="slide level2">
+<h2>Wem gehören die Daten?</h2>
+
+<img data-src="kapitel11_files/figure-revealjs/cell-6-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="quelle">
+<p>Vereinfacht nach <span class="citation" data-cites="praxisagrar2025">Praxis-Agrar (<a href="#/quellen" role="doc-biblioref" onclick="">2025</a>)</span></p>
 </div>
-</div>
-</div>
-</div></div>
 <div class="vertiefung">
-<p><strong>Kernaussage:</strong> Wer die Daten kontrolliert, ist eine Kernfrage für die Akzeptanz digitaler und autonomer Landtechnik.</p>
-<p><em>Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.</em></p>
+<p>Die überraschende Antwort: juristisch niemandem. An Daten gibt es in Deutschland kein Eigentum wie an einem Traktor. Entscheidend ist, wer sie <strong>nutzen</strong> und weitergeben darf.</p>
+<p>Das regelt seit dem 12. September 2025 der <strong>EU Data Act</strong>. Wer eine vernetzte Maschine nutzt, darf auf die Daten zugreifen, die dabei entstehen, und sie an Dritte weitergeben lassen, etwa an die Beratung oder an andere Software. Der Hersteller braucht für seine eigene Nutzung einen <strong>Vertrag</strong> mit dem Nutzer.</p>
+<p>Warum ist das wichtig? Ertragskarten verraten viel über einen Betrieb, zum Beispiel vor Pachtverhandlungen. Wer fürchtet, dass seine Daten irgendwo landen, schaltet die Aufzeichnung ab. Lesen Sie deshalb vor dem Kauf, was der Vertrag zu Daten sagt. Dies ist ein Überblick, keine Rechtsberatung.</p>
+<p><strong>Weiterlernen</strong></p>
+<ul>
+<li>🌐 <a href="https://www.praxis-agrar.de/pflanze/ackerbau/digitalisierung/eu-data-act-neue-chancen-fuer-agrarbetriebe">Praxis-Agrar: EU Data Act</a> – was sich für Betriebe ändert</li>
+</ul>
 </div>
 <aside class="notes">
-<p>Aktuellen Stand des EU Data Act für Agrardaten vor der Vorlesung prüfen.</p>
+<p>Stand Dezember 2026. Vor der Vorlesung prüfen.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -275,123 +258,138 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Hochschule Osnabrück
 <h2>11.2 Wirtschaftlichkeit</h2>
 <p>Rechnet sich das?</p>
 </section>
-<section id="kostenvergleich" class="slide level2">
-<h2>Kostenvergleich</h2>
-<div class="columns">
-<div class="column" style="width:52%;">
-<ul>
-<li>Investition, Abschreibung, Wartung, Energie</li>
-<li>Eingesparte Arbeitszeit und Betriebsmittel</li>
-<li>Auslastung über die Saison</li>
-<li>Dienstleister und Lohnunternehmer als Modell</li>
-</ul>
-</div><div class="column" style="width:48%;">
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>🖼 Geplante Darstellung</strong></p>
-<p>Balkendiagramm Kosten je ha: konventionell vs.&nbsp;Roboter (Beispielrechnung, Annahmen offenlegen); Interaktiv: Auslastung per Schieberegler.</p>
+<section id="ab-wann-lohnt-sich-der-roboter" class="slide level2">
+<h2>Ab wann lohnt sich der Roboter?</h2>
+<div class="nl-aufgabe">
+<p><strong>Aufgabe:</strong> Was senkt die Kosten stärker: halber Kaufpreis, doppelte Fläche oder keine Aufsicht?</p>
 </div>
+<div class="nn-widget" data-widget="kosten">
+
 </div>
+<div class="quelle">
+<p>Beispielrechnung, Annahmen unter „Mehr dazu“; vgl. <span class="citation" data-cites="lowenberg2021"><span class="nocase">Lowenberg-DeBoer u.&nbsp;a.</span> (<a href="#/quellen" role="doc-biblioref" onclick="">2021</a>)</span></p>
 </div>
-</div></div>
 <div class="vertiefung">
-<p><strong>Kernaussage:</strong> Ob sich ein Roboter rechnet, hängt vor allem an seiner Auslastung.</p>
-<p><em>Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.</em></p>
+<p>Ein Roboter kostet Geld, auch wenn er in der Halle steht. Diese <strong>festen Kosten</strong> verteilen sich auf die bearbeitete Fläche. Bei 50 ha im Jahr sind sie erdrückend, bei 300 ha kaum noch zu sehen. Deshalb fällt die blaue Kurve erst steil und dann immer flacher.</p>
+<p><strong>Die Annahmen der Rechnung:</strong> 8 Jahre Nutzung ohne Restwert, 4 % Zinsen auf den halben Kaufpreis, 5 % Wartung im Jahr, 6 €/ha Energie, 0,5 ha/h Flächenleistung, 25 € Stundenlohn für die Aufsicht. Mehrmaliges Mulchen derselben Fläche zählt mehrfach. Alle Werte sind Beispiele, keine Marktpreise.</p>
+<p>Schieben Sie die <strong>Aufsicht</strong> auf 100 %. Allein der Lohn kostet dann 50 €/ha, und der Vorteil verschwindet. Zum selben Ergebnis kommt eine Studie aus Großbritannien für kleine und mittlere Betriebe. Nicht berücksichtigt ist, was die gewonnene Zeit des Betriebsleiters wert ist und ob überhaupt jemand zum Fahren da wäre.</p>
+<p><strong>Weiterlernen</strong></p>
+<ul>
+<li>📖 <a href="https://uknowledge.uky.edu/agecon_facpub/27">Lessons to be learned in adoption of autonomous equipment for field crops</a> – warum Aufsicht und Regeln über den Nutzen entscheiden, auf Englisch</li>
+<li>📖 <a href="https://doi.org/10.1016/j.atech.2022.100110">Economically optimal farmer supervision of crop robots</a> – wie viel Aufsicht sich lohnt, frei zugänglich, auf Englisch</li>
+</ul>
 </div>
 </section>
-<section id="flottengröße" class="slide level2">
-<h2>Flottengröße</h2>
-<div class="columns">
-<div class="column" style="width:52%;">
-<ul>
-<li>Wie viele Roboter für die Arbeit im Arbeitsfenster?</li>
-<li>Flächenleistung × Einsatzstunden × Tage</li>
-<li>Aufsichtsaufwand pro Roboter</li>
-</ul>
-</div><div class="column" style="width:48%;">
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>🖼 Geplante Darstellung</strong></p>
-<p>Rechenbeispiel als Formel und kleines Widget.</p>
+<section id="wie-viele-maschinen-brauche-ich" class="slide level2">
+<h2>Wie viele Maschinen brauche ich?</h2>
+<div class="nl-aufgabe">
+<p><strong>Aufgabe:</strong> Zwei Tage fallen durch Regen aus. Wie ändert sich die Flotte, und was könnten Sie stattdessen tun?</p>
 </div>
+<div class="nn-widget" data-widget="flotte">
+
 </div>
+<div class="quelle">
+<p>Eigene Rechnung, Beispielwerte</p>
 </div>
-</div></div>
 <div class="vertiefung">
-<p><strong>Kernaussage:</strong> Die Flottengröße folgt aus Arbeitsfenster und Flächenleistung – und begrenzt wird sie durch die Aufsicht.</p>
-<p><em>Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.</em></p>
+<p>Feldarbeit hat ein <strong>Zeitfenster</strong>. Unkraut muss klein sein, der Boden trocken, die Ernte steht bevor. Die Rechnung dazu ist kurz: Fläche geteilt durch Tage mal Stunden mal Flächenleistung, dann aufrunden.</p>
+<p>Interessant ist, woran man drehen kann. Wer nicht nur 10, sondern 20 Stunden am Tag arbeiten lässt, braucht halb so viele Maschinen. Genau das ist ein Vorteil autonomer Technik, sofern Lärm, Tau und Tierschutz es zulassen. Beim Mulchen spricht vieles gegen die Nacht, weil dann Igel und andere Tiere unterwegs sind.</p>
+<p>Viele kleine Maschinen haben einen weiteren Vorzug. Fällt eine von acht aus, fehlt ein Achtel der Leistung. Fällt die eine große aus, steht alles. Dafür steigt der Aufwand für die Aufsicht (Kapitel 9). Rechnen Sie außerdem Regentage und Ladezeiten ab.</p>
 </div>
 </section>
 <section id="sec-ausblick" class="slide level2 unterkapitel">
 <h2>11.3 Akzeptanz und Ausblick</h2>
 <p>Wie geht es weiter?</p>
 </section>
-<section id="akzeptanz-und-arbeitsorganisation" class="slide level2">
-<h2>Akzeptanz und Arbeitsorganisation</h2>
-<div class="columns">
-<div class="column" style="width:52%;">
-<ul>
-<li>Neue Rollen: vom Fahrer zum Flottenmanager</li>
-<li>Qualifikation und Vertrauen</li>
-<li>Gesellschaftliche Wahrnehmung</li>
-</ul>
-</div><div class="column" style="width:48%;">
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>🖼 Geplante Darstellung</strong></p>
-<p>Vorher/Nachher Arbeitstag eines Landwirts als zwei Zeitleisten.</p>
+<section id="was-macht-der-landwirt-dann-den-ganzen-tag" class="slide level2">
+<h2>Was macht der Landwirt dann den ganzen Tag?</h2>
+
+<img data-src="kapitel11_files/figure-revealjs/cell-7-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="quelle">
+<p>Eigenes Beispiel, keine Erhebung</p>
 </div>
-</div>
-</div>
-</div></div>
 <div class="vertiefung">
-<p><strong>Kernaussage:</strong> Autonome Landtechnik verändert Arbeit eher, als dass sie sie abschafft.</p>
-<p><em>Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.</em></p>
+<p>Heute sitzt jemand neun Stunden auf dem Schlepper. Mit Robotern beginnt der Tag mit einem Kontrollgang, dann bleibt Zeit für die Arbeit an Bäumen und Früchten. Um halb elf meldet sich eine Maschine, jemand fährt hin. Die Mulcher arbeiten weiter, auch in der Mittagspause.</p>
+<p>Das Bild ist ein Beispiel und zeigt eine gute Seite. Die andere: Man ist nie ganz fertig, das Telefon kann immer klingeln. Eintönige Stunden fallen weg, dafür kommen Störungssuche und Planung hinzu. Autonome Technik <strong>verschiebt</strong> Arbeit eher, als dass sie sie abschafft.</p>
+<p>Ob Betriebe sie annehmen, hängt vor allem am <strong>Vertrauen</strong>. Das wächst mit nachvollziehbarem Verhalten: Eine Maschine, die sagt, warum sie stehen bleibt, wird eher akzeptiert als eine, die nur schweigt. Auch Nachbarn und Spaziergänger wollen wissen, was dort fährt.</p>
 </div>
+<aside class="notes">
+<p>Diskussion: Würden Sie diesen Tag tauschen wollen?</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
-<section id="ausblick" class="slide level2">
-<h2>Ausblick</h2>
-<div class="columns">
-<div class="column" style="width:52%;">
-<ul>
-<li>Schwärme und heterogene Flotten</li>
-<li>Drohnen und Bodenroboter im Verbund</li>
-<li>KI-Agenten für Planung und Leitstand</li>
-<li>Forschung an der Hochschule: Testfeld für autonome Landmaschinen</li>
-</ul>
-</div><div class="column" style="width:48%;">
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>🖼 Geplante Darstellung</strong></p>
-<p>Collage aus Schlagworten; eigenes Foto vom Testfeld.</p>
+<section id="wohin-geht-die-reise" class="slide level2">
+<h2>Wohin geht die Reise?</h2>
+
+<img data-src="kapitel11_files/figure-revealjs/cell-8-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<p>Der Kreislauf bleibt, die Beteiligten werden mehr.</p>
 </div>
+<div class="quelle">
+<p>Eigene Darstellung</p>
 </div>
-</div>
-</div></div>
 <div class="vertiefung">
-<p><strong>Kernaussage:</strong> Die Entwicklung geht von einzelnen Maschinen zu vernetzten Systemen, in denen Planung, Arbeit und Auswertung zusammenwachsen.</p>
-<p><em>Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.</em></p>
+<p>Bisher arbeitet meist eine Maschine an einer Aufgabe. Der nächste Schritt sind <strong>Verbünde</strong>. Eine Drohne fliegt voraus und sieht, wo Gras hoch steht oder Unkraut wächst. Ein KI-Agent macht daraus einen Vorschlag: welche Maschine, wohin, in welcher Reihenfolge. Ein Mensch prüft und entscheidet. Bodenroboter führen aus und melden zurück.</p>
+<p>Sie erkennen den Kreislauf wieder, nur verteilt auf mehrere Beteiligte. Alles aus dieser Vorlesung kehrt darin zurück: Lokalisierung, Wahrnehmung, Gerätesteuerung, Qualitätsmessung, Störungen und Sicherheit.</p>
+<p>Offen ist vieles davon: Wie einigen sich Maschinen verschiedener Hersteller? Wie bleibt der Vorschlag eines Agenten nachvollziehbar? Und wie weist man Sicherheit für ein ganzes System nach? An solchen Fragen wird auch auf Testfeldern an Hochschulen geforscht. Vielleicht ist eine davon Ihre Abschlussarbeit.</p>
 </div>
+<aside class="notes">
+<p>Hier passt ein eigenes Foto vom Testfeld.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="kapitel-11-auf-einen-blick" class="slide level2">
 <h2>Kapitel 11 auf einen Blick</h2>
 <ul>
-<li>Autonome Maschinen dokumentieren automatisch</li>
-<li>Daten schließen den Kreislauf zur Planung</li>
-<li>Wirtschaftlichkeit hängt an Auslastung und Aufsicht</li>
-<li>Autonomie verändert Rollen und Arbeitsorganisation</li>
+<li><strong>Aufzeichnung:</strong> wer, wann, wo, was, wie viel, auch das Ausgelassene</li>
+<li><strong>Kreislauf:</strong> aus der Arbeit von heute wird der Plan für morgen</li>
+<li><strong>Data Act:</strong> Nutzer haben Zugang, Hersteller brauchen einen Vertrag</li>
+<li><strong>Kosten</strong> hängen an Auslastung und Aufsicht</li>
+<li><strong>Arbeit</strong> verschiebt sich: weniger fahren, mehr entscheiden</li>
 </ul>
 <div class="vertiefung">
 <p><strong>Zur Selbstkontrolle</strong> – können Sie …</p>
 <ol type="1">
-<li>Welche Daten dokumentiert ein Arbeitsgang?</li>
-<li>Wovon hängt die Wirtschaftlichkeit eines Feldroboters vor allem ab?</li>
-<li>Wie verändert sich die Rolle des Landwirts?</li>
+<li>nennen, welche Daten ein Arbeitsgang liefert und wozu sie dienen?</li>
+<li>den Weg der Daten von der Maschine bis zum nächsten Auftrag beschreiben?</li>
+<li>erklären, was der Data Act dem Nutzer einer Maschine erlaubt?</li>
+<li>begründen, warum Kosten je Hektar mit der Fläche sinken?</li>
+<li>die Flottengröße für 30 ha in 4 Tagen bei 12 h/Tag und 0,5 ha/h berechnen?</li>
+<li>beschreiben, wie sich die Rolle des Landwirts verändert?</li>
 </ol>
+</div>
+</section>
+<section id="quellen" class="slide level2 quellen smaller scrollable">
+<h2>Quellen</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-aef2020" class="csl-entry" role="listitem">
+Agricultural Industry Electronics Foundation. 2020. <em>AEF ISOBUS: Funktionalitäten im Überblick</em>. <a href="https://www.aef-online.org/fileadmin/MEDIA/downloads/2020/AEF_Handfan_dt_01.pdf">https://www.aef-online.org/fileadmin/MEDIA/downloads/2020/AEF_Handfan_dt_01.pdf</a>.
+</div>
+<div id="ref-lwk2026" class="csl-entry" role="listitem">
+Landwirtschaftskammer Niedersachsen. 2026. <em>Dokumentationspflicht von Pflanzenschutzmittel-Anwendungen: Neue Vorgaben ab 2026</em>. <a href="https://www.pflanzenschutzdienst-niedersachsen.de/pflanzenschutz/news/29578_Dokumentationspflicht_von_Pflanzenschutzmittel-Anwendungen_Neue_Vorgaben_ab_2026">https://www.pflanzenschutzdienst-niedersachsen.de/pflanzenschutz/news/29578_Dokumentationspflicht_von_Pflanzenschutzmittel-Anwendungen_Neue_Vorgaben_ab_2026</a>.
+</div>
+<div id="ref-lowenberg2021" class="csl-entry" role="listitem">
+<span class="nocase">Lowenberg-DeBoer, James, Karl Behrendt, Melf-Hinrich Ehlers, Carl Dillon, Andreas Gabriel, u.&nbsp;a.</span> 2021. <span>„Lessons to be learned in adoption of autonomous equipment for field crops“</span>. <em>Applied Economic Perspectives and Policy</em>. <a href="https://uknowledge.uky.edu/agecon_facpub/27">https://uknowledge.uky.edu/agecon_facpub/27</a>.
+</div>
+<div id="ref-praxisagrar2025" class="csl-entry" role="listitem">
+Praxis-Agrar. 2025. <em>EU Data Act: Neue Chancen für Agrarbetriebe</em>. <a href="https://www.praxis-agrar.de/pflanze/ackerbau/digitalisierung/eu-data-act-neue-chancen-fuer-agrarbetriebe">https://www.praxis-agrar.de/pflanze/ackerbau/digitalisierung/eu-data-act-neue-chancen-fuer-agrarbetriebe</a>.
+</div>
 </div>
 
 </section>
@@ -613,6 +611,8 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Hochschule Osnabrück
         ]
       });
     </script>
+    <script src="agrar.js"></script>
+    <script src="betrieb.js"></script>
     <script src="../kurs.js"></script>
     <script src="widgets.js"></script>
     <script id="quarto-html-after-body" type="application/javascript">

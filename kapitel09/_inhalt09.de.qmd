@@ -1,6 +1,10 @@
 ## Lernziele
 
-<!-- ENTWURF (Stand 06.12.2026): Stichpunkte und geplante Darstellungen. Abbildungen, Erklärtexte (vertiefung) und englische Fassung folgen. -->
+```{python}
+#| include: false
+from stoerungfig import *
+L = 'de'
+```
 
 ::: {.lernziele .zweispaltig}
 In diesem Kapitel lernen Sie:
@@ -16,188 +20,207 @@ Was im Einsatz passiert
 
 ## Einordnung: Wo stehen wir im Kreislauf?
 
-:::: {.columns}
-::: {.column width="52%"}
-- Schwerpunkt dieses Kapitels: **Überwachen und Anpassen (Betrieb)**
-- Kreislauf: Planen – Fahren – Arbeiten – Ergebnis erfassen – Anpassen
-- Laufendes Beispiel: der Mulcher
-:::
-::: {.column width="48%"}
-::: {.callout-note appearance="simple" icon=false}
-**🖼 Geplante Darstellung**
+```{python}
+#| fig-align: center
+kreislauf(L, aktiv=[3, 4])
+```
 
-Wiederkehrende Kreislaufgrafik aus Kapitel 1; die Phasen dieses Kapitels farbig hervorgehoben, die übrigen grau.
+::: {.kern}
+Der Alltag besteht aus Störungen. Gute Maschinen gehen damit um.
 :::
-:::
-::::
 
 ::: {.vertiefung}
-**Kernaussage:** Dieses Kapitel vertieft den Kreislauf im Bereich Überwachen und Anpassen (Betrieb).
+Bisher lief meistens alles nach Plan. Dieses Kapitel handelt vom Rest. Auf dem Feld wickelt sich Draht um eine Welle, eine Linse beschlägt, ein Rad gräbt sich ein. Der Fahrer merkt das sofort, eine Maschine nur, wenn wir es ihr beibringen.
 
-*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+Im Kreislauf gehört das zu den Phasen **Ergebnis erfassen** und **Anpassen**, diesmal mit Blick auf die Maschine selbst. Drei Fragen führen durch das Kapitel: Woran erkennt sie eine Störung? Was darf sie selbst tun? Und wann holt sie einen Menschen dazu?
 :::
 
-## Typische Störungen
+## Jede Störung hat ihre Handschrift
 
-:::: {.columns}
-::: {.column width="52%"}
-- Verstopfung, Wickeln, Fremdkörper
-- Verschleiß an Werkzeugen
-- Sensorausfall oder Verschmutzung
-- Festfahren, Rutschen, Kippgefahr
-:::
-::: {.column width="48%"}
-::: {.callout-note appearance="simple" icon=false}
-**🖼 Geplante Darstellung**
+```{python}
+#| fig-align: center
+signaturen(L)
+```
 
-Fehlerbaum oder Übersicht mit Icons; je Störung ein typisches Signal (z. B. Stromspitze, Drehzahlabfall).
+::: {.kern}
+Erst das Muster aus zwei Signalen verrät die Ursache.
 :::
+
+::: {.quelle}
+Simulierte Signale
 :::
-::::
 
 ::: {.vertiefung}
-**Kernaussage:** Autonome Maschinen müssen Störungen selbst erkennen, weil kein Fahrer sie hört, sieht oder fühlt.
+Störungen verraten sich selten durch einen einzelnen Wert, sondern durch ein **Muster aus mehreren Signalen**. Steigt der Strom und fällt zugleich die Drehzahl, klemmt etwas. Steigt der Strom langsam über Tage und die Drehzahl bleibt, werden die Messer stumpf. Drehen die Räder, ohne dass sich die Position ändert, sitzt die Maschine fest.
 
-*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+Tückisch ist der blinde Sensor. Er liefert weiter Werte, nur eben immer denselben. Echte Messwerte rauschen immer ein wenig. **Völlige Ruhe ist verdächtig.** Eine einfache Prüfung lautet deshalb: Hat sich der Wert in den letzten Sekunden überhaupt verändert, obwohl wir fahren?
+
+Solche Vergleiche heißen **Plausibilitätsprüfungen**. Sie brauchen keine künstliche Intelligenz, nur zwei Quellen, die dasselbe auf verschiedenem Weg wissen.
 :::
 
-## Erkennung aus Signalen
+::: {.notes}
+Diagramme zeigen, Überschriften abdecken: Was ist hier los?
+:::
 
-:::: {.columns}
-::: {.column width="52%"}
-- Schwellwerte und Plausibilitätsprüfungen
-- Abweichung vom erwarteten Verhalten (Modell)
-- Anomalieerkennung mit Daten
-- Beispiel Mulcher: Strom steigt, Drehzahl fällt → Verstopfung
-:::
-::: {.column width="48%"}
-::: {.callout-note appearance="simple" icon=false}
-**🖼 Geplante Darstellung**
+## Zu früh gewarnt oder zu spät?
 
-Zeitreihe Strom und Drehzahl mit markiertem Verstopfungsereignis; Schwellwertlinie.
+::: {.nl-aufgabe}
+**Aufgabe:** Finden Sie eine Einstellung mit zwei Treffern und ohne Fehlalarm. Wie lange dauert die Erkennung?
 :::
+
+::: {.nn-widget data-widget="alarm"}
 :::
-::::
+
+::: {.quelle}
+Simuliertes Signal
+:::
 
 ::: {.vertiefung}
-**Kernaussage:** Störungen zeigen sich in Prozesssignalen; Schwellen, Modelle und Anomalieerkennung machen sie erkennbar.
+Die einfachste Erkennung ist eine **Schwelle**: Über 42 A gibt es Alarm. Im Widget schlägt sie bei jeder kurzen Spitze an, und zwischen lauter Fehlalarmen gehen die beiden echten Verstopfungen unter. Hebt man die Schwelle an, verschwinden die Fehlalarme, irgendwann aber auch die Treffer.
 
-*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+Eine **Wartezeit** hilft. Erst wenn der Strom einige Sekunden hoch bleibt, wird gewarnt. Der Preis ist die Verzögerung, in der sich die Verstopfung weiter verfestigt. Es ist dasselbe Dilemma wie bei der Schwelle zum Hacken in Kapitel 7.
+
+Besser wird es mit mehr Wissen. Nimmt man die Drehzahl hinzu, lässt sich dichtes Gras von einer Verstopfung unterscheiden. Oder man vergleicht mit dem **erwarteten** Verhalten: Wie hoch müsste der Strom bei diesem Tempo und Bewuchs sein? Auf dieser Idee beruht die **Anomalieerkennung**.
 :::
 
 ## 9.2 Reagieren und eskalieren {#sec-reaktion .unterkapitel}
 
 Selbst lösen oder Hilfe holen
 
-## Eskalationsstufen
+## Ein Störfall in fünf Schritten
 
-:::: {.columns}
-::: {.column width="52%"}
-- Stufe 1: selbst beheben (z. B. Mulcher reversieren)
-- Stufe 2: sicher anhalten und warten
-- Stufe 3: Mensch benachrichtigen
-- Stufe 4: Not-Halt
+::: {.nn-widget data-widget="film" data-film="videos/stoerfall.de" data-inhalt="Der Mulcher erkennt eine Verstopfung, versucht sie zweimal selbst zu lösen, hält sicher an, meldet sich beim Leitstand, und ein Mensch entscheidet."}
+![Der Mulcher erkennt eine Verstopfung, versucht sie zweimal selbst zu lösen, hält sicher an, meldet sich beim Leitstand, und ein Mensch entscheidet.](videos/stoerfall.de.jpg)
 :::
-::: {.column width="48%"}
-::: {.callout-note appearance="simple" icon=false}
-**🖼 Geplante Darstellung**
 
-Treppengrafik der Eskalation mit Beispielen je Stufe.
+::: {.kern}
+Eine gute Meldung sagt, was los ist und was schon versucht wurde.
 :::
+
+::: {.quelle}
+Eigener Film (Beispiel)
 :::
-::::
 
 ::: {.vertiefung}
-**Kernaussage:** Ein abgestuftes Eskalationskonzept vermeidet unnötige Stillstände und unsichere Zustände.
+Der Film zeigt eine Verstopfung vom ersten Signal bis zur Entscheidung. Der Mulcher **erkennt** sie an Strom und Drehzahl. Er **versucht es selbst**, setzt zurück und lässt die Messer rückwärts laufen. Als das nicht hilft, **hält er sicher an**: Messer aus, Bremse an. Dann **meldet** er sich, und ein **Mensch entscheidet**.
 
-*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+Zwei Einzelheiten machen den Unterschied. Die Zahl der Versuche ist **begrenzt**. Ohne Grenze würde die Maschine sich womöglich stundenlang abmühen und dabei Schaden anrichten. Und die Meldung sagt nicht „Fehler 17“, sondern was los ist, wo sie steht, in welchem Zustand sie ist und was schon versucht wurde.
+
+Wer dort hinfährt, muss wissen, dass die Messer wirklich stehen und nicht wieder anlaufen können. Mehr dazu in Kapitel 10.
 :::
 
-## Selbstdiagnose
+## Vier Stufen und ein roter Knopf
 
-:::: {.columns}
-::: {.column width="52%"}
-- Überwachung der eigenen Sensoren und Rechner
-- Heartbeats, Watchdogs
-- Degradierter Betrieb: langsamer, eingeschränkt
-:::
-::: {.column width="48%"}
-::: {.callout-note appearance="simple" icon=false}
-**🖼 Geplante Darstellung**
+```{python}
+#| fig-align: center
+eskalation(L)
+```
 
-Zustandsautomat: Normal → Degradiert → Sicherer Halt → Fehler.
+::: {.quelle}
+Eigene Darstellung
 :::
-:::
-::::
 
 ::: {.vertiefung}
-**Kernaussage:** Eine Maschine muss erkennen, wann ihre eigene Wahrnehmung nicht mehr verlässlich ist.
+**Eskalation** heißt, ein Problem nur so weit nach oben zu reichen wie nötig. Auf Stufe 1 hilft sich die Maschine selbst. Auf Stufe 2 arbeitet sie eingeschränkt weiter. Auf Stufe 3 hält sie an und bringt sich in einen sicheren Zustand. Auf Stufe 4 ruft sie einen Menschen. Je mehr auf den unteren Stufen gelingt, desto weniger Stillstand gibt es.
 
-*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+Der **Not-Halt** gehört bewusst nicht in diese Reihe. Er ist keine fünfte Stufe, die am Ende drankommt, sondern ein eigener Weg, der **jederzeit** wirkt. Er hängt nicht davon ab, ob der Rechner die Lage richtig einschätzt. Drückt jemand den Knopf, ist die Diskussion beendet.
+
+Entscheiden Sie für jede Störung aus der vorletzten Folie, auf welcher Stufe sie beginnen sollte. Ein stumpfes Messer hat Zeit bis zum Abend, ein festgefahrenes Rad nicht.
+:::
+
+## Weiß die Maschine, dass sie nichts weiß?
+
+```{python}
+#| fig-align: center
+zustaende(L)
+```
+
+::: {.kern}
+Im Zweifel anhalten. Weiter geht es nur mit Freigabe.
+:::
+
+::: {.quelle}
+Eigene Darstellung
+:::
+
+::: {.vertiefung}
+Eine Störung im Mulchwerk ist lästig. Eine Störung in der **Wahrnehmung** ist gefährlich, weil die Maschine dann mit falschem Weltbild weiterfährt. Deshalb überwacht sie sich selbst.
+
+Das Mittel dafür ist schlicht. Jeder Baustein sendet regelmäßig ein Lebenszeichen, den **Heartbeat**. Ein **Watchdog** wartet darauf. Bleibt es aus, wechselt die Maschine den Zustand. Fällt ein Sensor aus, fährt sie langsamer weiter, sofern ein anderer seine Aufgabe übernehmen kann. Fällt der zweite aus, hält sie an.
+
+Beachten Sie die Pfeile zurück. Aus dem eingeschränkten Betrieb darf sie selbst zurückkehren, wenn der Sensor wieder plausible Werte liefert. Aus dem sicheren Halt führt nur ein Weg heraus, und den gibt ein **Mensch** frei. Sonst liefe das Mulchwerk womöglich wieder an, während jemand daran arbeitet.
 :::
 
 ## 9.3 Leitstand und Fernüberwachung {#sec-leitstand .unterkapitel}
 
 Der Mensch bleibt im System
 
-## Fernüberwachung
+## Zehn Meldungen oder zwei?
 
-:::: {.columns}
-::: {.column width="52%"}
-- Status, Position, Kamerabilder aus der Ferne
-- Eine Person überwacht mehrere Maschinen
-- Kommunikation: Mobilfunk, Funkabdeckung im Feld
+::: {.nl-aufgabe}
+**Aufgabe:** Welche Maschine braucht Hilfe? Stoppen Sie die Zeit in beiden Ansichten.
 :::
-::: {.column width="48%"}
-::: {.callout-note appearance="simple" icon=false}
-**🖼 Geplante Darstellung**
 
-Leitstand-Mockup: Karte mit Maschinen, Statusampeln, Meldungsliste.
+::: {.nn-widget data-widget="leitstand"}
 :::
+
+::: {.quelle}
+Eigener Entwurf mit Beispieldaten
 :::
-::::
 
 ::: {.vertiefung}
-**Kernaussage:** Der Leitstand verschiebt die Aufsicht vom Fahrersitz an einen Bildschirm, oft für mehrere Maschinen gleichzeitig.
+Im **Leitstand** laufen die Meldungen aller Maschinen zusammen. In der ersten Ansicht steht alles, was sie senden, sauber nach Uhrzeit sortiert. Haben Sie sofort gesehen, dass Mulcher 3 steht? In der zweiten Ansicht bleiben zwei Karten übrig, eine davon dringend, beide mit einem Vorschlag.
 
-*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+Gute Oberflächen beantworten drei Fragen auf einen Blick: Ist etwas zu tun? Wie eilig ist es? Was soll ich tun? Farbe zeigt Dringlichkeit und bleibt für Ausnahmen reserviert. Wer alles rot färbt, erzeugt **Alarmmüdigkeit**: Nach dem zwanzigsten Fehlalarm klickt man auch den echten weg.
+
+Auch die Verbindung gehört zum Entwurf. In Funklöchern muss die Maschine allein zurechtkommen, und der Leitstand muss anzeigen, wie alt seine Daten sind. Künftig könnten KI-Agenten Meldungen zusammenfassen und die nächste Fahrt vorschlagen.
 :::
 
-## Mensch-Maschine-Schnittstelle
+## Wie viele Roboter schafft eine Person?
 
-:::: {.columns}
-::: {.column width="52%"}
-- Wichtige Meldungen von unwichtigen trennen
-- Situationsbewusstsein trotz Distanz
-- Fernsteuerung im Notfall
-- KI-Agenten zur Unterstützung der Disposition (Ausblick)
+::: {.nl-aufgabe}
+**Aufgabe:** Wie viele Maschinen betreuen Sie, wenn keine länger als 15 Minuten warten soll?
 :::
-::: {.column width="48%"}
-::: {.callout-note appearance="simple" icon=false}
-**🖼 Geplante Darstellung**
 
-Gegenüberstellung schlechte vs. gute Meldungsdarstellung (Flut vs. priorisiert).
+::: {.nn-widget data-widget="aufsicht"}
 :::
+
+::: {.quelle}
+Vereinfachtes Warteschlangenmodell (M/M/1), 10-Stunden-Tag; vgl. @maritan2023
 :::
-::::
 
 ::: {.vertiefung}
-**Kernaussage:** Eine gute Schnittstelle hilft dem Menschen, im richtigen Moment richtig zu entscheiden.
+Die naheliegende Rechnung lautet: Eine Störung dauert 10 Minuten, jede Maschine hat 6 am Tag, also eine Stunde Arbeit je Maschine. Bei einem Zehnstundentag kann eine Person zehn Maschinen betreuen. Diese Rechnung ist falsch.
 
-*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+Störungen kommen nicht der Reihe nach, sondern zufällig, manchmal drei auf einmal. Je näher die Person an die volle Auslastung kommt, desto länger wird die **Warteschlange**. Bei 60 % wartet eine stehende Maschine im Mittel 15 Minuten, bei 90 % schon 90 Minuten. Die Kurve steigt nicht gleichmäßig, sie schießt nach oben. Das kennen Sie von der Supermarktkasse.
+
+Für die Praxis heißt das: Planen Sie Luft ein. Und halbieren Sie lieber die Zahl der Störungen, als eine zweite Person einzustellen. Studien aus Großbritannien zeigen, dass der Aufwand für Aufsicht über die Wirtschaftlichkeit mitentscheidet (Kapitel 11).
+
+**Weiterlernen**
+
+- 📖 [Economically optimal farmer supervision of crop robots](https://doi.org/10.1016/j.atech.2022.100110) – wann Aufsicht vor Ort und wann Fernaufsicht sinnvoll ist, frei zugänglich
 :::
 
 ## Kapitel 9 auf einen Blick
 
-- Störungen werden aus Prozesssignalen erkannt
-- Eskalationsstufen reichen von Selbsthilfe bis Not-Halt
-- Selbstdiagnose erkennt unzuverlässige Wahrnehmung
-- Der Leitstand ersetzt die Aufsicht vom Fahrersitz
+- **Muster** aus mehreren Signalen verraten die Ursache
+- **Schwelle und Wartezeit:** Fehlalarme gegen Verzögerung
+- **Eskalation:** so weit unten lösen wie möglich
+- **Not-Halt** ist keine Stufe, sondern ein eigener Weg
+- **Leitstand:** nur zeigen, was eine Entscheidung braucht
 
 ::: {.vertiefung}
 **Zur Selbstkontrolle** – können Sie …
 
-1. Woran erkennt man eine Verstopfung beim Mulcher?
-2. Welche Eskalationsstufen gibt es?
-3. Was macht eine gute Leitstand-Oberfläche aus?
+1. Verstopfung und stumpfe Messer an Strom und Drehzahl unterscheiden?
+2. erklären, warum ein völlig ruhiger Messwert verdächtig ist?
+3. die vier Eskalationsstufen mit Beispielen nennen?
+4. begründen, warum der Not-Halt keine fünfte Stufe ist?
+5. eine gute Störungsmeldung formulieren?
+6. erklären, warum eine voll ausgelastete Aufsicht nicht funktioniert?
+:::
+
+## Quellen {.quellen}
+
+::: {#refs}
 :::

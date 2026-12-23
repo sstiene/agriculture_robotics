@@ -1,6 +1,10 @@
 ## Lernziele
 
-<!-- ENTWURF (Stand 06.12.2026): Stichpunkte und geplante Darstellungen. Abbildungen, Erklärtexte (vertiefung) und englische Fassung folgen. -->
+```{python}
+#| include: false
+from sensorikfig import *
+L = 'de'
+```
 
 ::: {.lernziele .zweispaltig}
 In diesem Kapitel lernen Sie:
@@ -17,243 +21,259 @@ GNSS, IMU und Odometrie
 
 ## Einordnung: Wo stehen wir im Kreislauf?
 
-:::: {.columns}
-::: {.column width="52%"}
-- Schwerpunkt dieses Kapitels: **Fahren und Ergebnis erfassen (Sensorik)**
-- Kreislauf: Planen – Fahren – Arbeiten – Ergebnis erfassen – Anpassen
-- Laufendes Beispiel: der Mulcher
-:::
-::: {.column width="48%"}
-::: {.callout-note appearance="simple" icon=false}
-**🖼 Geplante Darstellung**
+```{python}
+#| fig-align: center
+kreislauf(L, aktiv=[1, 3])
+```
 
-Wiederkehrende Kreislaufgrafik aus Kapitel 1; die Phasen dieses Kapitels farbig hervorgehoben, die übrigen grau.
+::: {.kern}
+Sensoren helfen beim Fahren und zeigen, wie gut gearbeitet wurde.
 :::
-:::
-::::
 
 ::: {.vertiefung}
-**Kernaussage:** Dieses Kapitel vertieft den Kreislauf im Bereich Fahren und Ergebnis erfassen (Sensorik).
+Sensoren tauchen an zwei Stellen des Kreislaufs auf. Beim **Fahren** beantworten sie die Fragen „Wo bin ich?“ und „Was ist um mich herum?“. Beim **Erfassen des Ergebnisses** zeigen sie, ob die Arbeit gelungen ist. Viele Projekte statten nur die erste Hälfte aus und wundern sich später über Mulcher B aus Kapitel 1.
 
-*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+Dieses Kapitel ordnet die Sensoren nach ihrer Aufgabe: zuerst Position und Bewegung, dann die Umgebung, dann Pflanzen und Prozess. Am Schluss steht die Frage, was Staub, Licht und Vegetation mit den Messwerten machen.
 :::
 
-## GNSS und RTK
+## Meter oder Zentimeter?
 
-:::: {.columns}
-::: {.column width="52%"}
-- GNSS allein: Meterbereich
-- RTK mit Korrekturdaten: wenige Zentimeter
-- Korrekturdaten über eigene Basisstation oder Dienst (z. B. SAPOS)
-- Probleme: Abschattung durch Bäume, Gebäude, Mehrwege
-:::
-::: {.column width="48%"}
-::: {.callout-note appearance="simple" icon=false}
-**🖼 Geplante Darstellung**
+```{python}
+#| fig-align: center
+gnss(L)
+```
 
-Skizze Satelliten – Basisstation – Rover mit Korrekturdatenpfeil; daneben Streuwolke GNSS vs. RTK (simulierte Punkte, eigene Python-Grafik).
+::: {.kern}
+RTK trifft auf 1 bis 2 cm, aber nur bei freier Sicht zum Himmel.
 :::
+
+::: {.quelle}
+Punkte simuliert; Genauigkeiten nach @sapos2025
 :::
-::::
 
 ::: {.vertiefung}
-**Kernaussage:** RTK-GNSS liefert Zentimetergenauigkeit, ist aber unter Baumkronen und an Gebäuden unzuverlässig.
+Satellitenortung misst die Laufzeit von Signalen mehrerer Satelliten. Die Atmosphäre verzögert diese Signale, und einfache Empfänger liegen deshalb mehrere Dezimeter bis Meter daneben. Für die Navigation im Auto reicht das, für eine Pflanzenreihe nicht.
 
-*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+Bei **RTK** (Real-Time Kinematic) steht eine zweite Antenne an einem genau bekannten Ort. Diese Basisstation sieht dieselben Störungen wie die Maschine und schickt laufend **Korrekturdaten**. Mit ihnen und der Trägerwelle des Signals erreicht der Empfänger 1 bis 2 cm. In Deutschland liefert der Dienst **SAPOS** solche Daten über Mobilfunk; in Niedersachsen ist er kostenfrei. Der einfachere SAPOS-Dienst ohne Trägerphase kommt auf 0,3 bis 0,8 m.
+
+RTK braucht freie Sicht zum Himmel, eine Datenverbindung und etwas Zeit nach dem Start. Unter Baumkronen und neben Gebäuden fehlen Satelliten, oder Signale kommen über Umwege an (**Mehrwegeffekt**). Der Empfänger meldet dann einen schlechteren Status. Diesen Status muss die Maschine auswerten, sonst vertraut sie einer falschen Position.
+
+**Weiterlernen**
+
+- 🌐 [SAPOS-Broschüre 2025](https://zentrale-stelle-sapos.de/wp-content/uploads/2025/09/20250918_SAPOS-Broschuere_2025_de_web.pdf) – Dienste und Genauigkeiten im Überblick
+- 🌐 [SAPOS in Niedersachsen](https://www.topagrar.com/technik/news/sapos-bleibt-in-niedersachsen-dauerhaft-gebuehrenfrei-13428853.html) – dauerhaft gebührenfrei, auch für Landwirte
 :::
 
-## IMU und Odometrie
+## Warum verfährt sich die Odometrie?
 
-:::: {.columns}
-::: {.column width="52%"}
-- IMU: Beschleunigung und Drehrate, hohe Rate
-- Odometrie: Radumdrehungen → zurückgelegter Weg
-- Beide driften über die Zeit
-- Ergänzen GNSS, wo es ausfällt
-:::
-::: {.column width="48%"}
-::: {.callout-note appearance="simple" icon=false}
-**🖼 Geplante Darstellung**
+```{python}
+#| fig-align: center
+odometrie(L)
+```
 
-Plot: wahre Bahn vs. Odometrie-Bahn mit wachsender Abweichung (Python-Grafik, simulierter Schlupf).
+::: {.kern}
+Kurz gemessen genau, lang gefahren falsch.
 :::
+
+::: {.quelle}
+Simuliert: 3 % Wegfehler und langsame Winkeldrift
 :::
-::::
 
 ::: {.vertiefung}
-**Kernaussage:** IMU und Odometrie sind kurzfristig genau, langfristig driftend – deshalb werden sie mit GNSS fusioniert (Kapitel 4).
+**Odometrie** zählt Radumdrehungen und rechnet sie in Weg um. Eine **IMU** (Inertial Measurement Unit) misst Beschleunigungen und Drehraten, oft hundertmal pro Sekunde. Beide brauchen keine Sicht nach außen und liefern glatte, schnelle Daten.
 
-*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+Ihr Nachteil: Kleine Fehler summieren sich. Im Bild überschätzt die Odometrie den Weg um 3 % und dreht sich unmerklich mit. Nach der ersten Reihe fällt das kaum auf, am Ende liegt sie über fünf Meter daneben. Der Fehler schwankt mit der Fahrtrichtung, nimmt insgesamt aber zu. Besonders tückisch ist ein Winkelfehler, denn er wirkt auf jeden weiteren Meter. Schlupf auf nassem Gras vergrößert den Fehler.
+
+GNSS verhält sich genau umgekehrt: Einzelne Messungen streuen oder fallen aus, der Fehler wächst aber nicht mit der Strecke. Beide zusammen sind deshalb besser als jeder Sensor allein. Wie man sie verbindet, zeigt Kapitel 4.
 :::
 
 ## 3.2 Umgebungssensoren {#sec-umgebung .unterkapitel}
 
 LiDAR, Kamera, Radar, Ultraschall
 
-## Sensoren im Vergleich
+## Wie misst man Abstände?
 
-:::: {.columns}
-::: {.column width="52%"}
-- LiDAR: 3D-Geometrie, unabhängig vom Licht
-- Kamera (RGB, Stereo): Farbe und Semantik, lichtabhängig
-- Radar: robust gegen Staub und Nebel, geringe Auflösung
-- Ultraschall: günstig, kurze Reichweite
-:::
-::: {.column width="48%"}
-::: {.callout-note appearance="simple" icon=false}
-**🖼 Geplante Darstellung**
+```{python}
+#| fig-align: center
+prinzipien(L)
+```
 
-Tabelle Sensor × Kriterium (Reichweite, Auflösung, Licht, Staub, Preis) mit Ampelfarben; daneben Beispieldaten: Punktwolke einer Baumreihe und Kamerabild (eigene Aufnahmen vom Testfeld).
+::: {.kern}
+Zwei Tricks genügen: Laufzeit messen oder Bilder vergleichen.
 :::
+
+::: {.quelle}
+Eigene schematische Darstellung
 :::
-::::
 
 ::: {.vertiefung}
-**Kernaussage:** Kein Sensor kann alles; die Kombination macht die Wahrnehmung robust.
+Fast alle Abstandssensoren nutzen einen von zwei Tricks. Der erste ist die **Laufzeit**: Ein Signal läuft zum Objekt und zurück, daraus folgt $d = \frac{c \cdot t}{2}$. **LiDAR** verwendet Laserlicht. Für 10 m braucht das Licht hin und zurück nur 67 Milliardstel Sekunden. **Radar** arbeitet mit Funkwellen und erkennt über die Frequenzverschiebung zusätzlich, wie schnell sich ein Objekt nähert. **Ultraschall** nutzt Schall, ist billig und reicht nur wenige Meter.
 
-*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+Der zweite Trick ist der **Bildversatz**. Eine Stereokamera betrachtet dieselbe Stelle aus zwei Blickwinkeln. Nahe Objekte verschieben sich zwischen den Bildern stark, ferne kaum. Sie kennen das vom Daumen, den Sie abwechselnd mit dem linken und rechten Auge ansehen.
+
+Aus dem Prinzip folgen die Schwächen. Laserpulse treffen auch Staubkörner und Grashalme. Stereokameras brauchen Licht und Muster. Radar dringt durch Staub, liefert aber nur ein grobes Bild.
+
+**Weiterlernen**
+
+- 📖 [Sensing Technology Survey for Obstacle Detection in Vegetation](https://www.mdpi.com/2673-7590/1/3/36/htm) – Übersichtsartikel mit Feldversuchen, frei zugänglich
 :::
 
-## Messprinzipien kurz erklärt
+## Welcher Sensor sieht noch etwas?
 
-:::: {.columns}
-::: {.column width="52%"}
-- LiDAR: Laufzeit eines Laserpulses
-- Stereo: Disparität zwischen zwei Bildern
-- Radar: Laufzeit und Dopplerverschiebung
-- ToF-Kamera: Laufzeit pro Pixel
+::: {.nl-aufgabe}
+**Aufgabe:** Schalten Sie die Bedingungen einer Nachtfahrt unter Bäumen ein. Welche zwei Sensoren nehmen Sie mit?
 :::
-::: {.column width="48%"}
-::: {.callout-note appearance="simple" icon=false}
-**🖼 Geplante Darstellung**
 
-Vier Mini-Skizzen der Messprinzipien; Formel $d = \frac{c \cdot t}{2}$ für Laufzeitmessung.
+::: {.nn-widget data-widget="sensorwahl"}
 :::
+
+::: {.quelle}
+Eigene didaktische Einschätzung in Anlehnung an @lohar2021
 :::
-::::
 
 ::: {.vertiefung}
-**Kernaussage:** Fast alle Abstandssensoren messen eine Laufzeit oder einen Bildversatz.
+Kein Sensor kann alles. Eine Kamera erkennt Farben und damit auch, was ein Gegenstand ist, braucht aber Licht. LiDAR misst bei Nacht genauso gut wie am Tag, verliert jedoch in Staub und hohem Gras an Reichweite. Radar bleibt auch bei Staub brauchbar, hat aber eine geringe Auflösung. Wärmebildkameras finden Menschen und Tiere gut, besonders vor kühlem Hintergrund.
 
-*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+Eine Übersichtsarbeit zu Hindernissen in Vegetation kommt zum gleichen Schluss: Wärmebild und in einem Versuch auch LiDAR fanden versteckte Objekte, normale Kameras deutlich schlechter. Radar erkennt Verdecktes leicht, löst aber grob auf. Die Stufen in der Übung sind eine didaktische Einschätzung und hängen in der Praxis vom Modell ab.
+
+Zwei Sensoren mit **verschiedenen** Schwächen sind deshalb mehr wert als zwei gleiche. Man nennt das **diversitäre Redundanz**. Zwei Kameras blendet dieselbe Sonne.
+
+**Weiterlernen**
+
+- 📖 [Sensing Technology Survey for Obstacle Detection in Vegetation](https://www.mdpi.com/2673-7590/1/3/36/htm) – Übersichtsartikel mit Feldversuchen, frei zugänglich
+- 📖 [Ambient awareness for agricultural robotic vehicles](https://arxiv.org/abs/2104.05270) – Stereo, LiDAR, Radar und Wärmebild im Feld, frei zugänglich
 :::
 
 ## 3.3 Pflanzen- und Prozesssensoren {#sec-pflanze .unterkapitel}
 
 Was die Maschine über ihre Arbeit weiß
 
-## Pflanzensensoren
+## Geht es der Pflanze gut?
 
-:::: {.columns}
-::: {.column width="52%"}
-- Multispektral: Vitalität, Indizes wie NDVI
-- Thermal: Wasserstress
-- Hyperspektral: Forschung, Krankheiten
-- Einsatz am Fahrzeug, an Drohne oder Satellit
+::: {.nl-aufgabe}
+**Aufgabe:** Schieben Sie den Regler von vital nach gestresst. Welche der beiden Farben ändert sich stärker?
 :::
-::: {.column width="48%"}
-::: {.callout-note appearance="simple" icon=false}
-**🖼 Geplante Darstellung**
 
-Spektralkurve gesunder vs. gestresster Pflanze mit markierten Bändern Rot und NIR; Formel $NDVI = \frac{NIR - Rot}{NIR + Rot}$.
+::: {.nn-widget data-widget="ndvi"}
 :::
+
+::: {.quelle}
+Vereinfachte, simulierte Spektralkurve
 :::
-::::
 
 ::: {.vertiefung}
-**Kernaussage:** Pflanzensensoren messen den Zustand der Kultur und liefern damit Grundlagen für teilflächenspezifisches Arbeiten.
+Gesunde Blätter schlucken rotes Licht für die Photosynthese und werfen nahes Infrarot (NIR) stark zurück. Unser Auge sieht nur den grünen Rest, eine **Multispektralkamera** misst beide Bereiche. Gerät die Pflanze unter Stress, steigt die Reflexion im Rot, und im NIR sinkt sie.
 
-*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+Der **NDVI** (Normalized Difference Vegetation Index) fasst das in einer Zahl zusammen: $NDVI = \frac{NIR - Rot}{NIR + Rot}$. Offener Boden liegt nahe null, dichte vitale Bestände erreichen oft 0,8 und mehr. Die Kurven hier sind vereinfacht und simuliert.
+
+Der NDVI sagt, **dass** etwas nicht stimmt, aber nicht **was**. Stickstoffmangel, Trockenheit und Krankheit können ähnlich aussehen. In dichten Beständen ändert er sich kaum noch. Er taugt gut, um Zonen im Feld zu vergleichen, und schlecht als alleinige Diagnose. Solche Sensoren sitzen am Fahrzeug, an der Drohne oder im Satelliten.
 :::
 
-## Prozesssensoren
+## Der Motor als Sensor
 
-:::: {.columns}
-::: {.column width="52%"}
-- Kraft und Zugkraft, Drehmoment und Drehzahl
-- Durchfluss, Füllstand, Druck
-- Motorstrom bei elektrischen Antrieben
-- Beispiel Mulcher: Strom und Drehzahl zeigen Last und Verstopfung
-:::
-::: {.column width="48%"}
-::: {.callout-note appearance="simple" icon=false}
-**🖼 Geplante Darstellung**
+```{python}
+#| fig-align: center
+strom(L)
+```
 
-Zeitreihe Mulcher-Motorstrom beim Durchfahren von dichtem Gras (eigene Messdaten oder simuliert), markierte Lastspitzen.
+::: {.kern}
+Der Motorstrom verrät, wie schwer es das Mulchwerk hat.
 :::
+
+::: {.quelle}
+Simulierte Beispielwerte
 :::
-::::
 
 ::: {.vertiefung}
-**Kernaussage:** Prozesssensoren sind die Augen für das Arbeiten – ohne sie kann die Maschine Qualität und Störungen nicht erkennen.
+Für das Arbeiten braucht die Maschine **Prozesssensoren**. Sie messen nicht die Umgebung, sondern was gerade im Gerät geschieht: Kraft, Drehmoment, Drehzahl, Druck, Durchfluss oder Füllstand. Bei elektrischen Antrieben liefert der Motor selbst das wichtigste Signal, denn der Strom steigt mit der Last.
 
-*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+Das Bild zeigt simulierte Daten. Wo das Gras dicht steht, steigt der Strom. Überschreitet er die Grenze, droht das Mulchwerk stehen zu bleiben. Die Maschine könnte darauf reagieren und langsamer fahren. Diese Idee kehrt in Kapitel 6 als Lastregelung, in Kapitel 8 als Regelkreis und in Kapitel 9 als Störungserkennung wieder.
+
+Ein einzelner Wert ist mehrdeutig. Hoher Strom kann dichtes Gras bedeuten, ein stumpfes Messer oder einen Ast. Erst mit Drehzahl, Fahrgeschwindigkeit und Kamerabild wird daraus eine Aussage.
+:::
+
+::: {.notes}
+Durch eigene Messung des Mulchers ersetzen, sobald vorhanden.
 :::
 
 ## 3.4 Sensorik unter Feldbedingungen {#sec-stoerung .unterkapitel}
 
 Staub, Licht und Vegetation
 
-## Was im Feld schiefgeht
+## Dieselbe Reihe, vier Bilder
 
-:::: {.columns}
-::: {.column width="52%"}
-- Staub und Nebel: LiDAR- und Kamerarauschen
-- Gegenlicht, Schatten, wechselnde Beleuchtung
-- Nässe und Verschmutzung der Optik
-- Vegetation: Gras ist kein Hindernis, ein Stein schon
-- Baumkronen: GNSS-Abschattung
-:::
-::: {.column width="48%"}
-::: {.callout-note appearance="simple" icon=false}
-**🖼 Geplante Darstellung**
+```{python}
+#| fig-align: center
+stoerungen(L)
+```
 
-Bildergalerie (eigene Aufnahmen): Kamerabild bei Gegenlicht, staubige Punktwolke, verschmutzte Linse; je eine Zeile Problem → Gegenmaßnahme.
+::: {.kern}
+Vermeiden, ergänzen, erkennen: Robust wird ein System erst mit allen drei.
 :::
+
+::: {.quelle}
+Künstlich erzeugte Bilder
 :::
-::::
 
 ::: {.vertiefung}
-**Kernaussage:** Feldbedingungen machen Sensordaten unsicher; Robustheit entsteht durch Redundanz, Reinigung und geeignete Algorithmen.
+Ein Datenblatt beschreibt den Sensor im Labor. Auf dem Feld kommen Bedingungen dazu, die dort nicht stehen. **Gegenlicht** überstrahlt einen Teil des Bildes und lässt den Rest im Schatten verschwinden. **Staub** legt einen Schleier über die Szene; LiDAR misst dann Punkte in der Luft. **Schmutz auf der Linse** verdeckt immer dieselben Stellen, und das macht ihn erkennbar: Ändert sich ein Bildbereich trotz Fahrt nicht, stimmt etwas nicht.
 
-*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+Dagegen helfen drei Strategien. **Vermeiden:** Sensor hoch einbauen, abschirmen, Wischer oder Druckluft. **Ergänzen:** einen zweiten Sensor mit anderen Schwächen nutzen. **Erkennen:** die eigene Datenqualität überwachen und bei Zweifel langsamer fahren oder anhalten.
+
+Die Bilder sind künstlich erzeugt. Für die Bewertung eines echten Systems braucht man Aufnahmen aus dem eigenen Einsatzgebiet, und zwar gerade die schlechten.
+
+**Weiterlernen**
+
+- 📖 [Ambient awareness for agricultural robotic vehicles](https://arxiv.org/abs/2104.05270) – Stereo, LiDAR, Radar und Wärmebild im Feld, frei zugänglich
 :::
 
-## Beispiel Mulcher: Sensorkonzept
+::: {.notes}
+Eigene Aufnahmen vom Testfeld einsetzen, sobald freigegeben.
+:::
 
-:::: {.columns}
-::: {.column width="52%"}
-- RTK-GNSS im freien Bereich, LiDAR unter Kronen
-- Kamera für Hindernisse und Mulchbild
-- Strom und Drehzahl für den Prozess
-- Welche Sensoren sind redundant?
-:::
-::: {.column width="48%"}
-::: {.callout-note appearance="simple" icon=false}
-**🖼 Geplante Darstellung**
+## Welche Sensoren braucht der Mulcher?
 
-Draufsicht Mulcher mit Sichtbereichen der Sensoren als farbige Kegel.
+```{python}
+#| fig-align: center
+sensorkonzept(L)
+```
+
+::: {.kern}
+Erst die Aufgabe, dann der Sensor.
 :::
+
+::: {.quelle}
+Eigene schematische Darstellung, nicht maßstäblich
 :::
-::::
 
 ::: {.vertiefung}
-**Kernaussage:** Das Sensorkonzept folgt aus den Aufgaben: Lokalisieren, Hindernisse erkennen und die Arbeit überwachen.
+Ein Sensorkonzept beginnt nicht beim Katalog, sondern bei den Aufgaben. Der Mulcher muss seine **Position** kennen, **Hindernisse** erkennen, seine **Last** überwachen und das **Ergebnis** prüfen. Zu jeder Aufgabe gehört mindestens ein Sensor.
 
-*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+Auf freier Fläche führt RTK-GNSS. Zwischen den Bäumen übernimmt der LiDAR, der die Stämme links und rechts sieht. Die IMU überbrückt kurze Lücken. Die Frontkamera sucht Hindernisse, die hintere prüft das Mulchbild. Strom und Drehzahl kommen vom Antrieb und kosten fast nichts.
+
+Fragen Sie bei jedem Sensor: Was passiert, wenn er ausfällt? Beim LiDAR verliert die Maschine zwischen den Bäumen die Orientierung und muss anhalten. Fällt die hintere Kamera aus, kann sie weiterarbeiten, weiß aber nicht mehr, wie gut. Aus solchen Antworten entsteht das Konzept für den Störfall in Kapitel 9.
 :::
 
 ## Kapitel 3 auf einen Blick
 
-- RTK-GNSS ist genau, aber anfällig für Abschattung
-- LiDAR, Kamera und Radar ergänzen sich
-- Prozesssensoren machen die Arbeit messbar
-- Feldbedingungen erfordern robuste und redundante Sensorik
+- **RTK-GNSS** misst auf 1 bis 2 cm, braucht aber freie Sicht
+- **Odometrie und IMU** sind kurz genau und driften lang
+- **Kein Sensor kann alles:** verschiedene Schwächen kombinieren
+- **Prozesssensoren** machen die Arbeit messbar
+- **Sensorkonzept:** erst die Aufgabe, dann der Sensor
 
 ::: {.vertiefung}
 **Zur Selbstkontrolle** – können Sie …
 
-1. Warum ist RTK unter Obstbäumen problematisch?
-2. Welcher Sensor eignet sich bei Staub am besten und warum?
-3. Welche Prozessgrößen würden Sie beim Mulcher messen?
+1. erklären, wie RTK Zentimeter erreicht und warum es unter Bäumen versagt?
+2. beschreiben, warum ein Winkelfehler der Odometrie besonders schadet?
+3. die Laufzeit eines Laserpulses für 15 m berechnen?
+4. zwei Sensoren mit verschiedenen Schwächen für eine Nachtfahrt auswählen?
+5. den NDVI berechnen und seine Grenzen nennen?
+6. begründen, welche Prozessgrößen Sie beim Mulcher messen würden?
+:::
+
+## Quellen {.quellen}
+
+::: {#refs}
 :::

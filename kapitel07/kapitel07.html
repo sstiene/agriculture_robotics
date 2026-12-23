@@ -34,7 +34,26 @@
       margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
       vertical-align: middle;
     }
-  </style>
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }  </style>
   <link rel="stylesheet" href="kapitel07_files/libs/revealjs/dist/theme/quarto-6cea7cacd6d1f5f3b36ead3e09593da4.css">
   <link href="kapitel07_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="kapitel07_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
@@ -149,7 +168,6 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Hochschule Osnabrück
 </section>
 <section id="lernziele" class="slide level2">
 <h2>Lernziele</h2>
-<!-- ENTWURF (Stand 06.12.2026): Stichpunkte und geplante Darstellungen. Abbildungen, Erklärtexte (vertiefung) und englische Fassung folgen. -->
 <div class="lernziele zweispaltig">
 <p>In diesem Kapitel lernen Sie:</p>
 <ul>
@@ -166,274 +184,285 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Hochschule Osnabrück
 </section>
 <section id="einordnung-wo-stehen-wir-im-kreislauf" class="slide level2">
 <h2>Einordnung: Wo stehen wir im Kreislauf?</h2>
-<div class="columns">
-<div class="column" style="width:52%;">
-<ul>
-<li>Schwerpunkt dieses Kapitels: <strong>Arbeiten und Ergebnis erfassen (Wahrnehmung)</strong></li>
-<li>Kreislauf: Planen – Fahren – Arbeiten – Ergebnis erfassen – Anpassen</li>
-</ul>
-</div><div class="column" style="width:48%;">
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>🖼 Geplante Darstellung</strong></p>
-<p>Wiederkehrende Kreislaufgrafik aus Kapitel 1; die Phasen dieses Kapitels farbig hervorgehoben, die übrigen grau.</p>
+
+<img data-src="kapitel07_files/figure-revealjs/cell-3-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<p>Zum Arbeiten muss die Maschine verstehen, was sie sieht.</p>
 </div>
-</div>
-</div>
-</div></div>
 <div class="vertiefung">
-<p><strong>Kernaussage:</strong> Dieses Kapitel vertieft den Kreislauf im Bereich Arbeiten und Ergebnis erfassen (Wahrnehmung).</p>
-<p><em>Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.</em></p>
+<p>In Kapitel 4 ging es darum, <strong>wo</strong> etwas ist. Zum Arbeiten genügt das nicht. Wer hacken, ernten oder spritzen will, muss wissen, <strong>was</strong> dort steht: Kultur oder Unkraut, reif oder unreif, gesund oder krank.</p>
+<p>Bildverarbeitung mit künstlicher Intelligenz hilft an zwei Stellen des Kreislaufs. Beim <strong>Arbeiten</strong> löst sie eine Aktion aus, etwa das Öffnen einer Düse. Beim <strong>Erfassen des Ergebnisses</strong> prüft sie, ob die Aktion gelungen ist. Dieses Kapitel zeigt, wie das funktioniert und woran es in der Praxis scheitert. Wie neuronale Netze innen arbeiten, behandelt die Vorlesung „Grundlagen der KI“.</p>
 </div>
 </section>
-<section id="was-ist-es" class="slide level2">
-<h2>Was ist es?</h2>
-<div class="columns">
-<div class="column" style="width:52%;">
-<ul>
-<li>Kapitel 4: Wo ist etwas? Reihen, Stämme, Hindernisse</li>
-<li>Jetzt: Kultur oder Unkraut? Reif oder unreif? Gesund oder krank?</li>
-<li>Grundlage für Entscheidungen beim Arbeiten</li>
-</ul>
-</div><div class="column" style="width:48%;">
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>🖼 Geplante Darstellung</strong></p>
-<p>Dasselbe Feldbild zweimal: links mit Geometrie-Boxen, rechts mit semantischen Klassen eingefärbt.</p>
+<section id="finden-sie-das-unkraut" class="slide level2">
+<h2>Finden Sie das Unkraut?</h2>
+<div class="nl-aufgabe">
+<p><strong>Aufgabe:</strong> Klicken Sie alle Unkräuter an und werten Sie aus. Woran haben Sie sie erkannt?</p>
 </div>
+<div class="nn-widget" data-widget="suchspiel">
+
 </div>
-</div>
-</div></div>
 <div class="vertiefung">
-<p><strong>Kernaussage:</strong> Semantische Wahrnehmung beantwortet, was ein Objekt ist – das ist die Grundlage für selektives Arbeiten.</p>
-<p><em>Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.</em></p>
+<p>Zwischen den Kulturpflanzen mit glatten Blättern wächst Unkraut mit gebuchteten Blättern. Farbe und Größe helfen nicht, beide schwanken bei beiden Arten. Sie haben vermutlich einige Sekunden gebraucht und sich vielleicht einmal vertan.</p>
+<p>Eine Hackmaschine sieht bei 5 km/h jede Sekunde 1,4 m neue Reihe, auf mehreren Reihen zugleich, bei Wind, Schatten und überlappenden Blättern. Feste Regeln wie „grün heißt Unkraut“ funktionieren nur, solange die Kultur noch nicht aufgelaufen ist. Man nennt das <strong>Grün auf Braun</strong>. Die schwierige Aufgabe heißt <strong>Grün auf Grün</strong>.</p>
+<p>Deshalb lernt man die Merkmale aus Beispielen. Ein neuronales Netz findet selbst heraus, dass Blattränder wichtiger sind als Farbtöne, sofern die Beispiele das hergeben.</p>
+<p><strong>Weiterlernen</strong></p>
+<ul>
+<li>📖 <a href="https://arxiv.org/abs/2401.13931">Precision Robotic Spot-Spraying</a> – vom Kamerabild bis zur Düse, frei zugänglich</li>
+</ul>
 </div>
+<aside class="notes">
+<p>Als Wettbewerb mit Zeitlimit: 27 Pflanzen in 5 Sekunden.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
-<section id="aufgaben-im-feld" class="slide level2">
-<h2>Aufgaben im Feld</h2>
-<div class="columns">
-<div class="column" style="width:52%;">
-<ul>
-<li>Kultur-Unkraut-Unterscheidung</li>
-<li>Früchte erkennen und Reife bestimmen</li>
-<li>Pflanzenzustand, Krankheiten, Schädlinge</li>
-<li>Personen und Tiere (Sicherheit, Kapitel 10)</li>
-</ul>
-</div><div class="column" style="width:48%;">
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>🖼 Geplante Darstellung</strong></p>
-<p>Vier Kacheln mit eigenen Beispielbildern aus Projekten der AG; je Kachel eine Aufgabe.</p>
+<section id="vier-fragen-an-ein-bild" class="slide level2">
+<h2>Vier Fragen an ein Bild</h2>
+
+<img data-src="kapitel07_files/figure-revealjs/cell-4-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<p>Gleiche Methode, sehr verschiedene Folgen eines Fehlers.</p>
 </div>
+<div class="quelle">
+<p>Eigene Zeichnungen</p>
 </div>
-</div>
-</div></div>
 <div class="vertiefung">
-<p><strong>Kernaussage:</strong> Die gleichen Methoden lösen sehr unterschiedliche Aufgaben – vom Unkraut bis zum Menschen vor der Maschine.</p>
-<p><em>Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.</em></p>
+<p>Die gleichen Methoden lösen sehr verschiedene Aufgaben. Beim <strong>Unkraut</strong> zählt Tempo, und ein übersehenes Pflänzchen ist zu verschmerzen. Bei der <strong>Ernte</strong> kommt es auf den richtigen Zeitpunkt an, und die Frucht hängt oft halb verdeckt hinter Blättern. <strong>Krankheiten</strong> zeigen sich anfangs nur an kleinen Flecken; hier braucht man scharfe Bilder und Fachwissen beim Beschriften.</p>
+<p>Bei <strong>Menschen</strong> gelten andere Maßstäbe. Ein Fehler, der beim Unkraut einmal unter hundert Fällen vorkommen darf, ist hier nicht hinnehmbar. Deshalb verlässt man sich nie allein auf die Kamera (Kapitel 10).</p>
+<p>Fragen Sie vor jedem Projekt: Welche Entscheidung soll das Bild auslösen, und was kostet ein Fehler in die eine und in die andere Richtung?</p>
 </div>
+<aside class="notes">
+<p>Durch Beispielbilder aus Projekten der Arbeitsgruppe ersetzen, sobald freigegeben.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="sec-methoden" class="slide level2 unterkapitel">
 <h2>7.2 Methoden</h2>
-<p>Erkennen, segmentieren, verfolgen</p>
+<p>Erkennen, einrahmen, ausmalen</p>
 </section>
-<section id="klassifikation-detektion-segmentierung" class="slide level2">
-<h2>Klassifikation, Detektion, Segmentierung</h2>
-<div class="columns">
-<div class="column" style="width:52%;">
-<ul>
-<li>Klassifikation: Was ist im Bild?</li>
-<li>Detektion: Wo ist es? (Bounding Box)</li>
-<li>Segmentierung: Welche Pixel gehören dazu?</li>
-<li>Verweis: Grundlagen der KI (CNNs)</li>
-</ul>
-</div><div class="column" style="width:48%;">
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>🖼 Geplante Darstellung</strong></p>
-<p>Dasselbe Bild dreimal: Label, Boxen, Masken.</p>
+<section id="wie-genau-muss-es-sein" class="slide level2">
+<h2>Wie genau muss es sein?</h2>
+
+<img data-src="kapitel07_files/figure-revealjs/cell-5-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<p>So genau wie nötig, nicht so genau wie möglich.</p>
 </div>
+<div class="quelle">
+<p>Eigene Zeichnungen</p>
 </div>
-</div>
-</div></div>
 <div class="vertiefung">
-<p><strong>Kernaussage:</strong> Welche Methode passt, hängt davon ab, was das Gerät für seine Aktion wissen muss.</p>
-<p><em>Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.</em></p>
+<p>Drei Methoden beantworten drei verschieden genaue Fragen. Die <strong>Klassifikation</strong> gibt dem ganzen Bild ein Etikett. Das reicht, um zu entscheiden, ob sich eine Fahrt lohnt. Die <strong>Detektion</strong> zeichnet Rahmen um jedes Objekt, die <strong>Bounding Boxes</strong>. Damit lässt sich eine Düse öffnen oder ein Messer führen. Die <strong>Segmentierung</strong> ordnet jedem Pixel eine Klasse zu. Erst sie liefert die genaue Form und damit Blattfläche oder den Punkt, auf den ein Laser zielen soll.</p>
+<p>Mit der Genauigkeit wächst der Aufwand. Ein Etikett ist in einer Sekunde vergeben, ein Rahmen in wenigen, eine saubere Maske kann Minuten dauern. Auch das Netz rechnet länger.</p>
+<p>Wählen Sie deshalb die <strong>einfachste</strong> Methode, die für die Aktion genügt. Wer eine 25 cm breite Düse schaltet, braucht keine pixelgenaue Maske.</p>
+<p><strong>Weiterlernen</strong></p>
+<ul>
+<li>📖 <a href="https://arxiv.org/abs/2306.04557">PhenoBench</a> – großer Datensatz mit Zuckerrüben und Unkraut, frei zugänglich</li>
+<li>🌐 <a href="https://sstiene.github.io/grundlagen_der_ki/">Grundlagen der KI</a> – Schwestervorlesung: neuronale Netze und CNNs im Detail</li>
+</ul>
 </div>
 </section>
-<section id="modelle-in-der-praxis" class="slide level2">
-<h2>Modelle in der Praxis</h2>
-<div class="columns">
-<div class="column" style="width:52%;">
-<ul>
-<li>Vortrainierte Netze, z. B. YOLO-Familie</li>
-<li>Feinjustierung auf eigene Daten</li>
-<li>Kleine Modelle für Embedded-Rechner</li>
-</ul>
-</div><div class="column" style="width:48%;">
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>🖼 Geplante Darstellung</strong></p>
-<p>Pipeline-Skizze: vortrainiertes Modell → eigene Bilder → Feinjustierung → Export auf Jetson.</p>
+<section id="niemand-fängt-bei-null-an" class="slide level2">
+<h2>Niemand fängt bei null an</h2>
+
+<img data-src="kapitel07_files/figure-revealjs/cell-6-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<p>Die Schleife zurück zu besseren Bildern ist die eigentliche Arbeit.</p>
 </div>
+<div class="quelle">
+<p>Eigene Darstellung</p>
 </div>
-</div>
-</div></div>
 <div class="vertiefung">
-<p><strong>Kernaussage:</strong> In der Praxis wird selten von null trainiert; vortrainierte Modelle werden mit eigenen Daten angepasst.</p>
-<p><em>Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.</em></p>
+<p>Ein Netz von Grund auf zu trainieren braucht Millionen Bilder. In der Praxis beginnt man mit einem <strong>vortrainierten Modell</strong>, zum Beispiel aus der YOLO-Familie. Es kennt Kanten, Flächen und Formen aus Alltagsbildern. Dieses Wissen überträgt man auf die neue Aufgabe und spricht von <strong>Transferlernen</strong>.</p>
+<p>Dafür genügen oft einige Hundert bis Tausend eigene Bilder. Beim <strong>Feinjustieren</strong> passt sich das Modell an Kultur und Unkraut an. Danach folgt der wichtigste und am häufigsten übersprungene Schritt: die Prüfung auf Feldern, die das Modell <strong>nie</strong> gesehen hat.</p>
+<p>Zuletzt muss es auf den Rechner der Maschine passen. Dazu verkleinert man es, etwa indem man mit ungenaueren Zahlen rechnet (<strong>Quantisierung</strong>), und misst die Geschwindigkeit dort, wo es laufen soll. Der rote Pfeil ist die eigentliche Arbeit: Fehler sammeln, passende Bilder nachliefern, neu trainieren.</p>
+<p><strong>Weiterlernen</strong></p>
+<ul>
+<li>🌐 <a href="https://sstiene.github.io/grundlagen_der_ki/">Grundlagen der KI</a> – Schwestervorlesung: neuronale Netze und CNNs im Detail</li>
+</ul>
 </div>
 </section>
 <section id="sec-daten" class="slide level2 unterkapitel">
 <h2>7.3 Daten</h2>
 <p>Ohne gute Daten keine gute KI</p>
 </section>
-<section id="datenerhebung-und-annotation" class="slide level2">
-<h2>Datenerhebung und Annotation</h2>
-<div class="columns">
-<div class="column" style="width:52%;">
-<ul>
-<li>Bilder über Saison, Tageszeit, Wetter, Standorte</li>
-<li>Annotation ist teuer und fehleranfällig</li>
-<li>Klassendefinitionen festlegen</li>
-<li>Werkzeuge: z. B. CVAT, Label Studio</li>
-</ul>
-</div><div class="column" style="width:48%;">
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>🖼 Geplante Darstellung</strong></p>
-<p>Zeitachse über die Saison mit Pflanzenbildern in verschiedenen Stadien; Annotationsbeispiel mit Masken.</p>
+<section id="zwölfmal-dieselbe-pflanze" class="slide level2">
+<h2>Zwölfmal dieselbe Pflanze</h2>
+
+<img data-src="kapitel07_files/figure-revealjs/cell-7-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<p>Vielfalt schlägt Menge.</p>
 </div>
+<div class="quelle">
+<p>Eigene Zeichnungen</p>
 </div>
-</div>
-</div></div>
 <div class="vertiefung">
-<p><strong>Kernaussage:</strong> Die Datenbasis entscheidet über die Qualität – sie muss die Vielfalt der Feldbedingungen abdecken.</p>
-<p><em>Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.</em></p>
+<p>Für uns ist das immer dieselbe Kultur. Für ein Netz sind es zwölf verschiedene Bilder. Wachstum, Licht, Nässe und Schatten verändern Farbe, Größe und Umriss stärker als der Unterschied zwischen manchen Arten. Was in den Trainingsdaten fehlt, erkennt das Modell später nicht zuverlässig.</p>
+<p>Eine gute <strong>Datenerhebung</strong> plant deshalb Vielfalt: mehrere Standorte, Sorten, Stadien, Tageszeiten und Jahre. Tausend Bilder von einem Vormittag zählen weniger als zweihundert von zwanzig Tagen.</p>
+<p>Danach kommt die <strong>Annotation</strong>: Menschen beschriften jedes Bild, meist mit Werkzeugen wie CVAT oder Label Studio. Das ist teuer und fehleranfällig. Legen Sie vorher fest, was als Unkraut gilt. Zählt Ausfallraps dazu? Zwei Personen, die unabhängig dieselben Bilder beschriften, zeigen schnell, wo die Regeln unklar sind.</p>
+<p><strong>Weiterlernen</strong></p>
+<ul>
+<li>📖 <a href="https://arxiv.org/abs/2306.04557">PhenoBench</a> – großer Datensatz mit Zuckerrüben und Unkraut, frei zugänglich</li>
+</ul>
 </div>
+<aside class="notes">
+<p>Frage: Welche Zeile oder Spalte würden Sie am ehesten vergessen?</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
-<section id="verzerrung-und-generalisierung" class="slide level2">
-<h2>Verzerrung und Generalisierung</h2>
-<div class="columns">
-<div class="column" style="width:52%;">
-<ul>
-<li>Training nur auf einem Feld → versagt auf dem nächsten</li>
-<li>Unausgewogene Klassen</li>
-<li>Validierung auf neuen Standorten und Jahren</li>
-</ul>
-</div><div class="column" style="width:48%;">
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>🖼 Geplante Darstellung</strong></p>
-<p>Balkendiagramm Genauigkeit: Trainingsfeld vs.&nbsp;neues Feld vs.&nbsp;neues Jahr (beispielhafte Werte, als solche kennzeichnen).</p>
+<section id="gut-im-labor-schwach-auf-dem-acker" class="slide level2">
+<h2>Gut im Labor, schwach auf dem Acker</h2>
+
+<img data-src="kapitel07_files/figure-revealjs/cell-8-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<p>Entscheidend ist das Feld, das das Modell noch nicht kennt.</p>
 </div>
+<div class="quelle">
+<p>Daten: <span class="citation" data-cites="chalmers2026">Chalmers Research (<a href="#/quellen" role="doc-biblioref" onclick="">2026</a>)</span> (ein repräsentatives Experiment); vgl. <span class="citation" data-cites="weyler2024"><span class="nocase">Weyler u.&nbsp;a.</span> (<a href="#/quellen" role="doc-biblioref" onclick="">2024</a>)</span></p>
 </div>
-</div>
-</div></div>
 <div class="vertiefung">
-<p><strong>Kernaussage:</strong> Modelle müssen auf unbekannten Feldern getestet werden; sonst überschätzt man ihre Leistung.</p>
-<p><em>Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.</em></p>
+<p>Eine Studie von 2026 hat Modelle auf einem Datensatz trainiert und auf einem anderen geprüft. In einem typischen Beispiel sank die Trefferqualität von 0,67 auf 0,41. Beide Datensätze zeigen Kulturpflanzen und Unkraut, nur Kamera, Feld und Beschriftung unterscheiden sich. Fachleute nennen das <strong>Domänenverschiebung</strong>.</p>
+<p>Der Grund ist einleuchtend. Das Modell lernt alles, was im Training hilft, auch Zufälliges wie die Bodenfarbe oder die Bildschärfe. Ändern sich diese Dinge, fehlt ihm die Grundlage.</p>
+<p>Prüfen Sie deshalb immer auf <strong>unbekannten</strong> Feldern und Jahren. Wer Bilder desselben Feldes zufällig auf Training und Test verteilt, misst vor allem das Gedächtnis des Modells. Der Datensatz PhenoBench enthält aus diesem Grund ein Testfeld, das im Training nicht vorkommt. Fragen Sie auch Hersteller, wo ihre Zahlen gemessen wurden.</p>
+<p><strong>Weiterlernen</strong></p>
+<ul>
+<li>🌐 <a href="https://research.chalmers.se/en/publication/554205">Crop–weed visual perception under dataset shift</a> – Studie von 2026, Zusammenfassung auf Englisch</li>
+<li>📖 <a href="https://arxiv.org/abs/2306.04557">PhenoBench</a> – großer Datensatz mit Zuckerrüben und Unkraut, frei zugänglich</li>
+</ul>
 </div>
 </section>
 <section id="sec-echtzeit" class="slide level2 unterkapitel">
 <h2>7.4 Von der Erkennung zur Aktion</h2>
-<p>Echtzeit und Aktorik</p>
+<p>Entscheiden, treffen, rechnen</p>
 </section>
-<section id="latenz-und-geschwindigkeit" class="slide level2">
-<h2>Latenz und Geschwindigkeit</h2>
-<div class="columns">
-<div class="column" style="width:52%;">
-<ul>
-<li>Bild → Inferenz → Entscheidung → Aktor</li>
-<li>Bei 5 km/h fährt die Maschine ≈ 1,4 m pro Sekunde</li>
-<li>100 ms Latenz ≈ 14 cm Versatz</li>
-<li>Abstand Kamera–Werkzeug muss passen</li>
-</ul>
-</div><div class="column" style="width:48%;">
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>🖼 Geplante Darstellung</strong></p>
-<p>Seitenansicht Gerät mit Kamera vorne, Werkzeug hinten; Zeitachse mit Latenzanteilen; kleines Rechenwidget Geschwindigkeit × Latenz.</p>
+<section id="ab-wann-wird-gehackt" class="slide level2">
+<h2>Ab wann wird gehackt?</h2>
+<div class="nl-aufgabe">
+<p><strong>Aufgabe:</strong> Wählen Sie eine Schwelle für Salat und eine für Getreide. Begründen Sie den Unterschied.</p>
 </div>
+<div class="nn-widget" data-widget="schwelle">
+
 </div>
+<div class="quelle">
+<p>Simulierte Modellausgaben</p>
 </div>
-</div></div>
 <div class="vertiefung">
-<p><strong>Kernaussage:</strong> Latenz und Fahrgeschwindigkeit bestimmen, ob das Werkzeug die erkannte Pflanze noch trifft.</p>
-<p><em>Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.</em></p>
+<p>Ein Netz sagt nicht „Unkraut“, sondern „zu 72 % Unkraut“. Ab welchem Wert das Messer hackt, legen <strong>wir</strong> fest. Diese <strong>Schwelle</strong> ist keine technische Einzelheit, sondern eine Entscheidung über Fehler.</p>
+<p>Eine niedrige Schwelle erwischt fast alles Unkraut und beschädigt dabei Kulturpflanzen. Eine hohe schont die Kultur und lässt Unkraut stehen. Solange sich die beiden Punktwolken überlappen, kann keine Schwelle beide Fehler vermeiden. Nur ein besseres Modell schiebt sie weiter auseinander.</p>
+<p>Wo die Schwelle liegen soll, hängt vom Betrieb ab. Bei Salat ist jede verlorene Pflanze teuer. Im dichten Getreide stört eine beschädigte Pflanze kaum. Und wo Menschen erkannt werden sollen, setzt man die Schwelle so niedrig, dass die Maschine lieber einmal zu oft anhält.</p>
 </div>
 </section>
-<section id="rechenleistung-im-feld" class="slide level2">
-<h2>Rechenleistung im Feld</h2>
-<div class="columns">
-<div class="column" style="width:52%;">
-<ul>
-<li>Embedded-GPUs wie Jetson Orin</li>
-<li>Modellgröße vs.&nbsp;Bildrate vs.&nbsp;Genauigkeit</li>
-<li>Mehrere Kameras über die Arbeitsbreite</li>
-</ul>
-</div><div class="column" style="width:48%;">
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>🖼 Geplante Darstellung</strong></p>
-<p>Dreieck Genauigkeit – Geschwindigkeit – Energie; Beispielmodelle darauf eingeordnet.</p>
+<section id="trifft-das-werkzeug-noch" class="slide level2">
+<h2>Trifft das Werkzeug noch?</h2>
+<div class="nl-aufgabe">
+<p><strong>Aufgabe:</strong> Wie schnell darf die Maschine bei 60 cm Abstand und 300 ms Latenz höchstens fahren?</p>
 </div>
+<div class="nn-widget" data-widget="latenz">
+
 </div>
+<div class="quelle">
+<p>Eigene Rechnung</p>
 </div>
-</div></div>
 <div class="vertiefung">
-<p><strong>Kernaussage:</strong> Im Feld muss die KI mit begrenzter Rechenleistung und Energie auskommen.</p>
-<p><em>Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.</em></p>
+<p>Zwischen Bild und Aktion vergeht Zeit: aufnehmen, rechnen, entscheiden, Ventil öffnen. Diese <strong>Latenz</strong> legt die Maschine nicht im Stand zurück, sie fährt weiter. Der Weg ist <span class="math inline">\(s = v \cdot t\)</span>. Bei 5 km/h (1,4 m/s) und 100 ms sind das 14 cm.</p>
+<p>Deshalb sitzt die Kamera <strong>vor</strong> dem Werkzeug. Ist der Abstand größer als der Weg während der Latenz, wartet die Maschine den Rest ab und trifft. Ist er kleiner, kommt jede Reaktion zu spät, egal wie gut das Modell erkennt.</p>
+<p>Eine konstante Verzögerung lässt sich ausgleichen, eine <strong>schwankende</strong> nicht. Dauert die Erkennung mal 50, mal 150 ms, verfehlt das Werkzeug bei 5 km/h um bis zu 14 cm. Darum merkt man sich zu jedem Bild den Zeitpunkt der Aufnahme und rechnet von dort aus. Im Praktikum bestimmen Sie diesen Vorlauf für eine Düse.</p>
+</div>
+<aside class="notes">
+<p>Lösung: 0,6 m / 0,3 s = 2 m/s = 7,2 km/h.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="groß-und-klug-oder-klein-und-schnell" class="slide level2">
+<h2>Groß und klug oder klein und schnell?</h2>
+
+<img data-src="kapitel07_files/figure-revealjs/cell-9-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<p>Erst schnell genug, dann so gut wie möglich.</p>
+</div>
+<div class="quelle">
+<p>Beispielwerte mit typischem Verlauf</p>
+</div>
+<div class="vertiefung">
+<p>Auf dem Feld gibt es kein Rechenzentrum. Der Rechner sitzt in einem staubdichten Gehäuse, wird heiß und hängt am Akku. Üblich sind kleine Rechner mit Grafikprozessor wie die Jetson-Familie von NVIDIA.</p>
+<p>Größere Modelle erkennen etwas besser und rechnen viel länger. Der Zusammenhang ist nicht linear: Am Anfang bringt mehr Rechenaufwand viel, später kaum noch etwas. Die Punkte im Bild sind Beispielwerte, die Form der Kurve ist typisch. Für die Auswahl zählt zuerst, ob das Modell <strong>schnell genug</strong> ist, und erst unter den schnellen, welches am besten erkennt.</p>
+<p>Mehrere Kameras über die Arbeitsbreite teilen sich die Rechenzeit. Sechs Kameras mit je 10 Bildern pro Sekunde brauchen 60 Bilder pro Sekunde. Wer das vergisst, wählt ein Modell, das nur im Test mit einer Kamera funktioniert.</p>
 </div>
 </section>
-<section id="praktikum-bildverarbeitung" class="slide level2">
-<h2>Praktikum: Bildverarbeitung</h2>
-<div class="columns">
-<div class="column" style="width:52%;">
-<ul>
-<li>Kamera-Node in ROS 2</li>
-<li>Detektion mit vortrainiertem Modell</li>
-<li>Ergebnis als Topic für die Steuerung</li>
-</ul>
-</div><div class="column" style="width:48%;">
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>🖼 Geplante Darstellung</strong></p>
-<p>ROS-2-Graph: camera → detector → action node.</p>
+<section id="im-praktikum-vom-bild-zur-düse" class="slide level2">
+<h2>Im Praktikum: vom Bild zur Düse</h2>
+
+<img data-src="kapitel07_files/figure-revealjs/cell-10-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<p>Kamera, Erkennung, Aktion: drei Programme, die man einzeln prüfen kann.</p>
 </div>
-</div>
-</div>
-</div></div>
 <div class="vertiefung">
-<p><strong>Kernaussage:</strong> Im Praktikum wird die Kette Kamera – Erkennung – Aktion als ROS-2-Graph aufgebaut.</p>
-<p><em>Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.</em></p>
+<p>Im fünften Praktikumstermin bauen Sie die ganze Kette mit ROS 2 nach. Ein <strong>Node</strong> liest die Kamera, ein zweiter erkennt Baumstämme mit einem vortrainierten Modell, ein dritter rechnet den Vorlauf aus und schaltet eine virtuelle Spritzdüse.</p>
+<p>Die Nodes kennen sich nicht gegenseitig. Sie tauschen Nachrichten über <strong>Topics</strong> aus. Das hat einen Vorteil: Sie können den Erkennungs-Node durch einen anderen ersetzen, ohne am Rest etwas zu ändern. Und Sie können jede Stufe einzeln beobachten, wenn etwas schiefgeht.</p>
+<p>Messen Sie dabei zuerst die Latenz. Ein typischer Stolperstein ist nicht das Modell, sondern der Zeitstempel. Die Namen im Bild sind vereinfacht und können in der Anleitung anders lauten.</p>
+<p><strong>Weiterlernen</strong></p>
+<ul>
+<li>🌐 <a href="https://sstiene.github.io/agriculture_robotics/">Kursübersicht mit Praktikum</a> – alle sechs Termine</li>
+</ul>
 </div>
 </section>
 <section id="kapitel-7-auf-einen-blick" class="slide level2">
 <h2>Kapitel 7 auf einen Blick</h2>
 <ul>
-<li>Semantische Wahrnehmung ergänzt die geometrische</li>
-<li>Detektion und Segmentierung sind die wichtigsten Methoden</li>
-<li>Daten und Annotation bestimmen die Qualität</li>
-<li>Latenz und Geschwindigkeit müssen zur Werkzeuggeometrie passen</li>
+<li><strong>Semantik</strong> sagt, was etwas ist, und löst die Aktion aus</li>
+<li><strong>Methode wählen:</strong> so genau wie für die Aktion nötig</li>
+<li><strong>Daten:</strong> Vielfalt schlägt Menge, Prüfung auf fremden Feldern</li>
+<li><strong>Schwelle:</strong> eine Entscheidung zwischen zwei Fehlern</li>
+<li><strong>Latenz</strong> mal Tempo muss kleiner sein als der Abstand zum Werkzeug</li>
 </ul>
 <div class="vertiefung">
 <p><strong>Zur Selbstkontrolle</strong> – können Sie …</p>
 <ol type="1">
-<li>Wann braucht man Segmentierung statt Detektion?</li>
-<li>Wie viel Versatz entsteht bei 8 km/h und 150 ms Latenz?</li>
-<li>Warum sollte man ein Modell auf einem anderen Feld testen?</li>
+<li>erklären, wann Segmentierung statt Detektion nötig ist?</li>
+<li>den Weg vom vortrainierten Modell zur Maschine beschreiben?</li>
+<li>begründen, warum ein Test auf demselben Feld täuscht?</li>
+<li>die Folgen einer niedrigen und einer hohen Schwelle nennen?</li>
+<li>berechnen, wie weit die Maschine bei 8 km/h und 150 ms fährt?</li>
+<li>erklären, warum das größte Modell oft nicht das beste ist?</li>
 </ol>
+</div>
+</section>
+<section id="quellen" class="slide level2 quellen smaller scrollable">
+<h2>Quellen</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-chalmers2026" class="csl-entry" role="listitem">
+Chalmers Research. 2026. <em>Reproducible reliability benchmarking for crop–weed visual perception under dataset shift</em>. <a href="https://research.chalmers.se/en/publication/554205">https://research.chalmers.se/en/publication/554205</a>.
+</div>
+<div id="ref-weyler2024" class="csl-entry" role="listitem">
+<span class="nocase">Weyler, Jan, Federico Magistri, Elias Marks, Yue Linn Chong, Matteo Sodano, u.&nbsp;a.</span> 2024. <span>„PhenoBench: A Large Dataset and Benchmarks for Semantic Image Interpretation in the Agricultural Domain“</span>. <em>IEEE Transactions on Pattern Analysis and Machine Intelligence</em> 46 (12): 9583–94. <a href="https://arxiv.org/abs/2306.04557">https://arxiv.org/abs/2306.04557</a>.
+</div>
 </div>
 
 </section>
@@ -655,6 +684,8 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Hochschule Osnabrück
         ]
       });
     </script>
+    <script src="agrar.js"></script>
+    <script src="ki.js"></script>
     <script src="../kurs.js"></script>
     <script src="widgets.js"></script>
     <script id="quarto-html-after-body" type="application/javascript">

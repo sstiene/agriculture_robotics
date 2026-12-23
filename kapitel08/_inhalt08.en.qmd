@@ -1,6 +1,10 @@
 ## Learning objectives
 
-<!-- DRAFT (06 Dec 2026): slide titles only; content follows once the German draft is final. -->
+```{python}
+#| include: false
+from qualitaetfig import *
+L = 'en'
+```
 
 ::: {.lernziele .zweispaltig}
 In this chapter you will learn:
@@ -12,112 +16,263 @@ In this chapter you will learn:
 
 ## 8.1 Assessing quality {#sec-qualitaet .unterkapitel}
 
-
+What is good work?
 
 ## Where are we in the cycle?
 
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
+```{python}
+#| fig-align: center
+kreislauf(L, aktiv=[3, 4])
+```
+
+::: {.kern}
+Here the circle closes: measure what has been done and learn from it.
 :::
 
 ::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
+Mulcher B from chapter 1 did not notice that it was working badly. This chapter gives it what it lacked: it **assesses its result** and **adapts**. This closes the cycle, and a driving machine becomes one that works autonomously.
+
+The path has three steps. First it must be clear what “good” means at all and how to measure it. Then comes a control loop that responds to deviations. Finally there is the question of which setting is best overall when goals conflict.
 :::
 
-## Defining work quality
+## How do you recognise good work?
 
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
+```{python}
+#| fig-align: center
+gut_schlecht(L)
+```
+
+::: {.kern}
+What is not measured cannot be controlled.
 :::
 
-::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
-:::
-
-## Measuring online or afterwards?
-
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
-:::
-
-::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
-:::
-
-## Example mulcher: mulching result
-
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
+::: {.quelle}
+Own schematic illustration
 :::
 
 ::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
+An experienced farmer sees at a glance whether the work is good. A machine needs **measurable quantities**. “Cleanly mown” becomes: mean height 6 cm, deviation of at most 1.5 cm, no gap longer than 10 cm. Only with such numbers can you compare, control and document.
+
+Every operation has its own criteria, and usually two of them conflict. In hoeing the weeds should go and the crop stay intact. In spraying everything should be covered but nothing should drift to the neighbour.
+
+Pay attention to **what** you measure. A machine optimises exactly the number it is given. If only the mean height counts, it can reach its goal with bare patches and standing tufts.
+:::
+
+## Measure now or later?
+
+```{python}
+#| fig-align: center
+zeitachse(L)
+```
+
+::: {.kern}
+Fast measurements control. Precise measurements check the fast ones.
+:::
+
+::: {.quelle}
+Own illustration
+:::
+
+::: {.vertiefung}
+Measurements **during** work arrive immediately and in large numbers. They are often indirect: motor current reveals something about the grass but nothing precise about cutting height. For control they are indispensable all the same, because a correction the next day does not help today’s row.
+
+Measurements **afterwards** are more precise. A drone surveys the whole area, and the folding rule provides a reliable value in a few places. This reference value is called **ground truth**. You need it to check and calibrate the sensor on the implement.
+
+The two belong together. Measure by hand at twenty randomly chosen points and compare with the camera. If it deviates systematically, correct the sensor and not the blades. Random really means random, otherwise you only measure the nice spots.
+:::
+
+## Is this row well mown?
+
+::: {.nl-aufgabe}
+**Task:** Which tolerance would you promise a fruit grower? What percentage does this row reach?
+:::
+
+::: {.nn-widget data-widget="mulchbild"}
+:::
+
+::: {.quelle}
+Simulated measurement
+:::
+
+::: {.vertiefung}
+The camera behind the mulcher provides a height every ten centimetres. 210 values become one **metric**: the share of the row within tolerance. With a target of 6 cm and a tolerance of 1.5 cm, two gaps remain where the blades failed.
+
+Move the tolerance. At half a centimetre hardly anything is good, at five almost everything. The row has not changed, only our standard. Metric and tolerance must therefore always be stated together.
+
+Which tolerance makes sense follows from the purpose. In an orchard the grass should not take water from the trees, so a centimetre does not matter. On a sports field it does. By the way, the mean alone would almost hide the gaps.
 :::
 
 ## 8.2 Controlling the process {#sec-regelung .unterkapitel}
 
+From reading to setting
 
+## The circle within the circle
 
-## Control loops in the work process
+```{python}
+#| fig-align: center
+regelkreisbild(L)
+```
 
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
+::: {.kern}
+Open-loop control hopes. Closed-loop control checks.
+:::
+
+::: {.quelle}
+Own illustration
 :::
 
 ::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
+A **control loop** continuously compares target and result and changes something until they match. When you drive a car with an eye on the speedometer, you are the controller yourself. For the mulcher the cutting height is the **controlled variable**, and speed, rotor speed and implement height are the **manipulated variables**.
+
+The difference from open-loop control is the way back. Open-loop control sets something and hopes. Closed-loop control checks. That is why it copes with **disturbances** nobody foresaw, such as denser grass or a slope.
+
+Compare the picture with the cycle from the beginning: it is the same idea, only faster. The control loop runs in seconds, the big cycle over rows, days and years.
 :::
 
-## Load limit control
+## Too sluggish or too nervous?
 
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
+::: {.nl-aufgabe}
+**Task:** Tune the controller well. Then increase the delay to 2 s. What do you have to change?
+:::
+
+::: {.nn-widget data-widget="regelkreis"}
+:::
+
+::: {.quelle}
+Simplified simulation
 :::
 
 ::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
+How strongly should the controller react? This is set by the **gain**. If it is small, the mulcher brakes only hesitantly in dense grass and the overload continues. If it is large, it reacts violently, and the speed may oscillate.
+
+The **delay** is decisive. If the reading arrives two seconds late, the machine controls a past that no longer exists. It is still braking although the load fell long ago, and then accelerates too much. You know the effect from the shower when the hot water takes its time.
+
+A practical rule follows: first shorten the delay, for instance with a sensor closer to the action. Only then is a higher gain worthwhile. A camera that looks ahead even has a negative delay.
 :::
 
-## Site-specific operation
+## As fast as possible, as slow as necessary
 
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
+```{python}
+#| fig-align: center
+grenzlast(L)
+```
+
+::: {.kern}
+The best spot is just before the limit.
+:::
+
+::: {.quelle}
+Example curve; on the technology: @emu2026
 :::
 
 ::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
+In a combine harvester grain losses rise with throughput, slowly at first, then steeply. Drive too slowly and the harvest takes too long. Drive too fast and grain stays in the field. In between lies a narrow range in which the machine is fully used without losing grain. **Load limit control** keeps it there by constantly adjusting the speed.
+
+Modern combines also set threshing unit, sieves and fan by themselves. The driver specifies the strategy, for example “low losses” or “high throughput”. When it comes to **working**, such machines are among the most advanced in the field, even though someone still sits in the cab.
+
+The principle can be transferred to the mulcher: motor current limits the speed instead of grain loss. The curve in the picture is an example; its position depends on crop, moisture and machine.
+
+**Further learning**
+
+- 📖 [CEMOS AUTOMATIC: field performance and energy efficiency](https://doi.org/10.15159/AR.26.023) – field trials with a self-adjusting combine harvester (2026)
+- 🌐 [CEMOS für Mähdrescher](https://www.claas.com/en-gb/digital-solutions/cemos/cemos-combine-harvesters) – manufacturer’s page: which settings are adjusted automatically
+:::
+
+## Map, sensor or both?
+
+```{python}
+#| fig-align: center
+teilflaeche(L)
+```
+
+::: {.kern}
+The map knows the history, the sensor knows today.
+:::
+
+::: {.quelle}
+Simulated maps
+:::
+
+::: {.vertiefung}
+Hardly any field is the same everywhere. **Site-specific** work means giving every spot what it needs. There are two sources of information for this.
+
+The **application map** is made in advance from soil samples, yield maps and satellite images. It knows the history of the field but not last week’s weather. The machine works through it via TC-GEO (chapter 6). The **online sensor** measures today’s condition in passing. It does not know why a plant is pale: is nitrogen missing, or water? More fertiliser helps only in the first case.
+
+Together they are stronger. The map sets the frame, the sensor corrects within these limits. In the language of the cycle this links the phases plan and adapt.
+
+**Further learning**
+
+- 🌐 [AEF Tour](https://aef-online.org/aef-tour) – TC-GEO and as-applied maps
 :::
 
 ## 8.3 Optimising parameters {#sec-optimierung .unterkapitel}
 
+Resolving conflicting goals
 
+## Fast, good and economical?
 
-## Trade-offs
+::: {.nl-aufgabe}
+**Task:** Move the point onto the front. Which spot does a contractor choose, which a golf course?
+:::
 
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
+::: {.nn-widget data-widget="pareto"}
+:::
+
+::: {.quelle}
+Simple model with example values
 :::
 
 ::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
+You cannot have everything at once. Driving faster covers more area and mulches less well. A higher rotor speed improves the result and costs energy. If all settings are plotted in a diagram, a line forms at the edge, the **Pareto front**. There, one goal can only be improved by making concessions on the other.
+
+The benefit is tangible. All points **below** the line are needlessly poor: there is a setting that is better in both. Technology can eliminate these losses. Which point **on** the line to choose it cannot decide, because that is a question of priorities.
+
+Our picture shows two goals. Energy and wear are added as a third and fourth quantity, and then the line has become a surface. Watch how the energy demand changes along the front.
 :::
 
-## Model-based or data-driven
+## Calculate or try out?
 
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
+```{python}
+#| fig-align: center
+modell_daten(L)
+```
+
+::: {.kern}
+Physics provides the frame, data fill the gaps.
+:::
+
+::: {.quelle}
+Own illustration
 :::
 
 ::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
+There are two ways to find good settings. **Model-based**, you describe the process with physics: how much power does a blade need for a given amount of grass? Such models need little data and remain meaningful outside the trials. But they simplify, because wet grass sticks, and no simple formula contains that.
+
+**Data-driven**, you learn from trials and operating data. This captures unexplained effects too but holds only where measurements were made. A model from dry June days knows nothing about a wet October.
+
+A **digital twin** combines both: it recreates the machine and its work in the computer and is constantly compared with real readings. A thousand settings can be tried in it without risk. What looks good there must then prove itself in the field, with supervision at first.
 :::
 
 ## Chapter 8 at a glance
 
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – summary follows.
-:::
+- **Quality** needs a measurable quantity and a tolerance
+- **Online measurement** controls, **ground truth** checks
+- **Control loop:** delay is more dangerous than low gain
+- **Load limit:** fully used but not overloaded
+- **Pareto front:** technology removes losses, people set priorities
 
 ::: {.vertiefung}
-*Draft.*
+**Self-check** – can you …
+
+1. state two measurable quantities with tolerances for hoeing?
+2. explain why ground truth is needed?
+3. name the controlled variable, manipulated variable and disturbance for the mulcher?
+4. describe what happens with a long delay and high gain?
+5. compare application map and online sensor?
+6. explain what a point below the Pareto front means?
+:::
+
+## References {.quellen}
+
+::: {#refs}
 :::

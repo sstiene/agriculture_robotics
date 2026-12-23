@@ -13,8 +13,12 @@ the human wins.
   agriculture and horticulture (field and orchard robots, navigation between tree rows, sensors).
 - Focus: autonomous agricultural **machines**, not only autonomous navigation. The lecture follows the cycle
   plan → drive → work → assess the result → adapt (smart implements, work quality, process control, parameter optimisation).
-  Running example through many chapters: an autonomous electric mulcher in orchard rows. ROS 2 is taught only in the lab course,
-  not in the lecture chapters.
+  Running example through many chapters: an autonomous electric mulcher in orchard rows. Programming ROS 2 is taught in the lab course;
+  the lecture uses the concepts students know from there (building blocks, interfaces, frames), mainly in ch. 12.
+- References to other chapters: visible in the `.quelle` line ("→ Im Detail: Kapitel 11.2") plus a list "Im Detail" in "Mehr dazu", as relative links
+  `../kapitel11/kapitel11.html#/sec-…` (so far in ch. 2; update them when chapters are renumbered). `tools/downloads.py` makes them absolute in the PDF.
+- Competence goal: students understand how navigation algorithms work in principle and integrate existing ones into their own use case.
+  They do not derive or implement the algorithms. Planned: re-cut into 12 lectures; ch. 12 will then become lecture 8.
 - Lab course: six sessions synchronised with chapters 2, 3, 4, 5, 6–7 and 8 (section `#praktikum` in index.html, generic –
   no dates or grading; university-specific details belong on the module page or in the LMS).
 - License: **CC BY 4.0** for texts and own figures. Excluded: third-party content, libraries, the **university logo**.
@@ -41,6 +45,9 @@ kapitelNN/            one self-contained Quarto project per chapter
   *fig.py             Python code for all figures of the chapter (template: beispielfig.py), language via L = 'de'/'en'
   widgets.js (shared engine), widgets.html (loads the chapter's scripts), own widget scripts (template: beispiel.js)
   hsos.scss, skript.css   layout of slides / study notes
+  agrar.js             shared base of this lecture's widgets (window.AGR: sliders, sorting exercise, film player, styles)
+  agrarfig.py          shared base of the figures (colours, cycle diagram kreislauf(L, aktiv=[…]), boxes, mulcher from above)
+  videos/              own Manim films NAME.de.mp4/.en.mp4 with still .jpg, plus the source (ch. 1, 4, 6, 9)
   literatur.bib        references (cite with @key)
   libs/mathjax/        local MathJax (do not replace with a CDN)
   bilder/hs-logo.png   logo (not under CC BY)
@@ -48,7 +55,7 @@ kapitelNN/            one self-contained Quarto project per chapter
   *.html, *_files/     rendered output – committed as well (GitHub Pages does not build)
 ```
 
-**Shared files are copied into every chapter folder** (widgets.js, hsos.scss, skript.css, nnlab_mini.js,
+**Shared files are copied into every chapter folder** (widgets.js, agrar.js, agrarfig.py, hsos.scss, skript.css, nnlab_mini.js,
 libs/mathjax, bilder). If you change one of them, apply the change **identically to all chapter folders**
 (`diff kapitel06/widgets.js kapitel01/widgets.js` must be empty). Only `widgets.html` differs per chapter
 (it loads the chapter's widget scripts, then `../kurs.js`, then `widgets.js`). The study notes embed CSS and JS, so after changing a shared file
@@ -120,6 +127,22 @@ loss_example(L, figsize=(10, 3.1))
 - Add the function to `*fig.py`, support both languages via `L`, no title inside the figure if the slide already has one.
 - Axis labels legible (≥ 11 pt at the chosen figsize), colours consistent with existing figures.
 
+**Slide pattern of this lecture**
+- Title as a question or statement, one large figure/widget/film, below it at most one key sentence `::: {.kern}`; everything else
+  goes into “Mehr dazu”. In PowerPoint the key sentence moves to the speaker notes (tools/pptx.lua), so the figure keeps its full size.
+- The second content slide of every chapter shows the cycle with the chapter's phases highlighted: `kreislauf(L, aktiv=[0, 1])`
+  (0 plan, 1 drive, 2 work, 3 assess, 4 adapt).
+- Four classes of field robotics run through the lecture (introduced in ch. 1, chosen in ch. 2, interfaces in ch. 6): autonomous tractor
+  (factory or retrofit), autonomous carrier (no cab, standard implements), specialised robot, robotic implement. Draw them with
+  `feldrobotik(ax, art, …)` from agrarfig.py: coloured = the robot, grey = conventional. Bus systems belong in ch. 6, not in ch. 2.
+- Chapter 2 tells one design task: job → variants (`varianten(L)`: same colours, prices and work shares as widget `betrieb`, keep both in line) → class → tool and energy → sensor configuration → chassis → computers → implement → number of machines → cost check. Result: one mulcher (mulching is not time-critical), estimated at €40,000
+  against a maximum of about €15,400 at 30 ha (same model as widget `betrieb`): technically feasible, not economical; fleets add cost, not benefit.
+  Sections 2.2–2.7 answer six numbered questions. Sensor configuration (2.3) covers where sensors sit and look; which sensors is ch. 3.4. The mower deck counts as present only after 2.6
+  (before that only its width is fixed). Every section ends with an interim-result slide: `bauplan(L, n)` with n answered questions marks part n as new and shows what the robot can do;
+  key sentence “Neu: … / New: …”, “Mehr dazu” with newly added, price, still open; keep its values in line with the texts (1.5 m, 10 kWh, curve radius a good 2 m, one machine).
+- Simulated or invented numbers are labelled as such in the source line (“Simulierte …”, “Beispielwerte”).
+- Legal content (ch. 10, 11) carries its status date; check it before every semester. ISO 18497:2024 has four parts.
+
 **Style**
 - German: formal “Sie”, short sentences, explain technical terms on first use (English term in brackets where common).
 - Slides concise (bullet points, formulas, figure); explanations belong in “Mehr dazu”.
@@ -132,6 +155,18 @@ loss_example(L, figsize=(10, 3.1))
   `nnlab` (needs nnlab_mini.js, copy it from grundlagen_der_ki). Widgets of this lecture register themselves in `window.NN_WIDGETS`:
   `beispiel` (beispiel.js, ch. 1 template: slider with value in data-ki-state – copy it as a starting point for new widgets).
   List every new widget here with its data attributes.
+  Widgets built on agrar.js (no data attributes except `film`; all calculation models and assumptions are in the widget source):
+  ch. 1 einfuehrung.js: `fahrer`, `hackroboter`, `groesse`, `autonomie`, `klassen` · ch. 2 maschine.js: `kinematik`, `vorgewende`, `betrieb`, `traeger`, `energie`, `blickfeld`, `kostennutzen`, `amortisation` (these two and `betrieb` share one cost model: purchase price / service life, default 8 years, + 7 % per year) ·
+  ch. 3 sensorik.js: `sensorwahl`, `ndvi` · ch. 4 lokalisierung.js: `koppel`, `fusion`, `partikel`, `reihe`, and filter.js: `kalman1d`, `bewegung`, `sensormodell`, `pfschritte` ·
+  ch. 5 planung.js: `bahnen`, `wende`, `purepursuit`, `stanley`, `entscheiden` · ch. 6 geraet.js: `sectioncontrol`, `intelligenz`, `spot`, `last` ·
+  ch. 7 ki.js: `suchspiel`, `schwelle`, `latenz` · ch. 8 qualitaet.js: `mulchbild`, `regelkreis`, `pareto` ·
+  ch. 9 stoerung.js: `alarm`, `leitstand`, `aufsicht` · ch. 10 sicherheit.js: `risiko`, `schutzfeld` ·
+  ch. 11 betrieb.js: `kosten`, `flotte` · ch. 12 architektur.js: `genauigkeit`, `faehigkeiten`, `fehlersuche`, `skizze`.
+  `wende` shows precomputed paths: `kapitel05/pythonrobotics/wende.py` (needs numpy, scipy, matplotlib) writes `wende-daten.js`. The
+  folder contains unmodified files from PythonRobotics (MIT) with their LICENSE – keep the licence notice there and in the comments of
+  planung.js, lokalisierung.js and filter.js.
+  `film` (agrar.js) plays an own Manim film: see the existing calls in ch. 1, 4, 6 and 9 for the attributes. Films are rendered with
+  `pip install manim` from the .py file in `videos/`; the finished mp4/jpg files are committed.
 - Widget CSS goes into `hsos.scss` (slides) **and**, without the `.reveal` prefix, into `skript.css` (study notes).
 - **YouTube videos** only as two-click embeds (privacy: nothing is loaded from Google before the click):
   `::: {.yt-video data-video="ID" data-title="…" data-kanal="channel, year" data-dauer="3 min" data-inhalt="summary for the AI tutor"}`

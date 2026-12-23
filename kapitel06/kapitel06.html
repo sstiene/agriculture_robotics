@@ -34,7 +34,26 @@
       margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
       vertical-align: middle;
     }
-  </style>
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }  </style>
   <link rel="stylesheet" href="kapitel06_files/libs/revealjs/dist/theme/quarto-6cea7cacd6d1f5f3b36ead3e09593da4.css">
   <link href="kapitel06_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="kapitel06_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
@@ -149,7 +168,6 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Hochschule Osnabrück
 </section>
 <section id="lernziele" class="slide level2">
 <h2>Lernziele</h2>
-<!-- ENTWURF (Stand 06.12.2026): Stichpunkte und geplante Darstellungen. Abbildungen, Erklärtexte (vertiefung) und englische Fassung folgen. -->
 <div class="lernziele zweispaltig">
 <p>In diesem Kapitel lernen Sie:</p>
 <ul>
@@ -165,248 +183,224 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Hochschule Osnabrück
 </section>
 <section id="einordnung-wo-stehen-wir-im-kreislauf" class="slide level2">
 <h2>Einordnung: Wo stehen wir im Kreislauf?</h2>
-<div class="columns">
-<div class="column" style="width:52%;">
-<ul>
-<li>Schwerpunkt dieses Kapitels: <strong>Arbeiten (Gerät)</strong></li>
-<li>Kreislauf: Planen – Fahren – Arbeiten – Ergebnis erfassen – Anpassen</li>
-<li>Laufendes Beispiel: der Mulcher</li>
-</ul>
-</div><div class="column" style="width:48%;">
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>🖼 Geplante Darstellung</strong></p>
-<p>Wiederkehrende Kreislaufgrafik aus Kapitel 1; die Phasen dieses Kapitels farbig hervorgehoben, die übrigen grau.</p>
+
+<img data-src="kapitel06_files/figure-revealjs/cell-3-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<p>Jetzt geht es um die eigentliche Arbeit: das Gerät.</p>
 </div>
-</div>
-</div>
-</div></div>
 <div class="vertiefung">
-<p><strong>Kernaussage:</strong> Dieses Kapitel vertieft den Kreislauf im Bereich Arbeiten (Gerät).</p>
-<p><em>Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.</em></p>
+<p>Bisher ging es darum, die Maschine an den richtigen Ort zu bringen. Dort beginnt die eigentliche Aufgabe. In diesem Kapitel steht die Phase <strong>Arbeiten</strong> im Mittelpunkt und mit ihr das Gerät hinter oder unter dem Fahrzeug.</p>
+<p>Geräte waren lange passiv: Der Traktor zog, der Fahrer stellte ein. Heute haben viele eigene Sensoren, Rechner und Antriebe. Man nennt sie <strong>Smart Implements</strong>; gehen sie so weit, dass sie selbst wahrnehmen und entscheiden, sind es die robotischen Anbaugeräte aus Kapitel 1. Die Frage, wie Fahrzeug und Gerät miteinander reden, wird dadurch entscheidend.</p>
 </div>
 </section>
-<section id="warum-isobus" class="slide level2">
-<h2>Warum ISOBUS?</h2>
-<div class="columns">
-<div class="column" style="width:52%;">
-<ul>
-<li>Früher: ein Terminal pro Gerät und Hersteller</li>
-<li>ISO 11783: Standard für Kommunikation Traktor ↔︎ Gerät</li>
-<li>AEF prüft und zertifiziert Funktionalitäten</li>
-<li>Plug-and-play über Herstellergrenzen</li>
-</ul>
-</div><div class="column" style="width:48%;">
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>🖼 Geplante Darstellung</strong></p>
-<p>Vorher/Nachher-Skizze: Kabine mit vielen Terminals vs.&nbsp;ein Terminal; Stecker am Heck.</p>
+<section id="vier-geräte-ein-terminal" class="slide level2">
+<h2>Vier Geräte, ein Terminal</h2>
+
+<img data-src="kapitel06_files/figure-revealjs/cell-4-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<p>Nutzbar ist nur, was alle Beteiligten beherrschen.</p>
 </div>
+<div class="quelle">
+<p>Eigene Darstellung nach <span class="citation" data-cites="aef2020">Agricultural Industry Electronics Foundation (<a href="#/quellen" role="doc-biblioref" onclick="">2020</a>)</span></p>
 </div>
-</div>
-</div></div>
 <div class="vertiefung">
-<p><strong>Kernaussage:</strong> ISOBUS macht Geräte verschiedener Hersteller an einem Traktor bedienbar und ist Grundlage für automatisierte Geräteführung.</p>
-<p><em>Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.</em></p>
+<p>Früher brachte jeder Hersteller sein eigenes Bedienteil mit. Wer mit Presse, Spritze und Sämaschine arbeitete, hatte drei Kästen in der Kabine und drei Kabel durchs Fenster. Der Standard <strong>ISO 11783</strong>, bekannt als <strong>ISOBUS</strong>, hat das geändert. Das Gerät schickt seine Bedienoberfläche an das Terminal, und dieses zeigt sie an.</p>
+<p>Ein Standard auf Papier genügt aber nicht. Hersteller legen Regeln verschieden aus. Die Industrievereinigung <strong>AEF</strong> prüft deshalb Produkte und bescheinigt, welche Funktionen sie beherrschen. Nur was Traktor, Terminal <strong>und</strong> Gerät gemeinsam können, steht am Ende zur Verfügung.</p>
+<p>Für autonome Maschinen ist das mehr als Bequemlichkeit. Ein Roboter, der ISOBUS spricht, kann vorhandene Geräte nutzen, und der Betrieb muss nicht alles neu kaufen.</p>
+<p><strong>Weiterlernen</strong></p>
+<ul>
+<li>📖 <a href="https://www.aef-online.org/fileadmin/MEDIA/downloads/2020/AEF_Handfan_en_02.pdf">AEF: ISOBUS-Funktionalitäten</a> – kompakte Übersicht der AEF, Englisch</li>
+</ul>
 </div>
 </section>
-<section id="isobus-funktionalitäten" class="slide level2">
-<h2>ISOBUS-Funktionalitäten</h2>
-<div class="columns">
-<div class="column" style="width:52%;">
-<ul>
-<li>UT: Universal Terminal (Bedienoberfläche des Geräts)</li>
-<li>TC-BAS: Gesamtsummen dokumentieren</li>
-<li>TC-SC: Teilbreitenschaltung (Section Control)</li>
-<li>TC-GEO: positionsbezogene Steuerung (Applikationskarten)</li>
-<li>TECU: Traktordaten fürs Gerät</li>
-</ul>
-</div><div class="column" style="width:48%;">
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>🖼 Geplante Darstellung</strong></p>
-<p>Tabelle Funktionalität | Abkürzung | Was sie leistet | Beispiel; Icons wie im AEF-Funktionalitätsschema (eigene Zeichnung).</p>
+<section id="zwei-welten-auf-einer-maschine" class="slide level2">
+<h2>Zwei Welten auf einer Maschine</h2>
+
+<img data-src="kapitel06_files/figure-revealjs/cell-5-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<p>ISOBUS verbindet Traktor und Gerät, ROS 2 verbindet die Software des Roboters.</p>
 </div>
+<div class="quelle">
+<p>Eigene Darstellung nach <span class="citation" data-cites="aef2020">Agricultural Industry Electronics Foundation (<a href="#/quellen" role="doc-biblioref" onclick="">2020</a>)</span></p>
 </div>
-</div>
-</div></div>
 <div class="vertiefung">
-<p><strong>Kernaussage:</strong> ISOBUS ist modular aufgebaut; die einzelnen Funktionalitäten bauen von Bedienung über Dokumentation bis zur Steuerung aufeinander auf.</p>
-<p><em>Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.</em></p>
+<p>Auf autonomen Landmaschinen treffen zwei Welten zusammen. In der Landtechnik ist der <strong>CAN-Bus</strong> zu Hause: eine robuste Leitung, auf der alle Steuergeräte kurze Nachrichten austauschen. Darauf baut <strong>ISOBUS</strong> (ISO 11783) auf, die gemeinsame Sprache von Traktor und Gerät. Ein Terminal kann damit Geräte verschiedener Hersteller bedienen.</p>
+<p>Kameras und LiDAR liefern viel größere Datenmengen und brauchen <strong>Ethernet</strong>. In der Robotik läuft darüber häufig <strong>ROS 2</strong>. Programme heißen dort Nodes und tauschen Nachrichten über benannte Kanäle aus, die Topics. Damit arbeiten Sie im Praktikum.</p>
+<p>Die Trennung in Schichten hat einen praktischen Nutzen: Man kann die Leitung austauschen, ohne die Anwendung neu zu schreiben. An der Grenze zwischen beiden Welten sitzt ein <strong>Gateway</strong>, das ROS-Nachrichten in ISOBUS-Botschaften übersetzt. Bei Traktoren und Geräteträgern ist diese Übersetzung Pflicht, beim Spezialroboter aus Kapitel 2 kommt man ohne ISOBUS aus.</p>
+<p><strong>Weiterlernen</strong></p>
+<ul>
+<li>📖 <a href="https://www.aef-online.org/fileadmin/MEDIA/downloads/2020/AEF_Handfan_en_02.pdf">AEF: ISOBUS-Funktionalitäten</a> – kompakte Übersicht, Englisch</li>
+<li>🌐 <a href="https://docs.nav2.org/concepts/index.html">Nav2: Navigation Concepts</a> – Grundbegriffe am Beispiel Navigation, Englisch</li>
+</ul>
 </div>
 </section>
-<section id="section-control" class="slide level2">
-<h2>Section Control</h2>
-<div class="columns">
-<div class="column" style="width:52%;">
-<ul>
-<li>Teilbreiten schalten an bereits bearbeiteten Flächen ab</li>
-<li>Weniger Überlappung, weniger Mittel</li>
-<li>Benötigt Position, Gerätegeometrie, Bearbeitungskarte</li>
-</ul>
-</div><div class="column" style="width:48%;">
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>🖼 Geplante Darstellung</strong></p>
-<p>Draufsicht Feldspritze im Keil am Feldrand, Teilbreiten an/aus farbig.</p>
+<section id="vom-anzeigen-zum-steuern" class="slide level2">
+<h2>Vom Anzeigen zum Steuern</h2>
+
+<img data-src="kapitel06_files/figure-revealjs/cell-6-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="quelle">
+<p>Eigene Darstellung nach <span class="citation" data-cites="aef2020">Agricultural Industry Electronics Foundation (<a href="#/quellen" role="doc-biblioref" onclick="">2020</a>)</span>; Reihenfolge didaktisch</p>
 </div>
-</div>
-</div>
-</div></div>
 <div class="vertiefung">
-<p><strong>Kernaussage:</strong> Section Control ist ein frühes, sehr erfolgreiches Beispiel für Automatisierung der Arbeit statt der Fahrt.</p>
-<p><em>Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.</em></p>
+<p>ISOBUS besteht aus Bausteinen, den <strong>Funktionalitäten</strong>. Das <strong>UT</strong> (Universal Terminal) zeigt die Oberfläche des Geräts. Die <strong>TECU</strong> ist die Auskunftsstelle des Traktors und meldet zum Beispiel Geschwindigkeit und Zapfwellendrehzahl.</p>
+<p>Drei Bausteine gehören zum <strong>Task Controller</strong>. <strong>TC-BAS</strong> dokumentiert Summen wie Fläche und Menge. <strong>TC-SC</strong> schaltet Teilbreiten je nach Position. <strong>TC-GEO</strong> steuert die Menge ortsabhängig nach einer Karte und zeichnet auf, was wo ausgebracht wurde.</p>
+<p>Bei <strong>TIM</strong> (Tractor Implement Management) dreht sich die Richtung um: Das Gerät gibt dem Traktor Anweisungen. Von links nach rechts übernimmt die Technik immer mehr Entscheidungen. Die Reihenfolge ist eine Lesehilfe. Technisch lassen sich die Bausteine unabhängig voneinander kombinieren.</p>
+<p><strong>Weiterlernen</strong></p>
+<ul>
+<li>📖 <a href="https://www.aef-online.org/fileadmin/MEDIA/downloads/2020/AEF_Handfan_en_02.pdf">AEF: ISOBUS-Funktionalitäten</a> – kompakte Übersicht der AEF, Englisch</li>
+<li>🌐 <a href="https://aef-online.org/aef-tour">AEF Tour</a> – Funktionalitäten mit Erklärung und Video, Englisch</li>
+</ul>
+</div>
+</section>
+<section id="doppelt-gespritzt-im-keil" class="slide level2">
+<h2>Doppelt gespritzt im Keil</h2>
+<div class="nl-aufgabe">
+<p><strong>Aufgabe:</strong> Wie viele Teilbreiten brauchen Sie, damit weniger als 5 % doppelt behandelt werden?</p>
+</div>
+<div class="nn-widget" data-widget="sectioncontrol">
+
+</div>
+<div class="quelle">
+<p>Eigenes Rechenbeispiel: 24 m Gestänge, 60 m langer Keil</p>
+</div>
+<div class="vertiefung">
+<p>Am schrägen Feldrand trifft die Spritze auf Fläche, die schon behandelt ist. Ohne <strong>Section Control</strong> bleibt das ganze Gestänge offen, bis der letzte Streifen erreicht ist, und ein großes Dreieck wird doppelt gespritzt. Das kostet Mittel, schadet der Kultur und belastet die Umwelt.</p>
+<p>Mit <strong>Teilbreiten</strong> schaltet jedes Stück des Gestänges für sich ab. Im Widget sinkt die Überlappung ungefähr im selben Maß, wie die Zahl der Teilbreiten steigt: Verdoppelt man sie, halbiert sich das rote Feld. Bei Einzeldüsen bleibt fast nichts übrig.</p>
+<p>Dafür braucht das System drei Dinge: eine genaue Position, die Maße des Geräts und eine Karte der bereits bearbeiteten Fläche. Außerdem muss es die Verzögerung der Ventile kennen und etwas früher schalten. Section Control war eine der ersten Funktionen, die das <strong>Arbeiten</strong> automatisiert haben und nicht das Fahren.</p>
+<p><strong>Weiterlernen</strong></p>
+<ul>
+<li>🌐 <a href="https://aef-online.org/aef-tour">AEF Tour</a> – Funktionalitäten mit Erklärung und Video, Englisch</li>
+</ul>
 </div>
 </section>
 <section id="sec-tim" class="slide level2 unterkapitel">
 <h2>6.2 TIM: Das Gerät steuert den Traktor</h2>
 <p>Umkehr der Rollen</p>
 </section>
-<section id="tractor-implement-management" class="slide level2">
-<h2>Tractor Implement Management</h2>
-<div class="columns">
-<div class="column" style="width:52%;">
-<ul>
-<li>Gerät darf Traktorfunktionen anfordern: Geschwindigkeit, Lenkung, Zapfwelle, Hubwerk, Ventile</li>
-<li>Seit 2019 in Serie, z. B. Ladewagen und Ballenpressen</li>
-<li>Beispiel: Presse hält an, wenn der Ballen fertig ist</li>
-<li>Sicherheits- und Freigabekonzept nötig</li>
-</ul>
-</div><div class="column" style="width:48%;">
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>🖼 Geplante Darstellung</strong></p>
-<p>Pfeildiagramm Gerät → Traktor mit Anforderungen; Ablauf Ballenpresse als Sequenz (Ballen voll → Stopp → Binden → Auswerfen → weiter).</p>
+<section id="die-presse-gibt-das-kommando" class="slide level2">
+<h2>Die Presse gibt das Kommando</h2>
+<div class="nn-widget" data-widget="film" data-film="videos/ballenpresse.de" data-inhalt="Eine Rundballenpresse presst einen Ballen, fordert den Traktor zum Anhalten auf, bindet, wirft aus und lässt ihn weiterfahren.">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="videos/ballenpresse.de.jpg"></p>
+<figcaption>Eine Rundballenpresse presst einen Ballen, fordert den Traktor zum Anhalten auf, bindet, wirft aus und lässt ihn weiterfahren.</figcaption>
+</figure>
 </div>
 </div>
+<div class="kern">
+<p>Wer den Prozess kennt, sollte das Tempo bestimmen.</p>
 </div>
-</div></div>
+<div class="quelle">
+<p>Eigener Film; Prinzip nach <span class="citation" data-cites="aef2020">Agricultural Industry Electronics Foundation (<a href="#/quellen" role="doc-biblioref" onclick="">2020</a>)</span></p>
+</div>
 <div class="vertiefung">
-<p><strong>Kernaussage:</strong> Mit TIM wird das Gerät zum Regler der Maschine – ein Schritt Richtung autonomes Arbeiten.</p>
-<p><em>Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.</em></p>
+<p>Beim Rundballenpressen macht der Fahrer immer dasselbe: fahren, anhalten, binden, auswerfen, weiterfahren, Hunderte Male am Tag. Den richtigen Zeitpunkt kennt nur die Presse, denn sie misst den Ballendurchmesser. Mit <strong>TIM</strong> darf sie dem Traktor selbst sagen, was er tun soll.</p>
+<p>Über TIM kann ein Gerät Geschwindigkeit, Lenkung, Zapfwelle, Hubwerk und Hydraulikventile anfordern. Der Traktor führt nicht blind aus. Fahrer und Hersteller legen Grenzen fest, beide Seiten müssen zertifiziert sein und sich gegenseitig ausweisen, und ein Griff ans Lenkrad oder Pedal beendet den Eingriff.</p>
+<p>Für autonomes Arbeiten ist das ein wichtiger Schritt. Das Prozesswissen sitzt im Gerät, und mit TIM kann dieses Wissen die ganze Maschine führen. Die VTE von Krone und Lemken aus Kapitel 1 ist nach diesem Gedanken gebaut: Das Gerät steuert die Antriebseinheit. Übrigens genügt dafür ein niedriger Automatisierungsgrad beim Fahren. Erinnern Sie sich an die zwei Achsen aus Kapitel 1.</p>
+<p><strong>Weiterlernen</strong></p>
+<ul>
+<li>🌐 <a href="https://aef-online.org/aef-tour">AEF Tour</a> – Funktionalitäten mit Erklärung und Video, Englisch</li>
+</ul>
 </div>
 </section>
-<section id="wo-sitzt-die-intelligenz" class="slide level2">
-<h2>Wo sitzt die Intelligenz?</h2>
-<div class="columns">
-<div class="column" style="width:52%;">
-<ul>
-<li>Im Traktor/Roboter: Navigation, Sicherheit</li>
-<li>Im Gerät: Prozesswissen, Sensorik, Aktorik</li>
-<li>Über ISOBUS/TIM: Abstimmung beider</li>
-<li>Herausforderung: Verantwortung und Haftung bei Fehlern</li>
-</ul>
-</div><div class="column" style="width:48%;">
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>🖼 Geplante Darstellung</strong></p>
-<p>Zwei Kästen Traktor | Gerät mit zugeordneten Fähigkeiten; Schnittstelle in der Mitte hervorgehoben.</p>
+<section id="wer-sollte-was-wissen" class="slide level2">
+<h2>Wer sollte was wissen?</h2>
+<div class="nl-aufgabe">
+<p><strong>Aufgabe:</strong> Wo sitzt das nötige Wissen: im Traktor, im Gerät oder in beiden?</p>
 </div>
+<div class="nn-widget" data-widget="intelligenz">
+
 </div>
-</div>
-</div></div>
 <div class="vertiefung">
-<p><strong>Kernaussage:</strong> Die Intelligenz verteilt sich zwischen Fahrzeug und Gerät; die Schnittstelle entscheidet, wie gut beide zusammenarbeiten.</p>
-<p><em>Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.</em></p>
+<p>Zwischen Fahrzeug und Gerät verläuft eine Grenze, und mit ihr wird Verantwortung verteilt. Das Fahrzeug kennt Position, Gelände und Hindernisse. Das Gerät kennt den Prozess: Ballengröße, Schnitthöhe, Füllstand. Manche Entscheidungen brauchen beides. Die passende Geschwindigkeit hängt von der Last am Gerät <strong>und</strong> vom Hang ab.</p>
+<p>Aus der Aufteilung folgt eine unangenehme Frage. Wenn die Presse „weiterfahren“ meldet und der Traktor ein Kind überfährt, wer ist schuld? Eine übliche Antwort lautet: Das Gerät bittet, das Fahrzeug entscheidet. Sicherheit bleibt beim Fahrzeug. Gleichzeitig muss auch das Werkzeug stoppen können, denn ein laufendes Mulchwerk ist im Stand noch gefährlich.</p>
+<p>Bei Maschinen aus einer Hand entfällt die Grenze. Das macht vieles einfacher, bindet den Betrieb aber an einen Hersteller.</p>
 </div>
 </section>
 <section id="sec-smart" class="slide level2 unterkapitel">
 <h2>6.3 Smart Implements</h2>
 <p>Geräte, die wahrnehmen und reagieren</p>
 </section>
-<section id="kameragesteuerte-hacke" class="slide level2">
-<h2>Kameragesteuerte Hacke</h2>
-<div class="columns">
-<div class="column" style="width:52%;">
-<ul>
-<li>Kamera erkennt Kulturreihe oder Einzelpflanze</li>
-<li>Verschieberahmen hält Spur, Messer schwenken um Pflanzen</li>
-<li>Arbeitsgeschwindigkeit begrenzt durch Bildverarbeitung</li>
-</ul>
-</div><div class="column" style="width:48%;">
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>🖼 Geplante Darstellung</strong></p>
-<p>Skizze Hacke von hinten mit Kamera, Verschieberahmen, Messern; Regelkreis Kamera → Seitenverschiebung.</p>
+<section id="die-hacke-schaut-selbst-hin" class="slide level2">
+<h2>Die Hacke schaut selbst hin</h2>
+
+<img data-src="kapitel06_files/figure-revealjs/cell-7-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<p>Der Traktor fährt ungefähr, das Gerät arbeitet genau.</p>
 </div>
+<div class="quelle">
+<p>Eigene schematische Darstellung</p>
 </div>
-</div>
-</div></div>
 <div class="vertiefung">
-<p><strong>Kernaussage:</strong> Die kameragesteuerte Hacke zeigt, wie Wahrnehmung und Aktorik im Gerät einen eigenen Regelkreis bilden.</p>
-<p><em>Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.</em></p>
+<p>Beim Hacken zählt jeder Zentimeter. Selbst ein guter Fahrer hält die Messer nicht stundenlang 3 cm neben der Pflanzenreihe. Eine <strong>kameragesteuerte Hacke</strong> übernimmt das Feinlenken. Der Traktor fährt ungefähr richtig, und ein <strong>Verschieberahmen</strong> gleicht den Rest aus.</p>
+<p>Darin steckt ein vollständiger <strong>Regelkreis</strong>: messen, vergleichen, stellen, wieder messen. Er läuft im Gerät und braucht vom Traktor nur Kraft und Strom. Deshalb liegt diese Maschine im Raster aus Kapitel 1 links: wenig Autonomie beim Fahren, mehr beim Arbeiten.</p>
+<p>Einige Geräte gehen weiter und hacken auch <strong>in</strong> der Reihe. Dann muss die Kamera jede einzelne Pflanze finden und ein Messer rechtzeitig wegziehen. Wie schnell das geht, begrenzt die Bildverarbeitung. Kapitel 7 rechnet nach.</p>
 </div>
 </section>
-<section id="spot-spraying-und-sensordüngung" class="slide level2">
-<h2>Spot-Spraying und Sensordüngung</h2>
-<div class="columns">
-<div class="column" style="width:52%;">
-<ul>
-<li>Spot-Spraying: nur Unkräuter treffen, starke Mitteleinsparung möglich</li>
-<li>Sensordüngung: Ausbringmenge nach Pflanzenzustand</li>
-<li>Online-Sensor vs.&nbsp;Applikationskarte (TC-GEO)</li>
-</ul>
-</div><div class="column" style="width:48%;">
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>🖼 Geplante Darstellung</strong></p>
-<p>Zwei Bilder nebeneinander: Flächenspritzung vs.&nbsp;Spot-Spraying (Punkte auf Unkräutern), Kennzahl Einsparung mit Quelle (vor Vorlesung belegen).</p>
+<section id="nur-dort-spritzen-wo-etwas-wächst" class="slide level2">
+<h2>Nur dort spritzen, wo etwas wächst</h2>
+<div class="nl-aufgabe">
+<p><strong>Aufgabe:</strong> Ab welcher Unkrautdichte lohnt sich Spot-Spraying kaum noch? Was ändert eine feinere Düse?</p>
 </div>
+<div class="nn-widget" data-widget="spot">
+
 </div>
+<div class="quelle">
+<p>Zufällig verteiltes Unkraut, ohne Sicherheitszuschlag; Versuchsdaten: <span class="citation" data-cites="azghadi2025">Rahimi Azghadi u.&nbsp;a. (<a href="#/quellen" role="doc-biblioref" onclick="">2025</a>)</span></p>
 </div>
-</div></div>
 <div class="vertiefung">
-<p><strong>Kernaussage:</strong> Smart Implements entscheiden je Pflanze oder Teilfläche und sparen so Betriebsmittel.</p>
-<p><em>Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.</em></p>
+<p>Beim <strong>Spot-Spraying</strong> erkennt eine Kamera Unkraut und öffnet nur die Düse darüber. Wie viel das spart, hängt von zwei Größen ab: wie dicht das Unkraut steht und wie fein die Düsen schalten. Bei 3 Pflanzen je Quadratmeter und 25 cm großen Flecken bleiben gut vier Fünftel der Fläche unbehandelt. Bei starkem Besatz verschwindet der Vorteil.</p>
+<p>Feldversuche bestätigen den Zusammenhang. In Zuckerrohr sank der Herbizideinsatz im Mittel um 35 % bei 97 % der Wirkung, auf Streifen mit wenig Unkraut um bis zu 65 %. Vorsicht deshalb bei Werbeversprechen ohne Angabe der Unkrautdichte.</p>
+<p>Die Düse kann auch die Menge verändern. Bei der <strong>Sensordüngung</strong> misst ein Sensor das Blattgrün, und der Streuer passt die Gabe an. Zwei Wege stehen offen: sofort nach Sensor oder nach einer vorher erstellten <strong>Applikationskarte</strong> (TC-GEO). Kapitel 8 vergleicht sie.</p>
+<p><strong>Weiterlernen</strong></p>
+<ul>
+<li>📖 <a href="https://arxiv.org/abs/2401.13931">Precision Robotic Spot-Spraying</a> – Feldversuche auf 25 ha Zuckerrohr, frei zugänglich</li>
+</ul>
 </div>
 </section>
-<section id="beispiel-mulcher-lastregelung" class="slide level2">
-<h2>Beispiel Mulcher: Lastregelung</h2>
-<div class="columns">
-<div class="column" style="width:52%;">
-<ul>
-<li>Motorstrom zeigt Last am Mulchwerk</li>
-<li>Bei hoher Last langsamer fahren</li>
-<li>Gerät fordert Geschwindigkeit an (TIM-Prinzip)</li>
-</ul>
-</div><div class="column" style="width:48%;">
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>🖼 Geplante Darstellung</strong></p>
-<p>Regelkreisdiagramm Last → Regler → Fahrgeschwindigkeit; Zeitreihe Strom und Geschwindigkeit.</p>
+<section id="der-mulcher-wird-zum-smart-implement" class="slide level2">
+<h2>Der Mulcher wird zum Smart Implement</h2>
+<div class="nl-aufgabe">
+<p><strong>Aufgabe:</strong> Vergleichen Sie mit und ohne Regelung. Was gewinnt, was verliert der Betrieb?</p>
 </div>
+<div class="nn-widget" data-widget="last">
+
 </div>
+<div class="quelle">
+<p>Simulierte Beispielwerte</p>
 </div>
-</div></div>
 <div class="vertiefung">
-<p><strong>Kernaussage:</strong> Der Mulcher wird zum Smart Implement, wenn er seine Last misst und die Fahrgeschwindigkeit danach anpasst.</p>
-<p><em>Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.</em></p>
+<p>Unser Mulcher hat alles, was er für eine <strong>Lastregelung</strong> braucht. Der Motorstrom zeigt, wie schwer das Mulchwerk arbeitet (Kapitel 3). Steigt er, muss weniger Gras pro Sekunde ins Mulchwerk, und das erreicht man am einfachsten durch langsameres Fahren.</p>
+<p>Ohne Regelung fährt die Maschine stur 5 km/h und überlastet das Mulchwerk in dichten Abschnitten. Mit Regelung sinkt dort das Tempo, und danach steigt es wieder. Die Reihe dauert etwas länger, aber die Maschine verstopft nicht. Kurze Spitzen bleiben möglich, weil die Regelung erst reagiert, wenn der Strom schon steigt.</p>
+<p>Das ist das TIM-Prinzip im Kleinen: Das Gerät fordert die Geschwindigkeit an. Eine vorausschauende Kamera könnte dichtes Gras früher erkennen und bremsen, bevor es Probleme macht.</p>
 </div>
 </section>
 <section id="kapitel-6-auf-einen-blick" class="slide level2">
 <h2>Kapitel 6 auf einen Blick</h2>
 <ul>
-<li>ISOBUS standardisiert die Kommunikation zwischen Traktor und Gerät</li>
-<li>Section Control und TC-GEO automatisieren das Arbeiten</li>
-<li>Mit TIM steuert das Gerät Funktionen des Traktors</li>
-<li>Smart Implements nehmen selbst wahr und regeln ihren Prozess</li>
+<li><strong>ISOBUS</strong> ist die gemeinsame Sprache von Traktor und Gerät</li>
+<li><strong>Section Control</strong> schaltet ab, wo schon gearbeitet wurde</li>
+<li><strong>TIM</strong> lässt das Gerät den Traktor steuern</li>
+<li><strong>Smart Implements</strong> haben einen eigenen Regelkreis</li>
+<li><strong>Lastregelung:</strong> bei dichtem Gras langsamer fahren</li>
 </ul>
 <div class="vertiefung">
 <p><strong>Zur Selbstkontrolle</strong> – können Sie …</p>
 <ol type="1">
-<li>Was unterscheidet TC-SC von TC-GEO?</li>
-<li>Welche Traktorfunktionen kann ein Gerät über TIM anfordern?</li>
-<li>Wie würde eine Lastregelung beim Mulcher funktionieren?</li>
+<li>erklären, warum die AEF Geräte zertifiziert?</li>
+<li>den Unterschied zwischen ISOBUS und ROS 2 erklären?</li>
+<li>TC-BAS, TC-SC und TC-GEO unterscheiden?</li>
+<li>den Ablauf einer Ballenpresse mit TIM beschreiben?</li>
+<li>begründen, welche Entscheidungen beim Fahrzeug bleiben sollten?</li>
+<li>abschätzen, wann sich Spot-Spraying lohnt?</li>
+<li>eine Lastregelung für den Mulcher skizzieren?</li>
 </ol>
+</div>
+</section>
+<section id="quellen" class="slide level2 quellen smaller scrollable">
+<h2>Quellen</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-aef2020" class="csl-entry" role="listitem">
+Agricultural Industry Electronics Foundation. 2020. <em>AEF ISOBUS: Funktionalitäten im Überblick</em>. <a href="https://www.aef-online.org/fileadmin/MEDIA/downloads/2020/AEF_Handfan_dt_01.pdf">https://www.aef-online.org/fileadmin/MEDIA/downloads/2020/AEF_Handfan_dt_01.pdf</a>.
+</div>
+<div id="ref-azghadi2025" class="csl-entry" role="listitem">
+Rahimi Azghadi, Mostafa, Alex Olsen, Jake Wood, u.&nbsp;a. 2025. <em>Precision Robotic Spot-Spraying: Reducing Herbicide Use and Enhancing Environmental Outcomes in Sugarcane</em>. <a href="https://arxiv.org/abs/2401.13931">https://arxiv.org/abs/2401.13931</a>.
+</div>
 </div>
 
 </section>
@@ -628,6 +622,8 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Hochschule Osnabrück
         ]
       });
     </script>
+    <script src="agrar.js"></script>
+    <script src="geraet.js"></script>
     <script src="../kurs.js"></script>
     <script src="widgets.js"></script>
     <script id="quarto-html-after-body" type="application/javascript">

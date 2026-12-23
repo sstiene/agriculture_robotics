@@ -1,103 +1,226 @@
 ## Learning objectives
 
-<!-- DRAFT (06 Dec 2026): slide titles only; content follows once the German draft is final. -->
+```{python}
+#| include: false
+from stoerungfig import *
+L = 'en'
+```
 
 ::: {.lernziele .zweispaltig}
 In this chapter you will learn:
 
 - [<span class="nr">9.1</span>Detecting faults](#sec-stoerungen)
-- [<span class="nr">9.2</span>Reacting and escalating](#sec-reaktion)
+- [<span class="nr">9.2</span>Responding and escalating](#sec-reaktion)
 - [<span class="nr">9.3</span>Control centre and remote supervision](#sec-leitstand)
 :::
 
 ## 9.1 Detecting faults {#sec-stoerungen .unterkapitel}
 
-
+What happens in operation
 
 ## Where are we in the cycle?
 
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
+```{python}
+#| fig-align: center
+kreislauf(L, aktiv=[3, 4])
+```
+
+::: {.kern}
+Everyday work consists of faults. Good machines deal with them.
 :::
 
 ::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
+So far everything mostly went to plan. This chapter is about the rest. In the field wire wraps around a shaft, a lens mists up, a wheel digs itself in. The driver notices at once, a machine only if we teach it to.
+
+In the cycle this belongs to the phases **assess the result** and **adapt**, this time with a view to the machine itself. Three questions guide the chapter: how does it recognise a fault? What may it do itself? And when does it call in a human?
 :::
 
-## Typical faults
+## Every fault has its signature
 
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
+```{python}
+#| fig-align: center
+signaturen(L)
+```
+
+::: {.kern}
+Only the pattern of two signals reveals the cause.
 :::
 
-::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
-:::
-
-## Detection from signals
-
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
-:::
-
-::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
-:::
-
-## 9.2 Reacting and escalating {#sec-reaktion .unterkapitel}
-
-
-
-## Escalation levels
-
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
+::: {.quelle}
+Simulated signals
 :::
 
 ::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
+Faults rarely reveal themselves through a single value but through a **pattern of several signals**. If current rises while speed falls, something is jammed. If current rises slowly over days while speed stays the same, the blades are getting blunt. If the wheels turn without the position changing, the machine is stuck.
+
+The blind sensor is treacherous. It continues to deliver values, just always the same one. Real readings always contain a little noise. **Complete calm is suspicious.** A simple check is therefore: has the value changed at all in the last few seconds although we are moving?
+
+Such comparisons are called **plausibility checks**. They need no artificial intelligence, only two sources that know the same thing by different routes.
 :::
 
-## Self-diagnosis
+::: {.notes}
+Show the plots, cover the headings: what is going on here?
+:::
 
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
+## Warned too early or too late?
+
+::: {.nl-aufgabe}
+**Task:** Find a setting with two hits and no false alarm. How long does detection take?
+:::
+
+::: {.nn-widget data-widget="alarm"}
+:::
+
+::: {.quelle}
+Simulated signal
 :::
 
 ::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
+The simplest detection is a **threshold**: above 42 A there is an alarm. In the widget it goes off at every short peak, and the two real blockages are lost among false alarms. If you raise the threshold, the false alarms disappear, but at some point so do the hits.
+
+A **waiting time** helps. A warning is given only when the current stays high for several seconds. The price is the delay in which the blockage becomes more solid. It is the same dilemma as with the hoeing threshold in chapter 7.
+
+It gets better with more knowledge. If rotor speed is added, dense grass can be told apart from a blockage. Or you compare with the **expected** behaviour: how high should the current be at this speed and with this vegetation? **Anomaly detection** is based on this idea.
+:::
+
+## 9.2 Responding and escalating {#sec-reaktion .unterkapitel}
+
+Solve it or get help
+
+## A fault in five steps
+
+::: {.nn-widget data-widget="film" data-film="videos/stoerfall.en" data-inhalt="The mulcher detects a blockage, tries twice to solve it itself, stops safely, reports to the control centre, and a human decides."}
+![The mulcher detects a blockage, tries twice to solve it itself, stops safely, reports to the control centre, and a human decides.](videos/stoerfall.en.jpg)
+:::
+
+::: {.kern}
+A good message says what is wrong and what has been tried.
+:::
+
+::: {.quelle}
+Own film (example)
+:::
+
+::: {.vertiefung}
+The film shows a blockage from the first signal to the decision. The mulcher **detects** it from current and rotor speed. It **tries to fix it itself**, backs up and runs the blades in reverse. When that does not help it **stops safely**: blades off, brake on. Then it **reports**, and a **human decides**.
+
+Two details make the difference. The number of attempts is **limited**. Without a limit the machine might struggle for hours and cause damage. And the message does not say “error 17” but what is wrong, where the machine is, what state it is in and what has been tried.
+
+Whoever goes there must know that the blades have really stopped and cannot start again. More on this in chapter 10.
+:::
+
+## Four levels and a red button
+
+```{python}
+#| fig-align: center
+eskalation(L)
+```
+
+::: {.quelle}
+Own illustration
+:::
+
+::: {.vertiefung}
+**Escalation** means passing a problem only as far up as necessary. At level 1 the machine helps itself. At level 2 it continues with restrictions. At level 3 it stops and brings itself into a safe state. At level 4 it calls a human. The more succeeds at the lower levels, the less downtime there is.
+
+The **emergency stop** is deliberately not part of this sequence. It is not a fifth level that comes at the end but a separate path that works **at any time**. It does not depend on whether the computer assesses the situation correctly. If someone presses the button, the discussion is over.
+
+For each fault on the earlier slide decide at which level it should start. A blunt blade can wait until the evening, a stuck wheel cannot.
+:::
+
+## Does the machine know that it does not know?
+
+```{python}
+#| fig-align: center
+zustaende(L)
+```
+
+::: {.kern}
+When in doubt, stop. Restart only with release.
+:::
+
+::: {.quelle}
+Own illustration
+:::
+
+::: {.vertiefung}
+A fault in the blades is annoying. A fault in **perception** is dangerous, because the machine then drives on with a false picture of the world. That is why it monitors itself.
+
+The means are simple. Every component regularly sends a sign of life, the **heartbeat**. A **watchdog** waits for it. If it is missing, the machine changes state. If one sensor fails, it continues more slowly provided another can take over its task. If the second fails, it stops.
+
+Note the arrows leading back. From degraded operation the machine may return by itself once the sensor delivers plausible values again. From the safe stop there is only one way out, and a **human** has to release it. Otherwise the blades might start again while someone is working on them.
 :::
 
 ## 9.3 Control centre and remote supervision {#sec-leitstand .unterkapitel}
 
+The human stays in the system
 
+## Ten messages or two?
 
-## Remote supervision
+::: {.nl-aufgabe}
+**Task:** Which machine needs help? Time yourself in both views.
+:::
 
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
+::: {.nn-widget data-widget="leitstand"}
+:::
+
+::: {.quelle}
+Own design with example data
 :::
 
 ::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
+In the **control centre** the messages of all machines come together. The first view shows everything they send, neatly sorted by time. Did you see at once that mulcher 3 has stopped? In the second view two cards remain, one of them urgent, both with a suggestion.
+
+Good interfaces answer three questions at a glance: is there anything to do? How urgent is it? What should I do? Colour shows urgency and is reserved for exceptions. If everything is red, **alarm fatigue** sets in: after the twentieth false alarm you click away the real one too.
+
+The connection is also part of the design. In dead spots the machine must cope alone, and the control centre must show how old its data are. In future, AI agents could summarise messages and suggest the next trip.
 :::
 
-## Human-machine interface
+## How many robots can one person handle?
 
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
+::: {.nl-aufgabe}
+**Task:** How many machines do you look after if none should wait longer than 15 minutes?
+:::
+
+::: {.nn-widget data-widget="aufsicht"}
+:::
+
+::: {.quelle}
+Simplified queueing model (M/M/1), 10-hour day; cf. @maritan2023
 :::
 
 ::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
+The obvious calculation: one fault takes 10 minutes, each machine has 6 a day, so one hour of work per machine. In a ten-hour day one person can look after ten machines. This calculation is wrong.
+
+Faults do not come one after another but at random, sometimes three at once. The closer the person gets to full capacity, the longer the **queue** becomes. At 60% a stopped machine waits 15 minutes on average, at 90% as long as 90 minutes. The curve does not rise steadily, it shoots up. You know this from the supermarket checkout.
+
+In practice this means: plan some slack. And rather halve the number of faults than hire a second person. Studies from Britain show that the effort of supervision helps decide whether robots pay off (chapter 11).
+
+**Further learning**
+
+- 📖 [Economically optimal farmer supervision of crop robots](https://doi.org/10.1016/j.atech.2022.100110) – when on-site and when remote supervision makes sense, open access
 :::
 
 ## Chapter 9 at a glance
 
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – summary follows.
-:::
+- **Patterns** of several signals reveal the cause
+- **Threshold and waiting time:** false alarms versus delay
+- **Escalation:** solve it as far down as possible
+- **Emergency stop** is not a level but a separate path
+- **Control centre:** show only what needs a decision
 
 ::: {.vertiefung}
-*Draft.*
+**Self-check** – can you …
+
+1. tell a blockage from blunt blades by current and rotor speed?
+2. explain why a completely calm reading is suspicious?
+3. name the four escalation levels with examples?
+4. explain why the emergency stop is not a fifth level?
+5. word a good fault message?
+6. explain why fully occupied supervision does not work?
+:::
+
+## References {.quellen}
+
+::: {#refs}
 :::

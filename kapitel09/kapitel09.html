@@ -34,7 +34,26 @@
       margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
       vertical-align: middle;
     }
-  </style>
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }  </style>
   <link rel="stylesheet" href="kapitel09_files/libs/revealjs/dist/theme/quarto-6cea7cacd6d1f5f3b36ead3e09593da4.css">
   <link href="kapitel09_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="kapitel09_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
@@ -149,7 +168,6 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Hochschule Osnabrück
 </section>
 <section id="lernziele" class="slide level2">
 <h2>Lernziele</h2>
-<!-- ENTWURF (Stand 06.12.2026): Stichpunkte und geplante Darstellungen. Abbildungen, Erklärtexte (vertiefung) und englische Fassung folgen. -->
 <div class="lernziele zweispaltig">
 <p>In diesem Kapitel lernen Sie:</p>
 <ul>
@@ -165,199 +183,182 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Hochschule Osnabrück
 </section>
 <section id="einordnung-wo-stehen-wir-im-kreislauf" class="slide level2">
 <h2>Einordnung: Wo stehen wir im Kreislauf?</h2>
-<div class="columns">
-<div class="column" style="width:52%;">
-<ul>
-<li>Schwerpunkt dieses Kapitels: <strong>Überwachen und Anpassen (Betrieb)</strong></li>
-<li>Kreislauf: Planen – Fahren – Arbeiten – Ergebnis erfassen – Anpassen</li>
-<li>Laufendes Beispiel: der Mulcher</li>
-</ul>
-</div><div class="column" style="width:48%;">
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>🖼 Geplante Darstellung</strong></p>
-<p>Wiederkehrende Kreislaufgrafik aus Kapitel 1; die Phasen dieses Kapitels farbig hervorgehoben, die übrigen grau.</p>
+
+<img data-src="kapitel09_files/figure-revealjs/cell-3-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<p>Der Alltag besteht aus Störungen. Gute Maschinen gehen damit um.</p>
 </div>
-</div>
-</div>
-</div></div>
 <div class="vertiefung">
-<p><strong>Kernaussage:</strong> Dieses Kapitel vertieft den Kreislauf im Bereich Überwachen und Anpassen (Betrieb).</p>
-<p><em>Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.</em></p>
+<p>Bisher lief meistens alles nach Plan. Dieses Kapitel handelt vom Rest. Auf dem Feld wickelt sich Draht um eine Welle, eine Linse beschlägt, ein Rad gräbt sich ein. Der Fahrer merkt das sofort, eine Maschine nur, wenn wir es ihr beibringen.</p>
+<p>Im Kreislauf gehört das zu den Phasen <strong>Ergebnis erfassen</strong> und <strong>Anpassen</strong>, diesmal mit Blick auf die Maschine selbst. Drei Fragen führen durch das Kapitel: Woran erkennt sie eine Störung? Was darf sie selbst tun? Und wann holt sie einen Menschen dazu?</p>
 </div>
 </section>
-<section id="typische-störungen" class="slide level2">
-<h2>Typische Störungen</h2>
-<div class="columns">
-<div class="column" style="width:52%;">
-<ul>
-<li>Verstopfung, Wickeln, Fremdkörper</li>
-<li>Verschleiß an Werkzeugen</li>
-<li>Sensorausfall oder Verschmutzung</li>
-<li>Festfahren, Rutschen, Kippgefahr</li>
-</ul>
-</div><div class="column" style="width:48%;">
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>🖼 Geplante Darstellung</strong></p>
-<p>Fehlerbaum oder Übersicht mit Icons; je Störung ein typisches Signal (z. B. Stromspitze, Drehzahlabfall).</p>
+<section id="jede-störung-hat-ihre-handschrift" class="slide level2">
+<h2>Jede Störung hat ihre Handschrift</h2>
+
+<img data-src="kapitel09_files/figure-revealjs/cell-4-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<p>Erst das Muster aus zwei Signalen verrät die Ursache.</p>
 </div>
+<div class="quelle">
+<p>Simulierte Signale</p>
 </div>
-</div>
-</div></div>
 <div class="vertiefung">
-<p><strong>Kernaussage:</strong> Autonome Maschinen müssen Störungen selbst erkennen, weil kein Fahrer sie hört, sieht oder fühlt.</p>
-<p><em>Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.</em></p>
+<p>Störungen verraten sich selten durch einen einzelnen Wert, sondern durch ein <strong>Muster aus mehreren Signalen</strong>. Steigt der Strom und fällt zugleich die Drehzahl, klemmt etwas. Steigt der Strom langsam über Tage und die Drehzahl bleibt, werden die Messer stumpf. Drehen die Räder, ohne dass sich die Position ändert, sitzt die Maschine fest.</p>
+<p>Tückisch ist der blinde Sensor. Er liefert weiter Werte, nur eben immer denselben. Echte Messwerte rauschen immer ein wenig. <strong>Völlige Ruhe ist verdächtig.</strong> Eine einfache Prüfung lautet deshalb: Hat sich der Wert in den letzten Sekunden überhaupt verändert, obwohl wir fahren?</p>
+<p>Solche Vergleiche heißen <strong>Plausibilitätsprüfungen</strong>. Sie brauchen keine künstliche Intelligenz, nur zwei Quellen, die dasselbe auf verschiedenem Weg wissen.</p>
 </div>
+<aside class="notes">
+<p>Diagramme zeigen, Überschriften abdecken: Was ist hier los?</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
-<section id="erkennung-aus-signalen" class="slide level2">
-<h2>Erkennung aus Signalen</h2>
-<div class="columns">
-<div class="column" style="width:52%;">
-<ul>
-<li>Schwellwerte und Plausibilitätsprüfungen</li>
-<li>Abweichung vom erwarteten Verhalten (Modell)</li>
-<li>Anomalieerkennung mit Daten</li>
-<li>Beispiel Mulcher: Strom steigt, Drehzahl fällt → Verstopfung</li>
-</ul>
-</div><div class="column" style="width:48%;">
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>🖼 Geplante Darstellung</strong></p>
-<p>Zeitreihe Strom und Drehzahl mit markiertem Verstopfungsereignis; Schwellwertlinie.</p>
+<section id="zu-früh-gewarnt-oder-zu-spät" class="slide level2">
+<h2>Zu früh gewarnt oder zu spät?</h2>
+<div class="nl-aufgabe">
+<p><strong>Aufgabe:</strong> Finden Sie eine Einstellung mit zwei Treffern und ohne Fehlalarm. Wie lange dauert die Erkennung?</p>
 </div>
+<div class="nn-widget" data-widget="alarm">
+
 </div>
+<div class="quelle">
+<p>Simuliertes Signal</p>
 </div>
-</div></div>
 <div class="vertiefung">
-<p><strong>Kernaussage:</strong> Störungen zeigen sich in Prozesssignalen; Schwellen, Modelle und Anomalieerkennung machen sie erkennbar.</p>
-<p><em>Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.</em></p>
+<p>Die einfachste Erkennung ist eine <strong>Schwelle</strong>: Über 42 A gibt es Alarm. Im Widget schlägt sie bei jeder kurzen Spitze an, und zwischen lauter Fehlalarmen gehen die beiden echten Verstopfungen unter. Hebt man die Schwelle an, verschwinden die Fehlalarme, irgendwann aber auch die Treffer.</p>
+<p>Eine <strong>Wartezeit</strong> hilft. Erst wenn der Strom einige Sekunden hoch bleibt, wird gewarnt. Der Preis ist die Verzögerung, in der sich die Verstopfung weiter verfestigt. Es ist dasselbe Dilemma wie bei der Schwelle zum Hacken in Kapitel 7.</p>
+<p>Besser wird es mit mehr Wissen. Nimmt man die Drehzahl hinzu, lässt sich dichtes Gras von einer Verstopfung unterscheiden. Oder man vergleicht mit dem <strong>erwarteten</strong> Verhalten: Wie hoch müsste der Strom bei diesem Tempo und Bewuchs sein? Auf dieser Idee beruht die <strong>Anomalieerkennung</strong>.</p>
 </div>
 </section>
 <section id="sec-reaktion" class="slide level2 unterkapitel">
 <h2>9.2 Reagieren und eskalieren</h2>
 <p>Selbst lösen oder Hilfe holen</p>
 </section>
-<section id="eskalationsstufen" class="slide level2">
-<h2>Eskalationsstufen</h2>
-<div class="columns">
-<div class="column" style="width:52%;">
-<ul>
-<li>Stufe 1: selbst beheben (z. B. Mulcher reversieren)</li>
-<li>Stufe 2: sicher anhalten und warten</li>
-<li>Stufe 3: Mensch benachrichtigen</li>
-<li>Stufe 4: Not-Halt</li>
-</ul>
-</div><div class="column" style="width:48%;">
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>🖼 Geplante Darstellung</strong></p>
-<p>Treppengrafik der Eskalation mit Beispielen je Stufe.</p>
+<section id="ein-störfall-in-fünf-schritten" class="slide level2">
+<h2>Ein Störfall in fünf Schritten</h2>
+<div class="nn-widget" data-widget="film" data-film="videos/stoerfall.de" data-inhalt="Der Mulcher erkennt eine Verstopfung, versucht sie zweimal selbst zu lösen, hält sicher an, meldet sich beim Leitstand, und ein Mensch entscheidet.">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="videos/stoerfall.de.jpg"></p>
+<figcaption>Der Mulcher erkennt eine Verstopfung, versucht sie zweimal selbst zu lösen, hält sicher an, meldet sich beim Leitstand, und ein Mensch entscheidet.</figcaption>
+</figure>
 </div>
 </div>
+<div class="kern">
+<p>Eine gute Meldung sagt, was los ist und was schon versucht wurde.</p>
 </div>
-</div></div>
+<div class="quelle">
+<p>Eigener Film (Beispiel)</p>
+</div>
 <div class="vertiefung">
-<p><strong>Kernaussage:</strong> Ein abgestuftes Eskalationskonzept vermeidet unnötige Stillstände und unsichere Zustände.</p>
-<p><em>Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.</em></p>
+<p>Der Film zeigt eine Verstopfung vom ersten Signal bis zur Entscheidung. Der Mulcher <strong>erkennt</strong> sie an Strom und Drehzahl. Er <strong>versucht es selbst</strong>, setzt zurück und lässt die Messer rückwärts laufen. Als das nicht hilft, <strong>hält er sicher an</strong>: Messer aus, Bremse an. Dann <strong>meldet</strong> er sich, und ein <strong>Mensch entscheidet</strong>.</p>
+<p>Zwei Einzelheiten machen den Unterschied. Die Zahl der Versuche ist <strong>begrenzt</strong>. Ohne Grenze würde die Maschine sich womöglich stundenlang abmühen und dabei Schaden anrichten. Und die Meldung sagt nicht „Fehler 17“, sondern was los ist, wo sie steht, in welchem Zustand sie ist und was schon versucht wurde.</p>
+<p>Wer dort hinfährt, muss wissen, dass die Messer wirklich stehen und nicht wieder anlaufen können. Mehr dazu in Kapitel 10.</p>
 </div>
 </section>
-<section id="selbstdiagnose" class="slide level2">
-<h2>Selbstdiagnose</h2>
-<div class="columns">
-<div class="column" style="width:52%;">
-<ul>
-<li>Überwachung der eigenen Sensoren und Rechner</li>
-<li>Heartbeats, Watchdogs</li>
-<li>Degradierter Betrieb: langsamer, eingeschränkt</li>
-</ul>
-</div><div class="column" style="width:48%;">
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>🖼 Geplante Darstellung</strong></p>
-<p>Zustandsautomat: Normal → Degradiert → Sicherer Halt → Fehler.</p>
+<section id="vier-stufen-und-ein-roter-knopf" class="slide level2">
+<h2>Vier Stufen und ein roter Knopf</h2>
+
+<img data-src="kapitel09_files/figure-revealjs/cell-5-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="quelle">
+<p>Eigene Darstellung</p>
 </div>
-</div>
-</div>
-</div></div>
 <div class="vertiefung">
-<p><strong>Kernaussage:</strong> Eine Maschine muss erkennen, wann ihre eigene Wahrnehmung nicht mehr verlässlich ist.</p>
-<p><em>Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.</em></p>
+<p><strong>Eskalation</strong> heißt, ein Problem nur so weit nach oben zu reichen wie nötig. Auf Stufe 1 hilft sich die Maschine selbst. Auf Stufe 2 arbeitet sie eingeschränkt weiter. Auf Stufe 3 hält sie an und bringt sich in einen sicheren Zustand. Auf Stufe 4 ruft sie einen Menschen. Je mehr auf den unteren Stufen gelingt, desto weniger Stillstand gibt es.</p>
+<p>Der <strong>Not-Halt</strong> gehört bewusst nicht in diese Reihe. Er ist keine fünfte Stufe, die am Ende drankommt, sondern ein eigener Weg, der <strong>jederzeit</strong> wirkt. Er hängt nicht davon ab, ob der Rechner die Lage richtig einschätzt. Drückt jemand den Knopf, ist die Diskussion beendet.</p>
+<p>Entscheiden Sie für jede Störung aus der vorletzten Folie, auf welcher Stufe sie beginnen sollte. Ein stumpfes Messer hat Zeit bis zum Abend, ein festgefahrenes Rad nicht.</p>
+</div>
+</section>
+<section id="weiß-die-maschine-dass-sie-nichts-weiß" class="slide level2">
+<h2>Weiß die Maschine, dass sie nichts weiß?</h2>
+
+<img data-src="kapitel09_files/figure-revealjs/cell-6-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<p>Im Zweifel anhalten. Weiter geht es nur mit Freigabe.</p>
+</div>
+<div class="quelle">
+<p>Eigene Darstellung</p>
+</div>
+<div class="vertiefung">
+<p>Eine Störung im Mulchwerk ist lästig. Eine Störung in der <strong>Wahrnehmung</strong> ist gefährlich, weil die Maschine dann mit falschem Weltbild weiterfährt. Deshalb überwacht sie sich selbst.</p>
+<p>Das Mittel dafür ist schlicht. Jeder Baustein sendet regelmäßig ein Lebenszeichen, den <strong>Heartbeat</strong>. Ein <strong>Watchdog</strong> wartet darauf. Bleibt es aus, wechselt die Maschine den Zustand. Fällt ein Sensor aus, fährt sie langsamer weiter, sofern ein anderer seine Aufgabe übernehmen kann. Fällt der zweite aus, hält sie an.</p>
+<p>Beachten Sie die Pfeile zurück. Aus dem eingeschränkten Betrieb darf sie selbst zurückkehren, wenn der Sensor wieder plausible Werte liefert. Aus dem sicheren Halt führt nur ein Weg heraus, und den gibt ein <strong>Mensch</strong> frei. Sonst liefe das Mulchwerk womöglich wieder an, während jemand daran arbeitet.</p>
 </div>
 </section>
 <section id="sec-leitstand" class="slide level2 unterkapitel">
 <h2>9.3 Leitstand und Fernüberwachung</h2>
 <p>Der Mensch bleibt im System</p>
 </section>
-<section id="fernüberwachung" class="slide level2">
-<h2>Fernüberwachung</h2>
-<div class="columns">
-<div class="column" style="width:52%;">
-<ul>
-<li>Status, Position, Kamerabilder aus der Ferne</li>
-<li>Eine Person überwacht mehrere Maschinen</li>
-<li>Kommunikation: Mobilfunk, Funkabdeckung im Feld</li>
-</ul>
-</div><div class="column" style="width:48%;">
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>🖼 Geplante Darstellung</strong></p>
-<p>Leitstand-Mockup: Karte mit Maschinen, Statusampeln, Meldungsliste.</p>
+<section id="zehn-meldungen-oder-zwei" class="slide level2">
+<h2>Zehn Meldungen oder zwei?</h2>
+<div class="nl-aufgabe">
+<p><strong>Aufgabe:</strong> Welche Maschine braucht Hilfe? Stoppen Sie die Zeit in beiden Ansichten.</p>
 </div>
+<div class="nn-widget" data-widget="leitstand">
+
 </div>
+<div class="quelle">
+<p>Eigener Entwurf mit Beispieldaten</p>
 </div>
-</div></div>
 <div class="vertiefung">
-<p><strong>Kernaussage:</strong> Der Leitstand verschiebt die Aufsicht vom Fahrersitz an einen Bildschirm, oft für mehrere Maschinen gleichzeitig.</p>
-<p><em>Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.</em></p>
+<p>Im <strong>Leitstand</strong> laufen die Meldungen aller Maschinen zusammen. In der ersten Ansicht steht alles, was sie senden, sauber nach Uhrzeit sortiert. Haben Sie sofort gesehen, dass Mulcher 3 steht? In der zweiten Ansicht bleiben zwei Karten übrig, eine davon dringend, beide mit einem Vorschlag.</p>
+<p>Gute Oberflächen beantworten drei Fragen auf einen Blick: Ist etwas zu tun? Wie eilig ist es? Was soll ich tun? Farbe zeigt Dringlichkeit und bleibt für Ausnahmen reserviert. Wer alles rot färbt, erzeugt <strong>Alarmmüdigkeit</strong>: Nach dem zwanzigsten Fehlalarm klickt man auch den echten weg.</p>
+<p>Auch die Verbindung gehört zum Entwurf. In Funklöchern muss die Maschine allein zurechtkommen, und der Leitstand muss anzeigen, wie alt seine Daten sind. Künftig könnten KI-Agenten Meldungen zusammenfassen und die nächste Fahrt vorschlagen.</p>
 </div>
 </section>
-<section id="mensch-maschine-schnittstelle" class="slide level2">
-<h2>Mensch-Maschine-Schnittstelle</h2>
-<div class="columns">
-<div class="column" style="width:52%;">
-<ul>
-<li>Wichtige Meldungen von unwichtigen trennen</li>
-<li>Situationsbewusstsein trotz Distanz</li>
-<li>Fernsteuerung im Notfall</li>
-<li>KI-Agenten zur Unterstützung der Disposition (Ausblick)</li>
-</ul>
-</div><div class="column" style="width:48%;">
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>🖼 Geplante Darstellung</strong></p>
-<p>Gegenüberstellung schlechte vs.&nbsp;gute Meldungsdarstellung (Flut vs.&nbsp;priorisiert).</p>
+<section id="wie-viele-roboter-schafft-eine-person" class="slide level2">
+<h2>Wie viele Roboter schafft eine Person?</h2>
+<div class="nl-aufgabe">
+<p><strong>Aufgabe:</strong> Wie viele Maschinen betreuen Sie, wenn keine länger als 15 Minuten warten soll?</p>
 </div>
+<div class="nn-widget" data-widget="aufsicht">
+
 </div>
+<div class="quelle">
+<p>Vereinfachtes Warteschlangenmodell (M/M/1), 10-Stunden-Tag; vgl. <span class="citation" data-cites="maritan2023">Maritan u.&nbsp;a. (<a href="#/quellen" role="doc-biblioref" onclick="">2023</a>)</span></p>
 </div>
-</div></div>
 <div class="vertiefung">
-<p><strong>Kernaussage:</strong> Eine gute Schnittstelle hilft dem Menschen, im richtigen Moment richtig zu entscheiden.</p>
-<p><em>Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.</em></p>
+<p>Die naheliegende Rechnung lautet: Eine Störung dauert 10 Minuten, jede Maschine hat 6 am Tag, also eine Stunde Arbeit je Maschine. Bei einem Zehnstundentag kann eine Person zehn Maschinen betreuen. Diese Rechnung ist falsch.</p>
+<p>Störungen kommen nicht der Reihe nach, sondern zufällig, manchmal drei auf einmal. Je näher die Person an die volle Auslastung kommt, desto länger wird die <strong>Warteschlange</strong>. Bei 60 % wartet eine stehende Maschine im Mittel 15 Minuten, bei 90 % schon 90 Minuten. Die Kurve steigt nicht gleichmäßig, sie schießt nach oben. Das kennen Sie von der Supermarktkasse.</p>
+<p>Für die Praxis heißt das: Planen Sie Luft ein. Und halbieren Sie lieber die Zahl der Störungen, als eine zweite Person einzustellen. Studien aus Großbritannien zeigen, dass der Aufwand für Aufsicht über die Wirtschaftlichkeit mitentscheidet (Kapitel 11).</p>
+<p><strong>Weiterlernen</strong></p>
+<ul>
+<li>📖 <a href="https://doi.org/10.1016/j.atech.2022.100110">Economically optimal farmer supervision of crop robots</a> – wann Aufsicht vor Ort und wann Fernaufsicht sinnvoll ist, frei zugänglich</li>
+</ul>
 </div>
 </section>
 <section id="kapitel-9-auf-einen-blick" class="slide level2">
 <h2>Kapitel 9 auf einen Blick</h2>
 <ul>
-<li>Störungen werden aus Prozesssignalen erkannt</li>
-<li>Eskalationsstufen reichen von Selbsthilfe bis Not-Halt</li>
-<li>Selbstdiagnose erkennt unzuverlässige Wahrnehmung</li>
-<li>Der Leitstand ersetzt die Aufsicht vom Fahrersitz</li>
+<li><strong>Muster</strong> aus mehreren Signalen verraten die Ursache</li>
+<li><strong>Schwelle und Wartezeit:</strong> Fehlalarme gegen Verzögerung</li>
+<li><strong>Eskalation:</strong> so weit unten lösen wie möglich</li>
+<li><strong>Not-Halt</strong> ist keine Stufe, sondern ein eigener Weg</li>
+<li><strong>Leitstand:</strong> nur zeigen, was eine Entscheidung braucht</li>
 </ul>
 <div class="vertiefung">
 <p><strong>Zur Selbstkontrolle</strong> – können Sie …</p>
 <ol type="1">
-<li>Woran erkennt man eine Verstopfung beim Mulcher?</li>
-<li>Welche Eskalationsstufen gibt es?</li>
-<li>Was macht eine gute Leitstand-Oberfläche aus?</li>
+<li>Verstopfung und stumpfe Messer an Strom und Drehzahl unterscheiden?</li>
+<li>erklären, warum ein völlig ruhiger Messwert verdächtig ist?</li>
+<li>die vier Eskalationsstufen mit Beispielen nennen?</li>
+<li>begründen, warum der Not-Halt keine fünfte Stufe ist?</li>
+<li>eine gute Störungsmeldung formulieren?</li>
+<li>erklären, warum eine voll ausgelastete Aufsicht nicht funktioniert?</li>
 </ol>
+</div>
+</section>
+<section id="quellen" class="slide level2 quellen smaller scrollable">
+<h2>Quellen</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-maritan2023" class="csl-entry" role="listitem">
+Maritan, Elias, James Lowenberg-DeBoer, Karl Behrendt, und Kit Franklin. 2023. <span>„Economically optimal farmer supervision of crop robots“</span>. <em>Smart Agricultural Technology</em> 3: 100110. <a href="https://doi.org/10.1016/j.atech.2022.100110">https://doi.org/10.1016/j.atech.2022.100110</a>.
+</div>
 </div>
 
 </section>
@@ -579,6 +580,8 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Hochschule Osnabrück
         ]
       });
     </script>
+    <script src="agrar.js"></script>
+    <script src="stoerung.js"></script>
     <script src="../kurs.js"></script>
     <script src="widgets.js"></script>
     <script id="quarto-html-after-body" type="application/javascript">

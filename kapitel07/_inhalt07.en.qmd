@@ -1,6 +1,10 @@
 ## Learning objectives
 
-<!-- DRAFT (06 Dec 2026): slide titles only; content follows once the German draft is final. -->
+```{python}
+#| include: false
+from kifig import *
+L = 'en'
+```
 
 ::: {.lernziele .zweispaltig}
 In this chapter you will learn:
@@ -13,126 +17,315 @@ In this chapter you will learn:
 
 ## 7.1 Semantics instead of geometry {#sec-einordnung .unterkapitel}
 
-
+Looking back at chapter 4
 
 ## Where are we in the cycle?
 
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
+```{python}
+#| fig-align: center
+kreislauf(L, aktiv=[2, 3])
+```
+
+::: {.kern}
+To work, the machine must understand what it sees.
 :::
 
 ::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
+Chapter 4 was about **where** something is. For working that is not enough. Anyone who wants to hoe, harvest or spray must know **what** is there: crop or weed, ripe or unripe, healthy or diseased.
+
+Computer vision with artificial intelligence helps at two points in the cycle. When **working** it triggers an action such as opening a nozzle. When **assessing the result** it checks whether the action succeeded. This chapter shows how this works and why it fails in practice. How neural networks work inside is covered in the lecture “Fundamentals of AI”.
 :::
 
-## What is it?
+## Can you find the weeds?
 
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
+::: {.nl-aufgabe}
+**Task:** Click on all the weeds and check. How did you recognise them?
 :::
 
-::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
-:::
-
-## Tasks in the field
-
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
+::: {.nn-widget data-widget="suchspiel"}
 :::
 
 ::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
+Among the crop plants with smooth leaves grow weeds with lobed leaves. Colour and size do not help; both vary in both species. You probably needed several seconds and perhaps got one wrong.
+
+At 5 km/h a hoeing machine sees 1.4 m of new row every second, on several rows at once, with wind, shadows and overlapping leaves. Fixed rules such as “green means weed” only work as long as the crop has not emerged. This is called **green-on-brown**. The hard task is **green-on-green**.
+
+That is why the features are learned from examples. A neural network finds out by itself that leaf edges matter more than shades of colour, provided the examples show it.
+
+**Further learning**
+
+- 📖 [Precision Robotic Spot-Spraying](https://arxiv.org/abs/2401.13931) – from camera image to nozzle, open access
+:::
+
+::: {.notes}
+As a contest with a time limit: 27 plants in 5 seconds.
+:::
+
+## Four questions for an image
+
+```{python}
+#| fig-align: center
+aufgaben(L)
+```
+
+::: {.kern}
+Same method, very different consequences of an error.
+:::
+
+::: {.quelle}
+Own drawings
+:::
+
+::: {.vertiefung}
+The same methods solve very different tasks. With **weeds** speed counts, and one missed seedling is tolerable. With **harvesting** the right moment matters, and the fruit is often half hidden behind leaves. **Diseases** at first show only as small spots; this needs sharp images and expert knowledge when labelling.
+
+For **people** other standards apply. An error that may occur once in a hundred cases with weeds is unacceptable here. That is why one never relies on the camera alone (chapter 10).
+
+Before every project ask: which decision should the image trigger, and what does an error in either direction cost?
+:::
+
+::: {.notes}
+Replace with example images from the group’s projects once released.
 :::
 
 ## 7.2 Methods {#sec-methoden .unterkapitel}
 
+Recognise, frame, colour in
 
+## How precise does it have to be?
 
-## Classification, detection, segmentation
+```{python}
+#| fig-align: center
+methoden(L)
+```
 
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
+::: {.kern}
+As precise as necessary, not as precise as possible.
+:::
+
+::: {.quelle}
+Own drawings
 :::
 
 ::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
+Three methods answer three questions of different precision. **Classification** gives the whole image a label. That is enough to decide whether a trip is worthwhile. **Detection** draws frames around each object, the **bounding boxes**. These suffice to open a nozzle or guide a blade. **Segmentation** assigns a class to every pixel. Only this provides the exact shape and thus leaf area or the point at which a laser should aim.
+
+Effort grows with precision. A label takes a second, a box a few seconds, a clean mask can take minutes. The network also needs longer to compute.
+
+So choose the **simplest** method that is good enough for the action. If you switch a nozzle 25 cm wide, you do not need a pixel-perfect mask.
+
+**Further learning**
+
+- 📖 [PhenoBench](https://arxiv.org/abs/2306.04557) – large dataset of sugar beet and weeds, open access
+- 🌐 [Fundamentals of AI](https://sstiene.github.io/grundlagen_der_ki/) – sister lecture: neural networks and CNNs in detail
 :::
 
-## Models in practice
+## Nobody starts from scratch
 
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
+```{python}
+#| fig-align: center
+pipeline(L)
+```
+
+::: {.kern}
+The loop back to better images is the real work.
+:::
+
+::: {.quelle}
+Own illustration
 :::
 
 ::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
+Training a network from scratch takes millions of images. In practice you start with a **pretrained model**, for example from the YOLO family. It knows edges, surfaces and shapes from everyday images. This knowledge is transferred to the new task, which is called **transfer learning**.
+
+A few hundred to a thousand own images are often enough. During **fine-tuning** the model adapts to crops and weeds. Then comes the most important step, and the one most often skipped: testing on fields the model has **never** seen.
+
+Finally it has to fit on the machine’s computer. To this end it is made smaller, for instance by calculating with less precise numbers (**quantisation**), and its speed is measured where it will run. The red arrow is the real work: collect errors, supply suitable images, train again.
+
+**Further learning**
+
+- 🌐 [Fundamentals of AI](https://sstiene.github.io/grundlagen_der_ki/) – sister lecture: neural networks and CNNs in detail
 :::
 
 ## 7.3 Data {#sec-daten .unterkapitel}
 
+No good AI without good data
 
+## Twelve times the same plant
 
-## Data collection and annotation
+```{python}
+#| fig-align: center
+saison(L)
+```
 
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
+::: {.kern}
+Variety beats quantity.
+:::
+
+::: {.quelle}
+Own drawings
 :::
 
 ::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
+To us this is always the same crop. To a network it is twelve different images. Growth, light, moisture and shadows change colour, size and outline more than the difference between some species. What is missing in the training data the model will not recognise reliably later.
+
+Good **data collection** therefore plans for variety: several sites, varieties, growth stages, times of day and years. A thousand images from one morning count for less than two hundred from twenty days.
+
+Then comes **annotation**: people label every image, usually with tools such as CVAT or Label Studio. This is expensive and error-prone. Define beforehand what counts as a weed. Does volunteer rapeseed? Two people independently labelling the same images quickly show where the rules are unclear.
+
+**Further learning**
+
+- 📖 [PhenoBench](https://arxiv.org/abs/2306.04557) – large dataset of sugar beet and weeds, open access
 :::
 
-## Bias and generalisation
+::: {.notes}
+Question: which row or column would you most likely forget?
+:::
 
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
+## Good in the lab, weak in the field
+
+```{python}
+#| fig-align: center
+transfer(L)
+```
+
+::: {.kern}
+What counts is the field the model does not know yet.
+:::
+
+::: {.quelle}
+Data: @chalmers2026 (one representative experiment); cf. @weyler2024
 :::
 
 ::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
+A study from 2026 trained models on one dataset and tested them on another. In a typical example detection quality fell from 0.67 to 0.41. Both datasets show crops and weeds; only camera, field and labelling differ. Experts call this **domain shift**.
+
+The reason is easy to see. The model learns everything that helps in training, including incidental things such as soil colour or image sharpness. If these change, it loses its footing.
+
+So always test on **unknown** fields and years. If images from the same field are split randomly between training and test, you mainly measure the model’s memory. For this reason the PhenoBench dataset contains a test field that does not occur in training. Ask manufacturers, too, where their figures were measured.
+
+**Further learning**
+
+- 🌐 [Crop–weed visual perception under dataset shift](https://research.chalmers.se/en/publication/554205) – 2026 study, abstract
+- 📖 [PhenoBench](https://arxiv.org/abs/2306.04557) – large dataset of sugar beet and weeds, open access
 :::
 
 ## 7.4 From detection to action {#sec-echtzeit .unterkapitel}
 
+Deciding, hitting, computing
 
+## When does it hoe?
 
-## Latency and speed
+::: {.nl-aufgabe}
+**Task:** Choose a threshold for lettuce and one for cereals. Justify the difference.
+:::
 
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
+::: {.nn-widget data-widget="schwelle"}
+:::
+
+::: {.quelle}
+Simulated model outputs
 :::
 
 ::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
+A network does not say “weed” but “72% weed”. **We** decide from which value the blade hoes. This **threshold** is not a technical detail but a decision about errors.
+
+A low threshold catches almost all weeds and damages crop plants in the process. A high one spares the crop and leaves weeds standing. As long as the two clouds of points overlap, no threshold can avoid both errors. Only a better model moves them further apart.
+
+Where the threshold should lie depends on the farm. With lettuce every lost plant is expensive. In dense cereals one damaged plant hardly matters. And where people are to be detected, the threshold is set so low that the machine stops once too often rather than once too rarely.
 :::
 
-## Computing in the field
+## Does the tool still hit?
 
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
+::: {.nl-aufgabe}
+**Task:** With a distance of 60 cm and a latency of 300 ms, how fast may the machine drive at most?
+:::
+
+::: {.nn-widget data-widget="latenz"}
+:::
+
+::: {.quelle}
+Own calculation
 :::
 
 ::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
+Time passes between image and action: capture, compute, decide, open the valve. The machine does not stand still during this **latency**; it keeps driving. The distance is $s = v \cdot t$. At 5 km/h (1.4 m/s) and 100 ms this is 14 cm.
+
+That is why the camera sits **in front of** the tool. If the distance is larger than the travel during the latency, the machine waits for the remainder and hits. If it is smaller, every reaction comes too late, however good the model is.
+
+A constant delay can be compensated, a **fluctuating** one cannot. If detection takes sometimes 50 and sometimes 150 ms, the tool misses by up to 14 cm at 5 km/h. So the time of capture is stored with each image and used as the starting point. In the lab course you will determine this lead time for a nozzle.
 :::
 
-## Lab course: computer vision
+::: {.notes}
+Solution: 0.6 m / 0.3 s = 2 m/s = 7.2 km/h.
+:::
 
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
+## Large and clever or small and fast?
+
+```{python}
+#| fig-align: center
+rechenleistung(L)
+```
+
+::: {.kern}
+First fast enough, then as good as possible.
+:::
+
+::: {.quelle}
+Example values with a typical curve
 :::
 
 ::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
+There is no data centre in the field. The computer sits in a dustproof housing, gets hot and runs on battery. Small computers with a graphics processor, such as NVIDIA’s Jetson family, are common.
+
+Larger models detect a little better and take much longer. The relationship is not linear: at first more computation brings a lot, later hardly anything. The points in the picture are example values; the shape of the curve is typical. When choosing, the first question is whether the model is **fast enough**, and only among the fast ones which detects best.
+
+Several cameras across the working width share the computing time. Six cameras at 10 images per second each need 60 images per second. Forget that and you choose a model that only works in a test with one camera.
+:::
+
+## In the lab course: from image to nozzle
+
+```{python}
+#| fig-align: center
+graph(L)
+```
+
+::: {.kern}
+Camera, detection, action: three programs you can check one by one.
+:::
+
+::: {.vertiefung}
+In the fifth lab session you rebuild the whole chain with ROS 2. One **node** reads the camera, a second detects tree trunks with a pretrained model, a third calculates the lead time and switches a virtual spray nozzle.
+
+The nodes do not know each other. They exchange messages over **topics**. This has an advantage: you can replace the detection node with another without changing the rest. And you can observe each stage separately when something goes wrong.
+
+Measure the latency first. A typical pitfall is not the model but the time stamp. The names in the picture are simplified and may differ in the lab guide.
+
+**Further learning**
+
+- 🌐 [Course overview with lab sessions](https://sstiene.github.io/agriculture_robotics/) – all six sessions
 :::
 
 ## Chapter 7 at a glance
 
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – summary follows.
-:::
+- **Semantics** says what something is and triggers the action
+- **Choose the method:** as precise as the action requires
+- **Data:** variety beats quantity, test on unknown fields
+- **Threshold:** a decision between two errors
+- **Latency** times speed must be less than the distance to the tool
 
 ::: {.vertiefung}
-*Draft.*
+**Self-check** – can you …
+
+1. explain when segmentation is needed instead of detection?
+2. describe the path from pretrained model to machine?
+3. explain why a test on the same field is misleading?
+4. name the consequences of a low and a high threshold?
+5. calculate how far the machine travels at 8 km/h and 150 ms?
+6. explain why the largest model is often not the best?
+:::
+
+## References {.quellen}
+
+::: {#refs}
 :::

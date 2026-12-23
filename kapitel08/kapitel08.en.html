@@ -34,7 +34,26 @@
       margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
       vertical-align: middle;
     }
-  </style>
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }  </style>
   <link rel="stylesheet" href="kapitel08.en_files/libs/revealjs/dist/theme/quarto-6cea7cacd6d1f5f3b36ead3e09593da4.css">
   <link href="kapitel08.en_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="kapitel08.en_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
@@ -149,7 +168,6 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 </section>
 <section id="learning-objectives" class="slide level2">
 <h2>Learning objectives</h2>
-<!-- DRAFT (06 Dec 2026): slide titles only; content follows once the German draft is final. -->
 <div class="lernziele zweispaltig">
 <p>In this chapter you will learn:</p>
 <ul>
@@ -161,141 +179,204 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 </section>
 <section id="sec-qualitaet" class="slide level2 unterkapitel">
 <h2>8.1 Assessing quality</h2>
+<p>What is good work?</p>
 </section>
 <section id="where-are-we-in-the-cycle" class="slide level2">
 <h2>Where are we in the cycle?</h2>
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>Draft</strong> – the English text will be added once the German version of this slide is final.</p>
-</div>
-</div>
+
+<img data-src="kapitel08.en_files/figure-revealjs/cell-3-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<p>Here the circle closes: measure what has been done and learn from it.</p>
 </div>
 <div class="vertiefung">
-<p><em>Draft – explanation and further-learning links will follow.</em></p>
+<p>Mulcher B from chapter 1 did not notice that it was working badly. This chapter gives it what it lacked: it <strong>assesses its result</strong> and <strong>adapts</strong>. This closes the cycle, and a driving machine becomes one that works autonomously.</p>
+<p>The path has three steps. First it must be clear what “good” means at all and how to measure it. Then comes a control loop that responds to deviations. Finally there is the question of which setting is best overall when goals conflict.</p>
 </div>
 </section>
-<section id="defining-work-quality" class="slide level2">
-<h2>Defining work quality</h2>
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>Draft</strong> – the English text will be added once the German version of this slide is final.</p>
+<section id="how-do-you-recognise-good-work" class="slide level2">
+<h2>How do you recognise good work?</h2>
+
+<img data-src="kapitel08.en_files/figure-revealjs/cell-4-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<p>What is not measured cannot be controlled.</p>
 </div>
-</div>
+<div class="quelle">
+<p>Own schematic illustration</p>
 </div>
 <div class="vertiefung">
-<p><em>Draft – explanation and further-learning links will follow.</em></p>
+<p>An experienced farmer sees at a glance whether the work is good. A machine needs <strong>measurable quantities</strong>. “Cleanly mown” becomes: mean height 6 cm, deviation of at most 1.5 cm, no gap longer than 10 cm. Only with such numbers can you compare, control and document.</p>
+<p>Every operation has its own criteria, and usually two of them conflict. In hoeing the weeds should go and the crop stay intact. In spraying everything should be covered but nothing should drift to the neighbour.</p>
+<p>Pay attention to <strong>what</strong> you measure. A machine optimises exactly the number it is given. If only the mean height counts, it can reach its goal with bare patches and standing tufts.</p>
 </div>
 </section>
-<section id="measuring-online-or-afterwards" class="slide level2">
-<h2>Measuring online or afterwards?</h2>
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>Draft</strong> – the English text will be added once the German version of this slide is final.</p>
+<section id="measure-now-or-later" class="slide level2">
+<h2>Measure now or later?</h2>
+
+<img data-src="kapitel08.en_files/figure-revealjs/cell-5-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<p>Fast measurements control. Precise measurements check the fast ones.</p>
 </div>
-</div>
+<div class="quelle">
+<p>Own illustration</p>
 </div>
 <div class="vertiefung">
-<p><em>Draft – explanation and further-learning links will follow.</em></p>
+<p>Measurements <strong>during</strong> work arrive immediately and in large numbers. They are often indirect: motor current reveals something about the grass but nothing precise about cutting height. For control they are indispensable all the same, because a correction the next day does not help today’s row.</p>
+<p>Measurements <strong>afterwards</strong> are more precise. A drone surveys the whole area, and the folding rule provides a reliable value in a few places. This reference value is called <strong>ground truth</strong>. You need it to check and calibrate the sensor on the implement.</p>
+<p>The two belong together. Measure by hand at twenty randomly chosen points and compare with the camera. If it deviates systematically, correct the sensor and not the blades. Random really means random, otherwise you only measure the nice spots.</p>
 </div>
 </section>
-<section id="example-mulcher-mulching-result" class="slide level2">
-<h2>Example mulcher: mulching result</h2>
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>Draft</strong> – the English text will be added once the German version of this slide is final.</p>
+<section id="is-this-row-well-mown" class="slide level2">
+<h2>Is this row well mown?</h2>
+<div class="nl-aufgabe">
+<p><strong>Task:</strong> Which tolerance would you promise a fruit grower? What percentage does this row reach?</p>
 </div>
+<div class="nn-widget" data-widget="mulchbild">
+
 </div>
+<div class="quelle">
+<p>Simulated measurement</p>
 </div>
 <div class="vertiefung">
-<p><em>Draft – explanation and further-learning links will follow.</em></p>
+<p>The camera behind the mulcher provides a height every ten centimetres. 210 values become one <strong>metric</strong>: the share of the row within tolerance. With a target of 6 cm and a tolerance of 1.5 cm, two gaps remain where the blades failed.</p>
+<p>Move the tolerance. At half a centimetre hardly anything is good, at five almost everything. The row has not changed, only our standard. Metric and tolerance must therefore always be stated together.</p>
+<p>Which tolerance makes sense follows from the purpose. In an orchard the grass should not take water from the trees, so a centimetre does not matter. On a sports field it does. By the way, the mean alone would almost hide the gaps.</p>
 </div>
 </section>
 <section id="sec-regelung" class="slide level2 unterkapitel">
 <h2>8.2 Controlling the process</h2>
+<p>From reading to setting</p>
 </section>
-<section id="control-loops-in-the-work-process" class="slide level2">
-<h2>Control loops in the work process</h2>
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>Draft</strong> – the English text will be added once the German version of this slide is final.</p>
+<section id="the-circle-within-the-circle" class="slide level2">
+<h2>The circle within the circle</h2>
+
+<img data-src="kapitel08.en_files/figure-revealjs/cell-6-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<p>Open-loop control hopes. Closed-loop control checks.</p>
 </div>
-</div>
+<div class="quelle">
+<p>Own illustration</p>
 </div>
 <div class="vertiefung">
-<p><em>Draft – explanation and further-learning links will follow.</em></p>
+<p>A <strong>control loop</strong> continuously compares target and result and changes something until they match. When you drive a car with an eye on the speedometer, you are the controller yourself. For the mulcher the cutting height is the <strong>controlled variable</strong>, and speed, rotor speed and implement height are the <strong>manipulated variables</strong>.</p>
+<p>The difference from open-loop control is the way back. Open-loop control sets something and hopes. Closed-loop control checks. That is why it copes with <strong>disturbances</strong> nobody foresaw, such as denser grass or a slope.</p>
+<p>Compare the picture with the cycle from the beginning: it is the same idea, only faster. The control loop runs in seconds, the big cycle over rows, days and years.</p>
 </div>
 </section>
-<section id="load-limit-control" class="slide level2">
-<h2>Load limit control</h2>
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>Draft</strong> – the English text will be added once the German version of this slide is final.</p>
+<section id="too-sluggish-or-too-nervous" class="slide level2">
+<h2>Too sluggish or too nervous?</h2>
+<div class="nl-aufgabe">
+<p><strong>Task:</strong> Tune the controller well. Then increase the delay to 2 s. What do you have to change?</p>
 </div>
+<div class="nn-widget" data-widget="regelkreis">
+
 </div>
+<div class="quelle">
+<p>Simplified simulation</p>
 </div>
 <div class="vertiefung">
-<p><em>Draft – explanation and further-learning links will follow.</em></p>
+<p>How strongly should the controller react? This is set by the <strong>gain</strong>. If it is small, the mulcher brakes only hesitantly in dense grass and the overload continues. If it is large, it reacts violently, and the speed may oscillate.</p>
+<p>The <strong>delay</strong> is decisive. If the reading arrives two seconds late, the machine controls a past that no longer exists. It is still braking although the load fell long ago, and then accelerates too much. You know the effect from the shower when the hot water takes its time.</p>
+<p>A practical rule follows: first shorten the delay, for instance with a sensor closer to the action. Only then is a higher gain worthwhile. A camera that looks ahead even has a negative delay.</p>
 </div>
 </section>
-<section id="site-specific-operation" class="slide level2">
-<h2>Site-specific operation</h2>
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>Draft</strong> – the English text will be added once the German version of this slide is final.</p>
+<section id="as-fast-as-possible-as-slow-as-necessary" class="slide level2">
+<h2>As fast as possible, as slow as necessary</h2>
+
+<img data-src="kapitel08.en_files/figure-revealjs/cell-7-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<p>The best spot is just before the limit.</p>
 </div>
-</div>
+<div class="quelle">
+<p>Example curve; on the technology: <span class="citation" data-cites="emu2026">Agronomy Research (<a href="#/references" role="doc-biblioref" onclick="">2026</a>)</span></p>
 </div>
 <div class="vertiefung">
-<p><em>Draft – explanation and further-learning links will follow.</em></p>
+<p>In a combine harvester grain losses rise with throughput, slowly at first, then steeply. Drive too slowly and the harvest takes too long. Drive too fast and grain stays in the field. In between lies a narrow range in which the machine is fully used without losing grain. <strong>Load limit control</strong> keeps it there by constantly adjusting the speed.</p>
+<p>Modern combines also set threshing unit, sieves and fan by themselves. The driver specifies the strategy, for example “low losses” or “high throughput”. When it comes to <strong>working</strong>, such machines are among the most advanced in the field, even though someone still sits in the cab.</p>
+<p>The principle can be transferred to the mulcher: motor current limits the speed instead of grain loss. The curve in the picture is an example; its position depends on crop, moisture and machine.</p>
+<p><strong>Further learning</strong></p>
+<ul>
+<li>📖 <a href="https://doi.org/10.15159/AR.26.023">CEMOS AUTOMATIC: field performance and energy efficiency</a> – field trials with a self-adjusting combine harvester (2026)</li>
+<li>🌐 <a href="https://www.claas.com/en-gb/digital-solutions/cemos/cemos-combine-harvesters">CEMOS für Mähdrescher</a> – manufacturer’s page: which settings are adjusted automatically</li>
+</ul>
+</div>
+</section>
+<section id="map-sensor-or-both" class="slide level2">
+<h2>Map, sensor or both?</h2>
+
+<img data-src="kapitel08.en_files/figure-revealjs/cell-8-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<p>The map knows the history, the sensor knows today.</p>
+</div>
+<div class="quelle">
+<p>Simulated maps</p>
+</div>
+<div class="vertiefung">
+<p>Hardly any field is the same everywhere. <strong>Site-specific</strong> work means giving every spot what it needs. There are two sources of information for this.</p>
+<p>The <strong>application map</strong> is made in advance from soil samples, yield maps and satellite images. It knows the history of the field but not last week’s weather. The machine works through it via TC-GEO (chapter 6). The <strong>online sensor</strong> measures today’s condition in passing. It does not know why a plant is pale: is nitrogen missing, or water? More fertiliser helps only in the first case.</p>
+<p>Together they are stronger. The map sets the frame, the sensor corrects within these limits. In the language of the cycle this links the phases plan and adapt.</p>
+<p><strong>Further learning</strong></p>
+<ul>
+<li>🌐 <a href="https://aef-online.org/aef-tour">AEF Tour</a> – TC-GEO and as-applied maps</li>
+</ul>
 </div>
 </section>
 <section id="sec-optimierung" class="slide level2 unterkapitel">
 <h2>8.3 Optimising parameters</h2>
+<p>Resolving conflicting goals</p>
 </section>
-<section id="trade-offs" class="slide level2">
-<h2>Trade-offs</h2>
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>Draft</strong> – the English text will be added once the German version of this slide is final.</p>
+<section id="fast-good-and-economical" class="slide level2">
+<h2>Fast, good and economical?</h2>
+<div class="nl-aufgabe">
+<p><strong>Task:</strong> Move the point onto the front. Which spot does a contractor choose, which a golf course?</p>
 </div>
+<div class="nn-widget" data-widget="pareto">
+
 </div>
+<div class="quelle">
+<p>Simple model with example values</p>
 </div>
 <div class="vertiefung">
-<p><em>Draft – explanation and further-learning links will follow.</em></p>
+<p>You cannot have everything at once. Driving faster covers more area and mulches less well. A higher rotor speed improves the result and costs energy. If all settings are plotted in a diagram, a line forms at the edge, the <strong>Pareto front</strong>. There, one goal can only be improved by making concessions on the other.</p>
+<p>The benefit is tangible. All points <strong>below</strong> the line are needlessly poor: there is a setting that is better in both. Technology can eliminate these losses. Which point <strong>on</strong> the line to choose it cannot decide, because that is a question of priorities.</p>
+<p>Our picture shows two goals. Energy and wear are added as a third and fourth quantity, and then the line has become a surface. Watch how the energy demand changes along the front.</p>
 </div>
 </section>
-<section id="model-based-or-data-driven" class="slide level2">
-<h2>Model-based or data-driven</h2>
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>Draft</strong> – the English text will be added once the German version of this slide is final.</p>
+<section id="calculate-or-try-out" class="slide level2">
+<h2>Calculate or try out?</h2>
+
+<img data-src="kapitel08.en_files/figure-revealjs/cell-9-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<p>Physics provides the frame, data fill the gaps.</p>
 </div>
-</div>
+<div class="quelle">
+<p>Own illustration</p>
 </div>
 <div class="vertiefung">
-<p><em>Draft – explanation and further-learning links will follow.</em></p>
+<p>There are two ways to find good settings. <strong>Model-based</strong>, you describe the process with physics: how much power does a blade need for a given amount of grass? Such models need little data and remain meaningful outside the trials. But they simplify, because wet grass sticks, and no simple formula contains that.</p>
+<p><strong>Data-driven</strong>, you learn from trials and operating data. This captures unexplained effects too but holds only where measurements were made. A model from dry June days knows nothing about a wet October.</p>
+<p>A <strong>digital twin</strong> combines both: it recreates the machine and its work in the computer and is constantly compared with real readings. A thousand settings can be tried in it without risk. What looks good there must then prove itself in the field, with supervision at first.</p>
 </div>
 </section>
 <section id="chapter-8-at-a-glance" class="slide level2">
 <h2>Chapter 8 at a glance</h2>
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>Draft</strong> – summary follows.</p>
-</div>
-</div>
-</div>
+<ul>
+<li><strong>Quality</strong> needs a measurable quantity and a tolerance</li>
+<li><strong>Online measurement</strong> controls, <strong>ground truth</strong> checks</li>
+<li><strong>Control loop:</strong> delay is more dangerous than low gain</li>
+<li><strong>Load limit:</strong> fully used but not overloaded</li>
+<li><strong>Pareto front:</strong> technology removes losses, people set priorities</li>
+</ul>
 <div class="vertiefung">
-<p><em>Draft.</em></p>
+<p><strong>Self-check</strong> – can you …</p>
+<ol type="1">
+<li>state two measurable quantities with tolerances for hoeing?</li>
+<li>explain why ground truth is needed?</li>
+<li>name the controlled variable, manipulated variable and disturbance for the mulcher?</li>
+<li>describe what happens with a long delay and high gain?</li>
+<li>compare application map and online sensor?</li>
+<li>explain what a point below the Pareto front means?</li>
+</ol>
+</div>
+</section>
+<section id="references" class="slide level2 quellen smaller scrollable">
+<h2>References</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-emu2026" class="csl-entry" role="listitem">
+Agronomy Research. 2026. <span>“Impact of the <span>CEMOS AUTOMATIC</span> Intelligent System on the Field Performance and Energy Efficiency of a <span>CLAAS LEXION</span> 770 Combine Harvester.”</span> <em>Agronomy Research</em> 24 (1): 373–84. <a href="https://doi.org/10.15159/AR.26.023">https://doi.org/10.15159/AR.26.023</a>.
+</div>
 </div>
 
 </section>
@@ -517,6 +598,8 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
         ]
       });
     </script>
+    <script src="agrar.js"></script>
+    <script src="qualitaet.js"></script>
     <script src="../kurs.js"></script>
     <script src="widgets.js"></script>
     <script id="quarto-html-after-body" type="application/javascript">

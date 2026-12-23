@@ -1,6 +1,10 @@
 ## Lernziele
 
-<!-- ENTWURF (Stand 06.12.2026): Stichpunkte und geplante Darstellungen. Abbildungen, Erklärtexte (vertiefung) und englische Fassung folgen. -->
+```{python}
+#| include: false
+from sicherheitfig import *
+L = 'de'
+```
 
 ::: {.lernziele .zweispaltig}
 In diesem Kapitel lernen Sie:
@@ -16,192 +20,233 @@ Was schiefgehen kann
 
 ## Einordnung: Wo stehen wir im Kreislauf?
 
-:::: {.columns}
-::: {.column width="52%"}
-- Schwerpunkt dieses Kapitels: **Alle Phasen (Rahmenbedingungen)**
-- Kreislauf: Planen – Fahren – Arbeiten – Ergebnis erfassen – Anpassen
-:::
-::: {.column width="48%"}
-::: {.callout-note appearance="simple" icon=false}
-**🖼 Geplante Darstellung**
+```{python}
+#| fig-align: center
+kreislauf(L, aktiv=[0, 1, 2, 3, 4])
+```
 
-Wiederkehrende Kreislaufgrafik aus Kapitel 1; die Phasen dieses Kapitels farbig hervorgehoben, die übrigen grau.
+::: {.kern}
+Sicherheit gehört in jede Phase, nicht ans Ende.
 :::
-:::
-::::
 
 ::: {.vertiefung}
-**Kernaussage:** Dieses Kapitel vertieft den Kreislauf im Bereich Alle Phasen (Rahmenbedingungen).
+In diesem Bild ist alles farbig, und das ist Absicht. Sicherheit lässt sich nicht als sechste Phase anhängen. Schon beim **Planen** legt man fest, welche Fläche die Maschine nicht verlassen darf. Beim **Fahren** muss sie Menschen erkennen, beim **Arbeiten** drehen sich Messer, und beim **Anpassen** darf sie keine Schutzfunktion lockern.
 
-*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+Das Kapitel geht vom Konkreten zum Allgemeinen: zuerst die Gefahren am Mulcher, dann die Normen, die daraus Regeln machen, zuletzt das Recht. Es gibt einen Überblick und ersetzt keine Rechtsberatung. Der Stand ist Dezember 2026.
 :::
 
-## Gefährdungen durch autonome Maschinen
+## Was kann am Mulcher passieren?
 
-:::: {.columns}
-::: {.column width="52%"}
-- Personen und Tiere im Arbeitsbereich
-- Bewegte Werkzeuge (Mulchwerk, Zapfwelle)
-- Fehlwahrnehmung, Fehlentscheidung
-- Cyberangriffe und Fehlbedienung
+::: {.nl-aufgabe}
+**Aufgabe:** Welche Gefährdung fehlt in der Liste? Schalten Sie dann die Maßnahmen ein und vergleichen Sie.
 :::
-::: {.column width="48%"}
-::: {.callout-note appearance="simple" icon=false}
-**🖼 Geplante Darstellung**
 
-Risikomatrix Schwere × Wahrscheinlichkeit mit eingetragenen Gefährdungen.
+::: {.nn-widget data-widget="risiko"}
 :::
+
+::: {.quelle}
+Lehrbeispiel, keine geprüfte Risikobeurteilung
 :::
-::::
 
 ::: {.vertiefung}
-**Kernaussage:** Neben der Fahrt bergen auch die Werkzeuge Gefahren; Fehlwahrnehmung ist eine neue Gefährdungsart.
+Eine **Risikobeurteilung** steht am Anfang jeder Maschine. Man listet Gefährdungen auf und schätzt für jede, wie **schwer** der Schaden wäre und wie **wahrscheinlich** er ist. Rot heißt: so nicht. Gelb heißt: mindern, soweit es geht. Grün bedeutet vertretbar und nie „ausgeschlossen“.
 
-*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+Achten Sie darauf, was Maßnahmen bewirken. Ein Zusammenstoß mit einem Menschen bleibt tödlich, auch mit Kamera; er wird nur seltener. Ein abgeschlossener Hauptschalter dagegen nimmt der Gefahr beim Reinigen auch die Schwere. Die übliche Reihenfolge lautet: Gefahr durch Konstruktion **vermeiden**, dann technisch **schützen**, erst zuletzt **warnen**.
+
+Neu bei autonomen Maschinen ist die **Fehlwahrnehmung**. Hier ist nichts kaputt, und trotzdem geschieht das Falsche. Die Zahlen in der Matrix sind ein Lehrbeispiel, keine geprüfte Beurteilung.
 :::
 
-## Schutzmaßnahmen
+## Steht sie noch rechtzeitig?
 
-:::: {.columns}
-::: {.column width="52%"}
-- Personen- und Tiererkennung
-- Schutzfelder mit gestaffelten Reaktionen (verlangsamen, halten)
-- Not-Halt am Fahrzeug und per Funk
-- Arbeitsbereich abgrenzen und kennzeichnen
+::: {.nl-aufgabe}
+**Aufgabe:** Der Sensor erkennt Menschen im hohen Gras nur bis 4 m sicher. Wie schnell darf die Maschine fahren?
 :::
-::: {.column width="48%"}
-::: {.callout-note appearance="simple" icon=false}
-**🖼 Geplante Darstellung**
 
-Draufsicht Maschine mit Warn- und Schutzfeld als Zonen; Person nähert sich, Reaktion je Zone.
+::: {.nn-widget data-widget="schutzfeld"}
 :::
+
+::: {.quelle}
+Eigene Rechnung, Beispielwerte
 :::
-::::
 
 ::: {.vertiefung}
-**Kernaussage:** Gestaffelte Schutzfelder und ein zuverlässiger Not-Halt sind der Kern des Sicherheitskonzepts.
+Eine Maschine steht nicht sofort. In der **Reaktionszeit** fährt sie ungebremst weiter, danach folgt der **Bremsweg**: $s = v \cdot t_r + \frac{v^2}{2a}$. Bei 6 km/h, 0,5 s und 2 m/s² sind das 0,8 m und 0,7 m, zusammen gut 1,5 m. Das Tempo geht im Bremsweg **quadratisch** ein. Doppelt so schnell heißt vierfacher Bremsweg.
 
-*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+Daraus ergibt sich das **Schutzfeld**. Betritt es jemand, hält die Maschine an. Davor liegt ein **Warnfeld**, in dem sie langsamer wird. Der Trick dabei: Mit dem Tempo schrumpft auch das nötige Schutzfeld, und oft muss sie gar nicht ganz anhalten.
+
+Der Sensor muss weiter sehen, als das Schutzfeld reicht. Kann er im hohen Gras nur 3 m weit sicher erkennen, bestimmt das die Höchstgeschwindigkeit. Nasses Gras verlängert den Bremsweg zusätzlich.
+:::
+
+::: {.notes}
+Mit 0,5 s, 2 m/s² und Schutzfeld 1,2-fach: 4 m reichen bis etwa 10 km/h (Anhalteweg 3,3 m).
 :::
 
 ## 10.2 Normen {#sec-normen .unterkapitel}
 
 ISO 18497 und funktionale Sicherheit
 
-## ISO 18497:2024
+## Vier Teile, vier Fragen
 
-:::: {.columns}
-::: {.column width="52%"}
-- Teil 1: Gestaltungsgrundsätze und Begriffe
-- Teil 2: Schutzsysteme gegen Hindernisse
-- Teil 3: autonome Betriebszonen
-- Ersetzt die Fassung von 2018
-:::
-::: {.column width="48%"}
-::: {.callout-note appearance="simple" icon=false}
-**🖼 Geplante Darstellung**
+```{python}
+#| fig-align: center
+iso18497(L)
+```
 
-Drei Kästen für die Teile mit je einem Kernbegriff; Zeitachse 2018 → 2024.
+::: {.kern}
+Gestalten, schützen, begrenzen, nachweisen.
 :::
+
+::: {.quelle}
+Eigene Darstellung nach @iso18497
 :::
-::::
 
 ::: {.vertiefung}
-**Kernaussage:** ISO 18497 regelt die Sicherheit hochautomatisierter Landmaschinen von den Begriffen bis zum Betriebsbereich.
+Normen sammeln, worauf sich Fachleute geeinigt haben. Man muss sie nicht befolgen, aber wer sie einhält, kann leichter zeigen, dass seine Maschine sicher ist. Für teilautomatisierte bis autonome Landmaschinen ist **ISO 18497** zuständig. Die Ausgabe von 2024 hat **vier Teile** und ersetzt die Fassung von 2018.
 
-*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+**Teil 1** legt Gestaltungsgrundsätze und Begriffe fest. **Teil 2** behandelt Systeme, die vor Hindernissen schützen. **Teil 3** befasst sich damit, wie eine Maschine in ihrer autonomen Betriebszone bleibt. **Teil 4** beschreibt, wie man prüft und nachweist, dass die Schutzfunktionen wirken.
+
+Die Betriebszone kann körperlich begrenzt sein, etwa durch einen Zaun, oder nur als Linie in der Karte bestehen. Im zweiten Fall hängt alles an der Lokalisierung aus Kapitel 4.
+
+**Weiterlernen**
+
+- 🌐 [ISO 18497-2:2024](https://www.iso.org/standard/82686.html) – Schutz vor Hindernissen, Kurzbeschreibung auf Englisch
+- 🌐 [ISO 18497-3:2024](https://www.iso.org/contents/data/standard/08/26/82687.html) – autonome Betriebszonen, Kurzbeschreibung auf Englisch
+- 🌐 [ISO 18497-4:2024](https://www.iso.org/standard/82688.html) – Verifikation und Validierung, Kurzbeschreibung auf Englisch
 :::
 
-## Funktionale Sicherheit
+## Wie beweist man, dass KI sicher ist?
 
-:::: {.columns}
-::: {.column width="52%"}
-- ISO 25119: funktionale Sicherheit von Landmaschinen-Steuerungen
-- Performance Levels und Diagnosedeckung
-- Herausforderung: KI-basierte Wahrnehmung nachweisen
-:::
-::: {.column width="48%"}
-::: {.callout-note appearance="simple" icon=false}
-**🖼 Geplante Darstellung**
+```{python}
+#| fig-align: center
+nachweis(L)
+```
 
-Schema Sicherheitsfunktion: Sensor → Logik → Aktor mit Diagnose; Fragezeichen beim KI-Baustein.
+::: {.kern}
+KI sieht voraus, einfache Technik sichert ab.
 :::
+
+::: {.quelle}
+Eigene Darstellung
 :::
-::::
 
 ::: {.vertiefung}
-**Kernaussage:** Klassische Sicherheitsnachweise stoßen bei lernenden Wahrnehmungssystemen an Grenzen.
+**Funktionale Sicherheit** fragt nicht, ob etwas gefährlich ist, sondern ob die Schutzfunktion im entscheidenden Moment **funktioniert**. Für die Steuerungen von Landmaschinen beschreibt das die Norm ISO 25119. Je größer das Risiko, desto zuverlässiger muss die Funktion sein, und desto mehr Fehler muss sie selbst erkennen.
 
-*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+Bei einer Schaltleiste lässt sich das zählen. Man drückt sie Millionen Mal und weiß, wie oft sie versagt. Bei einer Kamera mit gelerntem Modell geht das nicht. Es fällt nicht aus, es **irrt** sich, und zwar gerade bei Bildern, an die beim Training niemand gedacht hat: ein Kind im Regencape, ein Mensch, der liegt.
+
+Die Praxis hilft sich mit einer Arbeitsteilung. Die KI macht die Maschine vorausschauend und bequem. Den letzten Schutz übernimmt eine einfache, nachweisbare Funktion: ein Laserscanner, eine Schaltleiste, niedriges Tempo.
+
+**Weiterlernen**
+
+- 📖 [Verordnung (EU) 2023/1230](https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX%3A02023R1230-20260727) – konsolidierter Gesetzestext, Stand Juli 2026
 :::
 
 ## 10.3 Recht {#sec-recht .unterkapitel}
 
-Was ab 2027 gilt
+Stand Dezember 2026, keine Rechtsberatung
 
-## EU-Maschinenverordnung 2023/1230
+## Was ändert sich im Januar 2027?
 
-:::: {.columns}
-::: {.column width="52%"}
-- Gilt ab 20. Januar 2027 und ersetzt die Maschinenrichtlinie
-- Erfasst ausdrücklich autonome mobile Maschinen
-- Anforderungen an selbstlernende Sicherheitsfunktionen
-- Cybersicherheit wird Teil der Sicherheitsanforderungen
-:::
-::: {.column width="48%"}
-::: {.callout-note appearance="simple" icon=false}
-**🖼 Geplante Darstellung**
+```{python}
+#| fig-align: center
+verordnung(L)
+```
 
-Zeitachse Maschinenrichtlinie 2006/42/EG → Verordnung 2023/1230 (20.01.2027); Kästen mit den neuen Themen.
+::: {.quelle}
+Vereinfacht nach @eu2023; @landtag2025
 :::
-:::
-::::
 
 ::: {.vertiefung}
-**Kernaussage:** Die neue Maschinenverordnung bringt verbindliche Anforderungen für autonome Maschinen und KI-basierte Sicherheitsfunktionen.
+Am 20. Januar 2027 löst die **EU-Maschinenverordnung 2023/1230** die Maschinenrichtlinie von 2006 ab. Als Verordnung gilt sie unmittelbar in allen Mitgliedstaaten. Für Maschinen, die vorher in Verkehr gebracht wurden, bleibt die Richtlinie der Maßstab.
 
-*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
-:::
+Erstmals nennt das Gesetz **autonome mobile Maschinen** ausdrücklich. Gemeint sind Maschinen mit einer autonomen Betriebsart, in der alle wesentlichen Sicherheitsfunktionen ohne ständiges Zutun eines Bedieners gewährleistet sind. Die Steuerung muss sie eigenständig erfüllen, auch wenn jemand aus der Ferne eingreift.
 
-## Betrieb, Straße und Haftung
+Strenger wird es für **selbstlernende Sicherheitsfunktionen**. Sicherheitsbauteile, deren Verhalten sich durch maschinelles Lernen entwickelt, brauchen eine Prüfung durch eine unabhängige Stelle. Dazu kommen Vorgaben zum Schutz vor Manipulation. Ein Feldroboter braucht in Deutschland keine besondere Zulassung für das Feld; er ist rechtlich eine Maschine mit CE-Kennzeichnung.
 
-:::: {.columns}
-::: {.column width="52%"}
-- Unbeaufsichtigter Betrieb: wer haftet?
-- Straßenfahrt zwischen Feldern: Straßenverkehrsrecht
-- Aufsichtspflichten des Betreibers
-- Versicherung
-:::
-::: {.column width="48%"}
-::: {.callout-note appearance="simple" icon=false}
-**🖼 Geplante Darstellung**
+**Weiterlernen**
 
-Akteursgrafik Hersteller – Betreiber – Landwirt – Versicherer mit Verantwortungspfeilen.
-:::
-:::
-::::
-
-::: {.vertiefung}
-**Kernaussage:** Rechtsfragen zu Haftung und Straßenfahrt sind noch nicht vollständig geklärt und bremsen den Einsatz.
-
-*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+- 📖 [Verordnung (EU) 2023/1230](https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX%3A02023R1230-20260727) – konsolidierter Gesetzestext, Stand Juli 2026
+- 🌐 [Wikipedia: EU-Maschinenverordnung](https://de.wikipedia.org/wiki/Verordnung_(EU)_2023/1230_(EU-Maschinenverordnung)) – Überblick zum Einstieg
 :::
 
 ::: {.notes}
-Vor der Vorlesung aktuellen Stand zu Straßenverkehrsrecht und Haftung recherchieren.
+Nach dem 20. Januar 2027 die Formulierung „ändert sich“ und die Zeitleiste anpassen.
+:::
+
+## Darf der Roboter über die Straße?
+
+```{python}
+#| fig-align: center
+strasse(L)
+```
+
+::: {.quelle}
+Vereinfacht; @agrarwelt2026
+:::
+
+::: {.vertiefung}
+Auf dem Feld darf eine Maschine mit CE-Kennzeichnung autonom arbeiten. Zwischen zwei Feldern liegt aber oft eine öffentliche Straße, und dort gilt das **Straßenverkehrsrecht**. Deutschland erlaubt seit 2021 autonome Fahrzeuge in genehmigten Bereichen. Diese Regeln sind auf Pkw, Busse und Lieferfahrzeuge zugeschnitten, nicht auf Feldroboter.
+
+Praktisch heißt das heute: Der Roboter fährt auf einem Anhänger mit, oder jemand steuert eine Maschine, die für die Straße zugelassen ist. Das kostet Zeit und Personal und spricht dafür, Flächen zusammenzulegen oder große zusammenhängende Schläge zuerst zu automatisieren.
+
+Auch ein Feldweg kann rechtlich öffentlich sein, wenn ihn jeder benutzen darf. Klären Sie das vor dem ersten Einsatz. Die Rechtslage entwickelt sich weiter; prüfen Sie den Stand, bevor Sie sich darauf verlassen.
+
+**Weiterlernen**
+
+- 🌐 [Wenn der Traktor selbst fährt](https://www.agrarwelt.com/wenn-der-traktor-selbst-faehrt-rechtliche-huerden-in-deutschland/) – rechtliche Hürden, verständlich erklärt
+:::
+
+::: {.notes}
+Vor jeder Vorlesung den Stand im Straßenverkehrsrecht prüfen.
+:::
+
+## Wer haftet, wenn etwas passiert?
+
+```{python}
+#| fig-align: center
+haftung(L)
+```
+
+::: {.kern}
+Dokumentation ist der beste Zeuge.
+:::
+
+::: {.quelle}
+Vereinfacht; @ihk2026. Keine Rechtsberatung.
+:::
+
+::: {.vertiefung}
+Ein autonomer Mulcher schleudert einen Stein gegen ein parkendes Auto. Wer zahlt? Es kommt darauf an. War das Schutztuch falsch konstruiert, trifft es den **Hersteller**. Hat der Betrieb es abmontiert, den **Betreiber**. Hat ein Update die Erkennung verschlechtert, wird es kompliziert.
+
+Hier hat sich 2026 etwas geändert. Seit dem 9. Dezember 2026 gilt in Deutschland ein neues **Produkthaftungsgesetz**. Es zählt Software ausdrücklich zu den Produkten, und zwar für Produkte, die ab diesem Tag auf den Markt kommen. Hersteller haften damit auch für fehlerhafte Software ohne eigenes Verschulden.
+
+Für den Betreiber bleibt genug zu tun: Anleitung beachten, warten, Aufsicht organisieren und den Einsatz **dokumentieren**. Aufgezeichnete Daten helfen später, den Hergang zu klären. Fragen Sie außerdem vor dem Kauf die Versicherung, ob und unter welchen Bedingungen sie den unbeaufsichtigten Betrieb abdeckt.
+
+**Weiterlernen**
+
+- 🌐 [IHK: Neues Produkthaftungsgesetz](https://www.ihk.de/lippe-detmold/hauptnavigation/beraten-und-informieren/innovation-und-digitalisierung/aktuelles2/neue-produkthaftungsrichtlinie-6358044) – was seit Dezember 2026 gilt
 :::
 
 ## Kapitel 10 auf einen Blick
 
-- Werkzeuge und Fehlwahrnehmung sind neue Gefährdungen
-- Gestaffelte Schutzfelder und Not-Halt sind zentral
-- ISO 18497:2024 gliedert sich in drei Teile
-- Ab 20.01.2027 gilt die EU-Maschinenverordnung 2023/1230
+- **Risiko** ist Schwere mal Wahrscheinlichkeit: vermeiden, schützen, warnen
+- **Bremsweg** wächst mit dem Quadrat des Tempos
+- **ISO 18497:2024** hat vier Teile: gestalten, schützen, begrenzen, nachweisen
+- **KI** irrt sich, statt auszufallen: einfache Technik sichert ab
+- **Recht:** Maschinenverordnung ab 20.01.2027, Straße bleibt gesperrt
 
 ::: {.vertiefung}
 **Zur Selbstkontrolle** – können Sie …
 
-1. Welche drei Teile hat ISO 18497:2024?
-2. Was ändert sich durch die Maschinenverordnung für autonome Maschinen?
-3. Warum ist KI-basierte Wahrnehmung schwer sicherheitstechnisch nachzuweisen?
+1. eine Gefährdung am Mulcher nach Schwere und Wahrscheinlichkeit einschätzen?
+2. den Anhalteweg für 8 km/h, 0,5 s und 2 m/s² berechnen?
+3. die vier Teile der ISO 18497:2024 nennen?
+4. erklären, warum KI-Wahrnehmung schwer nachzuweisen ist?
+5. zwei Neuerungen der Maschinenverordnung für autonome Maschinen nennen?
+6. beschreiben, was sich durch das neue Produkthaftungsgesetz für Software ändert?
+:::
+
+## Quellen {.quellen}
+
+::: {#refs}
 :::

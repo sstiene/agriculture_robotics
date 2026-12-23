@@ -1,0 +1,321 @@
+## Learning objectives
+
+```{python}
+#| include: false
+from architekturfig import *
+L = 'en'
+```
+
+::: {.lernziele .zweispaltig}
+In this chapter you will learn:
+
+- [<span class="nr">12.1</span>From use case to requirements](#sec-anforderung)
+- [<span class="nr">12.2</span>Capabilities and building blocks](#sec-bausteine)
+- [<span class="nr">12.3</span>Interfaces](#sec-schnittstellen)
+- [<span class="nr">12.4</span>Integrating step by step](#sec-integration)
+:::
+
+## 12.1 From use case to requirements {#sec-anforderung .unterkapitel}
+
+The task first, then the package
+
+## Where are we in the cycle?
+
+```{python}
+#| fig-align: center
+kreislauf(L, aktiv=[0, 1, 2])
+```
+
+::: {.kern}
+Today we put together what you have so far met separately.
+:::
+
+::: {.vertiefung}
+You know the building blocks: sensors (chapter 3), localisation (chapter 4), and planning and path tracking (chapter 5). None of them mows an alley. Only together, properly connected and suitably tuned, do they complete a job.
+
+You do not have to program the algorithms yourself. But you do have to decide which ones you need, how they fit together and how you recognise that the result is good enough. This chapter shows the way in four steps: requirements, building blocks, interfaces, integration.
+
+We walk through it with the autonomous mulcher. Then you do the same with your group's use case.
+:::
+
+## What exactly should the robot do?
+
+```{python}
+#| fig-align: center
+steckbrief(L)
+```
+
+::: {.kern}
+What cannot be measured cannot be passed.
+:::
+
+::: {.quelle}
+Own example
+:::
+
+::: {.vertiefung}
+“The robot should mow the orchard” is a wish, not a requirement. Nobody can use it to check whether the work is done. A **profile** turns it into five statements: what is the job, where does it take place, which result counts, which limits apply, and when does the robot abort?
+
+A good requirement is **measurable**. “It drives accurately” cannot be checked, “at most 20 cm off track” can. Also describe the **result**, not the technology. “It uses a particle filter” fixes a solution before you know whether you need it.
+
+The **abort** field is forgotten most often. Yet it decides whether the system can be left unattended. The smaller the use case, the better: one alley that works reliably is worth more than a whole orchard on paper.
+:::
+
+## How accurate is accurate enough?
+
+::: {.nl-aufgabe}
+**Task:** At least 80% of the alley should be mown. Which positioning method is good enough under trees?
+:::
+
+::: {.nn-widget data-widget="genauigkeit"}
+:::
+
+::: {.quelle}
+Example values, errors added cautiously, two passes per alley
+:::
+
+::: {.vertiefung}
+Where do the 20 cm come from? From the task. The alley is 2.5 m wide, the mower deck 1.5 m. If the mulcher drives in the middle, 50 cm remain on each side. But it drives each alley twice, once shifted to the left and once to the right, so that a wider strip is mown. With an **offset** of 30 cm, 84% is mown and 20 cm of **tolerance** remain.
+
+This tolerance is set against the possible error. It has two main sources: the robot does not know exactly where it is (**positioning**), and it does not hit the path exactly (**control**). We add the two. That is a cautious calculation, because they often partly cancel out.
+
+In this way the calculation decides on the building block. GNSS without correction is ruled out at once. RTK would be accurate enough, but only under open sky. Under trees it can be far off. With lidar and the map of the trunks it works. The error values are examples; for your robot you have to measure them.
+:::
+
+::: {.notes}
+Solution: an offset of 25 to 30 cm gives 80 to 84%. That leaves 25 to 20 cm; lidar and map (16 cm) are good enough. Discuss: what happens with an offset of 40 cm?
+:::
+
+## 12.2 Capabilities and building blocks {#sec-bausteine .unterkapitel}
+
+Take, tune or write it yourself
+
+## Which capabilities does the mulcher need?
+
+::: {.nl-aufgabe}
+**Task:** The profile applies. What does the first version need, what comes later, what not at all?
+:::
+
+::: {.nn-widget data-widget="faehigkeiten"}
+:::
+
+::: {.quelle}
+Own example
+:::
+
+::: {.vertiefung}
+Between the requirement and the software there is a step that many people skip: the list of **capabilities**. It says what the robot must be able to do, but not yet how. For each capability ask: which line of the profile demands it? If you find none, you do not need it.
+
+This removes things that are technically attractive but contribute nothing. Building a map while driving is not worthwhile if the trunks have already been surveyed. Other capabilities make sense, but only **later**. If you build them in straight away, you end up looking for faults in too many places at once.
+
+The result may be different for your use case. A drone needs no alleys, but a robot in an unknown hall certainly needs a map.
+:::
+
+## Which building block fits?
+
+| Capability | Building block in ROS 2 | Fits if … |
+|---|---|---|
+| Smooth motion estimate | **robot_localization** | wheels and IMU deliver data |
+| Position in the map | **AMCL** | there is a map and a lidar |
+| Building a map | **slam_toolbox** | there is no map yet |
+| Finding a route | **Nav2 planner** | start and goal are known |
+| Following a path | **Regulated Pure Pursuit** | the path is fixed and the speed changes |
+| Stopping in an emergency | **Collision Monitor** | sensors see the close range |
+
+::: {.kern}
+First read what a building block assumes, then what it can do.
+:::
+
+::: {.quelle}
+Selection; @nav2; @macenski2021; @macenski2023
+:::
+
+::: {.vertiefung}
+There are ready-made packages for every capability. You know the theory behind them: **robot_localization** is a Kalman filter, **AMCL** a particle filter (chapter 4). **Regulated Pure Pursuit** is the controller from chapter 5 that slows down in tight curves and close to obstacles. The **Collision Monitor** checks the sensor data directly and bypasses planning and the costmap.
+
+The third column matters more than the name. Every building block assumes something. AMCL without a map is useless. **slam_toolbox** builds two-dimensional maps; in an orchard on a steep slope that may not be enough. So first read what a package **expects**, then what it delivers.
+
+The Collision Monitor reduces the risk but does not replace certified safety technology. The emergency stop must work even if the software crashes (chapter 10).
+
+**Further learning**
+
+- 🌐 [Nav2: odometry with robot_localization](https://docs.nav2.org/setup_guides/odom/setup_robot_localization.html) – inputs and outputs of the filter
+- 🌐 [Nav2: Regulated Pure Pursuit](https://docs.nav2.org/configuration/packages/configuring-regulated-pp.html) – all parameters with default values
+- 🌐 [Nav2: Collision Monitor](https://docs.nav2.org/configuration/packages/configuring-collision-monitor.html) – purpose and parameters
+- 📖 [A Survey of Modern & Capable Mobile Robotics Algorithms in ROS 2](https://arxiv.org/abs/2307.15236) – overview by the developers
+:::
+
+## The software blueprint
+
+```{python}
+#| fig-align: center
+bauplan(L)
+```
+
+::: {.kern}
+We only write what makes our job unique.
+:::
+
+::: {.quelle}
+Own simplified illustration
+:::
+
+::: {.vertiefung}
+An **architecture** shows which parts exist and who sends what to whom. Read the picture from left to right: the sensors deliver data, localisation turns them into a position, Nav2 plans and drives, the chassis executes. Above it sits the **task logic**. It knows the job and decides what happens next.
+
+The colours show where your work lies. The hardware and its drivers **exist**. Localisation and Nav2 are **ready-made packages**, but their parameters must suit the robot and the alley. We write only two parts **ourselves**: the task logic and the small node that switches the mower deck on and off. No package knows our job.
+
+Keep your own parts small and separate them cleanly. The mower node need not know anything about maps. If the mower deck is later replaced by a spray nozzle, only this one node changes.
+
+**Further learning**
+
+- 🌐 [Nav2: navigation concepts](https://docs.nav2.org/concepts/index.html) – terms and structure
+:::
+
+## 12.3 Interfaces {#sec-schnittstellen .unterkapitel}
+
+Where things get stuck in practice
+
+## Six details for every connection
+
+```{python}
+#| fig-align: center
+vertrag(L)
+```
+
+::: {.kern}
+If one detail is wrong, the connection fails, often without an error message.
+:::
+
+::: {.quelle}
+Own example; on delivery: @rosqos2026
+:::
+
+::: {.vertiefung}
+Every arrow in the blueprint is a connection, and every connection is a small **contract**. Publisher and subscriber have to agree on six things: what is the topic called, which type does the message have, which coordinate frame do the values refer to, in which unit are they given, how often do they arrive, and how are they delivered?
+
+**Delivery** (quality of service, QoS) surprises many people. Sensors often publish “best effort”: if one message is lost, the next follows at once. If the subscriber demands “reliable”, i.e. guaranteed delivery, no connection is made. Both are running, but no data flow.
+
+Write down this table for every arrow **before** programming. In groups it is also the dividing line for sharing the work: once the contract is settled, two people can work on both sides independently.
+
+**Further learning**
+
+- 🌐 [ROS 2: Quality of Service](https://docs.ros.org/en/jazzy/Concepts/Intermediate/About-Quality-of-Service-Settings.html) – delivery in detail
+:::
+
+## Four coordinate frames, one chain
+
+```{python}
+#| fig-align: center
+rahmen(L)
+```
+
+::: {.quelle}
+After @meeussen2010 and @nav2
+:::
+
+::: {.vertiefung}
+The lidar reports “obstacle at 2 m, straight ahead”. Straight ahead of what? Of the sensor. To turn this into a point in the orchard, the robot needs a chain of transforms: from the sensor (**laser**) to the robot (**base_link**), from there to the starting point (**odom**) and on to the map (**map**).
+
+Why two references, odom and map? Odometry is **smooth** but drifts. That is ideal for control, because steering does not like jumps. Localisation in the map does **not drift** but corrects itself in jumps. That is right for planning. ROS 2 uses both side by side.
+
+Each link has exactly **one** supplier. If two nodes publish the same transform, the robot jumps back and forth on the display. You measure the last link yourself: if the lidar sits 30 cm in front of the centre but the system says 0, every obstacle appears 30 cm too close and the robot stops too early. If it sits at the rear, the robot stops too late.
+
+**Further learning**
+
+- 🌐 [Nav2: Setting up transforms](https://docs.nav2.org/setup_guides/transformation/setup_transforms.html) – guide with an example
+- 📖 [REP 105: Coordinate Frames for Mobile Platforms](https://reps.openrobotics.org/rep-0105/) – the original convention
+:::
+
+## Everything runs, nothing works. Why?
+
+::: {.nl-aufgabe}
+**Task:** Run the commands and find the cause in each case. Expected: position at 30 Hz.
+:::
+
+::: {.nn-widget data-widget="fehlersuche"}
+:::
+
+::: {.quelle}
+Simplified outputs, own example; on delivery: @rosqos2026
+:::
+
+::: {.vertiefung}
+Three of the four cases look the same: the costmap is empty. Yet the cause is different every time. Guessing does not help, **measuring** does. Three commands reveal most interface faults: who publishes and who listens (`ros2 topic info -v`)? Is the chain of coordinate frames complete (`tf2_echo`)? Do the data arrive often enough (`ros2 topic hz`)?
+
+Work **backwards** through the blueprint from the symptom. If the costmap is empty, check its input first, then the driver. If the robot weaves, check the position before you adjust the controller. A badly tuned controller and a position that arrives too rarely look the same from outside.
+
+Change only **one** thing at a time and measure again. Write down symptom, measurement and cause. In the project report a good fault analysis is worth just as much as a successful drive.
+:::
+
+## 12.4 Integrating step by step {#sec-integration .unterkapitel}
+
+From blueprint to moving robot
+
+## All at once or step by step?
+
+```{python}
+#| fig-align: center
+stufen(L)
+```
+
+::: {.kern}
+Never test two new things at the same time.
+:::
+
+::: {.quelle}
+Own example; limits are example values
+:::
+
+::: {.vertiefung}
+If you connect all building blocks and only then start for the first time, you face many possible sources of error at once. It is better to build the system **in steps**. Each step adds one capability and has a test with a clear limit. Only when it is passed do you move on. If a fault appears afterwards, it is probably in the new part.
+
+Note the order: **emergency stop and stopping come before the first autonomous drive to a goal.** The implement comes last, because a robot that cannot keep its track should not spin blades.
+
+Go through the steps first in **simulation**, then in an open area and finally in the alley. The simulation finds wrong names and frames. Only the field reveals wet grass, slip and tree canopies. The limits in the picture come from the profile and the accuracy calculation.
+:::
+
+## Your use case on one page
+
+::: {.nl-aufgabe}
+**Task:** Fill in the fields with your group. Then swap with another group.
+:::
+
+::: {.nn-widget data-widget="skizze"}
+:::
+
+::: {.vertiefung}
+Now it is your turn. Fill in the six fields with your group; keywords are enough. Start with fields 1 to 3. Only once the requirement contains a number is it worth talking about building blocks.
+
+**Check your sketch with four questions:** could an outsider measure whether the result has been achieved? Does every building block belong to a requirement? Is it clear what you write yourselves? And do you know what you will test first?
+
+This page is the basis of your **architecture sketch**. Then add a blueprint with arrows and the six details for each arrow. The texts are only kept if you save the learning session. The AI tutor (🤖) sees your entries and can ask questions. The decisions are yours.
+:::
+
+## Chapter 12 at a glance
+
+- **Profile:** job, place, result, limits, abort
+- **Requirements** are measurable and follow from the task
+- **Capabilities** first, packages afterwards
+- **Architecture:** existing, tuned or self-written
+- **Interfaces:** six details for every connection
+- **Integration:** one step, one test, then the next
+
+::: {.vertiefung}
+**Self-check** – can you …
+
+1. turn a wish into a measurable requirement?
+2. calculate the permitted track deviation from alley, working width and offset?
+3. explain why the mulcher does not have to build a new map?
+4. state what AMCL and slam_toolbox assume?
+5. show in the blueprint what you write yourself, and give reasons?
+6. name the six details of an interface?
+7. explain why there are both odom and map?
+8. investigate an empty costmap with three commands?
+9. suggest a sensible order of integration?
+:::
+
+## References {.quellen}
+
+::: {#refs}
+:::

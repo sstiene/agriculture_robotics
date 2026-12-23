@@ -1,6 +1,10 @@
 ## Learning objectives
 
-<!-- DRAFT (06 Dec 2026): slide titles only; content follows once the German draft is final. -->
+```{python}
+#| include: false
+from geraetfig import *
+L = 'en'
+```
 
 ::: {.lernziele .zweispaltig}
 In this chapter you will learn:
@@ -12,112 +16,270 @@ In this chapter you will learn:
 
 ## 6.1 ISOBUS basics {#sec-isobus .unterkapitel}
 
-
+The common language of tractor and implement
 
 ## Where are we in the cycle?
 
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
+```{python}
+#| fig-align: center
+kreislauf(L, aktiv=[2])
+```
+
+::: {.kern}
+Now it is about the actual work: the implement.
 :::
 
 ::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
+So far the aim was to bring the machine to the right place. There the real task begins. This chapter focuses on the phase **work** and with it the implement behind or below the vehicle.
+
+For a long time implements were passive: the tractor pulled, the driver made the settings. Today many have their own sensors, computers and drives. They are called **smart implements**; if they go so far as to perceive and decide themselves, they are the robotic implements from chapter 1. How vehicle and implement talk to each other therefore becomes decisive.
 :::
 
-## Why ISOBUS?
+## Four implements, one terminal
 
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
+```{python}
+#| fig-align: center
+terminals(L)
+```
+
+::: {.kern}
+Only what all participants support can be used.
 :::
 
-::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
-:::
-
-## ISOBUS functionalities
-
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
-:::
-
-::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
-:::
-
-## Section control
-
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
+::: {.quelle}
+Own illustration after @aef2020
 :::
 
 ::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
+In the past every manufacturer supplied its own control unit. Anyone working with a baler, sprayer and seed drill had three boxes in the cab and three cables through the window. The standard **ISO 11783**, known as **ISOBUS**, changed that. The implement sends its user interface to the terminal, which displays it.
+
+But a standard on paper is not enough. Manufacturers interpret rules differently. The industry foundation **AEF** therefore tests products and certifies which functions they support. Only what tractor, terminal **and** implement have in common is available in the end.
+
+For autonomous machines this is more than convenience. A robot that speaks ISOBUS can use existing implements, and the farm does not have to buy everything anew.
+
+**Further learning**
+
+- 📖 [AEF: ISOBUS functionalities](https://www.aef-online.org/fileadmin/MEDIA/downloads/2020/AEF_Handfan_en_02.pdf) – compact AEF overview
+:::
+
+## Two worlds on one machine
+
+```{python}
+#| fig-align: center
+bus(L)
+```
+
+::: {.kern}
+ISOBUS connects tractor and implement, ROS 2 connects the robot’s software.
+:::
+
+::: {.quelle}
+Own illustration after @aef2020
+:::
+
+::: {.vertiefung}
+Two worlds meet on autonomous agricultural machines. Agricultural engineering is at home on the **CAN bus**: a robust wire on which all controllers exchange short messages. **ISOBUS** (ISO 11783) builds on it, the common language of tractor and implement. It allows one terminal to operate implements from different manufacturers.
+
+Cameras and lidar deliver much larger amounts of data and need **Ethernet**. In robotics **ROS 2** often runs on top of it. Programs are called nodes there and exchange messages over named channels, the topics. You will work with this in the lab course.
+
+Separating the layers has a practical benefit: you can change the wire without rewriting the application. At the border between the two worlds sits a **gateway** that translates ROS messages into ISOBUS messages. For tractors and carriers this translation is essential; the specialised robot from chapter 2 manages without ISOBUS.
+
+**Further learning**
+
+- 📖 [AEF: ISOBUS functionalities](https://www.aef-online.org/fileadmin/MEDIA/downloads/2020/AEF_Handfan_en_02.pdf) – compact overview
+- 🌐 [Nav2: Navigation Concepts](https://docs.nav2.org/concepts/index.html) – basic terms using navigation as an example
+:::
+
+## From displaying to controlling
+
+```{python}
+#| fig-align: center
+funktionen(L)
+```
+
+::: {.quelle}
+Own illustration after @aef2020; order chosen for teaching
+:::
+
+::: {.vertiefung}
+ISOBUS consists of building blocks, the **functionalities**. The **UT** (universal terminal) displays the implement’s interface. The **TECU** is the tractor’s information desk and reports speed and PTO speed, for example.
+
+Three blocks belong to the **task controller**. **TC-BAS** records totals such as area and amount. **TC-SC** switches sections depending on position. **TC-GEO** controls the rate by location from a map and records what was applied where.
+
+With **TIM** (tractor implement management) the direction is reversed: the implement gives instructions to the tractor. From left to right the technology takes over more and more decisions. The order is a reading aid. Technically the blocks can be combined independently.
+
+**Further learning**
+
+- 📖 [AEF: ISOBUS functionalities](https://www.aef-online.org/fileadmin/MEDIA/downloads/2020/AEF_Handfan_en_02.pdf) – compact AEF overview
+- 🌐 [AEF Tour](https://aef-online.org/aef-tour) – functionalities with explanation and video
+:::
+
+## Sprayed twice in the wedge
+
+::: {.nl-aufgabe}
+**Task:** How many sections do you need so that less than 5% is treated twice?
+:::
+
+::: {.nn-widget data-widget="sectioncontrol"}
+:::
+
+::: {.quelle}
+Own example: 24 m boom, 60 m wedge
+:::
+
+::: {.vertiefung}
+At a slanted field edge the sprayer meets an area that has already been treated. Without **section control** the whole boom stays open until the last strip is reached, and a large triangle is sprayed twice. This costs product, harms the crop and pollutes the environment.
+
+With **sections** each part of the boom switches off separately. In the widget the overlap shrinks at roughly the same rate as the number of sections grows: double them and the red area is halved. With individual nozzles almost nothing remains.
+
+The system needs three things for this: an accurate position, the dimensions of the implement and a map of the area already treated. It must also know the delay of the valves and switch slightly early. Section control was one of the first functions to automate **working** rather than driving.
+
+**Further learning**
+
+- 🌐 [AEF Tour](https://aef-online.org/aef-tour) – functionalities with explanation and video
 :::
 
 ## 6.2 TIM: the implement controls the tractor {#sec-tim .unterkapitel}
 
+Reversal of roles
 
+## The baler takes command
 
-## Tractor implement management
+::: {.nn-widget data-widget="film" data-film="videos/ballenpresse.en" data-inhalt="A round baler forms a bale, asks the tractor to stop, wraps, ejects and lets it drive on."}
+![A round baler forms a bale, asks the tractor to stop, wraps, ejects and lets it drive on.](videos/ballenpresse.en.jpg)
+:::
 
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
+::: {.kern}
+Whoever knows the process should set the pace.
+:::
+
+::: {.quelle}
+Own film; principle after @aef2020
 :::
 
 ::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
+When making round bales the driver always does the same thing: drive, stop, wrap, eject, drive on, hundreds of times a day. Only the baler knows the right moment because it measures the bale diameter. With **TIM** it may tell the tractor itself what to do.
+
+Via TIM an implement can request speed, steering, PTO, hitch and hydraulic valves. The tractor does not obey blindly. Driver and manufacturer set limits, both sides must be certified and authenticate each other, and touching the steering wheel or pedal ends the intervention.
+
+This is an important step for autonomous working. Process knowledge sits in the implement, and with TIM this knowledge can guide the whole machine. The VTE by Krone and Lemken from chapter 1 is built on this idea: the implement controls the drive unit. Incidentally, a low level of automation in driving is enough for this. Remember the two axes from chapter 1.
+
+**Further learning**
+
+- 🌐 [AEF Tour](https://aef-online.org/aef-tour) – functionalities with explanation and video
 :::
 
-## Where does intelligence sit?
+## Who should know what?
 
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
+::: {.nl-aufgabe}
+**Task:** Where does the necessary knowledge sit: in the tractor, the implement or both?
+:::
+
+::: {.nn-widget data-widget="intelligenz"}
 :::
 
 ::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
+There is a boundary between vehicle and implement, and with it responsibility is divided. The vehicle knows position, terrain and obstacles. The implement knows the process: bale size, cutting height, fill level. Some decisions need both. The right speed depends on the load on the implement **and** on the slope.
+
+This division raises an uncomfortable question. If the baler says “drive on” and the tractor runs over a child, who is to blame? A common answer: the implement requests, the vehicle decides. Safety stays with the vehicle. At the same time the tool must also be able to stop, because running blades are still dangerous when the vehicle is stationary.
+
+For machines from a single source the boundary disappears. That simplifies a lot but ties the farm to one manufacturer.
 :::
 
 ## 6.3 Smart implements {#sec-smart .unterkapitel}
 
+Implements that sense and respond
 
+## The hoe takes a look itself
 
-## Camera-guided hoe
+```{python}
+#| fig-align: center
+hacke(L)
+```
 
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
+::: {.kern}
+The tractor drives roughly, the implement works precisely.
+:::
+
+::: {.quelle}
+Own schematic illustration
 :::
 
 ::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
+In hoeing every centimetre counts. Even a good driver cannot keep the blades 3 cm from the plant row for hours. A **camera-guided hoe** takes over the fine steering. The tractor drives roughly right, and a **side-shift frame** compensates for the rest.
+
+It contains a complete **control loop**: measure, compare, adjust, measure again. It runs in the implement and needs only power from the tractor. That is why this machine sits on the left in the grid from chapter 1: little autonomy in driving, more in working.
+
+Some implements go further and hoe **within** the row as well. The camera then has to find every single plant and pull a blade away in time. How fast this can go is limited by image processing. Chapter 7 does the maths.
 :::
 
-## Spot spraying and sensor-based fertilising
+## Spray only where something grows
 
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
+::: {.nl-aufgabe}
+**Task:** At what weed density is spot spraying hardly worthwhile? What does a finer nozzle change?
+:::
+
+::: {.nn-widget data-widget="spot"}
+:::
+
+::: {.quelle}
+Randomly distributed weeds, no safety margin; trial data: @azghadi2025
 :::
 
 ::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
+In **spot spraying** a camera detects weeds and opens only the nozzle above them. How much this saves depends on two things: how dense the weeds are and how finely the nozzles switch. With 3 plants per square metre and patches of 25 cm, a good four fifths of the area remain untreated. With heavy infestation the advantage disappears.
+
+Field trials confirm the relationship. In sugarcane, herbicide use fell by 35% on average at 97% of the effect, and by up to 65% on strips with few weeds. So be wary of advertising claims that do not state the weed density.
+
+The nozzle can also vary the rate. In **sensor-based fertilisation** a sensor measures leaf greenness and the spreader adjusts the dose. There are two ways: immediately by sensor, or from an **application map** prepared in advance (TC-GEO). Chapter 8 compares them.
+
+**Further learning**
+
+- 📖 [Precision Robotic Spot-Spraying](https://arxiv.org/abs/2401.13931) – field trials on 25 ha of sugarcane, open access
 :::
 
-## Example mulcher: load control
+## The mulcher becomes a smart implement
 
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
+::: {.nl-aufgabe}
+**Task:** Compare with and without control. What does the farm gain, what does it lose?
+:::
+
+::: {.nn-widget data-widget="last"}
+:::
+
+::: {.quelle}
+Simulated example values
 :::
 
 ::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
+Our mulcher has everything it needs for **load control**. The motor current shows how hard the blades are working (chapter 3). If it rises, less grass per second should enter the blades, and the easiest way to achieve this is to drive more slowly.
+
+Without control the machine stubbornly drives 5 km/h and overloads the blades in dense sections. With control the speed drops there and rises again afterwards. The row takes a little longer, but the machine does not clog. Short peaks remain possible because the control reacts only once the current is already rising.
+
+This is the TIM principle in miniature: the implement requests the speed. A forward-looking camera could detect dense grass earlier and brake before it causes problems.
 :::
 
 ## Chapter 6 at a glance
 
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – summary follows.
-:::
+- **ISOBUS** is the common language of tractor and implement
+- **Section control** switches off where work is already done
+- **TIM** lets the implement control the tractor
+- **Smart implements** have their own control loop
+- **Load control:** drive more slowly in dense grass
 
 ::: {.vertiefung}
-*Draft.*
+**Self-check** – can you …
+
+1. explain why the AEF certifies implements?
+2. explain the difference between ISOBUS and ROS 2?
+3. distinguish TC-BAS, TC-SC and TC-GEO?
+4. describe the sequence of a baler with TIM?
+5. explain which decisions should stay with the vehicle?
+6. estimate when spot spraying is worthwhile?
+7. sketch load control for the mulcher?
+:::
+
+## References {.quellen}
+
+::: {#refs}
 :::

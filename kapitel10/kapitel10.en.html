@@ -34,7 +34,26 @@
       margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
       vertical-align: middle;
     }
-  </style>
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }  </style>
   <link rel="stylesheet" href="kapitel10.en_files/libs/revealjs/dist/theme/quarto-6cea7cacd6d1f5f3b36ead3e09593da4.css">
   <link href="kapitel10.en_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="kapitel10.en_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
@@ -149,7 +168,6 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 </section>
 <section id="learning-objectives" class="slide level2">
 <h2>Learning objectives</h2>
-<!-- DRAFT (06 Dec 2026): slide titles only; content follows once the German draft is final. -->
 <div class="lernziele zweispaltig">
 <p>In this chapter you will learn:</p>
 <ul>
@@ -161,115 +179,231 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 </section>
 <section id="sec-gefahren" class="slide level2 unterkapitel">
 <h2>10.1 Hazards</h2>
+<p>What can go wrong</p>
 </section>
 <section id="where-are-we-in-the-cycle" class="slide level2">
 <h2>Where are we in the cycle?</h2>
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>Draft</strong> – the English text will be added once the German version of this slide is final.</p>
-</div>
-</div>
+
+<img data-src="kapitel10.en_files/figure-revealjs/cell-3-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<p>Safety belongs in every phase, not at the end.</p>
 </div>
 <div class="vertiefung">
-<p><em>Draft – explanation and further-learning links will follow.</em></p>
+<p>In this picture everything is coloured, and that is intentional. Safety cannot be tacked on as a sixth phase. When <strong>planning</strong> you already define which area the machine must not leave. When <strong>driving</strong> it must recognise people, when <strong>working</strong> blades rotate, and when <strong>adapting</strong> it must not relax any protective function.</p>
+<p>The chapter goes from the concrete to the general: first the hazards of the mulcher, then the standards that turn them into rules, finally the law. It gives an overview and does not replace legal advice. Status: December 2026.</p>
 </div>
 </section>
-<section id="hazards-of-autonomous-machines" class="slide level2">
-<h2>Hazards of autonomous machines</h2>
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>Draft</strong> – the English text will be added once the German version of this slide is final.</p>
+<section id="what-can-happen-with-the-mulcher" class="slide level2">
+<h2>What can happen with the mulcher?</h2>
+<div class="nl-aufgabe">
+<p><strong>Task:</strong> Which hazard is missing from the list? Then switch on the measures and compare.</p>
 </div>
+<div class="nn-widget" data-widget="risiko">
+
 </div>
+<div class="quelle">
+<p>Teaching example, not a verified risk assessment</p>
 </div>
 <div class="vertiefung">
-<p><em>Draft – explanation and further-learning links will follow.</em></p>
+<p>A <strong>risk assessment</strong> stands at the beginning of every machine. Hazards are listed, and for each one you estimate how <strong>severe</strong> the harm would be and how <strong>likely</strong> it is. Red means: not like this. Yellow means: reduce as far as possible. Green means acceptable and never “impossible”.</p>
+<p>Look at what measures achieve. A collision with a person remains fatal even with a camera; it only becomes rarer. A locked main switch, by contrast, also takes the severity out of the hazard during cleaning. The usual order is: <strong>avoid</strong> the hazard by design, then <strong>protect</strong> by technical means, and only last <strong>warn</strong>.</p>
+<p>What is new with autonomous machines is <strong>misperception</strong>. Nothing is broken, and still the wrong thing happens. The numbers in the matrix are a teaching example, not a verified assessment.</p>
 </div>
 </section>
-<section id="protective-measures" class="slide level2">
-<h2>Protective measures</h2>
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>Draft</strong> – the English text will be added once the German version of this slide is final.</p>
+<section id="will-it-stop-in-time" class="slide level2">
+<h2>Will it stop in time?</h2>
+<div class="nl-aufgabe">
+<p><strong>Task:</strong> In tall grass the sensor reliably detects people only up to 4 m. How fast may the machine drive?</p>
 </div>
+<div class="nn-widget" data-widget="schutzfeld">
+
 </div>
+<div class="quelle">
+<p>Own calculation, example values</p>
 </div>
 <div class="vertiefung">
-<p><em>Draft – explanation and further-learning links will follow.</em></p>
+<p>A machine does not stop immediately. During the <strong>reaction time</strong> it continues unbraked, then comes the <strong>braking distance</strong>: <span class="math inline">\(s = v \cdot t_r + \frac{v^2}{2a}\)</span>. At 6 km/h, 0.5 s and 2 m/s² this is 0.8 m and 0.7 m, a good 1.5 m in total. Speed enters the braking distance <strong>squared</strong>. Twice as fast means four times the braking distance.</p>
+<p>This gives the <strong>protective field</strong>. If someone enters it the machine stops. In front of it lies a <strong>warning field</strong> in which it slows down. The trick: the required protective field shrinks with speed, and often the machine does not have to stop completely.</p>
+<p>The sensor must see further than the protective field reaches. If it can only detect reliably up to 3 m in tall grass, that determines the maximum speed. Wet grass lengthens the braking distance further.</p>
 </div>
+<aside class="notes">
+<p>With 0.5 s, 2 m/s² and a protective field of 1.2 times: 4 m is enough up to about 10 km/h (stopping distance 3.3 m).</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="sec-normen" class="slide level2 unterkapitel">
 <h2>10.2 Standards</h2>
+<p>ISO 18497 and functional safety</p>
 </section>
-<section id="iso-184972024" class="slide level2">
-<h2>ISO 18497:2024</h2>
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>Draft</strong> – the English text will be added once the German version of this slide is final.</p>
+<section id="four-parts-four-questions" class="slide level2">
+<h2>Four parts, four questions</h2>
+
+<img data-src="kapitel10.en_files/figure-revealjs/cell-4-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<p>Design, protect, confine, prove.</p>
 </div>
-</div>
+<div class="quelle">
+<p>Own illustration after <span class="citation" data-cites="iso18497">ISO (<a href="#/references" role="doc-biblioref" onclick="">2024</a>)</span></p>
 </div>
 <div class="vertiefung">
-<p><em>Draft – explanation and further-learning links will follow.</em></p>
+<p>Standards collect what experts have agreed on. You do not have to follow them, but if you do, it is easier to show that your machine is safe. For partially automated to autonomous agricultural machinery, <strong>ISO 18497</strong> is the relevant standard. The 2024 edition has <strong>four parts</strong> and replaces the 2018 version.</p>
+<p><strong>Part 1</strong> sets out design principles and terms. <strong>Part 2</strong> covers systems that protect against obstacles. <strong>Part 3</strong> deals with how a machine stays within its autonomous operating zone. <strong>Part 4</strong> describes how to verify and validate that the protective functions work.</p>
+<p>The operating zone may be physically bounded, for example by a fence, or exist only as a line on the map. In the second case everything depends on the localisation from chapter 4.</p>
+<p><strong>Further learning</strong></p>
+<ul>
+<li>🌐 <a href="https://www.iso.org/standard/82686.html">ISO 18497-2:2024</a> – obstacle protection, abstract</li>
+<li>🌐 <a href="https://www.iso.org/contents/data/standard/08/26/82687.html">ISO 18497-3:2024</a> – autonomous operating zones, abstract</li>
+<li>🌐 <a href="https://www.iso.org/standard/82688.html">ISO 18497-4:2024</a> – verification and validation, abstract</li>
+</ul>
 </div>
 </section>
-<section id="functional-safety" class="slide level2">
-<h2>Functional safety</h2>
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>Draft</strong> – the English text will be added once the German version of this slide is final.</p>
+<section id="how-do-you-prove-that-ai-is-safe" class="slide level2">
+<h2>How do you prove that AI is safe?</h2>
+
+<img data-src="kapitel10.en_files/figure-revealjs/cell-5-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<p>AI looks ahead, simple technology provides the safeguard.</p>
 </div>
-</div>
+<div class="quelle">
+<p>Own illustration</p>
 </div>
 <div class="vertiefung">
-<p><em>Draft – explanation and further-learning links will follow.</em></p>
+<p><strong>Functional safety</strong> does not ask whether something is dangerous but whether the protective function <strong>works</strong> at the decisive moment. For the control systems of agricultural machinery this is described by the standard ISO 25119. The greater the risk, the more reliable the function must be, and the more faults it must detect itself.</p>
+<p>With a bumper switch you can count. You press it millions of times and know how often it fails. With a camera and a trained model this is not possible. It does not break, it <strong>errs</strong>, and precisely with images nobody thought of during training: a child in a rain cape, a person lying down.</p>
+<p>In practice the work is divided. AI makes the machine far-sighted and convenient. The last line of protection is a simple, provable function: a laser scanner, a bumper, low speed.</p>
+<p><strong>Further learning</strong></p>
+<ul>
+<li>📖 <a href="https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX%3A02023R1230-20260727">Regulation (EU) 2023/1230</a> – consolidated legal text, as of July 2026 (in German)</li>
+</ul>
 </div>
 </section>
 <section id="sec-recht" class="slide level2 unterkapitel">
 <h2>10.3 Law</h2>
+<p>Status December 2026, not legal advice</p>
 </section>
-<section id="eu-machinery-regulation-20231230" class="slide level2">
-<h2>EU Machinery Regulation 2023/1230</h2>
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>Draft</strong> – the English text will be added once the German version of this slide is final.</p>
-</div>
-</div>
+<section id="what-changes-in-january-2027" class="slide level2">
+<h2>What changes in January 2027?</h2>
+
+<img data-src="kapitel10.en_files/figure-revealjs/cell-6-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="quelle">
+<p>Simplified after <span class="citation" data-cites="eu2023">Europäische Union (<a href="#/references" role="doc-biblioref" onclick="">2023</a>)</span>; <span class="citation" data-cites="landtag2025">Niedersächsischer Landtag (<a href="#/references" role="doc-biblioref" onclick="">2025</a>)</span></p>
 </div>
 <div class="vertiefung">
-<p><em>Draft – explanation and further-learning links will follow.</em></p>
+<p>On 20 January 2027 the <strong>EU Machinery Regulation 2023/1230</strong> replaces the Machinery Directive of 2006. As a regulation it applies directly in all member states. For machines placed on the market before that date the directive remains the benchmark.</p>
+<p>For the first time the law explicitly names <strong>autonomous mobile machinery</strong>. This means machines with an autonomous mode in which all essential safety functions are ensured without permanent interaction by an operator. The control system must fulfil them independently, even if someone intervenes remotely.</p>
+<p>It becomes stricter for <strong>self-evolving safety functions</strong>. Safety components whose behaviour develops through machine learning need assessment by an independent body. There are also requirements for protection against tampering. In Germany a field robot needs no special approval for the field; legally it is a machine with CE marking.</p>
+<p><strong>Further learning</strong></p>
+<ul>
+<li>📖 <a href="https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX%3A02023R1230-20260727">Regulation (EU) 2023/1230</a> – consolidated legal text, as of July 2026 (in German)</li>
+<li>🌐 <a href="https://de.wikipedia.org/wiki/Verordnung_(EU)_2023/1230_(EU-Maschinenverordnung)">Wikipedia: EU Machinery Regulation</a> – introductory overview (in German)</li>
+</ul>
 </div>
+<aside class="notes">
+<p>After 20 January 2027 adapt the wording “changes” and the timeline.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
-<section id="operation-road-and-liability" class="slide level2">
-<h2>Operation, road and liability</h2>
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>Draft</strong> – the English text will be added once the German version of this slide is final.</p>
-</div>
-</div>
+<section id="may-the-robot-cross-the-road" class="slide level2">
+<h2>May the robot cross the road?</h2>
+
+<img data-src="kapitel10.en_files/figure-revealjs/cell-7-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="quelle">
+<p>Simplified; <span class="citation" data-cites="agrarwelt2026"><span class="nocase">agrarwelt.com</span> (<a href="#/references" role="doc-biblioref" onclick="">2026</a>)</span></p>
 </div>
 <div class="vertiefung">
-<p><em>Draft – explanation and further-learning links will follow.</em></p>
+<p>In the field a machine with CE marking may work autonomously. But between two fields there is often a public road, and there <strong>road traffic law</strong> applies. Since 2021 Germany has allowed autonomous vehicles in approved areas. These rules are tailored to cars, buses and delivery vehicles, not to field robots.</p>
+<p>In practice this means today: the robot travels on a trailer, or someone drives a machine that is approved for the road. This costs time and staff and is a reason to consolidate land or to automate large contiguous fields first.</p>
+<p>A farm track may also be legally public if anyone is allowed to use it. Clarify this before the first use. The legal situation continues to develop; check the current status before relying on it.</p>
+<p><strong>Further learning</strong></p>
+<ul>
+<li>🌐 <a href="https://www.agrarwelt.com/wenn-der-traktor-selbst-faehrt-rechtliche-huerden-in-deutschland/">When the tractor drives itself</a> – legal hurdles clearly explained (in German)</li>
+</ul>
+</div>
+<aside class="notes">
+<p>Check the status of road traffic law before every lecture.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="who-is-liable-if-something-happens" class="slide level2">
+<h2>Who is liable if something happens?</h2>
+
+<img data-src="kapitel10.en_files/figure-revealjs/cell-8-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<p>Documentation is the best witness.</p>
+</div>
+<div class="quelle">
+<p>Simplified; <span class="citation" data-cites="ihk2026">IHK Lippe zu Detmold (<a href="#/references" role="doc-biblioref" onclick="">2026</a>)</span>. Not legal advice.</p>
+</div>
+<div class="vertiefung">
+<p>An autonomous mulcher throws a stone against a parked car. Who pays? It depends. If the guard was badly designed, the <strong>manufacturer</strong> is responsible. If the farm removed it, the <strong>operator</strong>. If an update made detection worse, it gets complicated.</p>
+<p>Something changed here in 2026. Since 9 December 2026 a new <strong>Product Liability Act</strong> has applied in Germany. It explicitly counts software as a product, for products placed on the market from that day on. Manufacturers are thus liable for defective software too, regardless of fault.</p>
+<p>The operator still has plenty to do: follow the instructions, maintain, organise supervision and <strong>document</strong> the operation. Recorded data later help to establish what happened. Before buying, also ask your insurer whether and under what conditions it covers unattended operation.</p>
+<p><strong>Further learning</strong></p>
+<ul>
+<li>🌐 <a href="https://www.ihk.de/lippe-detmold/hauptnavigation/beraten-und-informieren/innovation-und-digitalisierung/aktuelles2/neue-produkthaftungsrichtlinie-6358044">Chamber of Commerce: new Product Liability Act</a> – what has applied since December 2026 (in German)</li>
+</ul>
 </div>
 </section>
 <section id="chapter-10-at-a-glance" class="slide level2">
 <h2>Chapter 10 at a glance</h2>
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>Draft</strong> – summary follows.</p>
-</div>
-</div>
-</div>
+<ul>
+<li><strong>Risk</strong> is severity times likelihood: avoid, protect, warn</li>
+<li><strong>Braking distance</strong> grows with the square of speed</li>
+<li><strong>ISO 18497:2024</strong> has four parts: design, protect, confine, prove</li>
+<li><strong>AI</strong> errs instead of failing: simple technology provides the safeguard</li>
+<li><strong>Law:</strong> Machinery Regulation from 20 January 2027, roads remain off limits</li>
+</ul>
 <div class="vertiefung">
-<p><em>Draft.</em></p>
+<p><strong>Self-check</strong> – can you …</p>
+<ol type="1">
+<li>assess a hazard of the mulcher by severity and likelihood?</li>
+<li>calculate the stopping distance for 8 km/h, 0.5 s and 2 m/s²?</li>
+<li>name the four parts of ISO 18497:2024?</li>
+<li>explain why AI perception is hard to prove safe?</li>
+<li>name two innovations of the Machinery Regulation for autonomous machines?</li>
+<li>describe what the new Product Liability Act changes for software?</li>
+</ol>
+</div>
+</section>
+<section id="references" class="slide level2 quellen smaller scrollable">
+<h2>References</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-agrarwelt2026" class="csl-entry" role="listitem">
+<span class="nocase">agrarwelt.com</span>. 2026. <em>Wenn Der Traktor Selbst Fährt: Rechtliche Hürden in Deutschland</em>. <a href="https://www.agrarwelt.com/wenn-der-traktor-selbst-faehrt-rechtliche-huerden-in-deutschland/">https://www.agrarwelt.com/wenn-der-traktor-selbst-faehrt-rechtliche-huerden-in-deutschland/</a>.
+</div>
+<div id="ref-eu2023" class="csl-entry" role="listitem">
+Europäische Union. 2023. <em>Verordnung (EU) 2023/1230 Über Maschinen, Konsolidierte Fassung Vom 27.07.2026</em>. <a href="https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX%3A02023R1230-20260727">https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX%3A02023R1230-20260727</a>.
+</div>
+<div id="ref-ihk2026" class="csl-entry" role="listitem">
+IHK Lippe zu Detmold. 2026. <em>Produkthaftung in Der EU: Umsetzungsgesetz Gilt Ab 9. Dezember 2026</em>. <a href="https://www.ihk.de/lippe-detmold/hauptnavigation/beraten-und-informieren/innovation-und-digitalisierung/aktuelles2/neue-produkthaftungsrichtlinie-6358044">https://www.ihk.de/lippe-detmold/hauptnavigation/beraten-und-informieren/innovation-und-digitalisierung/aktuelles2/neue-produkthaftungsrichtlinie-6358044</a>.
+</div>
+<div id="ref-iso18497" class="csl-entry" role="listitem">
+ISO. 2024. <em><span>ISO</span> 18497-1 Bis -4:2024, Agricultural Machinery and Tractors: Safety of Partially Automated, Semi-Autonomous and Autonomous Machinery</em>. <a href="https://www.iso.org/standard/82688.html">https://www.iso.org/standard/82688.html</a>.
+</div>
+<div id="ref-landtag2025" class="csl-entry" role="listitem">
+Niedersächsischer Landtag. 2025. <em>Niederschrift Der 52. Sitzung Des Ausschusses Für Ernährung, Landwirtschaft Und Verbraucherschutz, 5. Februar 2025</em>. <a href="https://www.landtag-niedersachsen.de/parlamentsdokumente/niederschriften_ausschuesse/19_wp/afelvul/052oe_AfELuV_05.02.2025.pdf">https://www.landtag-niedersachsen.de/parlamentsdokumente/niederschriften_ausschuesse/19_wp/afelvul/052oe_AfELuV_05.02.2025.pdf</a>.
+</div>
 </div>
 
 </section>
@@ -491,6 +625,8 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
         ]
       });
     </script>
+    <script src="agrar.js"></script>
+    <script src="sicherheit.js"></script>
     <script src="../kurs.js"></script>
     <script src="widgets.js"></script>
     <script id="quarto-html-after-body" type="application/javascript">

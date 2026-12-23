@@ -1,113 +1,290 @@
 ## Learning objectives
 
-<!-- DRAFT (06 Dec 2026): slide titles only; content follows once the German draft is final. -->
+```{python}
+#| include: false
+from planungfig import *
+L = 'en'
+```
 
 ::: {.lernziele .zweispaltig}
 In this chapter you will learn:
 
-- [<span class="nr">5.1</span>Covering fields](#sec-abdeckung)
-- [<span class="nr">5.2</span>Path following](#sec-bahn)
+- [<span class="nr">5.1</span>Covering an area](#sec-abdeckung)
+- [<span class="nr">5.2</span>Path tracking](#sec-bahn)
 - [<span class="nr">5.3</span>Mission planning](#sec-mission)
 :::
 
-## 5.1 Covering fields {#sec-abdeckung .unterkapitel}
+## 5.1 Covering an area {#sec-abdeckung .unterkapitel}
 
-
+From field boundary to passes
 
 ## Where are we in the cycle?
 
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
+```{python}
+#| fig-align: center
+kreislauf(L, aktiv=[0, 1])
+```
+
+::: {.kern}
+A job becomes a path, and the path becomes a steering movement.
 :::
 
 ::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
+This chapter connects two phases. When **planning**, the job “mow orchard North” becomes a sequence of passes, turns and charging stops. When **driving**, a controller keeps the machine on this path.
+
+The two are linked. A plan with tight curves is useless if the machine cannot drive them (chapter 2). And precise control helps little if the position is uncertain (chapter 4). The chapter ends with the bigger question of what happens when the plan does not work out.
 :::
 
-## Coverage planning
+## Which direction to drive?
 
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
+::: {.nl-aufgabe}
+**Task:** Find the fastest direction. Does it stay the same when you change the working width?
 :::
 
-::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
+::: {.nn-widget data-widget="bahnen"}
 :::
 
-## Headlands
-
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
-:::
-
-::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
-:::
-
-## 5.2 Path following {#sec-bahn .unterkapitel}
-
-
-
-## Following the row
-
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
+::: {.quelle}
+6 km/h, 24 s per turn, headland neglected; cf. @mier2023
 :::
 
 ::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
+**Coverage planning** looks for passes that cover an area completely with little overlap. The distance between passes follows from the working width. The main free choice is the **direction**, and it determines the number of turns.
+
+The distance driven in the field stays almost the same whichever way you go. The turns, however, cost time, energy and soil protection. The widget assumes 6 km/h and 24 seconds per turn. The direction along the longest edge usually wins because it gives a few long passes.
+
+In practice there are further reasons: on slopes one drives across the gradient to slow erosion, or along it so that the machine does not slide. In orchards and vineyards the rows dictate the direction. Obstacles divide the field into parts that are planned separately.
+
+**Further learning**
+
+- 📖 [Fields2Cover](https://arxiv.org/abs/2210.07838) – open library for headlands, passes, route and turns
 :::
 
-## Pure pursuit
+## Why small fields are expensive
 
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
+```{python}
+#| fig-align: center
+vorgewende(L)
+```
+
+::: {.kern}
+Halving the turning width helps small fields the most.
+:::
+
+::: {.quelle}
+Own calculation, rectangular fields, drawn to scale
 :::
 
 ::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
+The headland is not lost; it is worked separately at the end. But this is where machines turn, manoeuvre and drive repeatedly, so the soil suffers and output falls. With a width of 12 m all round, it takes up a good 17% of an 8 ha field, 33% of 2 ha and 60% of half a hectare.
+
+The calculation: a field of 100 m × 50 m has 5,000 m². Subtracting 12 m all round leaves 76 m × 26 m, i.e. 1,976 m². The rest is headland.
+
+This gives agile, short machines an advantage. If the headland width is halved, it is the small and irregular areas that gain, where large machinery is uneconomical. In orchards a headland at both row ends is usually enough.
+
+**Further learning**
+
+- 📖 [Fields2Cover](https://arxiv.org/abs/2210.07838) – open library for headlands, passes, route and turns
 :::
 
-## Nav2 in the lab course
+## How does it get into the next alley?
 
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
+::: {.nl-aufgabe}
+**Task:** How narrow may the headland be? Compare both routes and both rear lengths.
+:::
+
+::: {.nn-widget data-widget="wende"}
+:::
+
+::: {.quelle}
+Hybrid A\* after @dolgov2010, computed with @sakai2018 (MIT licence); example dimensions
 :::
 
 ::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
+At the end of the row the mulcher has to get around the last tree. To protect the grass cover it drives no curves tighter than a radius of a good 2 m (chapter 2), but the next alley is only 3.5 m away. A simple arc would need more than 4.5 m. So it has to manoeuvre. If it skips one alley the arc fits and it manages without reversing. The skipped alleys are then done on the way back.
+
+**Hybrid A\*** searches for the path. The well-known search algorithm A\* hops from cell to cell. Hybrid A\* instead tries out arcs the vehicle can really drive, forwards and backwards. Every reversal costs penalty points. In the end the cheapest path found wins, not necessarily the best possible one.
+
+Look at the **rear**. With an overhang of 1.3 m the planner only finds a path from 5 m of headland, with 0.6 m already from 3.5 m. The dimensions are example values. For the time we assume 3 km/h and 4 seconds per change of direction.
+
+**Further learning**
+
+- 💻 [PythonRobotics: Hybrid A*](https://github.com/AtsushiSakai/PythonRobotics/tree/master/PathPlanning/HybridAStar) – Python script to try out
+:::
+
+## 5.2 Path tracking {#sec-bahn .unterkapitel}
+
+From plan to steering movement
+
+## Two numbers for steering
+
+```{python}
+#| fig-align: center
+abweichung(L)
+```
+
+::: {.kern}
+How far off, and how skewed? The controller needs to know nothing else.
+:::
+
+::: {.quelle}
+Own schematic illustration
+:::
+
+::: {.vertiefung}
+Two quantities are enough to follow a path. The **cross-track error** $e$ says how far the machine is to the side of the path. The **heading error** $\psi$ says how skewed it is. A controller that only looks at $e$ steers for too long and overshoots. Only with the angle does it know that it is already on its way back.
+
+Where the path comes from makes no difference to the controller. In the arable field it comes from the map and is compared with RTK GNSS. In the orchard, the row detection from chapter 4 delivers distance and angle directly; the target path is then the middle of the alley.
+
+How accurate must it be? For mulching a few centimetres are fine; for hoeing close to the plant every one counts. Also check **which point** of the machine is supposed to stay on the path. For a hoe it is the tool, not the centre of the vehicle.
+:::
+
+## How far to look ahead?
+
+::: {.nl-aufgabe}
+**Task:** Find a good look-ahead for 3 km/h. Does it also work at 10 km/h?
+:::
+
+::: {.nn-widget data-widget="purepursuit"}
+:::
+
+::: {.quelle}
+Simulation with sluggish steering (0.35 s); method after @coulter1992
+:::
+
+::: {.vertiefung}
+**Pure pursuit** imitates how people steer: you look at a point ahead and drive towards it in an arc. If the target point lies at distance $L_d$ and angle $\alpha$, the arc has the curvature $\kappa = \frac{2 \sin\alpha}{L_d}$. The controller repeats this many times per second.
+
+The most important parameter is the **look-ahead distance** $L_d$. If it is small the machine follows closely but becomes unsteady at higher speed because the steering cannot keep up. If it is large it drives smoothly and cuts corners. Many implementations therefore increase $L_d$ with speed.
+
+The method comes from mobile robotics of the 1980s and is still used today, also as a variant in Nav2. It does not account for slip: on a slope the machine permanently drives slightly below the path. An additional control term helps against this.
+
+**Further learning**
+
+- 📖 [Implementation of the Pure Pursuit Path Tracking Algorithm](https://www.ri.cmu.edu/publications/implementation-of-the-pure-pursuit-path-tracking-algorithm/) – Coulter (1992), short and readable
+:::
+
+## Does it work without looking ahead?
+
+::: {.nl-aufgabe}
+**Task:** Make pure pursuit oscillate at 12 km/h. What does Stanley do at the same speed?
+:::
+
+::: {.nn-widget data-widget="stanley"}
+:::
+
+::: {.quelle}
+Simulation with sluggish steering (0.35 s); Stanley after @thrun2006, implementation based on @sakai2018
+:::
+
+::: {.vertiefung}
+The **Stanley controller** is named after the robot car that won the DARPA Grand Challenge in 2005. It does not look ahead but combines exactly the two numbers from before: $\delta = \psi + \arctan\frac{k \cdot e}{v}$. The first part aligns the machine parallel to the path, the second pulls it sideways towards it. Dividing by the speed $v$ makes it steer more gently when driving fast.
+
+What matters is **which point** is controlled. Stanley keeps the **front axle** on the path. In a curve the rear axle then runs on the inside, here by a good 20 cm. Pure pursuit guides the rear axle and is more accurate at low speed with a short look-ahead. At 12 km/h with a short look-ahead, however, it starts to oscillate while Stanley stays calm.
+
+So neither is always better. If the tool is mounted at the rear, the rear axle counts. And every controller must be tuned for the speed at which the work is done.
+
+**Further learning**
+
+- 💻 [PythonRobotics: Stanley Control](https://github.com/AtsushiSakai/PythonRobotics/tree/master/PathTracking/stanley_control) – Python script to try out
+- 💻 [PythonRobotics: Pure Pursuit](https://github.com/AtsushiSakai/PythonRobotics/tree/master/PathTracking/pure_pursuit) – Python script to try out
+:::
+
+## Who does what in Nav2?
+
+```{python}
+#| fig-align: center
+nav2(L)
+```
+
+::: {.kern}
+The planner finds the route, the controller drives it, behaviors help out.
+:::
+
+::: {.quelle}
+Simplified after @nav2
+:::
+
+::: {.vertiefung}
+**Nav2** is the navigation package of ROS 2 you will use in the lab course. It separates the tasks cleanly. The **planner** looks for a route to the goal using the global **costmap**. The **controller** follows this route and avoids obstacles; it looks only at the immediate surroundings. Pure pursuit is one of the possible controllers. The **behaviors** step in when the machine gets stuck.
+
+A **behavior tree** controls the procedure. It is a kind of flow chart made of building blocks such as “plan a route”, “drive it” and “back up if that fails”. It can be changed without reprogramming the rest.
+
+Nav2 is designed for driving from A to B. Covering areas is not part of the core; there are extensions based on Fields2Cover for that. Nav2 knows nothing about the blades. Controlling the work remains our job.
+
+**Further learning**
+
+- 🌐 [Nav2: navigation concepts](https://docs.nav2.org/concepts/index.html) – terms and structure
+- 🌐 [Fields2Cover (ROS)](https://index.ros.org/p/fields2cover) – package and link to the Nav2 extension
 :::
 
 ## 5.3 Mission planning {#sec-mission .unterkapitel}
 
+More than a route
 
+## A working day for the mulcher
 
-## What a mission includes
+```{python}
+#| fig-align: center
+mission(L)
+```
 
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
+::: {.kern}
+The plan does not end at the edge of the field.
+:::
+
+::: {.quelle}
+Own example; on road travel: @agrarwelt2026
 :::
 
 ::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
+A **mission** covers more than the passes in one field. Which area comes first? When is it time to charge? How does the machine get from A to B? In the picture the mulcher works on fields A and B, returns to the farm, charges and finally does field C.
+
+Three things set the limits. **Energy:** what is left in the battery must always be enough for the way back. **Time windows:** after rain the soil is too soft, and during flowering some jobs may only be done at night. **Routes:** as things stand, autonomous field robots in Germany do not drive on public roads by themselves. Often somebody has to move them (chapter 10).
+
+Finding the best order is tricky even with a few fields: three fields give 6 orders, ten fields more than 3.6 million. Programs therefore look for good rather than perfect solutions.
 :::
 
-## Replanning
+## The plan fails. Now what?
 
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
+::: {.nl-aufgabe}
+**Task:** Who decides in these five situations? Give your reasons before showing the solution.
+:::
+
+::: {.nn-widget data-widget="entscheiden"}
 :::
 
 ::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
+No plan survives a day in the field unchanged. It helps to distinguish three levels. The machine solves trifles **by itself**: it avoids and returns. If the conditions change, it **replans**: a different order, an earlier charging stop, skipping a row. In unclear or consequential situations it **asks a human**.
+
+Where the line runs is not a purely technical question. Three considerations help: how certain is the machine? How bad would a mistake be? And can the decision be undone? A skipped row can be done later, a run-over animal cannot.
+
+If the machine asks too often it saves no work. If it asks too rarely it becomes dangerous. Chapter 9 continues this idea with escalation levels and a control centre.
 :::
 
 ## Chapter 5 at a glance
 
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – summary follows.
-:::
+- **Direction** determines the number of turns
+- **Headlands** cost most on small fields
+- **Turning:** skipping an alley avoids manoeuvring
+- **Path tracking** needs cross-track and heading error
+- **Pure pursuit** guides the rear axle, **Stanley** the front axle
+- **Mission:** plan energy, time windows and routes too
 
 ::: {.vertiefung}
-*Draft.*
+**Self-check** – can you …
+
+1. explain which direction makes sense for a long, narrow field?
+2. calculate the headland share for a rectangular field?
+3. show cross-track and heading error in a sketch?
+4. explain what a look-ahead distance that is too small causes?
+5. explain why the mulcher skips an alley when turning?
+6. compare pure pursuit and the Stanley controller?
+7. distinguish planner, controller and behavior tree in Nav2?
+8. give one example each of solving itself, replanning and asking a human?
+:::
+
+## References {.quellen}
+
+::: {#refs}
 :::

@@ -1,6 +1,10 @@
 ## Lernziele
 
-<!-- ENTWURF (Stand 06.12.2026): Stichpunkte und geplante Darstellungen. Abbildungen, Erklärtexte (vertiefung) und englische Fassung folgen. -->
+```{python}
+#| include: false
+from qualitaetfig import *
+L = 'de'
+```
 
 ::: {.lernziele .zweispaltig}
 In diesem Kapitel lernen Sie:
@@ -16,234 +20,259 @@ Was ist gute Arbeit?
 
 ## Einordnung: Wo stehen wir im Kreislauf?
 
-:::: {.columns}
-::: {.column width="52%"}
-- Schwerpunkt dieses Kapitels: **Ergebnis erfassen und Anpassen**
-- Kreislauf: Planen – Fahren – Arbeiten – Ergebnis erfassen – Anpassen
-- Laufendes Beispiel: der Mulcher
-:::
-::: {.column width="48%"}
-::: {.callout-note appearance="simple" icon=false}
-**🖼 Geplante Darstellung**
+```{python}
+#| fig-align: center
+kreislauf(L, aktiv=[3, 4])
+```
 
-Wiederkehrende Kreislaufgrafik aus Kapitel 1; die Phasen dieses Kapitels farbig hervorgehoben, die übrigen grau.
+::: {.kern}
+Hier schließt sich der Kreis: messen, was geschafft ist, und daraus lernen.
 :::
-:::
-::::
 
 ::: {.vertiefung}
-**Kernaussage:** Dieses Kapitel vertieft den Kreislauf im Bereich Ergebnis erfassen und Anpassen.
+Mulcher B aus Kapitel 1 hat nicht gemerkt, dass er schlecht arbeitet. Dieses Kapitel gibt ihm, was ihm fehlte: Er **erfasst sein Ergebnis** und **passt sich an**. Damit schließt sich der Kreislauf, und aus einer fahrenden wird eine autonom arbeitende Maschine.
 
-*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+Der Weg dorthin hat drei Schritte. Zuerst muss klar sein, was „gut“ überhaupt heißt und wie man es misst. Dann folgt eine Regelung, die auf Abweichungen reagiert. Zuletzt geht es um die Frage, welche Einstellung insgesamt die beste ist, wenn sich Ziele widersprechen.
 :::
 
-## Arbeitsqualität definieren
+## Woran erkennt man gute Arbeit?
 
-:::: {.columns}
-::: {.column width="52%"}
-- Hacken: Unkraut entfernt, Kultur unbeschädigt
-- Mulchen: Schnitthöhe, Häckselgrad, keine Lücken
-- Säen: Ablage und Tiefe
-- Spritzen: Abdeckung, Abdrift
-:::
-::: {.column width="48%"}
-::: {.callout-note appearance="simple" icon=false}
-**🖼 Geplante Darstellung**
+```{python}
+#| fig-align: center
+gut_schlecht(L)
+```
 
-Tabelle Verfahren | Qualitätsmerkmal | Messgröße | Sensor.
+::: {.kern}
+Was man nicht misst, kann man nicht regeln.
 :::
+
+::: {.quelle}
+Eigene schematische Darstellung
 :::
-::::
 
 ::: {.vertiefung}
-**Kernaussage:** Arbeitsqualität muss für jedes Verfahren in messbare Größen übersetzt werden.
+Ein erfahrener Landwirt sieht mit einem Blick, ob gut gearbeitet wurde. Eine Maschine braucht **Messgrößen**. „Sauber gemulcht“ wird zu: mittlere Höhe 6 cm, höchstens 1,5 cm Abweichung, keine Lücke über 10 cm Länge. Erst mit solchen Zahlen lässt sich vergleichen, regeln und nachweisen.
 
-*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+Jedes Verfahren hat eigene Merkmale, und meist sind es zwei, die sich widersprechen. Beim Hacken soll das Unkraut weg und die Kultur heil bleiben. Beim Spritzen soll alles bedeckt sein, aber nichts zum Nachbarn treiben.
+
+Achten Sie darauf, **was** Sie messen. Eine Maschine optimiert genau die Zahl, die man ihr gibt. Zählt nur die mittlere Höhe, kann sie ihr Ziel mit kahlen Stellen und stehenden Büscheln erreichen.
 :::
 
-## Online oder nachträglich messen?
+## Sofort messen oder hinterher?
 
-:::: {.columns}
-::: {.column width="52%"}
-- Online: Sensor am Gerät, sofort reagieren
-- Nachträglich: Drohne, Begehung, Stichproben
-- Ground Truth ist oft aufwendig
-- Kennzahlen und Toleranzen festlegen
-:::
-::: {.column width="48%"}
-::: {.callout-note appearance="simple" icon=false}
-**🖼 Geplante Darstellung**
+```{python}
+#| fig-align: center
+zeitachse(L)
+```
 
-Zeitachse Arbeitsgang mit Messpunkten „während“ und „danach“; Beispiel Drohnenbild des Mulchbilds.
+::: {.kern}
+Schnelle Messungen regeln. Genaue Messungen prüfen die schnellen.
 :::
+
+::: {.quelle}
+Eigene Darstellung
 :::
-::::
 
 ::: {.vertiefung}
-**Kernaussage:** Online-Messung erlaubt Regelung, nachträgliche Messung liefert die Referenz zur Bewertung.
+Messungen **während** der Arbeit kommen sofort und in großer Zahl. Sie sind oft indirekt: Der Motorstrom verrät etwas über das Gras, aber nichts Genaues über die Schnitthöhe. Für die Regelung sind sie trotzdem unersetzlich, denn eine Korrektur am nächsten Tag hilft der heutigen Reihe nicht.
 
-*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+Messungen **danach** sind genauer. Eine Drohne überblickt die ganze Fläche, und der Zollstock liefert an wenigen Stellen einen verlässlichen Wert. Diesen Vergleichswert nennt man **Ground Truth**. Man braucht ihn, um den Sensor am Gerät zu prüfen und zu kalibrieren.
+
+Beides gehört zusammen. Messen Sie an zwanzig zufällig gewählten Punkten von Hand nach und vergleichen Sie mit der Kamera. Weicht sie systematisch ab, korrigieren Sie den Sensor und nicht das Mulchwerk. Zufällig heißt wirklich zufällig, sonst misst man nur die schönen Stellen.
 :::
 
-## Beispiel Mulcher: Mulchbild
+## Ist diese Reihe gut gemulcht?
 
-:::: {.columns}
-::: {.column width="52%"}
-- Schnitthöhe per Kamera oder LiDAR hinter dem Gerät
-- Lücken im Mulchbild erkennen
-- Vergleich mit Sollhöhe
+::: {.nl-aufgabe}
+**Aufgabe:** Welche Toleranz würden Sie einem Obstbauern zusagen? Wie viel Prozent erreicht diese Reihe?
 :::
-::: {.column width="48%"}
-::: {.callout-note appearance="simple" icon=false}
-**🖼 Geplante Darstellung**
 
-Kamerabild/Punktwolke hinter dem Mulcher mit eingezeichneter Ist- und Sollhöhe.
+::: {.nn-widget data-widget="mulchbild"}
 :::
+
+::: {.quelle}
+Simulierte Messung
 :::
-::::
 
 ::: {.vertiefung}
-**Kernaussage:** Ein Sensor hinter dem Gerät macht die Arbeitsqualität direkt sichtbar.
+Die Kamera hinter dem Mulcher liefert alle zehn Zentimeter eine Höhe. Aus 210 Werten wird eine **Kennzahl**: der Anteil der Reihe, der innerhalb der Toleranz liegt. Mit 6 cm Sollhöhe und 1,5 cm Toleranz bleiben zwei Lücken übrig, an denen das Mulchwerk versagt hat.
 
-*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+Verschieben Sie die Toleranz. Bei einem halben Zentimeter ist fast nichts mehr gut, bei fünf fast alles. Die Reihe hat sich dabei nicht verändert, nur unser Anspruch. Deshalb gehören Kennzahl und Toleranz immer zusammen genannt.
+
+Welche Toleranz sinnvoll ist, folgt aus dem Zweck. In einer Obstanlage soll das Gras den Bäumen kein Wasser nehmen, da kommt es auf einen Zentimeter nicht an. Auf einem Sportplatz schon. Der Mittelwert allein würde die Lücken übrigens fast verbergen.
 :::
 
 ## 8.2 Prozess regeln {#sec-regelung .unterkapitel}
 
 Vom Messwert zur Einstellung
 
-## Regelkreise im Arbeitsprozess
+## Der Kreis im Kreis
 
-:::: {.columns}
-::: {.column width="52%"}
-- Stellgrößen: Geschwindigkeit, Arbeitstiefe, Drehzahl, Ausbringmenge
-- Regelgröße: Qualitätsmerkmal oder Last
-- Störgrößen: Boden, Bewuchs, Hangneigung
-:::
-::: {.column width="48%"}
-::: {.callout-note appearance="simple" icon=false}
-**🖼 Geplante Darstellung**
+```{python}
+#| fig-align: center
+regelkreisbild(L)
+```
 
-Klassischer Regelkreis mit agrarischen Beschriftungen.
+::: {.kern}
+Eine Steuerung hofft. Eine Regelung schaut nach.
 :::
+
+::: {.quelle}
+Eigene Darstellung
 :::
-::::
 
 ::: {.vertiefung}
-**Kernaussage:** Arbeitsprozesse lassen sich als Regelkreise beschreiben, deren Störgrößen aus dem Feld kommen.
+Ein **Regelkreis** vergleicht laufend Ziel und Ergebnis und verändert so lange etwas, bis beides passt. Fahren Sie Auto mit Blick auf den Tacho, sind Sie selbst der Regler. Beim Mulcher ist die Schnitthöhe die **Regelgröße**, und Tempo, Drehzahl und Gerätehöhe sind die **Stellgrößen**.
 
-*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+Der Unterschied zu einer Steuerung liegt im Rückweg. Eine Steuerung stellt etwas ein und hofft. Eine Regelung schaut nach. Darum kommt sie mit **Störungen** zurecht, die niemand vorhergesehen hat, etwa dichterem Gras oder einem Hang.
+
+Vergleichen Sie das Bild mit dem Kreislauf vom Anfang: Es ist derselbe Gedanke, nur schneller. Der Regelkreis läuft in Sekunden, der große Kreislauf über Reihen, Tage und Jahre.
 :::
 
-## Grenzlastregelung
+## Zu träge oder zu nervös?
 
-:::: {.columns}
-::: {.column width="52%"}
-- Antrieb nahe der Leistungsgrenze betreiben
-- Geschwindigkeit an Last anpassen
-- Bekannt von Mähdreschern und Häckslern
-- Beim Mulcher: Strom als Lastsignal
+::: {.nl-aufgabe}
+**Aufgabe:** Stellen Sie den Regler gut ein. Erhöhen Sie dann die Verzögerung auf 2 s. Was müssen Sie ändern?
 :::
-::: {.column width="48%"}
-::: {.callout-note appearance="simple" icon=false}
-**🖼 Geplante Darstellung**
 
-Zeitreihe: Last schwankt, Geschwindigkeit wird nachgeführt; Vergleich mit konstanter Geschwindigkeit.
+::: {.nn-widget data-widget="regelkreis"}
 :::
+
+::: {.quelle}
+Vereinfachte Simulation
 :::
-::::
 
 ::: {.vertiefung}
-**Kernaussage:** Grenzlastregelung nutzt die Maschine maximal aus, ohne sie zu überlasten.
+Wie stark soll der Regler reagieren? Das legt die **Verstärkung** fest. Ist sie klein, bremst der Mulcher im dichten Gras nur zögerlich, und die Überlast hält an. Ist sie groß, reagiert er heftig, und das Tempo kann hin und her schwingen.
 
-*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+Entscheidend ist die **Verzögerung**. Kommt der Messwert zwei Sekunden zu spät, regelt die Maschine auf eine Vergangenheit, die es nicht mehr gibt. Sie bremst noch, obwohl die Last längst gesunken ist, und gibt dann zu viel Gas. Den Effekt kennen Sie aus der Dusche, wenn das warme Wasser auf sich warten lässt.
+
+Daraus folgt eine praktische Regel: Verkürzen Sie zuerst die Verzögerung, etwa durch einen Sensor näher am Geschehen. Erst dann lohnt sich eine höhere Verstärkung. Eine Kamera, die vorausschaut, hat sogar einen negativen Verzug.
 :::
 
-## Teilflächenspezifisch arbeiten
+## So schnell wie möglich, so langsam wie nötig
 
-:::: {.columns}
-::: {.column width="52%"}
-- Karte oder Online-Sensor bestimmt Sollwert
-- Applikationskarten über TC-GEO
-- Kombination: Karte als Vorgabe, Sensor korrigiert
-:::
-::: {.column width="48%"}
-::: {.callout-note appearance="simple" icon=false}
-**🖼 Geplante Darstellung**
+```{python}
+#| fig-align: center
+grenzlast(L)
+```
 
-Feldkarte mit Zonen unterschiedlicher Sollwerte, darüber gefahrene Spur mit Ist-Werten.
+::: {.kern}
+Die beste Stelle liegt kurz vor der Grenze.
 :::
+
+::: {.quelle}
+Beispielkurve; zur Technik: @emu2026
 :::
-::::
 
 ::: {.vertiefung}
-**Kernaussage:** Teilflächenspezifisches Arbeiten kombiniert Planung (Karte) und Regelung (Sensor).
+Beim Mähdrescher steigen die Kornverluste mit dem Durchsatz, erst langsam, dann steil. Fährt man zu langsam, dauert die Ernte zu lange. Fährt man zu schnell, bleibt Korn auf dem Feld. Dazwischen liegt ein schmaler Bereich, in dem die Maschine ausgelastet ist, ohne zu verlieren. Eine **Grenzlastregelung** hält sie dort, indem sie laufend das Tempo anpasst.
 
-*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+Moderne Mähdrescher stellen darüber hinaus Dreschwerk, Siebe und Gebläse selbst ein. Der Fahrer gibt die Strategie vor, zum Beispiel „wenig Verlust“ oder „hoher Durchsatz“. In puncto **Arbeiten** gehören solche Maschinen zu den fortgeschrittensten auf dem Acker, obwohl noch jemand in der Kabine sitzt.
+
+Das Prinzip lässt sich auf den Mulcher übertragen: Statt Kornverlust begrenzt der Motorstrom das Tempo. Die Kurve im Bild ist ein Beispiel; ihre Lage hängt von Kultur, Feuchte und Maschine ab.
+
+**Weiterlernen**
+
+- 📖 [CEMOS AUTOMATIC: field performance and energy efficiency](https://doi.org/10.15159/AR.26.023) – Feldversuche mit einem selbst einstellenden Mähdrescher (2026), Englisch
+- 🌐 [CEMOS für Mähdrescher](https://www.claas.com/en-gb/digital-solutions/cemos/cemos-combine-harvesters) – Herstellerseite: welche Einstellungen automatisch angepasst werden, Englisch
+:::
+
+## Karte, Sensor oder beides?
+
+```{python}
+#| fig-align: center
+teilflaeche(L)
+```
+
+::: {.kern}
+Die Karte kennt die Geschichte, der Sensor den heutigen Tag.
+:::
+
+::: {.quelle}
+Simulierte Karten
+:::
+
+::: {.vertiefung}
+Kaum ein Feld ist überall gleich. **Teilflächenspezifisch** zu arbeiten heißt, jeder Stelle das zu geben, was sie braucht. Dafür gibt es zwei Informationsquellen.
+
+Die **Applikationskarte** entsteht vorher, aus Bodenproben, Ertragskarten und Satellitenbildern. Sie kennt die Geschichte des Feldes, aber nicht das Wetter der letzten Woche. Die Maschine arbeitet sie über TC-GEO ab (Kapitel 6). Der **Online-Sensor** misst im Vorbeifahren den heutigen Zustand. Er weiß nicht, warum eine Pflanze hell ist: Fehlt Stickstoff oder Wasser? Mehr Dünger hilft nur im ersten Fall.
+
+Zusammen sind sie stärker. Die Karte gibt den Rahmen vor, der Sensor korrigiert innerhalb dieser Grenzen. In der Sprache des Kreislaufs verbindet das die Phasen Planen und Anpassen.
+
+**Weiterlernen**
+
+- 🌐 [AEF Tour](https://aef-online.org/aef-tour) – TC-GEO und Ausbringkarten, Englisch
 :::
 
 ## 8.3 Parameter optimieren {#sec-optimierung .unterkapitel}
 
 Zielkonflikte auflösen
 
-## Zielkonflikte
+## Schnell, gut und sparsam?
 
-:::: {.columns}
-::: {.column width="52%"}
-- Qualität vs. Flächenleistung vs. Energie vs. Verschleiß
-- Schneller fahren: mehr Fläche, schlechtere Qualität
-- Pareto-Front statt einer optimalen Lösung
+::: {.nl-aufgabe}
+**Aufgabe:** Bringen Sie den Punkt auf die Front. Welche Stelle wählt ein Lohnunternehmer, welche ein Golfplatz?
 :::
-::: {.column width="48%"}
-::: {.callout-note appearance="simple" icon=false}
-**🖼 Geplante Darstellung**
 
-Pareto-Diagramm Flächenleistung vs. Qualität mit Punkten für Parameterkombinationen (Python-Grafik, simulierte Daten).
+::: {.nn-widget data-widget="pareto"}
 :::
+
+::: {.quelle}
+Einfaches Rechenmodell mit Beispielwerten
 :::
-::::
 
 ::: {.vertiefung}
-**Kernaussage:** Optimierung bedeutet, einen sinnvollen Kompromiss zwischen widersprüchlichen Zielen zu wählen.
+Alles zugleich geht nicht. Wer schneller fährt, schafft mehr Fläche und mulcht schlechter. Mehr Drehzahl verbessert das Mulchbild und kostet Energie. Trägt man alle Einstellungen in ein Diagramm ein, entsteht am Rand eine Linie, die **Pareto-Front**. Dort lässt sich ein Ziel nur noch verbessern, wenn man beim anderen Abstriche macht.
 
-*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+Der Nutzen ist handfest. Alle Punkte **unterhalb** der Linie sind unnötig schlecht: Es gibt eine Einstellung, die in beidem besser ist. Diese Verluste kann die Technik beseitigen. Welchen Punkt **auf** der Linie man wählt, kann sie nicht entscheiden, denn das ist eine Frage der Prioritäten.
+
+Unser Bild zeigt zwei Ziele. Energie und Verschleiß kommen als dritte und vierte Größe hinzu, und dann ist aus der Linie eine Fläche geworden. Beobachten Sie, wie sich der Energiebedarf entlang der Front verändert.
 :::
 
-## Modellbasiert oder datengetrieben
+## Rechnen oder ausprobieren?
 
-:::: {.columns}
-::: {.column width="52%"}
-- Modellbasiert: physikalisches Prozessmodell
-- Datengetrieben: aus Versuchen und Betriebsdaten lernen
-- Digitaler Zwilling als Simulationsumgebung
-- Online-Anpassung vs. Offline-Optimierung
-:::
-::: {.column width="48%"}
-::: {.callout-note appearance="simple" icon=false}
-**🖼 Geplante Darstellung**
+```{python}
+#| fig-align: center
+modell_daten(L)
+```
 
-Zwei Wege nebeneinander: Modell → Optimierer → Parameter; Daten → ML-Modell → Parameter; Mitte: digitaler Zwilling.
+::: {.kern}
+Physik gibt den Rahmen, Daten füllen die Lücken.
 :::
+
+::: {.quelle}
+Eigene Darstellung
 :::
-::::
 
 ::: {.vertiefung}
-**Kernaussage:** Physikalisches Wissen und Daten ergänzen sich bei der Optimierung.
+Gute Einstellungen findet man auf zwei Wegen. **Modellbasiert** beschreibt man den Prozess mit Physik: Wie viel Leistung braucht ein Messer für eine bestimmte Grasmenge? Solche Modelle brauchen wenig Daten und bleiben auch außerhalb der Versuche sinnvoll. Sie vereinfachen aber, denn nasses Gras klebt, und das steht in keiner einfachen Formel.
 
-*Entwurf – der ausführliche Erklärtext mit Weiterlernen-Links folgt.*
+**Datengetrieben** lernt man aus Versuchen und Betriebsdaten. Das erfasst auch Unerklärtes, gilt jedoch nur dort, wo gemessen wurde. Ein Modell aus trockenen Junitagen weiß nichts über den nassen Oktober.
+
+Ein **digitaler Zwilling** verbindet beides: Er bildet die Maschine und ihre Arbeit im Rechner nach und wird laufend mit echten Messwerten abgeglichen. Darin lassen sich tausend Einstellungen gefahrlos durchspielen. Was dort gut aussieht, muss sich danach auf dem Feld bewähren, zunächst mit Aufsicht.
 :::
 
 ## Kapitel 8 auf einen Blick
 
-- Qualität muss in Messgrößen übersetzt werden
-- Arbeitsprozesse werden als Regelkreise geführt
-- Grenzlastregelung und teilflächenspezifisches Arbeiten sind etablierte Beispiele
-- Optimierung heißt Zielkonflikte abwägen
+- **Qualität** braucht eine Messgröße und eine Toleranz
+- **Online-Messung** regelt, **Ground Truth** prüft
+- **Regelkreis:** Verzögerung ist gefährlicher als schwache Verstärkung
+- **Grenzlast:** ausgelastet, aber nicht überlastet
+- **Pareto-Front:** Technik beseitigt Verluste, der Mensch setzt Prioritäten
 
 ::: {.vertiefung}
 **Zur Selbstkontrolle** – können Sie …
 
-1. Welche Qualitätsmerkmale hat das Mulchen?
-2. Was ist Grenzlastregelung?
-3. Was zeigt eine Pareto-Front?
+1. für das Hacken zwei Messgrößen mit Toleranz angeben?
+2. erklären, wozu man Ground Truth braucht?
+3. Regelgröße, Stellgröße und Störung am Mulcher benennen?
+4. beschreiben, was bei großer Verzögerung und hoher Verstärkung geschieht?
+5. Applikationskarte und Online-Sensor vergleichen?
+6. erklären, was ein Punkt unterhalb der Pareto-Front bedeutet?
+:::
+
+## Quellen {.quellen}
+
+::: {#refs}
 :::

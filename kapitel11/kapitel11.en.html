@@ -34,7 +34,26 @@
       margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
       vertical-align: middle;
     }
-  </style>
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }  </style>
   <link rel="stylesheet" href="kapitel11.en_files/libs/revealjs/dist/theme/quarto-6cea7cacd6d1f5f3b36ead3e09593da4.css">
   <link href="kapitel11.en_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="kapitel11.en_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
@@ -149,7 +168,6 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 </section>
 <section id="learning-objectives" class="slide level2">
 <h2>Learning objectives</h2>
-<!-- DRAFT (06 Dec 2026): slide titles only; content follows once the German draft is final. -->
 <div class="lernziele zweispaltig">
 <p>In this chapter you will learn:</p>
 <ul>
@@ -161,128 +179,217 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
 </section>
 <section id="sec-doku" class="slide level2 unterkapitel">
 <h2>11.1 Documentation</h2>
+<p>Proving what was done</p>
 </section>
 <section id="where-are-we-in-the-cycle" class="slide level2">
 <h2>Where are we in the cycle?</h2>
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>Draft</strong> – the English text will be added once the German version of this slide is final.</p>
-</div>
-</div>
+
+<img data-src="kapitel11.en_files/figure-revealjs/cell-3-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<p>What is recorded today helps plan tomorrow.</p>
 </div>
 <div class="vertiefung">
-<p><em>Draft – explanation and further-learning links will follow.</em></p>
+<p>The cycle closes, now at the level of the whole farm. So far we looked at one operation: plan, drive, work, measure, adjust. Now it is about the season and the bank account. What the machine <strong>records</strong> becomes a proof, an invoice and the basis for the next <strong>plan</strong>.</p>
+<p>Three questions remain for the last chapter: what happens to the data? Does it all pay off? And how does it change the work of the people on the farm?</p>
 </div>
 </section>
-<section id="documentation-and-traceability" class="slide level2">
-<h2>Documentation and traceability</h2>
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>Draft</strong> – the English text will be added once the German version of this slide is final.</p>
-</div>
-</div>
+<section id="the-report-writes-itself" class="slide level2">
+<h2>The report writes itself</h2>
+
+<img data-src="kapitel11.en_files/figure-revealjs/cell-4-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="quelle">
+<p>Example data; <span class="citation" data-cites="aef2020">Agricultural Industry Electronics Foundation (<a href="#/references" role="doc-biblioref" onclick="">2020</a>)</span>; <span class="citation" data-cites="lwk2026">Landwirtschaftskammer Niedersachsen (<a href="#/references" role="doc-biblioref" onclick="">2026</a>)</span></p>
 </div>
 <div class="vertiefung">
-<p><em>Draft – explanation and further-learning links will follow.</em></p>
+<p>An autonomous machine knows anyway where it is, what it is doing and when. It only has to write it down. On the left you see the result as a <strong>map</strong>, on the right as a <strong>table</strong>. Both come from the same readings.</p>
+<p>The standard for this comes from the ISOBUS world. <strong>TC-BAS</strong> records totals per job: area, time and quantity. <strong>TC-GEO</strong> stores the values for each location and turns them into a map.</p>
+<p>For crop protection and fertilising, records are <strong>mandatory</strong> in Germany. Applications of plant protection products must be documented electronically from 1 January 2027. Nobody requires this for mulching, but it is useful all the same. Note the red spot: an honest record also shows what was <strong>not</strong> done.</p>
+<p><strong>Further learning</strong></p>
+<ul>
+<li>📖 <a href="https://www.aef-online.org/fileadmin/MEDIA/downloads/2020/AEF_Handfan_dt_01.pdf">AEF: ISOBUS functionalities</a> – what TC-BAS and TC-GEO record (in German)</li>
+<li>🌐 <a href="https://www.pflanzenschutzdienst-niedersachsen.de/pflanzenschutz/news/29578_Dokumentationspflicht_von_Pflanzenschutzmittel-Anwendungen_Neue_Vorgaben_ab_2026">Chamber of Agriculture Lower Saxony: record keeping</a> – current rules on crop protection (in German)</li>
+</ul>
 </div>
 </section>
-<section id="data-formats-and-fmis" class="slide level2">
-<h2>Data formats and FMIS</h2>
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>Draft</strong> – the English text will be added once the German version of this slide is final.</p>
-</div>
-</div>
+<section id="from-the-field-to-the-office-and-back" class="slide level2">
+<h2>From the field to the office and back</h2>
+
+<img data-src="kapitel11.en_files/figure-revealjs/cell-5-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="quelle">
+<p>Own illustration</p>
 </div>
 <div class="vertiefung">
-<p><em>Draft – explanation and further-learning links will follow.</em></p>
+<p>Recorded data are of little use if they stay on the machine. They move into the <strong>farm software</strong>, known in technical jargon as a farm management information system or <strong>FMIS</strong>. This is where fields, jobs, inputs and results come together.</p>
+<p>So that machines and software from different manufacturers understand each other there is a common file format: <strong>ISO-XML</strong>. It works in both directions. Jobs and application maps go in, completed work comes back. There are also manufacturers’ own interfaces, which are more convenient but only fit each other.</p>
+<p>An example of the return path: row 4 shows tall growth and high current demand three times in a row. The next job plans a lower speed there or comes a week earlier.</p>
+<p><strong>Further learning</strong></p>
+<ul>
+<li>📖 <a href="https://www.aef-online.org/fileadmin/MEDIA/downloads/2020/AEF_Handfan_dt_01.pdf">AEF: ISOBUS functionalities</a> – what TC-BAS and TC-GEO record (in German)</li>
+</ul>
 </div>
 </section>
-<section id="data-sovereignty" class="slide level2">
-<h2>Data sovereignty</h2>
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>Draft</strong> – the English text will be added once the German version of this slide is final.</p>
-</div>
-</div>
+<section id="who-owns-the-data" class="slide level2">
+<h2>Who owns the data?</h2>
+
+<img data-src="kapitel11.en_files/figure-revealjs/cell-6-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="quelle">
+<p>Simplified after <span class="citation" data-cites="praxisagrar2025">Praxis-Agrar (<a href="#/references" role="doc-biblioref" onclick="">2025</a>)</span></p>
 </div>
 <div class="vertiefung">
-<p><em>Draft – explanation and further-learning links will follow.</em></p>
+<p>The surprising answer: legally, nobody. In Germany there is no ownership of data as there is of a tractor. What matters is who may <strong>use</strong> them and pass them on.</p>
+<p>Since 12 September 2025 this has been governed by the <strong>EU Data Act</strong>. Anyone who uses a connected machine may access the data generated in the process and have them passed on to third parties, such as advisers or other software. The manufacturer needs a <strong>contract</strong> with the user for its own use.</p>
+<p>Why does this matter? Yield maps reveal a lot about a farm, for example before lease negotiations. Anyone who fears that their data will end up somewhere switches recording off. So before buying, read what the contract says about data. This is an overview, not legal advice.</p>
+<p><strong>Further learning</strong></p>
+<ul>
+<li>🌐 <a href="https://www.praxis-agrar.de/pflanze/ackerbau/digitalisierung/eu-data-act-neue-chancen-fuer-agrarbetriebe">Praxis-Agrar: EU Data Act</a> – what changes for farms (in German)</li>
+</ul>
 </div>
+<aside class="notes">
+<p>Status December 2026. Check before the lecture.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="sec-wirtschaft" class="slide level2 unterkapitel">
 <h2>11.2 Economics</h2>
+<p>Does it pay off?</p>
 </section>
-<section id="cost-comparison" class="slide level2">
-<h2>Cost comparison</h2>
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>Draft</strong> – the English text will be added once the German version of this slide is final.</p>
+<section id="when-does-the-robot-pay-off" class="slide level2">
+<h2>When does the robot pay off?</h2>
+<div class="nl-aufgabe">
+<p><strong>Task:</strong> What lowers the cost more: half the price, twice the area or no supervision?</p>
 </div>
+<div class="nn-widget" data-widget="kosten">
+
 </div>
+<div class="quelle">
+<p>Example calculation, assumptions under “Learn more”; cf. <span class="citation" data-cites="lowenberg2021"><span class="nocase">Lowenberg-DeBoer et al.</span> (<a href="#/references" role="doc-biblioref" onclick="">2021</a>)</span></p>
 </div>
 <div class="vertiefung">
-<p><em>Draft – explanation and further-learning links will follow.</em></p>
+<p>A robot costs money even when it stands in the shed. These <strong>fixed costs</strong> are spread over the area worked. At 50 ha per year they are crushing, at 300 ha barely visible. That is why the blue curve first falls steeply and then flattens out.</p>
+<p><strong>The assumptions of the calculation:</strong> 8 years of use without residual value, 4% interest on half the purchase price, 5% maintenance per year, 6 €/ha energy, 0.5 ha/h output, 25 € hourly wage for supervision. Mulching the same area several times counts several times. All values are examples, not market prices.</p>
+<p>Move <strong>supervision</strong> to 100%. Wages alone then cost 50 €/ha and the advantage disappears. A study from Britain reaches the same conclusion for small and medium-sized farms. Not included is what the farm manager’s freed-up time is worth and whether anyone would be available to drive at all.</p>
+<p><strong>Further learning</strong></p>
+<ul>
+<li>📖 <a href="https://uknowledge.uky.edu/agecon_facpub/27">Lessons to be learned in adoption of autonomous equipment for field crops</a> – why supervision and rules decide the benefit</li>
+<li>📖 <a href="https://doi.org/10.1016/j.atech.2022.100110">Economically optimal farmer supervision of crop robots</a> – how much supervision pays off, open access</li>
+</ul>
 </div>
 </section>
-<section id="fleet-size" class="slide level2">
-<h2>Fleet size</h2>
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>Draft</strong> – the English text will be added once the German version of this slide is final.</p>
+<section id="how-many-machines-do-i-need" class="slide level2">
+<h2>How many machines do I need?</h2>
+<div class="nl-aufgabe">
+<p><strong>Task:</strong> Two days are lost to rain. How does the fleet change, and what could you do instead?</p>
 </div>
+<div class="nn-widget" data-widget="flotte">
+
 </div>
+<div class="quelle">
+<p>Own calculation, example values</p>
 </div>
 <div class="vertiefung">
-<p><em>Draft – explanation and further-learning links will follow.</em></p>
+<p>Field work has a <strong>time window</strong>. Weeds must be small, the soil dry, harvest is approaching. The calculation is short: area divided by days times hours times output, then round up.</p>
+<p>The interesting part is what you can change. If you let machines work 20 hours a day instead of 10, you need half as many. This is precisely an advantage of autonomous technology, provided noise, dew and animal welfare allow it. For mulching there is much to be said against the night, because hedgehogs and other animals are out and about.</p>
+<p>Many small machines have another advantage. If one of eight fails, an eighth of the output is missing. If the single large one fails, everything stops. In return the effort of supervision rises (chapter 9). Also subtract rainy days and charging times.</p>
 </div>
 </section>
 <section id="sec-ausblick" class="slide level2 unterkapitel">
 <h2>11.3 Acceptance and outlook</h2>
+<p>What comes next?</p>
 </section>
-<section id="acceptance-and-work-organisation" class="slide level2">
-<h2>Acceptance and work organisation</h2>
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>Draft</strong> – the English text will be added once the German version of this slide is final.</p>
-</div>
-</div>
+<section id="what-does-the-farmer-do-all-day-then" class="slide level2">
+<h2>What does the farmer do all day then?</h2>
+
+<img data-src="kapitel11.en_files/figure-revealjs/cell-7-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="quelle">
+<p>Own example, not a survey</p>
 </div>
 <div class="vertiefung">
-<p><em>Draft – explanation and further-learning links will follow.</em></p>
+<p>Today someone sits on the tractor for nine hours. With robots the day begins with an inspection round, then there is time to work on trees and fruit. At half past ten a machine reports a fault, and someone goes there. The mulchers keep working, even during the lunch break.</p>
+<p>The picture is an example and shows a good side. The other side: you are never quite finished, the phone can always ring. Monotonous hours disappear, while troubleshooting and planning are added. Autonomous technology <strong>shifts</strong> work rather than abolishing it.</p>
+<p>Whether farms accept it depends above all on <strong>trust</strong>. Trust grows with understandable behaviour: a machine that says why it has stopped is more likely to be accepted than one that stays silent. Neighbours and walkers also want to know what is driving there.</p>
 </div>
+<aside class="notes">
+<p>Discussion: would you want to swap to this day?</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
-<section id="outlook" class="slide level2">
-<h2>Outlook</h2>
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>Draft</strong> – the English text will be added once the German version of this slide is final.</p>
+<section id="where-is-this-heading" class="slide level2">
+<h2>Where is this heading?</h2>
+
+<img data-src="kapitel11.en_files/figure-revealjs/cell-8-output-1.svg" class="quarto-figure quarto-figure-center r-stretch"><div class="kern">
+<p>The cycle remains, with more participants.</p>
 </div>
-</div>
+<div class="quelle">
+<p>Own illustration</p>
 </div>
 <div class="vertiefung">
-<p><em>Draft – explanation and further-learning links will follow.</em></p>
+<p>So far one machine usually works on one task. The next step is <strong>cooperation</strong>. A drone flies ahead and sees where grass is tall or weeds are growing. An AI agent turns this into a suggestion: which machine, where, in what order. A human checks and decides. Ground robots carry it out and report back.</p>
+<p>You will recognise the cycle, only spread over several participants. Everything from this course returns in it: localisation, perception, implement control, quality measurement, faults and safety.</p>
+<p>Much of this is open: how do machines from different manufacturers agree? How does an agent’s suggestion remain understandable? And how do you prove safety for a whole system? Such questions are also being researched on university test fields. Perhaps one of them will be your thesis.</p>
 </div>
+<aside class="notes">
+<p>An own photo of the test field would fit here.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="chapter-11-at-a-glance" class="slide level2">
 <h2>Chapter 11 at a glance</h2>
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p><strong>Draft</strong> – summary follows.</p>
-</div>
-</div>
-</div>
+<ul>
+<li><strong>Records:</strong> who, when, where, what, how much, including what was skipped</li>
+<li><strong>Cycle:</strong> today’s work becomes tomorrow’s plan</li>
+<li><strong>Data Act:</strong> users have access, manufacturers need a contract</li>
+<li><strong>Cost</strong> depends on utilisation and supervision</li>
+<li><strong>Work</strong> shifts: less driving, more deciding</li>
+</ul>
 <div class="vertiefung">
-<p><em>Draft.</em></p>
+<p><strong>Self-check</strong> – can you …</p>
+<ol type="1">
+<li>say which data an operation delivers and what they are for?</li>
+<li>describe the path of the data from the machine to the next job?</li>
+<li>explain what the Data Act allows the user of a machine?</li>
+<li>explain why the cost per hectare falls with area?</li>
+<li>calculate the fleet size for 30 ha in 4 days at 12 h/day and 0.5 ha/h?</li>
+<li>describe how the farmer’s role changes?</li>
+</ol>
+</div>
+</section>
+<section id="references" class="slide level2 quellen smaller scrollable">
+<h2>References</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-aef2020" class="csl-entry" role="listitem">
+Agricultural Industry Electronics Foundation. 2020. <em>AEF ISOBUS: Funktionalitäten Im Überblick</em>. <a href="https://www.aef-online.org/fileadmin/MEDIA/downloads/2020/AEF_Handfan_dt_01.pdf">https://www.aef-online.org/fileadmin/MEDIA/downloads/2020/AEF_Handfan_dt_01.pdf</a>.
+</div>
+<div id="ref-lwk2026" class="csl-entry" role="listitem">
+Landwirtschaftskammer Niedersachsen. 2026. <em>Dokumentationspflicht von Pflanzenschutzmittel-Anwendungen: Neue Vorgaben Ab 2026</em>. <a href="https://www.pflanzenschutzdienst-niedersachsen.de/pflanzenschutz/news/29578_Dokumentationspflicht_von_Pflanzenschutzmittel-Anwendungen_Neue_Vorgaben_ab_2026">https://www.pflanzenschutzdienst-niedersachsen.de/pflanzenschutz/news/29578_Dokumentationspflicht_von_Pflanzenschutzmittel-Anwendungen_Neue_Vorgaben_ab_2026</a>.
+</div>
+<div id="ref-lowenberg2021" class="csl-entry" role="listitem">
+<span class="nocase">Lowenberg-DeBoer, James, Karl Behrendt, Melf-Hinrich Ehlers, Carl Dillon, Andreas Gabriel, et al.</span> 2021. <span>“Lessons to Be Learned in Adoption of Autonomous Equipment for Field Crops.”</span> <em>Applied Economic Perspectives and Policy</em>. <a href="https://uknowledge.uky.edu/agecon_facpub/27">https://uknowledge.uky.edu/agecon_facpub/27</a>.
+</div>
+<div id="ref-praxisagrar2025" class="csl-entry" role="listitem">
+Praxis-Agrar. 2025. <em>EU Data Act: Neue Chancen Für Agrarbetriebe</em>. <a href="https://www.praxis-agrar.de/pflanze/ackerbau/digitalisierung/eu-data-act-neue-chancen-fuer-agrarbetriebe">https://www.praxis-agrar.de/pflanze/ackerbau/digitalisierung/eu-data-act-neue-chancen-fuer-agrarbetriebe</a>.
+</div>
 </div>
 
 </section>
@@ -504,6 +611,8 @@ Prof.&nbsp;Dr.&nbsp;Stefan Stiene · Osnabrück University of Applied Sciences
         ]
       });
     </script>
+    <script src="agrar.js"></script>
+    <script src="betrieb.js"></script>
     <script src="../kurs.js"></script>
     <script src="widgets.js"></script>
     <script id="quarto-html-after-body" type="application/javascript">

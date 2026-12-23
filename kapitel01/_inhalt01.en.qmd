@@ -1,158 +1,537 @@
 ## Learning objectives
 
-<!-- DRAFT (06 Dec 2026): slide titles only; content follows once the German draft is final. -->
+```{python}
+#| include: false
+from einfuehrungfig import *
+L = 'en'
+```
 
 ::: {.lernziele .zweispaltig}
 In this chapter you will learn:
 
-- [<span class="nr">1.1</span>Why agricultural robotics?](#sec-motivation)
-- [<span class="nr">1.2</span>System classes and market](#sec-systeme)
+- [<span class="nr">1.1</span>Driving is not yet working](#sec-motivation)
+- [<span class="nr">1.2</span>Systems and market](#sec-systeme)
 - [<span class="nr">1.3</span>Levels of autonomy](#sec-autonomie)
 - [<span class="nr">1.4</span>The cycle as a common thread](#sec-kreislauf)
 :::
 
-## 1.1 Why agricultural robotics? {#sec-motivation .unterkapitel}
+## 1.1 Driving is not yet working {#sec-motivation .unterkapitel}
 
+What an autonomous agricultural machine has to do
 
+## What does the driver do today?
 
-## Drivers of automation
+::: {.nl-aufgabe}
+**Task:** Assign each task to a group. How much of it is driving?
+:::
 
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
+::: {.nn-widget data-widget="fahrer"}
 :::
 
 ::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
+Someone driving a mulcher through an orchard does more than steer. They set the cutting height, hear when the blades are labouring, check behind them whether grass is left standing, and consider whether the battery will last another row. These tasks fall into four groups: **driving**, **working**, **observing** and **organising**. In the exercise each group holds a quarter of the tasks. The selection is an example; for other operations the shares are different.
+
+The driver is therefore sensor, controller and dispatcher at once. Once they step off, the machine must take over each of these roles, or somebody else must. Observing is especially easy to overlook because it happens in passing: one unfamiliar noise is enough and the driver stops.
+
+A task analysis like this is the first step before automating a job. It shows which sensors and control loops are missing, and it prevents us from replacing only the steering.
+
+**Further learning**
+
+- 📖 [Ag-ODD: operating limits of autonomous agricultural machines](https://arxiv.org/abs/2511.02937) – Felske et al. (2025), open access; describes driving and the work process together
+- 🌐 [AEM: levels of autonomy for non-road equipment](https://www.aem.org/news/guidance-document-clears-up-ambiguity-around-nonroad-equipment-autonomy) – who does what at each level
+:::
+
+::: {.notes}
+Opening: who grew up on a farm? Collect tasks from the audience for two minutes, then do the exercise.
+:::
+
+## Driven perfectly, worked badly
+
+::: {.nn-widget data-widget="film" data-film="videos/fahren-arbeiten.en" data-inhalt="Two mulchers follow their track to within 2 cm. The blades of mulcher B clog, it mows only 60 percent of the row and drives on regardless."}
+![Two mulchers follow their track to within 2 cm. The blades of mulcher B clog, it mows only 60 percent of the row and drives on regardless.](videos/fahren-arbeiten.en.jpg)
+:::
+
+::: {.kern}
+Driving autonomously is not yet working autonomously.
+:::
+
+::: {.quelle}
+Own film (example values); on the operational design domain: @felske2025
+:::
+
+::: {.vertiefung}
+In the film both mulchers follow their track to within two centimetres (example values). From a navigation point of view they are equally good. But the blades of mulcher B clog and it leaves part of the row standing. It does not notice, because it only monitors its position.
+
+This is where an agricultural machine differs from an autonomous car. For the car, the journey is the whole task. In the field it is only a means to an end: what counts is whether the grass is mown, the weeds are removed or the seed is placed. Driving and working are also coupled. Driving faster changes the cut; a higher load on the blades means driving more slowly.
+
+The **operational design domain** (ODD) describes the conditions under which an autonomous system may operate. For agriculture, Felske and colleagues propose an Ag-ODD that covers the work process as well as the environment. The core thesis of this lecture is therefore: **driving autonomously is not yet working autonomously.**
+
+**Further learning**
+
+- 📖 [Toward an Agricultural Operational Design Domain](https://arxiv.org/abs/2511.02937) – Felske et al. (2025), open access; adds a process layer to a layer model from road traffic
+:::
+
+## What drives automation?
+
+```{python}
+#| fig-align: center
+treiber(L)
+```
+
+::: {.kern}
+Fewer hands, heavier machines, stricter records: robots address all of them.
+:::
+
+::: {.quelle}
+Data: @destatis2024; @topagrar2023; @keller2022; @azghadi2025 (mean); @lwk2026
+:::
+
+::: {.vertiefung}
+Four developments make agricultural robots attractive. **Labour:** between 2020 and 2023 the number of people working in German agriculture fell by about 7% to 876,000. Of these, 242,800 were seasonal workers, who are needed above all in specialty crops. **Soil protection:** fully laden combine harvesters weighed about 4 t in the late 1950s and up to 36 t today. Wide tyres protect the surface, but the stress in the subsoil still rises. Without a driver, smaller and lighter machines become worthwhile too, because nobody has to be paid per machine.
+
+**Precision:** whoever recognises individual plants only treats where necessary. In field trials in sugarcane, spot spraying saved 35% herbicide on average and was 97% as effective as broadcast spraying. The saving depends strongly on how many weeds there are. **Record keeping:** from 1 January 2027 professional users in Germany must record crop protection measures electronically in a machine-readable format. A machine that logs its own work takes this job off your hands.
+
+When you read such figures, look at the context: the trial comes from Australia, and its results do not automatically apply to sugar beet in Lower Saxony.
+
+**Further learning**
+
+- 🌐 [Destatis: farms and labour 2023](https://www.destatis.de/DE/Presse/Pressemitteilungen/2024/01/PD24_021_41.html) – official figures, short (in German)
+- 📖 [Farm vehicles approaching weights of sauropods](https://pmc.ncbi.nlm.nih.gov/articles/PMC9173810) – Keller and Or (2022), open access
+- 📖 [Precision Robotic Spot-Spraying](https://arxiv.org/abs/2401.13931) – field trials on 25 ha, open access
+- 🌐 [Chamber of Agriculture: crop protection records](https://www.pflanzenschutzdienst-niedersachsen.de/pflanzenschutz/news/29578_Dokumentationspflicht_von_Pflanzenschutzmittel-Anwendungen_Neue_Vorgaben_ab_2026) – what applies from when (in German)
 :::
 
 ## What is an agricultural robot?
 
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
+::: {.nl-aufgabe}
+**Task:** Watch the three steps. What happens when the camera gets dirty?
+:::
+
+::: {.nn-widget data-widget="hackroboter"}
 :::
 
 ::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
+A robot **senses**, **decides** and **acts**, over and over again. In the hoeing robot the camera sees a plant, the computer decides between crop and weed, and the blade hoes or retracts. Because the camera is at the front and the blade at the back, the machine must remember where the plant is until the blade reaches it. The animation shows the principle in simplified form.
+
+Tick “Dirty camera”: the robot now confuses some of the plants, leaves weeds standing and damages crops. Driving and mechanics still work, yet the result is poor. In the field there are also dust, backlight, rain and plants of every shape. That is what sets agricultural robots apart from robots in a factory hall.
+
+The line between a robot and an assistance system is blurred. An auto-steer system also senses and acts but leaves many decisions to the human. Section 1.3 shows how to describe these gradations.
+
+**Further learning**
+
+- 📖 [Precision Robotic Spot-Spraying](https://arxiv.org/abs/2401.13931) – a complete example from camera image to nozzle, open access
+- 🌐 [FarmDroid FD20 factsheet](https://farmdroid.com/wp-content/uploads/Factsheet-FD20-metricimperial-2025.pdf) – a different approach: while sowing, the robot remembers by GNSS where the crop plants are
 :::
 
-## Opportunities and limits
+## 1.2 Systems and market {#sec-systeme .unterkapitel}
 
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
+What works in fields and barns today
+
+## Where do agricultural robots work?
+
+```{python}
+#| fig-align: center
+systemklassen(L)
+```
+
+::: {.kern}
+Place of work and task determine the design.
 :::
 
-::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
-:::
-
-## 1.2 System classes and market {#sec-systeme .unterkapitel}
-
-
-
-## System classes at a glance
-
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
-:::
-
-::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
-:::
-
-## Market examples
-
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
-:::
-
-::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
-:::
-
-## Small robot or big machine?
-
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
+::: {.quelle}
+Own illustration, typical assignment
 :::
 
 ::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
+“Agricultural robot” is not a uniform group of machines. Place of work and task determine what a machine looks like. In **arable fields** area and soil protection count, in **orchards and vineyards** narrow alleys and tree canopies that disturb the satellite signal. In the **greenhouse** paths and light are easier to control, but harvesting robots have to pick soft fruit one by one without damaging it.
+
+Robots are most common in the **barn**. According to estimates, more than 20% of German dairy farms now milk automatically. There is a technical reason: the milking robot stands in a fixed place and the cow comes to it. Navigation, weather and terrain are not an issue.
+
+The matrix shows typical places of use, not strict boundaries. Our example, the autonomous mulcher, belongs in the second row and works between rows of trees.
+
+**Further learning**
+
+- 🌐 [top agrar: conventional or automatic milking?](https://www.topagrar.com/rind/news/konventionell-oder-automatisch-melken-wer-die-wahl-hat-26102.html) – pros and cons of milking robots (in German)
+- 🌐 [Field robots 2025: from FarmDroid to AgXeed](https://www.agrarwelt.com/feldroboter-2025-vom-farmdroid-bis-zum-agxeed-wer-ersetzt-den-traktor/) – overview with farmers’ experience (in German)
+:::
+
+## Four classes of field robotics
+
+```{python}
+#| fig-align: center
+klassen(L)
+```
+
+::: {.kern}
+The coloured part is the robot: sometimes the vehicle, sometimes the implement, sometimes both.
+:::
+
+::: {.quelle}
+Own illustration and classification; examples: @farmprogress2025; @farmequipment2026; @topagrar2025; @agxeed2026; @farmdroid2023; @futurefarming2024; @producer2026
+:::
+
+::: {.vertiefung}
+In the field many things are called a “robot” that have little in common technically. For this course we distinguish four classes. The question behind them is: **which part becomes autonomous, the vehicle, the implement or both?**
+
+**1. Autonomous tractor.** A normal tractor learns to drive without a driver. This is possible **from the factory** or as a **retrofit**. John Deere offers both: large tractors leave the factory prepared on request, and newer existing ones can be converted. PTx Trimble OutRun is purely a retrofit kit. The advantage: machine and implements are already there, and a human can still get in.
+
+**2. Autonomous carrier.** It is designed without a driver from the start and has no cab, but offers a three-point hitch and PTO like a tractor. So it works with **standard implements**. Examples are the AgBot by AgXeed and the VTE by Krone and Lemken, which is due on the market in 2028. With the VTE the implement controls the drive unit.
+
+**3. Specialised robot.** Vehicle and tool form one unit for a few tasks. The FarmDroid FD20 sows and hoes. Lero by Nature Robots from Osnabrück is built for vegetable beds, maps plants and controls weeds. Such robots can be small and light but need their own tools.
+
+**4. Robotic implement.** Here a human still drives, but the implement itself perceives, decides and acts. The LaserWeeder by Carbon Robotics detects weeds and destroys them with lasers, the ARA by Ecorobotix sprays with pinpoint accuracy.
+
+**The classes can be combined.** A robotic implement behind an autonomous tractor gives a machine that can do both. This already contains the idea of section 1.3: driving and working become autonomous separately.
+
+**Further learning**
+
+- 🌐 [Farm Progress: John Deere rolls out autonomous tractors](https://www.farmprogress.com/farming-equipment/01249001-slideshow) – factory-built and retrofit
+- 🌐 [top agrar: Krone and Lemken start in 2028](https://www.topagrar.com/technik/news/krone-und-lemken-wollen-mit-agrarroboter-combined-powers-2028-auf-den-markt-a-20020226.html) – status of the VTE, in German
+- 🌐 [Future Farming: Lero.03](https://www.futurefarming.com/crop-solutions/field-robot-lero-03-offers-extensive-navigation-and-versatility/) – the robot and its tools
+- 🌐 [Carbon Robotics: LaserWeeder](https://carbonrobotics.com/laserweeder) – technical data
+:::
+
+::: {.notes}
+Check before every lecture: product names and market status of the examples.
+:::
+
+## Which class is this?
+
+::: {.nl-aufgabe}
+**Task:** Assign the six systems. Ask each time: which part of it is the robot?
+:::
+
+::: {.nn-widget data-widget="klassen"}
+:::
+
+::: {.quelle}
+Own classification
+:::
+
+::: {.vertiefung}
+Two questions are usually enough. **Does it drive without a human?** If not, it is a robotic implement. **Where does the tool come from?** If the machine uses standard implements, it is a tractor or a carrier, depending on whether there is still a driver's seat. If it brings its own tool, it is a specialised robot.
+
+Some systems lie between the classes. The Robotti, for example, has no cab and carries standard implements, so it is a carrier, but it is built lighter than a tractor. Lero changes its tools, but they are made for it.
+
+The class says a lot about everyday work: which implements can the farm continue to use? Who can get in and drive? And how much of the work depends on a single supplier?
+:::
+
+## Who builds them?
+
+| Class | System | Task | Status December 2026 |
+|---|---|---|---|
+| Tractor | **PTx Trimble** OutRun | tillage, grain cart | retrofit kit on the market |
+| Carrier | **AgXeed** AgBot | tractor work, 156 hp | on the market, €20m new capital |
+| Carrier | **Krone/Lemken** VTE | tractor work | sales planned from 2028 |
+| Carrier | **Robotti** | carrying implements | new owner after insolvency |
+| Specialised robot | **FarmDroid** FD20 | sowing, hoeing | on the market |
+| Specialised robot | **Naïo** | hoeing in vegetables and vines | taken over and downsized |
+| Implement | **Carbon Robotics** LaserWeeder | weed control by laser | on the market |
+
+: {.striped tbl-colwidths="[17,29,29,25]"}
+
+::: {.kern}
+Ask not only what a robot can do, but who will repair it in five years.
+:::
+
+::: {.quelle}
+Selection; @farmdroid2023; @farmequipment2026; @topagrar2025; @profi2026; @robagri2025
+:::
+
+::: {.vertiefung}
+The table is a selection and deliberately carries a date, because the market moves fast. It is sorted by the four classes. In all four there are systems you can already buy, but no class has prevailed so far.
+
+The last column makes an interesting comparison. In December 2026 AgXeed reported fresh capital of 20 million euros and more than 100 machines at work. In the same year AgroIntelli, the maker of Robotti, went bankrupt. Naïo from Toulouse had already been taken over by a new company in 2025; 20 of 49 jobs remained.
+
+For a farm, the question is therefore not only about technology but also whether there will still be spare parts, updates and service in five years.
+
+**Further learning**
+
+- 🌐 [agrarzeitung: €20 million for field robots](https://www.agrarzeitung.de/nachrichten/start-up/autonome-landtechnik-20-mio.--fuer-feldroboter-160689) – AgXeed, December 2026 (in German)
+- 🌐 [profi: AAS rescues Robotti](https://www.profi.de/aktuell/aktuelle-meldungen/aas-rettet-robotti-durch-ubernahme-der-vermogenswerte-des-feldroboters-20032238.html) – December 2026 (in German)
+- 🌐 [RobAgri: partial takeover of Naïo](https://portail.robagri.fr/blog/le-coin-veille-2/naio-technologies-reprise-partielle-et-maintien-d-emplois-pour-l-entreprise-de-robots-agricoles-32) – December 2025 (in French)
+:::
+
+::: {.notes}
+Check before every lecture: companies, product names and owners change quickly.
+:::
+
+## Many small machines or one large one?
+
+::: {.nl-aufgabe}
+**Task:** You have 5 dry days for 60 ha. Which solution do you choose, and what speaks against it?
+:::
+
+::: {.nn-widget data-widget="groesse"}
+:::
+
+::: {.quelle}
+Weights based on @farmdroid2023 and @agriexpo2024; without turning and idle time
+:::
+
+::: {.vertiefung}
+**Area capacity** follows from working width and speed: $W = b \cdot v / 10$ with $W$ in ha/h, $b$ in m and $v$ in km/h. A small robot with a width of 3 m at 1 km/h covers 0.3 ha/h, i.e. 6 ha in 20 hours. This fits the 6.5 ha per day stated by the manufacturer of the FarmDroid FD20. Turning, refilling and faults are not included; in practice the capacity is lower.
+
+The large machine wins on throughput, for instance when the weather leaves only a few days for the job. The small ones win on soil pressure and resilience: if one of five robots stops, four keep going. In return, five machines have to be maintained, charged and supervised. The weights in the calculator follow the FD20 (1.25 t) and the AgBot 5.115T2 (7.8 t without implement).
+
+There is no single right answer. Compare a vegetable farm with 15 ha, a fruit farm with 40 ha and an arable farm with 800 ha.
+
+**Further learning**
+
+- 🌐 [FarmDroid FD20 factsheet](https://farmdroid.com/wp-content/uploads/Factsheet-FD20-Metricimperial-2023.pdf) – working width, speed, daily capacity
+- 🌐 [AgBot 5.115T2, technical data](https://www.agriexpo.online/prod/agxeed-bv/product-190577-173008.html) – power, weight, speed
+- 📖 [Keller and Or (2022)](https://pmc.ncbi.nlm.nih.gov/articles/PMC9173810) – why weight matters in the subsoil
+:::
+
+::: {.notes}
+Calculation: 60 ha in 5 days is 12 ha per day, i.e. two small robots or one half-used carrier. Follow-up: who supervises? What if one fails?
+:::
+
+## Why does a robot that works fail?
+
+:::: {.columns style="font-size: .84em"}
+::: {.column width="50%"}
+**In favour**
+
+- works at night and at weekends
+- light machines, new methods (laser, spot)
+- complete documentation
+:::
+::: {.column width="50%"}
+**Against**
+
+- high investment, short season
+- **loss of value hard to predict**
+- faults, service, supervision
+- open questions of law and liability
+:::
+::::
+
+::: {style="font-size: .84em"}
+**A case: the field robot Robotti**
+:::
+
+::: {.fig-h200 style="margin: -16px 0 -48px"}
+```{python}
+#| fig-align: center
+robotti(L)
+```
+:::
+
+::: {.kern}
+A €100,000 robot loses €11,000 or €20,000 a year, depending on the assumption.
+:::
+
+::: {.quelle}
+@futurefarming2026; @profi2026; example calculation based on @farmdroid2026 and @gleed2026, depreciation only
+:::
+
+::: {.vertiefung}
+With **Robotti**, AgroIntelli from Denmark had a product that ran on farms: more than 65 machines had been delivered. Even so, the company filed for bankruptcy at the end of February 2026 because it ran out of cash. According to the trade magazine Future Farming, what was missing was capital, distribution and a service network, not technical maturity. In December 2026 its British sales partner Autonomous Agri Solutions took over the rights, brand and stock.
+
+The case shows that technology is only one of several hurdles. A field robot often works only a few weeks a year but has to be financed like a large machine. If it fails during that time, the farm needs help immediately. There are also open legal questions, such as who is liable when nobody is standing next to it.
+
+**Loss of value as a risk:** the resale value of a tractor can be estimated well from age, operating hours, brand and condition. For field robots this experience is missing, because the second-hand market is only just emerging (as of December 2026). Their value also depends on things the farmer cannot influence: does the manufacturer still exist? Does it supply updates and spare parts? Do cloud services keep running, and is the licence valid for the next owner? A mechanically sound robot can thus become unsellable.
+
+**What difference it makes:** the manufacturer FarmDroid assumes 7 years of use and a residual value of 20%. With an assumed purchase price of €100,000 that is €80,000 / 7 = about €11,400 a year. The consultant Graham Gleed recommends assuming a residual value of zero and considers 5 years of manufacturer support realistic. Then it is €100,000 / 5 = €20,000 a year. So the same robot costs almost twice as much, simply because the assumption is different. Renting, leasing or a contractor shift this risk wholly or partly to the provider.
+
+Two later chapters pick this up: chapter 10 covers safety and law, chapter 11 calculates when a robot pays off.
+
+**Further learning**
+
+- 🌐 [Future Farming: Robotti is back](https://www.futurefarming.com/tech-in-focus/field-robots/robotti-is-back-uk-company-autonomous-agri-solutions-steps-in-to-secure-the-robot-s-future/) – background to the bankruptcy
+- 🌐 [profi: AAS rescues Robotti](https://www.profi.de/aktuell/aktuelle-meldungen/aas-rettet-robotti-durch-ubernahme-der-vermogenswerte-des-feldroboters-20032238.html) – takeover in December 2026 (in German)
+- 🌐 [Future Farming: Can second-hand robots make autonomous farming affordable?](https://www.futurefarming.com/tech-in-focus/field-robots/can-second-hand-robots-make-autonomous-farming-affordable-for-smaller-growers/) – what determines the value of a used robot (@hekkert2026)
 :::
 
 ## 1.3 Levels of autonomy {#sec-autonomie .unterkapitel}
 
+What does “autonomous” actually mean?
 
+## Who supervises, who steps in?
 
-## Level models
+```{python}
+#| fig-align: center
+stufen(L)
+```
 
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
+::: {.kern}
+The level tells you what the human still has to do.
+:::
+
+::: {.quelle}
+Simplified after @aem2025
 :::
 
 ::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
+The six levels of the SAE J3016 standard are well known from road traffic. In 2025 the manufacturers’ association AEM transferred them to machines that do not drive on roads. At every level the key question is the same: what is left for the human to do?
+
+Up to level 2 the operator sits on the machine and is responsible for the process. At **level 3** the machine completes tasks under defined conditions while the human actively supervises, possibly from outside the machine. At **level 4** it works within a defined boundary and the human only steps in when needed. Only at **level 5** is no supervision intended.
+
+The step from 4 to 5 is larger than the figure suggests. As long as somebody can step in, the machine may stop when something goes wrong and ask for help. Without supervision it must handle even rare cases safely by itself. So whenever you state a level for a machine, state the conditions under which it applies.
+
+**Further learning**
+
+- 📖 [AEM: Levels of Autonomy for Non-Road Equipment](https://www.aem.org/getmedia/ed13df2e-e7de-486a-98bb-5f7e3f306e46/AEM-Guidance-Document-Non-Print-Autonomy.pdf) – original document, freely available
+- 🌐 [AEM: introduction to the document](https://www.aem.org/news/guidance-document-clears-up-ambiguity-around-nonroad-equipment-autonomy) – why a common language is needed
 :::
 
-## Driving AND working
+## One number is not enough
 
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
+::: {.nl-aufgabe}
+**Task:** Place the five machines. Which one drives well but works badly?
+:::
+
+::: {.nn-widget data-widget="autonomie"}
+:::
+
+::: {.quelle}
+Own assessment; two axes after @felske2025
 :::
 
 ::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
-:::
+A single level describes an agricultural machine incompletely. A tractor with auto-steer drives almost by itself, but the human still sets the implement. A camera-guided hoe keeps to the plant row by itself while the human drives. Both are “a bit autonomous”, but in very different ways.
 
-## Task analysis: what does the driver do today?
+We therefore separate two axes: **driving** and **working**. The Ag-ODD concept also distinguishes the automation of driving from that of the work process. The suggestion in the exercise is a teaching assessment, not an official classification. A difference of one level is easy to justify. The discussion about it is the interesting part.
 
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
-:::
+Look for the empty corner in the grid: many systems lie far to the right and low down. Mulcher B from the film belongs there. The way to the top right leads through sensors for the work result and control loops that respond to it. That is mainly the subject of chapters 6 to 9.
 
-::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
+**Further learning**
+
+- 📖 [Toward an Agricultural Operational Design Domain](https://arxiv.org/abs/2511.02937) – Felske et al. (2025); contains a figure with both axes
 :::
 
 ## 1.4 The cycle as a common thread {#sec-kreislauf .unterkapitel}
 
-
+Plan, drive, work, assess the result, adapt
 
 ## The cycle of autonomous work
 
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
+```{python}
+#| fig-align: center
+kreislauf(L)
+```
+
+::: {.kern}
+Only a machine that checks its result and adapts works autonomously.
 :::
 
 ::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
+An autonomous work task has five phases. **Plan** sets the job, route and settings. **Drive** brings the machine to the right place. During **work** the implement carries out the actual process. **Assess the result** checks whether the goal has been reached. **Adapt** changes settings or the plan, and the cycle starts again.
+
+The cycle runs at different speeds. A controller adjusts the driving speed to the load within seconds. Between two rows the cutting height can be changed. And the experience of one season feeds into the planning of the next.
+
+You will meet this picture again in every chapter, with only the part in question shown in colour. For each new technology, ask yourself which phase it belongs to and what is missing without it.
+
+**Further learning**
+
+- 📖 [Ag-ODD (2025)](https://arxiv.org/abs/2511.02937) – describes which environmental and process variables such a cycle needs to know
 :::
 
-## Running example: the mulcher
+## Our example: the autonomous mulcher
 
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
+::: {.fig-h380}
+```{python}
+#| fig-align: center
+mulcher(L)
+```
+:::
+
+::: {.kern}
+A manageable task that contains all five phases.
+:::
+
+::: {.quelle}
+Own schematic illustration
 :::
 
 ::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
+An electric mulcher that keeps the grass short between the rows of an orchard accompanies us through many chapters. The task is manageable and still contains everything that makes autonomous work difficult.
+
+It **drives** in narrow alleys where tree canopies disturb the satellite signal. A lidar therefore complements satellite positioning and measures the distance to the trunks. It **works** with rotating blades whose load depends on the vegetation; motor current and rotor speed show how hard they are working. A camera behind the implement **assesses the result**: where is grass still standing? From this follows the **adaptation**, for example driving more slowly.
+
+The drawing is schematic. Design and sensors are described in more detail in chapters 2 and 3. In chapters 5, 6, 8 and 9 the mulcher plans its paths, controls its load, checks its work and reports faults.
+
+**Further learning**
+
+- 🌐 [AgBot 5.115T2, technical data](https://www.agriexpo.online/prod/agxeed-bv/product-190577-173008.html) – for comparison: sensors and safety devices of a production machine
 :::
 
-## Structure of lecture and lab course
+## One work task through the cycle
 
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – the English text will be added once the German version of this slide is final.
+::: {.nn-widget data-widget="film" data-film="videos/kreislauf.en" data-inhalt="The mulcher plans two rows at 5 km/h, mows row 1 and leaves gaps in dense grass. The camera finds the gaps, it continues at 3 km/h and mows row 2 completely."}
+![The mulcher plans two rows at 5 km/h, mows row 1 and leaves gaps in dense grass. The camera finds the gaps, it continues at 3 km/h and mows row 2 completely.](videos/kreislauf.en.jpg)
+:::
+
+::: {.kern}
+Row 1 provides the experience, row 2 uses it.
+:::
+
+::: {.quelle}
+Own film (example values)
 :::
 
 ::: {.vertiefung}
-*Draft – explanation and further-learning links will follow.*
+The film shows two rows with dense grass in the middle. In row 1 the mulcher drives at 5 km/h and leaves strips standing in the dense grass. The camera detects the gaps. For row 2 it reduces its speed to 3 km/h and mows completely. All values are examples.
+
+Compare this with mulcher B from the first film: both fail at part of the job at first. The difference lies in the last two phases. A machine that does not assess its result cannot adapt either.
+
+The film simplifies a lot. In reality, driving more slowly costs time and energy, so one would slow down only in the dense grass and not along the whole row. It also leaves open what happens to the gaps in row 1: drive again or accept them? Chapter 8 deals with such trade-offs.
+
+**Further learning**
+
+- 🌐 [Manim Community](https://www.manim.community) – free Python library used to make the films in this chapter
+:::
+
+::: {.notes}
+Pause the film at “Assess” and ask: what would you change now?
+:::
+
+## Structure of the lecture and lab course
+
+```{python}
+#| fig-align: center
+aufbau(L)
+```
+
+::: {.kern}
+The lecture provides the concepts, the lab course puts them into practice.
+:::
+
+::: {.vertiefung}
+The eleven chapters follow the cycle; the colours match its phases. Chapters 2 to 5 get the machine moving, 6 and 7 cover the work, 8 quality and 9 dealing with faults. Chapters 1, 10 and 11 form the frame. The assignment is simplified, since many topics touch several phases.
+
+The **lab course** accompanies chapters 2 to 8 with six sessions. You work with ROS 2, first in simulation and then on the real robot between orchard rows. ROS 2 appears only in the lab course; the lecture is about the concepts behind it.
+
+For review, every slide has a “Learn more” text (key **I**), the study script contains all texts in one piece, and the AI tutor (key **K**) knows the current slide.
+
+**Further learning**
+
+- 🌐 [Course overview](https://sstiene.github.io/agriculture_robotics/) – all chapters and the six lab sessions
+- 🌐 [AI tutor guide](https://github.com/sstiene/agriculture_robotics/blob/main/AI-TUTOR.md) – setup and tips
 :::
 
 ## Chapter 1 at a glance
 
-::: {.callout-note appearance="simple" icon=false}
-**Draft** – summary follows.
-:::
+- **Driving is not working:** the driver is also sensor, controller and dispatcher
+- **Drivers:** fewer workers, soil protection, precision, record keeping
+- **Four classes:** tractor, carrier, specialised robot, implement
+- **Autonomy** has two axes: driving and working
+- **Common thread:** plan – drive – work – assess the result – adapt
 
 ::: {.vertiefung}
-*Draft.*
+**Self-check** – can you …
+
+1. name the driver’s four groups of tasks and give an example of each?
+2. explain why a mulcher can drive perfectly and still work badly?
+3. back up three drivers of agricultural robotics with a figure?
+4. assign a new system to one of the four classes and justify it?
+5. calculate area capacity from working width and speed?
+6. explain why a single level of autonomy is not enough for agricultural machines?
+7. describe the five phases of the cycle using the mulcher?
+:::
+
+## References {.quellen}
+
+::: {#refs style="font-size: .66em; line-height: 1.15"}
 :::
